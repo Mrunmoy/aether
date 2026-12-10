@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-12-10T11:59:03.259824+00:00",
+  "checked_pids": [
+    2751498,
+    2751499,
+    2751650,
+    2751651,
+    2751660,
+    3002837,
+    3005360,
+    3005361,
+    3005362,
+    3005363,
+    3005364
+  ],
+  "remaining_pids": [],
+  "scope": "Known persistent campaign parent and child PIDs absent; lifecycle children additionally reaped by checked wait4 accounting.",
+  "runner_exit_codes": {
+    "shared": 0,
+    "rpc": 0,
+    "lifecycle": 0,
+    "stream": 0,
+    "daq": 0
+  }
+}

@@ -155,8 +155,10 @@ while preserving the original archive timestamp failure.
 
 Final finite [IPC](../benchmarks/ipc/evidence/final-4837ebb-summary.md) and
 [ThreadX simulator](../benchmarks/rtos/evidence/frozen-4837ebb/README.md) measurements
-are retained. Five eight-hour campaigns launched at 03:45 UTC on 2026-12-10 and
-have not yet established terminal acceptance. The [freeze rules](../qualification/FREEZE.md)
+are retained. All [five eight-hour campaigns](../qualification/evidence/4837ebb-endurance/README.md)
+completed with verified duration, integrity, ownership and cleanup accounting on
+2026-12-10. Interrupted stream/DAQ attempts remain separately recorded and do not
+count toward the successful full replacement runs. The [freeze rules](../qualification/FREEZE.md)
 remain in force. Native macOS/Windows, physical timing and independently installed
 Aeolus/Ouroboros integrated acceptance remain outside these completed checks.
 

@@ -25,6 +25,11 @@ acceptance. Each campaign must retain its exact source revision, raw output,
 elapsed duration, exit status, and integrity/ownership accounting. Concurrent
 campaigns are correctness endurance evidence, not isolated performance data.
 
+All five required campaigns have now completed successfully. The
+[retained terminal evidence](evidence/4837ebb-endurance/README.md) records exact
+duration, complete accounting, provenance, cleanup and archive replay. The two
+interrupted attempts remain separately retained and contribute no accepted time.
+
 Linux native execution, RTOS simulators/emulators, and ARM cross-compilation
 are distinct qualification scopes. Native macOS and Windows execution and
 physical-device timing remain unqualified; compatibility execution and prepared

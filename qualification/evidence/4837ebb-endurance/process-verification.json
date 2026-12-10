@@ -1,0 +1,31 @@
+{
+  "revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+  "required_seconds": 28800,
+  "campaigns": {
+    "shared": {
+      "verified": true,
+      "elapsed_seconds": 28800.00239,
+      "operations": 21925669,
+      "terminal_sha256": "61db373874bcaf8a3487c71757510565a17dad4a4807c52979a1484562496fc0",
+      "source_sha256": "d4a678a4280c7581f0cd74d4a3c3c99ae9d7c23417ff30dce549c7f19e905add",
+      "binary_sha256": "8c042d3be95f9a75f17968689663cb44e089bf1ff1f0ba8d0092795643ce2f43"
+    },
+    "rpc": {
+      "verified": true,
+      "elapsed_seconds": 28800.000564,
+      "operations": 21821435,
+      "terminal_sha256": "6601c1675b868a92088970ec860b1b340ff01d99911092692c4b8ff25aeb04f2",
+      "source_sha256": "d4a678a4280c7581f0cd74d4a3c3c99ae9d7c23417ff30dce549c7f19e905add",
+      "binary_sha256": "8c042d3be95f9a75f17968689663cb44e089bf1ff1f0ba8d0092795643ce2f43"
+    },
+    "lifecycle": {
+      "verified": true,
+      "elapsed_seconds": 28800.253157,
+      "operations": 28759,
+      "terminal_sha256": "13ec6b803fa6a5347204b836df1a662ef4875a2d5144b2dbb6a784d096634944",
+      "source_sha256": "d4a678a4280c7581f0cd74d4a3c3c99ae9d7c23417ff30dce549c7f19e905add",
+      "binary_sha256": "8c042d3be95f9a75f17968689663cb44e089bf1ff1f0ba8d0092795643ce2f43"
+    }
+  },
+  "scope": "Completed process campaigns only; stream and DAQ acceptance pending."
+}

@@ -5,12 +5,13 @@
 Development started from `c22a561` with a clean checkout. Published history and
 tags remain unchanged. The [release history](https://github.com/Mrunmoy/aether/releases)
 lists 1.2.0 as the latest release. The incompatible API, language and protocol
-transition therefore targets 2.0.0; it is not yet a release candidate.
+transition therefore targets 2.0.0. The independently qualified local candidate
+now has a frozen runtime; final integrated release acceptance remains pending.
 
-The legacy runtime builds with mandatory Vortex and Ouroboros dependencies,
-C++17 and fixed shared rings. The new core will be independently selectable
-without any of those dependencies. Legacy functionality is retained during
-migration so its behavior can be compared before replacement.
+The baseline legacy runtime built with mandatory Vortex and Ouroboros dependencies,
+C++17 and fixed shared rings. The replacement core is independently selectable
+without those dependencies. The legacy implementation is retired from the current
+tree while its history and attribution remain preserved.
 
 ## Acceptance boundaries
 
@@ -24,7 +25,7 @@ Required final configurations:
 
 | Configuration | Required evidence | Current status |
 |---|---|---|
-| Aether alone | Caller-driven communication, no ecosystem linkage | In development |
+| Aether alone | Caller-driven communication, no ecosystem linkage | Independently qualified; five eight-hour campaigns passed |
 | Aether + Aeolus | Event-driven IPC without internal receiver threads | Not qualified |
 | Aether + Ouroboros | Bounded communication buffers through installed package | Not qualified |
 | All three | Independent-process DAQ, async RPC, subscriptions, timers, shared-buffer ownership and backpressure | Not qualified |
@@ -36,7 +37,8 @@ or integration defects are reported to the owner rather than patched locally.
 If packages are unavailable after independent qualification, retain the qualified
 local candidate and defer integrated acceptance and publication.
 
-No feature freeze has been declared. No eight-hour campaign has started. Native macOS/Windows and physical MCU execution remain unavailable. Actual
+Runtime freeze is `4837ebb`; all five continuous eight-hour campaigns passed.
+Native macOS/Windows and physical MCU execution remain unavailable. Actual
 FreeRTOS/Zephyr kernels have executed in Cortex-M3 QEMU fixtures, and ThreadX
 has executed through its Linux simulator; their recorded scope is distinct from
 physical-board qualification.
@@ -463,3 +465,21 @@ unrelated ThreadX test-tree symlink before building; its failure remains recorde
 The corrected runner archives the already-qualified simulator source closure and
 retains safe extraction. Five concurrent endurance campaigns and nice 19 execution
 are disclosed; these finite observations establish no performance ranking.
+
+### 2026-12-10 — five continuous endurance campaigns completed
+
+Shared, RPC and lifecycle completed at 11:45:14–15 UTC; the full replacement
+stream and DAQ runs completed at 11:56:52 and 11:57:01 UTC. Each measured at least
+28,800 continuous seconds at frozen `4837ebb`, exited zero and reported zero
+integrity failures. Independent checks verified exact source/binary hashes,
+preflight results, RPC outcomes, ownership/lease balances, stream accounting,
+DAQ scheduled volume and process cleanup. All known persistent campaign PIDs
+are absent; lifecycle wait4 accounting covers its replaced children.
+
+The five reports, terminal data, lossless raw archive, 2,799-entry qualification-file inventory,
+verification script and successful fresh-extraction replay are retained under
+`qualification/evidence/4837ebb-endurance`. Initial RSS increases are explicitly
+reported; aggregate ranges and checkpoint/peak observations do not prove zero
+allocation or exclude every leak. Interrupted attempts remain preserved and
+contribute no accepted duration. Final installed ecosystem integration remains
+pending, and no publication or dependency repository modification occurred.

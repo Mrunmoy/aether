@@ -1,0 +1,17 @@
+Result=success
+ExecMainStartTimestamp=Thu 2026-12-10 14:56:49 AEDT
+ExecMainExitTimestamp=Thu 2026-12-10 22:56:52 AEDT
+ExecMainStatus=0
+CPUUsageNSec=28498149778000
+Id=aether-qualification-stream-4837ebb.service
+ActiveState=active
+SubState=exited
+
+Result=success
+ExecMainStartTimestamp=Thu 2026-12-10 14:56:51 AEDT
+ExecMainExitTimestamp=Thu 2026-12-10 22:57:01 AEDT
+ExecMainStatus=0
+CPUUsageNSec=139085424000
+Id=aether-qualification-daq-4837ebb.service
+ActiveState=active
+SubState=exited

@@ -1,0 +1,29 @@
+{
+  "frozen_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+  "requested_seconds_per_campaign": 28800,
+  "runner_launch_utc": "2026-12-10T03:45:03Z",
+  "status": "all five continuous campaigns completed; independent accounting and provenance verified",
+  "interrupted_attempts": {
+    "stream": {
+      "exit_status": 143,
+      "terminal_report": false
+    },
+    "daq": {
+      "exit_status": 143,
+      "terminal_report": false
+    }
+  },
+  "replacement_services": {
+    "stream": "aether-qualification-stream-4837ebb.service",
+    "daq": "aether-qualification-daq-4837ebb.service"
+  },
+  "replacement_outputs": {
+    "stream": "retry-stream",
+    "daq": "retry-daq"
+  },
+  "interruption_observed_utc": "2026-12-10T03:55:56Z",
+  "interruption_cause": "Signal termination observed; cause not established. Interrupted durations do not count toward replacement runs.",
+  "completion_observed_utc": "2026-12-10T11:59:35.321967+00:00",
+  "verification": "verification.json",
+  "cleanup_observation": "cleanup-observation.json"
+}

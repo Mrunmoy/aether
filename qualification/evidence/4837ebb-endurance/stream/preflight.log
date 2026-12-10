@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /tmp/aether-endurance-4837ebb/retry-stream/build
+Test project /tmp/aether-endurance-4837ebb/retry-stream/build
+    Start 1: stream_campaign_seeded
+1/2 Test #1: stream_campaign_seeded ...........   Passed    0.04 sec
+    Start 2: stream_campaign_duration
+2/2 Test #2: stream_campaign_duration .........   Passed    1.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.05 sec

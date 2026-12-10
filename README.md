@@ -14,8 +14,9 @@ creates no threads, queues outside its supplied storage, allocator, executor
 or operating-system dependency.
 
 This branch is a breaking 2.0.0 candidate with a [frozen runtime](qualification/FREEZE.md).
-Five continuous eight-hour campaigns are running; their terminal acceptance and
-final installed Aeolus/Ouroboros integration remain pending.
+All [five continuous eight-hour campaigns](qualification/evidence/4837ebb-endurance/README.md)
+passed independent qualification. Final installed Aeolus/Ouroboros integration
+remains pending.
 [Capabilities and limits](docs/CAPABILITIES.md) distinguish
 implemented behavior from actual execution evidence. Nothing here authorizes
 publication.

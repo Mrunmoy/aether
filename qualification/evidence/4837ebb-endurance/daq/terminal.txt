@@ -1,0 +1,14 @@
+consumer=0 typed_service=1001 schema=1 method=1 typed_decoded=115200 typed_verified=57600 nonresponse_preserved=57600
+consumer=0 threads=1 maxrss_kib=896 voluntary_switches=1151892 involuntary_switches=7615
+consumer=0 accepted=1152000 rejected=0 rpc=115200 responded=57600 cancelled=28800 timeout=28800 late=57600 stalls=0 wake_batches=1151891
+consumer=1 typed_service=1002 schema=1 method=1 typed_decoded=115200 typed_verified=57600 nonresponse_preserved=57600
+consumer=1 threads=1 maxrss_kib=1024 voluntary_switches=950348 involuntary_switches=3987
+consumer=1 accepted=938892 rejected=213108 rpc=115200 responded=57600 cancelled=28800 timeout=28800 late=57600 stalls=5761 wake_batches=593246
+consumer=2 typed_service=1003 schema=1 method=1 typed_decoded=115200 typed_verified=57600 nonresponse_preserved=57600
+consumer=2 threads=1 maxrss_kib=896 voluntary_switches=1151916 involuntary_switches=4986
+consumer=2 accepted=1152000 rejected=0 rpc=115200 responded=57600 cancelled=28800 timeout=28800 late=57600 stalls=0 wake_batches=1151915
+consumer=3 typed_service=1004 schema=1 method=1 typed_decoded=115200 typed_verified=57600 nonresponse_preserved=57600
+consumer=3 threads=1 maxrss_kib=768 voluntary_switches=1151923 involuntary_switches=4369
+consumer=3 accepted=1152000 rejected=0 rpc=115200 responded=57600 cancelled=28800 timeout=28800 late=57600 stalls=0 wake_batches=1151922
+PASS seconds=28800 produced=1152000 reclaimed=1152000 peak_resources=68 peak_leases=73 configured_acquisition_bytes_per_second=163840 shared_bytes=674368 parent_maxrss_kib=3584 parent_voluntary_switches=2807020 parent_involuntary_switches=29036
+elapsed_ns=28802512837244 parent_threads=1 integrity_failures=0 remaining_resources=0 remaining_leases=0
