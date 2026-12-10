@@ -190,3 +190,33 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
   allocation operators and linker interception of direct C allocation calls.
   This catches allocation from linked test/core objects; it is not a claim
   that the hosted C runtime itself performs no internal allocations.
+
+### 2026-12-10 — direct sender integration
+
+- RPC now accepts a narrow non-owning sender interface with generation and
+  complete-message publication callbacks. Channel convenience APIs delegate to
+  it. Missing callbacks reject safely, and rejected sends preserve request IDs.
+- Added a shared-memory sender adapter and direct request/response test without
+  a local staging channel. Core pending/completion storage remains bounded.
+- The seven core executables passed allocation interception, Clang20 Release
+  and ASan/UBSan again after the refactor. Extracted package consumption passed.
+  RPC tracker footprint is now 72 bytes on this ABI; each pending entry is 104.
+
+### 2026-12-10 — actual RPC processes and FreeRTOS kernel
+
+- `tools/build.sh ipc` now passed ten executables, including actual cross-process
+  asynchronous RPC: 16,000 accepted, 12,000 responded, 2,000 cancelled, 2,000 timed
+  out, and 4,000 late responses rejected. Contexts persist across 1,000 batches.
+- `tools/build.sh freertos` passed using actual FreeRTOS kernel commit
+  `6cd736cfeb90ad31223c3c74eb17be6c454863f8` archived read-only, ARM GCC12.3 and
+  QEMU8.2.7. Two statically allocated tasks completed 64 RPC exchanges, 128 native
+  notifications, 63 slow-subscriber rejections and 64 resource reclamations.
+  Final ownership counts were zero. No allocation entry points were linked.
+- After the ownership authorization fix, firmware text/data/BSS were
+  13,468/8/15,120 bytes, SHA-256
+  `e1fd1c243ed68da84bf40fe47de9fc6944e9f23fc07006bd6ae2328f7a3c16c5`.
+  This is actual RTOS kernel execution in an emulator, not physical hardware,
+  application-ISR, arbitrary task-termination or eight-hour qualification.
+- Authorization callback errors now normalize to permission_denied. This prevents
+  a callback's reclaim_failed value from being mistaken for an already retired
+  lease. Regression tests verify that denied releases retain ownership.

@@ -12,6 +12,28 @@
 > redesign is in progress toward 2.0.0. Existing hosted APIs remain during migration.
 > See [engineering status](docs/ENGINEERING_STATUS.md) for qualification boundaries.
 
+## Portable C++20 core
+
+The independent core uses caller-owned bounded storage and has no mandatory
+OS, executor, thread, allocator or ecosystem dependency:
+
+```sh
+tools/build.sh release
+tools/build.sh examples
+tools/build.sh consume
+```
+
+Link `aether::core` from `find_package(aether_core 2 CONFIG REQUIRED)` in an
+installed consumer. See [core contracts](core/README.md),
+[ownership](core/OWNERSHIP.md), [RPC](core/RPC.md),
+[subscriptions](core/PUBSUB.md), and the [Elysium integration boundary](docs/ELYSIUM_INTEGRATION.md).
+The [Linux shared-region transport](transports/shared_memory/README.md) is optional.
+[FreeRTOS qualification](integrations/freertos/README.md) executes an actual kernel
+in QEMU; it is not physical hardware evidence.
+
+The hosted APIs and examples below are the existing runtime being migrated.
+Their C++17 implementation and generated bindings do not yet use the new core.
+
 > **Important sanitizer note:** if you use **ThreadSanitizer** on Ubuntu 22.04
 > with newer HWE kernels, you may hit `FATAL: ThreadSanitizer: unexpected
 > memory mapping` before any test code runs. This is a known runtime/kernel

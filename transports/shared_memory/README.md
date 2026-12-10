@@ -125,3 +125,22 @@ endurance evidence or latency benchmarks. On this ABI the observed region costs
 are 328 bytes at capacity one and 1,408 bytes at capacity sixteen. The library's
 GCC Release undefined-symbol audit reported only `memset`, with no heap/thread/OS
 imports; this is a link-dependency inspection, not a system-wide allocation trace.
+
+## Direct asynchronous RPC adapter
+
+When built alongside `aether::core`, `aether::shared_sender` exposes
+`aether/transports/shared_sender.hpp`. Its `as_sender(shared_channel&)` borrows the
+attached view and passes requests/responses directly to the shared transport.
+It creates no staging channel, thread or executor. Core RPC retains only its
+bounded pending/completion entries. The mapping and view must outlive the sender.
+An invalid shared layout maps to `core::error::transport_failure`.
+
+`aether_shared_rpc_tests` verifies direct request/response correlation and
+backpressure through caller-owned regions. This adapter test itself is a
+same-process test; the separate transport test supplies cross-process evidence.
+
+`aether_process_rpc_tests` adds actual independent-process RPC evidence: 1,000
+batches of sixteen requests with persistent contexts and different virtual
+mappings. The server responds in reverse order. Exactly 16,000 requests produce
+12,000 collected responses, 2,000 cancellations and 2,000 timeouts; all 4,000 late
+responses are rejected. This remains finite qualification rather than endurance.

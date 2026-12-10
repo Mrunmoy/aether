@@ -18,6 +18,7 @@ case "$operation" in
         run_host sanitizers -DCMAKE_BUILD_TYPE=Debug \
             '-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
             '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined' ;;
+    freertos) "$root_dir/integrations/freertos/run.sh" ;;
     noalloc) run_host noalloc -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_DETECT_ALLOCATIONS=ON ;;
     examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
     ipc) run_host ipc -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_SHARED_MEMORY=ON ;;
@@ -69,9 +70,9 @@ case "$operation" in
     format|format-fix)
         command -v clang-format >/dev/null
         if [[ "$operation" == format ]]; then
-            find core -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
+            find core transports integrations -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
         else
-            find core -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format -i
+            find core transports integrations -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format -i
         fi ;;
     clean) rm -rf build/core-* ;;
     all|validate)
@@ -85,7 +86,7 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm emulate consume examples ipc noalloc format format-fix clean
+  debug release sanitizers tsan clang arm emulate freertos consume examples ipc noalloc format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t

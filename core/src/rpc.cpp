@@ -53,8 +53,8 @@ request_view decode_request(std::span<const std::uint8_t> frame) noexcept
     return {rpc_status::ok, key, frame.subspan(k_rpc_request_prefix)};
 }
 
-error send_response(channel& output, std::uint64_t output_generation, std::uint32_t contract_id,
-                    request_key request, std::uint32_t remote_status,
+error send_response(message_sender output, std::uint64_t output_generation,
+                    std::uint32_t contract_id, request_key request, std::uint32_t remote_status,
                     std::span<const std::uint8_t> payload) noexcept
 {
     if (!valid_bytes(payload, k_rpc_response_capacity) || request.generation == 0 ||
@@ -74,7 +74,15 @@ error send_response(channel& output, std::uint64_t output_generation, std::uint3
                        {frame, k_rpc_response_prefix + payload.size()});
 }
 
-rpc_tracker::rpc_tracker(channel& outgoing, std::span<pending_request> entries,
+error send_response(channel& output, std::uint64_t output_generation, std::uint32_t contract_id,
+                    request_key request, std::uint32_t remote_status,
+                    std::span<const std::uint8_t> payload) noexcept
+{
+    return send_response(as_sender(output), output_generation, contract_id, request, remote_status,
+                         payload);
+}
+
+rpc_tracker::rpc_tracker(message_sender outgoing, std::span<pending_request> entries,
                          std::uint64_t first_request_id) noexcept
     : m_outgoing(outgoing)
     , m_entries(entries)
@@ -83,9 +91,16 @@ rpc_tracker::rpc_tracker(channel& outgoing, std::span<pending_request> entries,
 {
 }
 
+rpc_tracker::rpc_tracker(channel& outgoing, std::span<pending_request> entries,
+                         std::uint64_t first_request_id) noexcept
+    : rpc_tracker(as_sender(outgoing), entries, first_request_id)
+{
+}
+
 bool rpc_tracker::valid() const noexcept
 {
-    return !m_entries.empty() && m_entries.data() != nullptr && m_next_id != 0;
+    return m_outgoing.valid() && m_generation != 0 && !m_entries.empty() &&
+           m_entries.data() != nullptr && m_next_id != 0;
 }
 
 pending_request* rpc_tracker::find(request_key key) noexcept

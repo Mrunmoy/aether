@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
-#include "aether/core/channel.hpp"
+#include "aether/core/sender.hpp"
 
 namespace aether::core
 {
@@ -10,7 +10,7 @@ inline constexpr std::size_t k_rpc_response_prefix = 20;
 inline constexpr std::size_t k_rpc_request_capacity = k_inline_capacity - k_rpc_request_prefix;
 inline constexpr std::size_t k_rpc_response_capacity = k_inline_capacity - k_rpc_response_prefix;
 
-/// Correlation identity scoped to one outgoing channel session.
+/// Correlation identity scoped to one outgoing sender session.
 struct request_key
 {
     std::uint64_t generation{};
@@ -97,28 +97,37 @@ struct request_view
     std::span<const std::uint8_t> payload{};
 };
 
-/// Decode the explicit little-endian request prefix used by this channel adapter.
+/// Decode the explicit little-endian request prefix used by this messaging adapter.
 [[nodiscard]] request_view decode_request(std::span<const std::uint8_t> frame) noexcept;
 
-/// Send a correlated response through the same channel messaging mechanism.
+/// Send a correlated response through an injected complete-message sender.
+[[nodiscard]] error send_response(message_sender output, std::uint64_t output_generation,
+                                  std::uint32_t contract_id, request_key request,
+                                  std::uint32_t remote_status,
+                                  std::span<const std::uint8_t> payload) noexcept;
+/// Convenience overload borrowing an existing channel through as_sender().
 [[nodiscard]] error send_response(channel& output, std::uint64_t output_generation,
                                   std::uint32_t contract_id, request_key request,
                                   std::uint32_t remote_status,
                                   std::span<const std::uint8_t> payload) noexcept;
 
 /** Bounded async RPC tracker driven directly by its caller.
- * All access is externally serialized. There are no callbacks, waits, clock
- * queries, threads, or allocations. The outgoing channel, entries, and their
- * storage must outlive the tracker. One tracker owns the correlation namespace
- * of a channel session. Each operation examines at most the configured entries.
+ * All access is externally serialized. There are no completion callbacks,
+ * waits, clock queries, threads, or allocations. The outgoing sender context,
+ * entries, and their storage must outlive the tracker. Sender callbacks must
+ * not reenter this tracker. One tracker owns the correlation namespace of a
+ * sender session. Each operation examines at most the configured entries.
  */
 class rpc_tracker
 {
 public:
-    /** Bind one outgoing channel generation. first_request_id permits restored
-     * counters; caller must ensure no identity reuse in this channel session.
+    /** Bind one outgoing sender generation. first_request_id permits restored
+     * counters; caller must ensure no identity reuse in this sender session.
      * Zero is invalid. Exhaustion stops submission rather than wrapping.
      */
+    rpc_tracker(message_sender outgoing, std::span<pending_request> entries,
+                std::uint64_t first_request_id = 1) noexcept;
+    /// Convenience overload borrowing a channel; no additional queue is constructed.
     rpc_tracker(channel& outgoing, std::span<pending_request> entries,
                 std::uint64_t first_request_id = 1) noexcept;
     rpc_tracker(const rpc_tracker&) = delete;
@@ -126,11 +135,11 @@ public:
     rpc_tracker(rpc_tracker&&) = delete;
     rpc_tracker& operator=(rpc_tracker&&) = delete;
 
-    /// Successful channel publication accepts the request and reserves completion storage.
+    /// Successful sender publication accepts the request and reserves completion storage.
     [[nodiscard]] submission_result submit(std::uint32_t contract_id,
                                            std::span<const std::uint8_t> payload,
                                            rpc_deadline deadline = {}) noexcept;
-    /// Process one complete response payload received from a channel.
+    /// Process one complete response payload received through caller-driven dispatch.
     [[nodiscard]] rpc_status accept_response(std::uint32_t contract_id,
                                              std::span<const std::uint8_t> frame) noexcept;
     /// Return pending or terminal metadata without releasing the entry.
@@ -153,7 +162,7 @@ private:
     [[nodiscard]] rpc_status check_key(request_key key) const noexcept;
     void stop(rpc_state reason) noexcept;
 
-    channel& m_outgoing;
+    message_sender m_outgoing;
     std::span<pending_request> m_entries;
     std::uint64_t m_generation;
     std::uint64_t m_next_id;

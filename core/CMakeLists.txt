@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_core VERSION 2.0.0 LANGUAGES CXX)
 
-add_library(aether_core STATIC src/channel.cpp src/wire.cpp src/endpoints.cpp src/rpc.cpp src/ownership.cpp src/stream.cpp src/pubsub.cpp)
+add_library(aether_core STATIC src/channel.cpp src/sender.cpp src/wire.cpp src/endpoints.cpp src/rpc.cpp src/ownership.cpp src/stream.cpp src/pubsub.cpp)
 add_library(aether::core ALIAS aether_core)
 target_include_directories(aether_core PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

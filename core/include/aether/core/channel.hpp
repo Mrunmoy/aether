@@ -18,7 +18,8 @@ enum class error
     stale_generation,
     insufficient_capacity,
     busy,
-    generation_exhausted
+    generation_exhausted,
+    transport_failure
 };
 
 inline constexpr std::size_t k_inline_capacity = 64;
