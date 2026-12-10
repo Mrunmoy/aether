@@ -24,7 +24,7 @@ acceptance, feature freeze or completed endurance qualification.
 | FreeRTOS | Native tasks, notifications, RPC, subscriptions and ownership | Actual Cortex-M3 kernel in QEMU; no application-ISR or arbitrary task-death claim |
 | ThreadX | Native tasks, semaphore wakeups, timer, RPC and ownership | Actual Linux simulator; only quiescent C++ task deletion qualified |
 | Zephyr | Native tasks, wakeups, timer, RPC and ownership | Cortex-M3 QEMU fixture; see integration evidence for exact revision and runner status |
-| Installed SDKs | Namespaced targets and independently consumable headers/libraries | Six default Linux SDK variants and opt-in hosted-development SDK; extracted consumers and recorded byte-identical repeated builds |
+| Installed SDKs | Namespaced targets and independently consumable headers/libraries | Seven default Linux SDK variants and opt-in hosted-development SDK; extracted consumers and recorded byte-identical repeated builds |
 | Hosted C API | Queried caller placement storage, async RPC, raw notifications and explicit native progress | Pure-C99 fork/exec sources, sanitizers and extracted package consumers on Linux; implementation links C++ |
 | Python stream adapter | Bounded partial I/O, selector readiness, explicit deadlines/reconnect and CLI | 16 tests with real C99 PTY/socketpair and installed CLI; Python heap allocation is permitted |
 | ARM SDK profiles | Core/wire/C99 lite for M0/M0+/M4/M7/A9 | Ten extracted C/C++ compile/link consumers; both M0 consumers execute in QEMU; other profiles compile/link only |

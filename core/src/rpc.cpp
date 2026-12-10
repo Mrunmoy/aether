@@ -209,7 +209,8 @@ rpc_status rpc_tracker::accept_response(std::uint32_t contract_id,
         return rpc_status::invalid_argument;
     }
     const request_key key{decode(frame.data(), 8), decode(frame.data() + 8, 8)};
-    return accept_response(key, contract_id, static_cast<std::uint32_t>(decode(frame.data() + 16, 4)),
+    return accept_response(key, contract_id,
+                           static_cast<std::uint32_t>(decode(frame.data() + 16, 4)),
                            frame.subspan(k_rpc_response_prefix));
 }
 

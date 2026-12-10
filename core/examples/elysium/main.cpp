@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "aether/core/rpc.hpp"
+
 #include <cstdio>
 #include <cstdlib>
 
@@ -8,7 +9,11 @@ namespace
 using namespace aether::core;
 void check(bool ok, int line)
 {
-    if (!ok) { std::fprintf(stderr, "capability boundary check line %d\n", line); std::abort(); }
+    if (!ok)
+    {
+        std::fprintf(stderr, "capability boundary check line %d\n", line);
+        std::abort();
+    }
 }
 #define CHECK(x) check((x), __LINE__)
 // Host contract fixture only. The channel represents an OS-owned endpoint's
@@ -22,15 +27,17 @@ struct kernel_endpoint
 };
 struct capability_binding
 {
-    kernel_endpoint &endpoint;
+    kernel_endpoint& endpoint;
     std::uint64_t generation;
     std::uint32_t allowed_contract;
-    static std::uint64_t identity(void *context) noexcept
-    { return static_cast<capability_binding *>(context)->generation; }
-    static error publish(void *context, std::uint64_t generation,
-                         std::uint32_t contract, std::span<const std::uint8_t> bytes) noexcept
+    static std::uint64_t identity(void* context) noexcept
     {
-        auto &binding = *static_cast<capability_binding *>(context);
+        return static_cast<capability_binding*>(context)->generation;
+    }
+    static error publish(void* context, std::uint64_t generation, std::uint32_t contract,
+                         std::span<const std::uint8_t> bytes) noexcept
+    {
+        auto& binding = *static_cast<capability_binding*>(context);
         // A real syscall validates the calling task's capability in the kernel,
         // copies/checks user memory safely, and commits all bytes or none.
         if (!binding.endpoint.granted || contract != binding.allowed_contract)
@@ -39,12 +46,16 @@ struct capability_binding
             return error::transport_failure;
         }
         const auto result = binding.endpoint.queue.send(generation, contract, bytes);
-        if (result == error::ok) ++binding.endpoint.accepted;
+        if (result == error::ok)
+            ++binding.endpoint.accepted;
         return result;
     }
-    message_sender sender() noexcept { return {this, identity, publish}; }
+    message_sender sender() noexcept
+    {
+        return {this, identity, publish};
+    }
 };
-}
+} // namespace
 int main()
 {
     kernel_endpoint requests, responses;
@@ -65,7 +76,8 @@ int main()
     const auto decoded = decode_request({scratch, received.size});
     CHECK(decoded.status == rpc_status::ok && decoded.payload.size() == 2);
     const std::uint8_t sum[]{static_cast<std::uint8_t>(decoded.payload[0] + decoded.payload[1])};
-    CHECK(send_response(server_capability.sender(), 1, received.contract_id, decoded.key, 0, sum) == error::ok);
+    CHECK(send_response(server_capability.sender(), 1, received.contract_id, decoded.key, 0, sum) ==
+          error::ok);
     const auto reply = responses.queue.receive(1, scratch);
     CHECK(reply.status == error::ok);
     CHECK(client.accept_response(reply.contract_id, {scratch, reply.size}) == rpc_status::ok);

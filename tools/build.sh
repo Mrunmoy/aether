@@ -175,9 +175,9 @@ case "$operation" in
     format|format-fix)
         command -v clang-format >/dev/null
         if [[ "$operation" == format ]]; then
-            find core transports integrations protocol -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.c' -o -name '*.h' \) -print0 | xargs -0 clang-format --dry-run --Werror
+            git ls-files -z -- '*.cpp' '*.hpp' '*.c' '*.h' | xargs -0 clang-format --dry-run --Werror
         else
-            find core transports integrations protocol -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.c' -o -name '*.h' \) -print0 | xargs -0 clang-format -i
+            git ls-files -z -- '*.cpp' '*.hpp' '*.c' '*.h' | xargs -0 clang-format -i
         fi ;;
     clean) rm -rf build/core-* ;;
     all|validate)

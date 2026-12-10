@@ -21,18 +21,24 @@ __attribute__((noreturn, used)) void boot_entry(void)
     uint32_t* source = &__data_load__;
     uint32_t result;
     uint32_t exit_arguments[2];
-    for (destination = &__data_start__; destination != &__data_end__; ++destination) *destination = *source++;
-    for (destination = &__bss_start__; destination != &__bss_end__; ++destination) *destination = 0;
+    for (destination = &__data_start__; destination != &__data_end__; ++destination)
+        *destination = *source++;
+    for (destination = &__bss_start__; destination != &__bss_end__; ++destination)
+        *destination = 0;
     result = (uint32_t)sdk_check();
     exit_arguments[0] = 0x20026u;
     exit_arguments[1] = result;
 #ifdef AETHER_SDK_C_ONLY
-    semihost(4, result == 0 ? "AETHER INSTALLED ARM C99 SDK PASS\n" : "AETHER INSTALLED ARM C99 SDK FAIL\n");
+    semihost(4, result == 0 ? "AETHER INSTALLED ARM C99 SDK PASS\n"
+                            : "AETHER INSTALLED ARM C99 SDK FAIL\n");
 #else
-    semihost(4, result == 0 ? "AETHER INSTALLED ARM CPP SDK PASS\n" : "AETHER INSTALLED ARM CPP SDK FAIL\n");
+    semihost(4, result == 0 ? "AETHER INSTALLED ARM CPP SDK PASS\n"
+                            : "AETHER INSTALLED ARM CPP SDK FAIL\n");
 #endif
     semihost(0x20, exit_arguments);
-    for (;;) {}
+    for (;;)
+    {
+    }
 }
 #if defined(__ARM_ARCH_7A__)
 __asm__(".arm\n.global reset_handler\n.type reset_handler,%function\n"

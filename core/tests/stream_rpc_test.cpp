@@ -249,12 +249,12 @@ struct notification_state
 {
     bool blocked{true};
     unsigned accepted{};
-    const std::uint8_t *borrowed{};
+    const std::uint8_t* borrowed{};
 };
-notification_disposition receive_notification(void *context, std::uint32_t contract,
+notification_disposition receive_notification(void* context, std::uint32_t contract,
                                               std::span<const std::uint8_t> bytes) noexcept
 {
-    auto &state = *static_cast<notification_state *>(context);
+    auto& state = *static_cast<notification_state*>(context);
     if (contract != 77)
     {
         return notification_disposition::rejected;

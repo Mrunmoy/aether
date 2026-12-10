@@ -3,8 +3,8 @@
 New portable components use C++20, four-space indentation, Allman braces and
 100-column lines. Types, methods, variables, namespaces and files use snake_case;
 members use `m_`, constants use `k_`. The root formatting and analysis files derive
-from the committed Charon conventions. Existing hosted files retain their local
-style until migrated; C99 firmware remains C99.
+from the committed Charon conventions. C99 firmware remains independently C99. The current formatting pass used
+clang-format 23.1.0; `tools/build.sh format` checks all tracked C/C++ sources.
 
 The foundational core has no allocating operations, exceptions, RTTI, native OS
 calls, background workers or blocking locks. Storage and callback contexts belong

@@ -1,9 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 /* Startup/semihosting adapted from protocol/examples/baremetal/firmware.c. */
-#include "telemetry_core.h"
-#include "golden_vectors.h"
 #include "floats_core.h"
+#include "golden_vectors.h"
 #include "labels_core.h"
+#include "telemetry_core.h"
+
 #include <string.h>
 
 extern uint32_t __stack_bottom__, __stack_top__;
@@ -17,16 +18,24 @@ static void semihost(uint32_t operation, const void* argument)
 __attribute__((noreturn)) static void finish(uint32_t code)
 {
     const uint32_t arguments[] = {0x20026u, code};
-    semihost(4, code == 0 ? "AETHER GENERATED C99 CORTEX-M0 PASS\n" : "AETHER GENERATED C99 CORTEX-M0 FAIL\n");
+    semihost(4, code == 0 ? "AETHER GENERATED C99 CORTEX-M0 PASS\n"
+                          : "AETHER GENERATED C99 CORTEX-M0 FAIL\n");
     semihost(0x20, arguments);
-    for (;;) {}
+    for (;;)
+    {
+    }
 }
 static void check(int condition, uint32_t line)
 {
-    if (!condition) finish(line);
+    if (!condition)
+        finish(line);
 }
 #define CHECK(value) check((value), __LINE__)
-struct application { unsigned calls; unsigned notifications; };
+struct application
+{
+    unsigned calls;
+    unsigned notifications;
+};
 static uint32_t exchange(void* context, const telemetry_exchange_request* request,
                          telemetry_exchange_response* response)
 {
@@ -67,14 +76,22 @@ static void compare_and_drain(aether_lite_context* runtime, const uint8_t* expec
 }
 static void text_checks(void)
 {
-    static const uint8_t golden[10] = {8,0,0xf0,0x90,0x80,0x80,0xf4,0x8f,0xbf,0xbf};
-    static const uint8_t empty[2] = {0,0};
-    static const uint8_t malformed[][6] = {
-        {1,0,0x80}, {2,0,0xc0,0x80}, {3,0,0xe0,0x80,0x80},
-        {3,0,0xed,0xa0,0x80}, {4,0,0xf4,0x90,0x80,0x80},
-        {4,0,0xf0,0x80,0x80,0x80}, {1,0,0xf5}, {2,0,0xe2,0x82},
-        {2,0,0xc2,0x41}, {9,0}, {1,1}, {2,0,'a'}, {0,0,'a'}};
-    static const uint8_t sizes[] = {3,4,5,5,6,6,3,4,4,2,2,3,3};
+    static const uint8_t golden[10] = {8, 0, 0xf0, 0x90, 0x80, 0x80, 0xf4, 0x8f, 0xbf, 0xbf};
+    static const uint8_t empty[2] = {0, 0};
+    static const uint8_t malformed[][6] = {{1, 0, 0x80},
+                                           {2, 0, 0xc0, 0x80},
+                                           {3, 0, 0xe0, 0x80, 0x80},
+                                           {3, 0, 0xed, 0xa0, 0x80},
+                                           {4, 0, 0xf4, 0x90, 0x80, 0x80},
+                                           {4, 0, 0xf0, 0x80, 0x80, 0x80},
+                                           {1, 0, 0xf5},
+                                           {2, 0, 0xe2, 0x82},
+                                           {2, 0, 0xc2, 0x41},
+                                           {9, 0},
+                                           {1, 1},
+                                           {2, 0, 'a'},
+                                           {0, 0, 'a'}};
+    static const uint8_t sizes[] = {3, 4, 5, 5, 6, 6, 3, 4, 4, 2, 2, 3, 3};
     labels_text value;
     uint8_t encoded[10];
     size_t written = 99;
@@ -86,38 +103,45 @@ static void text_checks(void)
     CHECK(value.label.size == 8);
     CHECK(labels_encode_text(&value, encoded, sizeof(encoded), &written) == LABELS_OK);
     CHECK(written == sizeof(golden));
-    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
-    for (size_t n = 0; n < sizeof(sizes); ++n) {
+    for (size_t i = 0; i < sizeof(golden); ++i)
+        CHECK(encoded[i] == golden[i]);
+    for (size_t n = 0; n < sizeof(sizes); ++n)
+    {
         CHECK(labels_decode_text(malformed[n], sizes[n], &value) != LABELS_OK);
         CHECK(value.label.size == 8);
-        for (size_t i = 0; i < 8; ++i) CHECK(value.label.values[i] == golden[i+2]);
+        for (size_t i = 0; i < 8; ++i)
+            CHECK(value.label.values[i] == golden[i + 2]);
     }
     written = 99;
     CHECK(labels_encode_text(&value, encoded, 9, &written) == LABELS_CAPACITY);
     CHECK(written == 99);
-    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
+    for (size_t i = 0; i < sizeof(golden); ++i)
+        CHECK(encoded[i] == golden[i]);
     value.label.size = 1;
     value.label.values[0] = 0x80;
     CHECK(labels_encode_text(&value, encoded, sizeof(encoded), &written) == LABELS_VALUE);
     CHECK(written == 99);
-    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
+    for (size_t i = 0; i < sizeof(golden); ++i)
+        CHECK(encoded[i] == golden[i]);
 }
 static void float_checks(void)
 {
     /* -0.0f, +infinity; no floating arithmetic or integer conversion. */
-    static const uint8_t golden[12] = {0,0,0,0x80,0,0,0,0,0,0,0xf0,0x7f};
+    static const uint8_t golden[12] = {0, 0, 0, 0x80, 0, 0, 0, 0, 0, 0, 0xf0, 0x7f};
     floats_sample sample;
     uint8_t encoded[12];
     size_t size = 99;
     CHECK(floats_decode_sample(golden, sizeof(golden), &sample) == FLOATS_OK);
     CHECK(floats_encode_sample(&sample, encoded, sizeof(encoded), &size) == FLOATS_OK);
     CHECK(size == sizeof(golden));
-    for (size_t i = 0; i < size; ++i) CHECK(encoded[i] == golden[i]);
+    for (size_t i = 0; i < size; ++i)
+        CHECK(encoded[i] == golden[i]);
     CHECK(floats_decode_sample(golden, sizeof(golden) - 1u, &sample) == FLOATS_MALFORMED);
     size = 99;
     CHECK(floats_encode_sample(&sample, encoded, sizeof(encoded) - 1u, &size) == FLOATS_CAPACITY);
     CHECK(size == 99);
-    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
+    for (size_t i = 0; i < sizeof(golden); ++i)
+        CHECK(encoded[i] == golden[i]);
 }
 static void run_checks(void)
 {
@@ -126,7 +150,8 @@ static void run_checks(void)
     uint8_t rx[100], tx[100], response[64];
     struct application app = {0, 0};
     telemetry_handlers handlers = {&app, exchange, ready};
-    aether_lite_config config = {77, 64, registrations, 2, rx, sizeof(rx), tx, sizeof(tx), response, sizeof(response)};
+    aether_lite_config config = {77,         64, registrations, 2,        rx,
+                                 sizeof(rx), tx, sizeof(tx),    response, sizeof(response)};
     telemetry_ready_notification notification = {0};
     CHECK(aether_lite_init(&runtime, config) == AETHER_LITE_OK);
     CHECK(aether_lite_require_negotiation(&runtime) == AETHER_LITE_OK);
@@ -138,8 +163,10 @@ static void run_checks(void)
     feed(&runtime, k_request, sizeof(k_request));
     CHECK(app.calls == 1);
     {
-        aether_lite_feed_result blocked = aether_lite_feed(&runtime, k_request, sizeof(k_request), sizeof(k_request), 1);
-        CHECK(blocked.status == AETHER_LITE_BACKPRESSURE && blocked.consumed == 0 && app.calls == 1);
+        aether_lite_feed_result blocked =
+            aether_lite_feed(&runtime, k_request, sizeof(k_request), sizeof(k_request), 1);
+        CHECK(blocked.status == AETHER_LITE_BACKPRESSURE && blocked.consumed == 0 &&
+              app.calls == 1);
     }
     compare_and_drain(&runtime, k_response, sizeof(k_response));
     CHECK(app.calls == 1);
@@ -178,7 +205,8 @@ static void print_number(const char* label, uint32_t value)
     char digits[12];
     unsigned index = sizeof(digits) - 1u;
     digits[index] = '\0';
-    do {
+    do
+    {
         digits[--index] = (char)('0' + value % 10u);
         value /= 10u;
     } while (value != 0);
@@ -190,13 +218,16 @@ __attribute__((noreturn, used, noinline)) void boot_entry(void)
 {
     uint32_t* destination;
     uint32_t* source = &__data_load__;
-    for (destination = &__data_start__; destination != &__data_end__; ++destination) *destination = *source++;
-    for (destination = &__bss_start__; destination != &__bss_end__; ++destination) *destination = 0;
+    for (destination = &__data_start__; destination != &__data_end__; ++destination)
+        *destination = *source++;
+    for (destination = &__bss_start__; destination != &__bss_end__; ++destination)
+        *destination = 0;
     run_checks();
     float_checks();
     text_checks();
     {
-        const uint32_t capacity = (uint32_t)((uintptr_t)&__stack_top__ - (uintptr_t)&__stack_bottom__);
+        const uint32_t capacity =
+            (uint32_t)((uintptr_t)&__stack_top__ - (uintptr_t)&__stack_bottom__);
         const uint32_t used = stack_high_water();
         CHECK(used > 0 && used <= capacity - 64u);
         print_number("STACK_CAPACITY_BYTES=", capacity);

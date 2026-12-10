@@ -17,8 +17,11 @@ bool overlaps(std::span<std::uint8_t> first, std::span<std::uint8_t> second) noe
 stream_rpc_bridge::stream_rpc_bridge(std::uint64_t generation, std::span<std::uint8_t> tx_storage,
                                      std::span<std::uint8_t> rx_storage, std::uint32_t max_payload,
                                      stream_notification_handler notifications) noexcept
-    : m_notifications(notifications), m_tx(tx_storage), m_decoder(rx_storage, max_payload),
-      m_generation(generation), m_max_payload(max_payload)
+    : m_notifications(notifications)
+    , m_tx(tx_storage)
+    , m_decoder(rx_storage, max_payload)
+    , m_generation(generation)
+    , m_max_payload(max_payload)
 {
     m_valid = generation != 0 && max_payload >= 4 && max_payload <= k_stream_rpc_payload_limit &&
               tx_storage.data() != nullptr && rx_storage.data() != nullptr &&
@@ -33,24 +36,24 @@ stream_rpc_bridge::stream_rpc_bridge(std::uint64_t generation, std::span<std::ui
 
 message_sender stream_rpc_bridge::sender() noexcept
 {
-    return {this, [](void *context) noexcept
-            { return static_cast<stream_rpc_bridge *>(context)->generation(); },
-            [](void *context, std::uint64_t generation, std::uint32_t contract_id,
+    return {this, [](void* context) noexcept
+            { return static_cast<stream_rpc_bridge*>(context)->generation(); },
+            [](void* context, std::uint64_t generation, std::uint32_t contract_id,
                std::span<const std::uint8_t> frame) noexcept
             {
-                return static_cast<stream_rpc_bridge *>(context)->send_request(generation,
-                                                                               contract_id, frame);
+                return static_cast<stream_rpc_bridge*>(context)->send_request(generation,
+                                                                              contract_id, frame);
             }};
 }
 
 message_sender stream_rpc_bridge::notification_sender() noexcept
 {
-    return {this, [](void *context) noexcept
-            { return static_cast<stream_rpc_bridge *>(context)->generation(); },
-            [](void *context, std::uint64_t generation, std::uint32_t contract,
+    return {this, [](void* context) noexcept
+            { return static_cast<stream_rpc_bridge*>(context)->generation(); },
+            [](void* context, std::uint64_t generation, std::uint32_t contract,
                std::span<const std::uint8_t> payload) noexcept
             {
-                return static_cast<stream_rpc_bridge *>(context)->send_notification(
+                return static_cast<stream_rpc_bridge*>(context)->send_notification(
                     generation, contract, payload);
             }};
 }
@@ -182,8 +185,8 @@ error stream_rpc_bridge::send_request(std::uint64_t generation, std::uint32_t co
     return error::ok;
 }
 
-void stream_rpc_bridge::dispatch(rpc_tracker &tracker, const wire_decode_result &frame,
-                                 stream_rpc_feed_result &result) noexcept
+void stream_rpc_bridge::dispatch(rpc_tracker& tracker, const wire_decode_result& frame,
+                                 stream_rpc_feed_result& result) noexcept
 {
     if (frame.metadata.kind == wire_kind::notification)
     {
@@ -243,31 +246,17 @@ void stream_rpc_bridge::dispatch(rpc_tracker &tracker, const wire_decode_result 
         remote_status, frame.payload.subspan(4));
     switch (result.last_rpc_status)
     {
-    case rpc_status::ok:
-        ++result.counts.completed;
-        break;
-    case rpc_status::stale_generation:
-        ++result.counts.stale_generation;
-        break;
-    case rpc_status::late_response:
-        ++result.counts.late_response;
-        break;
-    case rpc_status::duplicate_response:
-        ++result.counts.duplicate_response;
-        break;
-    case rpc_status::unknown_request:
-        ++result.counts.unknown_request;
-        break;
-    case rpc_status::contract_mismatch:
-        ++result.counts.contract_mismatch;
-        break;
-    default:
-        ++result.counts.other_rpc_rejection;
-        break;
+        case rpc_status::ok: ++result.counts.completed; break;
+        case rpc_status::stale_generation: ++result.counts.stale_generation; break;
+        case rpc_status::late_response: ++result.counts.late_response; break;
+        case rpc_status::duplicate_response: ++result.counts.duplicate_response; break;
+        case rpc_status::unknown_request: ++result.counts.unknown_request; break;
+        case rpc_status::contract_mismatch: ++result.counts.contract_mismatch; break;
+        default: ++result.counts.other_rpc_rejection; break;
     }
 }
 
-stream_rpc_feed_result stream_rpc_bridge::feed(rpc_tracker &tracker,
+stream_rpc_feed_result stream_rpc_bridge::feed(rpc_tracker& tracker,
                                                std::span<const std::uint8_t> input,
                                                std::size_t byte_budget,
                                                std::size_t frame_budget) noexcept
@@ -312,7 +301,7 @@ stream_rpc_feed_result stream_rpc_bridge::feed(rpc_tracker &tracker,
     return result;
 }
 
-stream_rpc_status stream_rpc_bridge::abort(rpc_tracker &tracker) noexcept
+stream_rpc_status stream_rpc_bridge::abort(rpc_tracker& tracker) noexcept
 {
     tracker.transport_failed();
     m_aborted = true;

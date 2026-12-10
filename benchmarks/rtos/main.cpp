@@ -2,6 +2,10 @@
 #include "aether/core/channel.hpp"
 #include "aether/core/endpoints.hpp"
 #include "allocations.hpp"
+
+#include <sys/resource.h>
+#include <unistd.h>
+
 #include <algorithm>
 #include <array>
 #include <cerrno>
@@ -10,19 +14,17 @@
 #include <cstdlib>
 #include <cstring>
 #include <pthread.h>
-#include <sys/resource.h>
 #include <time.h>
 #include <tx_api.h>
-#include <unistd.h>
 namespace
 {
 using namespace aether::core;
 constexpr std::size_t maximum_samples = 4096, warmup = 64, payload_size = 32;
-constexpr const char *names[]{"native_queue", "aether_channel", "native_semaphore",
+constexpr const char* names[]{"native_queue", "aether_channel", "native_semaphore",
                               "aether_endpoint"};
 std::size_t sample_count = 500;
 std::uint64_t seed = 1, random_state = 1;
-const char *output_directory = nullptr;
+const char* output_directory = nullptr;
 TX_THREAD client_thread, server_thread;
 TX_MUTEX mutex;
 TX_SEMAPHORE server_ready, client_ready;
@@ -75,7 +77,7 @@ void task_environment(std::size_t index)
 {
     pthread_attr_t attributes;
     CHECK(::pthread_getattr_np(::pthread_self(), &attributes) == 0);
-    void *address = nullptr;
+    void* address = nullptr;
     CHECK(::pthread_attr_getstack(&attributes, &address, &host_stack_sizes[index]) == 0 && address);
     CHECK(::pthread_attr_destroy(&attributes) == 0);
     sched_param schedule{};
@@ -93,12 +95,12 @@ struct lock
         CHECK(tx_mutex_put(&mutex) == TX_SUCCESS);
     }
 };
-endpoint_status authorize(void *, std::uint64_t caller, std::uint64_t owner,
+endpoint_status authorize(void*, std::uint64_t caller, std::uint64_t owner,
                           endpoint_operation) noexcept
 {
     return caller == 1 && owner == 1 ? endpoint_status::ok : endpoint_status::permission_denied;
 }
-endpoint_status signal_endpoint(void *, endpoint_handle handle) noexcept
+endpoint_status signal_endpoint(void*, endpoint_handle handle) noexcept
 {
     ++callback_signals;
     return tx_semaphore_put(handle.index == server_endpoint.index ? &server_ready
@@ -124,7 +126,7 @@ void acknowledge(bool server)
 std::array<ULONG, payload_size / sizeof(ULONG)> payload(std::uint64_t sequence)
 {
     std::array<ULONG, payload_size / sizeof(ULONG)> result{};
-    auto *bytes = reinterpret_cast<unsigned char *>(result.data());
+    auto* bytes = reinterpret_cast<unsigned char*>(result.data());
     for (std::size_t i = 0; i < payload_size; ++i)
         bytes[i] = static_cast<unsigned char>((sequence * 29 + seed + i * 13) & 255U);
     return result;
@@ -149,11 +151,11 @@ void server_task(ULONG)
         else if (active_mode == 1)
         {
             const auto received =
-                requests.receive(1, {reinterpret_cast<std::uint8_t *>(bytes.data()), payload_size});
+                requests.receive(1, {reinterpret_cast<std::uint8_t*>(bytes.data()), payload_size});
             CHECK(received.status == error::ok && received.size == payload_size &&
                   received.contract_id == 7 && bytes == expected);
             CHECK(responses.send(
-                      1, 7, {reinterpret_cast<const std::uint8_t *>(bytes.data()), payload_size}) ==
+                      1, 7, {reinterpret_cast<const std::uint8_t*>(bytes.data()), payload_size}) ==
                   error::ok);
         }
         returned_sequence = active_sequence;
@@ -161,7 +163,7 @@ void server_task(ULONG)
         wake(false);
     }
 }
-void statistics(FILE *file, const char *name, const std::uint64_t *data, std::size_t count,
+void statistics(FILE* file, const char* name, const std::uint64_t* data, std::size_t count,
                 bool comma)
 {
     std::copy(data, data + count, sorted);
@@ -176,18 +178,18 @@ void statistics(FILE *file, const char *name, const std::uint64_t *data, std::si
                  static_cast<unsigned long long>(sorted[quantile(99)]),
                  static_cast<unsigned long long>(sorted[count - 1]));
 }
-FILE *open_output(const char *name)
+FILE* open_output(const char* name)
 {
     char path[4096]{};
     const auto size = std::snprintf(path, sizeof(path), "%s/%s", output_directory, name);
     CHECK(size > 0 && static_cast<std::size_t>(size) < sizeof(path));
-    auto *file = std::fopen(path, "w");
+    auto* file = std::fopen(path, "w");
     CHECK(file);
     return file;
 }
 void report()
 {
-    auto *raw = open_output("samples.csv");
+    auto* raw = open_output("samples.csv");
     std::fputs("mode,sample,round_trip_ns,execution_sequence\n", raw);
     for (std::size_t mode = 0; mode < 4; ++mode)
         for (std::size_t sample = 0; sample < sample_count; ++sample)
@@ -198,7 +200,7 @@ void report()
         std::fprintf(raw, "clock_pair,%zu,%llu,0\n", sample,
                      static_cast<unsigned long long>(clock_samples[sample]));
     CHECK(std::fclose(raw) == 0);
-    auto *summary = open_output("summary.json");
+    auto* summary = open_output("summary.json");
     std::fprintf(summary,
                  "{\"schema\":1,\"passed\":true,\"simulator\":\"ThreadX Linux "
                  "GNU\",\"seed\":%llu,\"warmup_per_mode\":%zu,\"outstanding\":1,\"queue_payload_"
@@ -247,7 +249,7 @@ void client_task(ULONG)
     CHECK(first.status == endpoint_status::ok && second.status == endpoint_status::ok);
     server_endpoint = first.handle;
     client_endpoint = second.handle;
-    for (auto &sample : clock_samples)
+    for (auto& sample : clock_samples)
     {
         const auto start = stamp();
         sample = stamp() - start;
@@ -271,7 +273,7 @@ void client_task(ULONG)
                     CHECK(tx_queue_send(&native_requests, bytes.data(), TX_NO_WAIT) == TX_SUCCESS);
                 else if (mode == 1)
                     CHECK(requests.send(1, 7,
-                                        {reinterpret_cast<const std::uint8_t *>(bytes.data()),
+                                        {reinterpret_cast<const std::uint8_t*>(bytes.data()),
                                          payload_size}) == error::ok);
                 wake(true);
             }
@@ -291,7 +293,7 @@ void client_task(ULONG)
                 {
                     std::array<ULONG, payload_size / sizeof(ULONG)> received{};
                     const auto message = responses.receive(
-                        1, {reinterpret_cast<std::uint8_t *>(received.data()), payload_size});
+                        1, {reinterpret_cast<std::uint8_t*>(received.data()), payload_size});
                     CHECK(message.status == error::ok && message.size == payload_size &&
                           message.contract_id == 7 && received == bytes);
                 }
@@ -337,7 +339,7 @@ void client_task(ULONG)
     finish(0);
 }
 } // namespace
-extern "C" void tx_application_define(void *)
+extern "C" void tx_application_define(void*)
 {
     static char mutex_name[] = "common-lock", server_signal[] = "server-ready",
                 client_signal[] = "client-ready";
@@ -357,7 +359,7 @@ extern "C" void tx_application_define(void *)
                            sizeof(server_stack), 8, 8, TX_NO_TIME_SLICE,
                            TX_AUTO_START) == TX_SUCCESS);
 }
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     CHECK(argc == 4);
     const auto parsed = std::from_chars(argv[1], argv[1] + std::strlen(argv[1]), sample_count);

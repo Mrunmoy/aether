@@ -1,14 +1,24 @@
 // SPDX-License-Identifier: MIT
 #include "aether/transports/serial_device.hpp"
+
+#include <fcntl.h>
+#include <poll.h>
+#include <unistd.h>
+
 #include <array>
 #include <cerrno>
 #include <cstdio>
 #include <cstdlib>
-#include <fcntl.h>
-#include <poll.h>
 #include <termios.h>
-#include <unistd.h>
-#define CHECK(x) do { if (!(x)) { std::fprintf(stderr, "line %d: %s\n", __LINE__, #x); std::abort(); } } while (false)
+#define CHECK(x)                                                                                   \
+    do                                                                                             \
+    {                                                                                              \
+        if (!(x))                                                                                  \
+        {                                                                                          \
+            std::fprintf(stderr, "line %d: %s\n", __LINE__, #x);                                   \
+            std::abort();                                                                          \
+        }                                                                                          \
+    } while (false)
 int main()
 {
     using namespace aether::transports;
@@ -58,7 +68,11 @@ int main()
     {
         auto write = io.write(io.context, fill);
         CHECK(write.status == byte_io_status::ok || write.status == byte_io_status::would_block);
-        if (write.status == byte_io_status::would_block) { full = true; break; }
+        if (write.status == byte_io_status::would_block)
+        {
+            full = true;
+            break;
+        }
     }
     CHECK(full);
     device.close();
@@ -69,9 +83,11 @@ int main()
     CHECK(device.open(path.data(), 9600) == 0);
     CHECK(::close(master) == 0);
     const auto disconnected = io.read(io.context, received);
-    CHECK(disconnected.status == byte_io_status::closed || disconnected.status == byte_io_status::failure);
+    CHECK(disconnected.status == byte_io_status::closed ||
+          disconnected.status == byte_io_status::failure);
     device.close();
     CHECK(device.open("/dev/null", 9600) == ENOTTY);
     CHECK(device.native_handle() == -1);
-    std::puts("Linux serial device PTY configuration, binary I/O, backpressure and lifecycle passed");
+    std::puts(
+        "Linux serial device PTY configuration, binary I/O, backpressure and lifecycle passed");
 }

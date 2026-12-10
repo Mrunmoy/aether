@@ -1,35 +1,37 @@
 // SPDX-License-Identifier: MIT
 #include "aether/transports/byte_stream.hpp"
+
 #include <algorithm>
 namespace aether::transports
 {
 byte_endpoint rpc_byte_endpoint::endpoint() noexcept
 {
-    return {
-        this,
-        [](void *c) noexcept { return static_cast<rpc_byte_endpoint *>(c)->bridge.tx_view(); },
-        [](void *c, std::size_t n) noexcept
-        { return static_cast<rpc_byte_endpoint *>(c)->bridge.tx_consume(n) == core::error::ok; },
-        [](void *c, std::span<const std::uint8_t> bytes, std::size_t frames) noexcept
-        {
-            auto &self = *static_cast<rpc_byte_endpoint *>(c);
-            const auto result = self.bridge.feed(self.tracker, bytes, bytes.size(), frames);
-            return byte_feed_result{result.status == core::stream_rpc_status::ok
-                                        ? byte_endpoint_status::ok
-                                    : result.status == core::stream_rpc_status::backpressure
-                                        ? byte_endpoint_status::backpressure
-                                        : byte_endpoint_status::failure,
-                                    result.consumed, result.frames};
-        },
-        [](void *c) noexcept
-        {
-            return static_cast<rpc_byte_endpoint *>(c)->bridge.reset_rx() ==
-                   core::stream_rpc_status::ok;
-        }};
+    return {this,
+            [](void* c) noexcept { return static_cast<rpc_byte_endpoint*>(c)->bridge.tx_view(); },
+            [](void* c, std::size_t n) noexcept
+            { return static_cast<rpc_byte_endpoint*>(c)->bridge.tx_consume(n) == core::error::ok; },
+            [](void* c, std::span<const std::uint8_t> bytes, std::size_t frames) noexcept
+            {
+                auto& self = *static_cast<rpc_byte_endpoint*>(c);
+                const auto result = self.bridge.feed(self.tracker, bytes, bytes.size(), frames);
+                return byte_feed_result{result.status == core::stream_rpc_status::ok
+                                            ? byte_endpoint_status::ok
+                                        : result.status == core::stream_rpc_status::backpressure
+                                            ? byte_endpoint_status::backpressure
+                                            : byte_endpoint_status::failure,
+                                        result.consumed, result.frames};
+            },
+            [](void* c) noexcept
+            {
+                return static_cast<rpc_byte_endpoint*>(c)->bridge.reset_rx() ==
+                       core::stream_rpc_status::ok;
+            }};
 }
 byte_stream_pump::byte_stream_pump(byte_io io, byte_endpoint endpoint,
                                    std::span<std::uint8_t> scratch) noexcept
-    : m_io(io), m_endpoint(endpoint), m_scratch(scratch)
+    : m_io(io)
+    , m_endpoint(endpoint)
+    , m_scratch(scratch)
 {
     m_valid = io.read && io.write && endpoint.tx_view && endpoint.tx_consume && endpoint.feed &&
               endpoint.reset_rx && scratch.data() && !scratch.empty();
@@ -65,20 +67,13 @@ byte_pump_result byte_stream_pump::progress(byte_pump_budget budget) noexcept
         }
         switch (io.status)
         {
-        case byte_io_status::ok:
-            return true;
-        case byte_io_status::would_block:
-            ++result.would_block;
-            return true;
-        case byte_io_status::interrupted:
-            ++result.interruptions;
-            return true;
-        case byte_io_status::closed:
-            result.status = byte_pump_status::closed;
-            return false;
-        case byte_io_status::failure:
-            result.status = byte_pump_status::io_failure;
-            return false;
+            case byte_io_status::ok: return true;
+            case byte_io_status::would_block: ++result.would_block; return true;
+            case byte_io_status::interrupted: ++result.interruptions; return true;
+            case byte_io_status::closed: result.status = byte_pump_status::closed; return false;
+            case byte_io_status::failure:
+                result.status = byte_pump_status::io_failure;
+                return false;
         }
         result.status = byte_pump_status::io_failure;
         return false;

@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: MIT
 #include "aether/transports/linux_service.hpp"
+
+#include <fcntl.h>
+#include <poll.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
 #include <cerrno>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <fcntl.h>
-#include <poll.h>
 #include <signal.h>
-#include <sys/wait.h>
-#include <unistd.h>
 using namespace aether::core;
 using namespace aether::transports;
 namespace
@@ -40,7 +42,7 @@ void write_byte(int fd, char byte)
 {
     CHECK(::write(fd, &byte, 1) == 1);
 }
-void client(const char *name, int commands, int reports)
+void client(const char* name, int commands, int reports)
 {
     ::alarm(20);
     ipc_connection connection;
@@ -129,7 +131,7 @@ struct process
 {
     pid_t pid{-1};
     int commands{-1}, reports{-1};
-    process(const char *name)
+    process(const char* name)
     {
         int input[2], output[2];
         CHECK(::pipe2(input, O_NONBLOCK | O_CLOEXEC) == 0 &&
@@ -176,23 +178,23 @@ struct handler_state
 {
     unsigned calls{};
 };
-service_reply handle(void *context, service_peer peer, std::uint32_t contract,
+service_reply handle(void* context, service_peer peer, std::uint32_t contract,
                      std::span<const std::uint8_t> input, std::span<std::uint8_t> output) noexcept
 {
-    auto &state = *static_cast<handler_state *>(context);
+    auto& state = *static_cast<handler_state*>(context);
     ++state.calls;
     CHECK(peer.identity.uid == ::geteuid() && contract == rpc_contract && input.size() == 1 &&
           !output.empty());
     output[0] = input[0];
     return {dispatch_status::ok, 42, 1};
 }
-void drive(linux_service &service)
+void drive(linux_service& service)
 {
     const auto result = service.progress(now(), 2, 2);
     CHECK(result.status == service_status::ok || result.status == service_status::stopped);
     CHECK(result.sessions <= 2 && result.requests <= 2);
 }
-void wait_report(linux_service &service, process &child, char expected)
+void wait_report(linux_service& service, process& child, char expected)
 {
     const auto deadline = now() + timeout_ns;
     for (;;)
@@ -214,28 +216,28 @@ void fairness_test()
     service_slot slots[2];
     std::size_t calls[2]{};
     const std::uint32_t requests[]{rpc_contract};
-    const service_handler handler{
-        calls, [](void *context, service_peer peer, std::uint32_t,
-                  std::span<const std::uint8_t>, std::span<std::uint8_t>) noexcept
-        {
-            CHECK(peer.slot < 2);
-            ++static_cast<std::size_t *>(context)[peer.slot];
-            return service_reply{};
-        }};
+    const service_handler handler{calls, [](void* context, service_peer peer, std::uint32_t,
+                                            std::span<const std::uint8_t>,
+                                            std::span<std::uint8_t>) noexcept
+                                  {
+                                      CHECK(peer.slot < 2);
+                                      ++static_cast<std::size_t*>(context)[peer.slot];
+                                      return service_reply{};
+                                  }};
     linux_service service(slots, requests, {}, handler, {2, 8, timeout_ns});
     char name[80]{};
     std::snprintf(name, sizeof(name), "aether-service-fair-%d", ::getpid());
     CHECK(service.start(name, 901) == service_status::ok);
     ipc_connection clients[2];
     const auto deadline = now() + timeout_ns;
-    for (auto &connection : clients)
+    for (auto& connection : clients)
         CHECK(connection.start_connect(name, 8, {}, deadline) == ipc_status::pending);
     while (clients[0].state() != ipc_state::ready || clients[1].state() != ipc_state::ready ||
            service.session(0).state != ipc_state::ready ||
            service.session(1).state != ipc_state::ready)
     {
         CHECK(service.progress(now(), 2, 0).status == service_status::ok);
-        for (auto &connection : clients)
+        for (auto& connection : clients)
         {
             const auto status = connection.progress(now());
             CHECK(status == ipc_status::ok || status == ipc_status::pending);
@@ -422,7 +424,7 @@ void tests()
               "broadcast, disconnect, graceful/deadline stop and UID rejection passed");
 }
 } // namespace
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     if (argc == 5 && std::strcmp(argv[1], "--client") == 0)
     {

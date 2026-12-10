@@ -27,10 +27,10 @@ enum class notification_disposition
 };
 struct stream_notification_handler
 {
-    void *context{};
+    void* context{};
     /// Borrowed payload expires on return. No reentry, throws or retained pointers.
     /// backpressure must have NO application side effects: the same frame retries.
-    notification_disposition (*receive)(void *, std::uint32_t contract_id,
+    notification_disposition (*receive)(void*, std::uint32_t contract_id,
                                         std::span<const std::uint8_t>) noexcept {};
 };
 
@@ -71,15 +71,15 @@ struct stream_rpc_feed_result
  */
 class stream_rpc_bridge
 {
-  public:
+public:
     stream_rpc_bridge(std::uint64_t generation, std::span<std::uint8_t> tx_storage,
                       std::span<std::uint8_t> rx_storage,
                       std::uint32_t max_payload = k_stream_rpc_max_payload,
                       stream_notification_handler notifications = {}) noexcept;
-    stream_rpc_bridge(const stream_rpc_bridge &) = delete;
-    stream_rpc_bridge &operator=(const stream_rpc_bridge &) = delete;
-    stream_rpc_bridge(stream_rpc_bridge &&) = delete;
-    stream_rpc_bridge &operator=(stream_rpc_bridge &&) = delete;
+    stream_rpc_bridge(const stream_rpc_bridge&) = delete;
+    stream_rpc_bridge& operator=(const stream_rpc_bridge&) = delete;
+    stream_rpc_bridge(stream_rpc_bridge&&) = delete;
+    stream_rpc_bridge& operator=(stream_rpc_bridge&&) = delete;
 
     /// Borrow this session for rpc_tracker; the bridge must outlive the tracker.
     [[nodiscard]] message_sender sender() noexcept;
@@ -95,21 +95,21 @@ class stream_rpc_bridge
     [[nodiscard]] error tx_consume(std::size_t bytes) noexcept;
     /// Consume bounded input and envelopes. Re-feed input.subspan(result.consumed).
     /// Response payloads are copied into tracker entries before RX views are retired.
-    [[nodiscard]] stream_rpc_feed_result feed(rpc_tracker &tracker,
+    [[nodiscard]] stream_rpc_feed_result feed(rpc_tracker& tracker,
                                               std::span<const std::uint8_t> input,
                                               std::size_t byte_budget,
                                               std::size_t frame_budget) noexcept;
     /// Permanently stop this session, fail pending RPC, and discard TX/RX bytes.
     /// Caller must stop I/O/device access to borrowed storage before invoking.
-    [[nodiscard]] stream_rpc_status abort(rpc_tracker &tracker) noexcept;
+    [[nodiscard]] stream_rpc_status abort(rpc_tracker& tracker) noexcept;
 
-  private:
+private:
     [[nodiscard]] error send_request(std::uint64_t generation, std::uint32_t contract_id,
                                      std::span<const std::uint8_t> local_frame) noexcept;
     [[nodiscard]] error send_notification(std::uint64_t generation, std::uint32_t contract_id,
                                           std::span<const std::uint8_t> payload) noexcept;
-    void dispatch(rpc_tracker &tracker, const wire_decode_result &frame,
-                  stream_rpc_feed_result &result) noexcept;
+    void dispatch(rpc_tracker& tracker, const wire_decode_result& frame,
+                  stream_rpc_feed_result& result) noexcept;
 
     stream_notification_handler m_notifications;
     std::span<std::uint8_t> m_tx;

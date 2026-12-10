@@ -1,18 +1,20 @@
 // SPDX-License-Identifier: MIT
 #include "aether/lite.h"
 #include "aether/transports/byte_stream.hpp"
+
+#include <fcntl.h>
+#include <poll.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
 #include <algorithm>
 #include <cerrno>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <fcntl.h>
-#include <poll.h>
 #include <signal.h>
-#include <sys/wait.h>
 #include <termios.h>
-#include <unistd.h>
 using namespace aether::core;
 using namespace aether::transports;
 namespace
@@ -50,12 +52,12 @@ byte_io_result result(ssize_t size)
         return {byte_io_status::would_block};
     return {byte_io_status::failure};
 }
-byte_io io(io_state &state)
+byte_io io(io_state& state)
 {
     return {&state,
-            [](void *c, std::span<std::uint8_t> out) noexcept
+            [](void* c, std::span<std::uint8_t> out) noexcept
             {
-                auto &s = *static_cast<io_state *>(c);
+                auto& s = *static_cast<io_state*>(c);
                 if (++s.reads % 11 == 0)
                 {
                     ++s.interruptions;
@@ -63,9 +65,9 @@ byte_io io(io_state &state)
                 }
                 return result(::read(s.fd, out.data(), std::min<std::size_t>(out.size(), 5)));
             },
-            [](void *c, std::span<const std::uint8_t> bytes) noexcept
+            [](void* c, std::span<const std::uint8_t> bytes) noexcept
             {
-                auto &s = *static_cast<io_state *>(c);
+                auto& s = *static_cast<io_state*>(c);
                 if (++s.writes % 13 == 0)
                 {
                     ++s.interruptions;
@@ -83,11 +85,11 @@ struct service_state
 {
     unsigned notifications{}, requests{}, outbound{};
 };
-std::uint32_t handler(void *context, aether_wire_kind kind, const std::uint8_t *request,
-                      std::size_t size, std::uint8_t *response, std::size_t capacity,
-                      std::size_t *produced)
+std::uint32_t handler(void* context, aether_wire_kind kind, const std::uint8_t* request,
+                      std::size_t size, std::uint8_t* response, std::size_t capacity,
+                      std::size_t* produced)
 {
-    auto &state = *static_cast<service_state *>(context);
+    auto& state = *static_cast<service_state*>(context);
     *produced = 0;
     if (kind == AETHER_WIRE_NOTIFICATION)
     {
@@ -102,23 +104,23 @@ std::uint32_t handler(void *context, aether_wire_kind kind, const std::uint8_t *
     ++state.requests;
     return 42;
 }
-byte_endpoint endpoint(aether_lite_context &runtime)
+byte_endpoint endpoint(aether_lite_context& runtime)
 {
     return {
         &runtime,
-        [](void *c) noexcept
+        [](void* c) noexcept
         {
-            const auto tx = aether_lite_tx_view(static_cast<aether_lite_context *>(c));
+            const auto tx = aether_lite_tx_view(static_cast<aether_lite_context*>(c));
             return std::span<const std::uint8_t>(tx.data, tx.size);
         },
-        [](void *c, std::size_t n) noexcept
+        [](void* c, std::size_t n) noexcept
         {
-            return aether_lite_tx_consume(static_cast<aether_lite_context *>(c), n) ==
+            return aether_lite_tx_consume(static_cast<aether_lite_context*>(c), n) ==
                    AETHER_LITE_OK;
         },
-        [](void *c, std::span<const std::uint8_t> bytes, std::size_t frames) noexcept
+        [](void* c, std::span<const std::uint8_t> bytes, std::size_t frames) noexcept
         {
-            const auto fed = aether_lite_feed(static_cast<aether_lite_context *>(c), bytes.data(),
+            const auto fed = aether_lite_feed(static_cast<aether_lite_context*>(c), bytes.data(),
                                               bytes.size(), bytes.size(), frames);
             return byte_feed_result{fed.status == AETHER_LITE_OK ? byte_endpoint_status::ok
                                     : fed.status == AETHER_LITE_BACKPRESSURE
@@ -126,10 +128,10 @@ byte_endpoint endpoint(aether_lite_context &runtime)
                                         : byte_endpoint_status::failure,
                                     fed.consumed, fed.frames};
         },
-        [](void *c) noexcept
-        { return aether_lite_reset_rx(static_cast<aether_lite_context *>(c)) == AETHER_LITE_OK; }};
+        [](void* c) noexcept
+        { return aether_lite_reset_rx(static_cast<aether_lite_context*>(c)) == AETHER_LITE_OK; }};
 }
-void progress(byte_stream_pump &pump)
+void progress(byte_stream_pump& pump)
 {
     const auto r = pump.progress({13, 11, 2, 2});
     CHECK(r.status == byte_pump_status::ok || r.status == byte_pump_status::backpressure);
@@ -192,10 +194,10 @@ struct notification_state
     bool blocked{true};
     unsigned accepted{}, retries{};
 };
-notification_disposition notify(void *context, std::uint32_t contract,
+notification_disposition notify(void* context, std::uint32_t contract,
                                 std::span<const std::uint8_t> bytes) noexcept
 {
-    auto &state = *static_cast<notification_state *>(context);
+    auto& state = *static_cast<notification_state*>(context);
     CHECK(contract == 77 && bytes.size() == 64 && bytes[0] == 91 && bytes[63] == 53);
     if (state.blocked)
     {
@@ -212,7 +214,7 @@ int main()
     ::alarm(40);
     const int master = ::posix_openpt(O_RDWR | O_NOCTTY | O_NONBLOCK);
     CHECK(master >= 0 && ::grantpt(master) == 0 && ::unlockpt(master) == 0);
-    const auto *name = ::ptsname(master);
+    const auto* name = ::ptsname(master);
     CHECK(name);
     const int slave = ::open(name, O_RDWR | O_NOCTTY | O_NONBLOCK);
     CHECK(slave >= 0);

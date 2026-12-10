@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "aether/transports/byte_stream.hpp"
+
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -24,34 +25,34 @@ int main()
 {
     fixture state;
     byte_io io{&state,
-               [](void *c, std::span<std::uint8_t> out) noexcept
+               [](void* c, std::span<std::uint8_t> out) noexcept
                {
-                   auto &s = *static_cast<fixture *>(c);
+                   auto& s = *static_cast<fixture*>(c);
                    ++s.reads;
                    std::memset(out.data(), 7, out.size());
                    return byte_io_result{byte_io_status::ok, out.size()};
                },
-               [](void *c, std::span<const std::uint8_t> bytes) noexcept
+               [](void* c, std::span<const std::uint8_t> bytes) noexcept
                {
-                   auto &s = *static_cast<fixture *>(c);
+                   auto& s = *static_cast<fixture*>(c);
                    ++s.writes;
                    CHECK(bytes.front() == s.offset + 1);
                    return byte_io_result{s.status, s.status == byte_io_status::ok ? 1U : 0U};
                }};
     byte_endpoint endpoint{&state,
-                           [](void *c) noexcept
+                           [](void* c) noexcept
                            {
-                               auto &s = *static_cast<fixture *>(c);
+                               auto& s = *static_cast<fixture*>(c);
                                return std::span<const std::uint8_t>(s.tx).subspan(s.offset);
                            },
-                           [](void *c, std::size_t n) noexcept
+                           [](void* c, std::size_t n) noexcept
                            {
-                               static_cast<fixture *>(c)->offset += n;
+                               static_cast<fixture*>(c)->offset += n;
                                return true;
                            },
-                           [](void *c, std::span<const std::uint8_t> bytes, std::size_t) noexcept
+                           [](void* c, std::span<const std::uint8_t> bytes, std::size_t) noexcept
                            {
-                               auto &s = *static_cast<fixture *>(c);
+                               auto& s = *static_cast<fixture*>(c);
                                ++s.feeds;
                                if (s.blocked)
                                    return byte_feed_result{byte_endpoint_status::backpressure};
@@ -59,7 +60,7 @@ int main()
                                                        bytes.empty() ? 0U : 1U,
                                                        bytes.empty() ? 0U : 1U};
                            },
-                           [](void *) noexcept { return true; }};
+                           [](void*) noexcept { return true; }};
     std::uint8_t scratch[8]{};
     byte_stream_pump pump(io, endpoint, scratch);
     auto result = pump.progress({8, 4, 1, 2});

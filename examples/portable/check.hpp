@@ -4,7 +4,8 @@
 #include <cstdlib>
 inline void require(bool condition, const char* expression, int line)
 {
-    if (!condition) {
+    if (!condition)
+    {
         std::fprintf(stderr, "line %d: %s\n", line, expression);
         std::exit(EXIT_FAILURE);
     }

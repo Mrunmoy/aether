@@ -287,9 +287,11 @@ void client_task()
     CHECK(client_unused > 64 && client_unused <= client_bytes);
     CHECK(server_unused > 64 && server_unused <= server_bytes);
     console_u32("Client thread writable stack bytes=", static_cast<std::uint32_t>(client_bytes));
-    console_u32("Client thread observed used bytes=", static_cast<std::uint32_t>(client_bytes - client_unused));
+    console_u32("Client thread observed used bytes=",
+                static_cast<std::uint32_t>(client_bytes - client_unused));
     console_u32("Server thread writable stack bytes=", static_cast<std::uint32_t>(server_bytes));
-    console_u32("Server thread observed used bytes=", static_cast<std::uint32_t>(server_bytes - server_unused));
+    console_u32("Server thread observed used bytes=",
+                static_cast<std::uint32_t>(server_bytes - server_unused));
     console_puts("AETHER ZEPHYR RUNTIME PASS\n");
     finish(0);
 }

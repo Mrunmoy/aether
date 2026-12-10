@@ -1,4 +1,5 @@
 #include "cross_service.h"
+
 #include <stdlib.h>
 static aether_lite_context runtime;
 static aether_lite_registration registrations[2];
@@ -24,13 +25,25 @@ static void ready(void* context, const telemetry_ready_notification* notificatio
 static telemetry_handlers handlers = {NULL, exchange, ready};
 void cross_init(void)
 {
-    aether_lite_config config = {77, 64, registrations, 2, rx, sizeof(rx), tx, sizeof(tx), scratch, sizeof(scratch)};
-    calls = 0; notifications = 0;
+    aether_lite_config config = {77,         64, registrations, 2,       rx,
+                                 sizeof(rx), tx, sizeof(tx),    scratch, sizeof(scratch)};
+    calls = 0;
+    notifications = 0;
     if (aether_lite_init(&runtime, config) != AETHER_LITE_OK ||
         aether_lite_require_negotiation(&runtime) != AETHER_LITE_OK ||
         telemetry_register_service(&runtime, &handlers) != AETHER_LITE_OK ||
-        telemetry_register_ready(&runtime, &handlers) != AETHER_LITE_OK) abort();
+        telemetry_register_ready(&runtime, &handlers) != AETHER_LITE_OK)
+        abort();
 }
-aether_lite_context* cross_runtime(void) { return &runtime; }
-unsigned cross_calls(void) { return calls; }
-unsigned cross_notifications(void) { return notifications; }
+aether_lite_context* cross_runtime(void)
+{
+    return &runtime;
+}
+unsigned cross_calls(void)
+{
+    return calls;
+}
+unsigned cross_notifications(void)
+{
+    return notifications;
+}

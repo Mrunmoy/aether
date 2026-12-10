@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-#include "check.hpp"
 #include "aether/core/pubsub.hpp"
+#include "check.hpp"
 using namespace aether::core;
 int main()
 {
@@ -10,17 +10,22 @@ int main()
     unsigned reclaimed = 0;
     resource_entry resources[1];
     lease_entry leases[4];
-    ownership_ledger ledger(resources, leases, {&reclaimed,
-        [](void*, std::uint64_t caller, std::uint64_t owner, std::uint64_t borrower,
-           buffer_descriptor, ownership_operation operation) noexcept {
-            const bool allowed = caller == owner ||
-                (operation == ownership_operation::release_lease && caller == borrower);
-            return allowed ? ownership_status::ok : ownership_status::permission_denied;
-        },
-        [](void* context, buffer_descriptor) noexcept {
-            ++*static_cast<unsigned*>(context); // Backing storage can now be reused.
-            return ownership_status::ok;
-        }});
+    ownership_ledger ledger(
+        resources, leases,
+        {&reclaimed,
+         [](void*, std::uint64_t caller, std::uint64_t owner, std::uint64_t borrower,
+            buffer_descriptor, ownership_operation operation) noexcept
+         {
+             const bool allowed =
+                 caller == owner ||
+                 (operation == ownership_operation::release_lease && caller == borrower);
+             return allowed ? ownership_status::ok : ownership_status::permission_denied;
+         },
+         [](void* context, buffer_descriptor) noexcept
+         {
+             ++*static_cast<unsigned*>(context); // Backing storage can now be reused.
+             return ownership_status::ok;
+         }});
     const auto resource = ledger.register_resource(1, 1, sizeof(payload));
     REQUIRE(resource.status == ownership_status::ok);
     message_slot fast_slots[1], slow_slots[1];
@@ -33,12 +38,15 @@ int main()
     subscriber_delivery results[2];
     auto sent = source.publish(1, 30, resource.descriptor, results);
     REQUIRE(sent.status == publication_status::ok && sent.delivered == 2);
-    const auto consume = [&](subscription_handle subscription, std::uint64_t owner) {
+    const auto consume = [&](subscription_handle subscription, std::uint64_t owner)
+    {
         const auto item = source.receive(subscription);
         REQUIRE(item.status == publication_status::ok);
-        REQUIRE(item.descriptor.index == resource.descriptor.index && item.descriptor.generation == resource.descriptor.generation);
+        REQUIRE(item.descriptor.index == resource.descriptor.index &&
+                item.descriptor.generation == resource.descriptor.generation);
         REQUIRE(item.descriptor.offset == 0 && item.descriptor.length == sizeof(payload));
-        REQUIRE(payload[item.descriptor.offset] == 10); // Read shared backing bytes, not a queue copy.
+        REQUIRE(payload[item.descriptor.offset] ==
+                10); // Read shared backing bytes, not a queue copy.
         REQUIRE(ledger.release_lease(owner, item.lease) == ownership_status::ok);
     };
     consume(fast.subscription, 2);
@@ -46,7 +54,8 @@ int main()
     sent = source.publish(1, 30, resource.descriptor, results);
     REQUIRE(sent.status == publication_status::ok && sent.delivered == 1 && sent.rejected == 1);
     REQUIRE(results[1].queue_status == error::full);
-    REQUIRE(ledger.release_producer(1, resource.descriptor) == ownership_status::ok && reclaimed == 0);
+    REQUIRE(ledger.release_producer(1, resource.descriptor) == ownership_status::ok &&
+            reclaimed == 0);
     source.shutdown();
     consume(fast.subscription, 2);
     consume(slow.subscription, 3);

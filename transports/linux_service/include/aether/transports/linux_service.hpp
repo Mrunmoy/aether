@@ -33,9 +33,9 @@ struct service_peer
 };
 struct service_handler
 {
-    void *context{};
+    void* context{};
     /// Synchronous bounded callback, no reentry/throws/retained views. Execute once.
-    service_reply (*request)(void *, service_peer, std::uint32_t contract,
+    service_reply (*request)(void*, service_peer, std::uint32_t contract,
                              std::span<const std::uint8_t>, std::span<std::uint8_t>) noexcept {};
 };
 struct service_options
@@ -50,12 +50,12 @@ struct service_options
 /// Exclusive caller storage; service must be destroyed before storage. No copying.
 class service_slot
 {
-  public:
+public:
     service_slot() = default;
-    service_slot(const service_slot &) = delete;
-    service_slot &operator=(const service_slot &) = delete;
+    service_slot(const service_slot&) = delete;
+    service_slot& operator=(const service_slot&) = delete;
 
-  private:
+private:
     friend class linux_service;
     ipc_connection connection;
     core::request_key request{};
@@ -103,13 +103,13 @@ struct broadcast_result
  */
 class linux_service
 {
-  public:
+public:
     linux_service(std::span<service_slot>, std::span<const std::uint32_t> request_contracts,
                   std::span<const std::uint32_t> notification_contracts, service_handler,
                   service_options) noexcept;
     ~linux_service();
-    linux_service(const linux_service &) = delete;
-    linux_service &operator=(const linux_service &) = delete;
+    linux_service(const linux_service&) = delete;
+    linux_service& operator=(const linux_service&) = delete;
     [[nodiscard]] service_status start(std::string_view name,
                                        std::uint64_t first_generation) noexcept;
     /// At most one accept attempt, session_budget state steps and request_budget handlers.
@@ -129,10 +129,10 @@ class linux_service
     [[nodiscard]] bool stopped() const noexcept;
     [[nodiscard]] service_counts counts() const noexcept;
 
-  private:
+private:
     [[nodiscard]] bool routed(std::span<const std::uint32_t>, std::uint32_t) const noexcept;
-    void close(service_slot &, bool forced) noexcept;
-    void flush(service_slot &) noexcept;
+    void close(service_slot&, bool forced) noexcept;
+    void flush(service_slot&) noexcept;
     std::span<service_slot> m_slots;
     std::span<const std::uint32_t> m_requests, m_notifications;
     service_handler m_handler;

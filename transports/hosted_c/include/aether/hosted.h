@@ -104,9 +104,9 @@ extern "C"
     } aether_host_peer;
     typedef struct aether_host_policy
     {
-        void *context;
+        void* context;
         /* Optional restriction after native same-UID check. No reentry or retained views. */
-        int (*authorize)(void *, aether_host_peer);
+        int (*authorize)(void*, aether_host_peer);
     } aether_host_policy;
     typedef struct aether_host_native_view
     {
@@ -152,7 +152,7 @@ extern "C"
     {
         aether_host_rpc_status status;
         aether_host_key key;
-        const uint8_t *payload;
+        const uint8_t* payload;
         size_t size;
     } aether_host_request;
 
@@ -164,61 +164,61 @@ extern "C"
     aether_host_requirement aether_host_listener_requirement(void);
     aether_host_requirement aether_host_connection_requirement(void);
     aether_host_requirement aether_host_rpc_requirement(size_t pending_capacity);
-    aether_host_status aether_host_listener_init(void *, size_t, aether_host_listener **);
-    aether_host_status aether_host_connection_init(void *, size_t, aether_host_connection **);
-    aether_host_status aether_host_rpc_init(void *, size_t, aether_host_connection *,
+    aether_host_status aether_host_listener_init(void*, size_t, aether_host_listener**);
+    aether_host_status aether_host_connection_init(void*, size_t, aether_host_connection**);
+    aether_host_status aether_host_rpc_init(void*, size_t, aether_host_connection*,
                                             size_t pending_capacity, uint64_t first_request_id,
-                                            aether_host_rpc **);
+                                            aether_host_rpc**);
     /* Successful destroy clears handle; NULL handle is idempotent. Connection destroy
      * and close reject while a tracker borrows it. RPC destroy rejects uncollected
      * requests, including terminal results; shutdown/fail + collect them first. */
-    aether_host_status aether_host_listener_destroy(aether_host_listener **);
-    aether_host_status aether_host_connection_destroy(aether_host_connection **);
-    aether_host_status aether_host_rpc_destroy(aether_host_rpc **);
-    aether_host_status aether_host_listener_open(aether_host_listener *, const char *,
+    aether_host_status aether_host_listener_destroy(aether_host_listener**);
+    aether_host_status aether_host_connection_destroy(aether_host_connection**);
+    aether_host_status aether_host_rpc_destroy(aether_host_rpc**);
+    aether_host_status aether_host_listener_open(aether_host_listener*, const char*,
                                                  size_t name_size);
-    aether_host_status aether_host_listener_close(aether_host_listener *);
-    int aether_host_listener_handle(const aether_host_listener *);
-    aether_host_status aether_host_listener_accept(aether_host_listener *, aether_host_connection *,
+    aether_host_status aether_host_listener_close(aether_host_listener*);
+    int aether_host_listener_handle(const aether_host_listener*);
+    aether_host_status aether_host_listener_accept(aether_host_listener*, aether_host_connection*,
                                                    uint32_t capacity, uint64_t generation,
                                                    aether_host_policy, uint64_t deadline_ns);
-    aether_host_status aether_host_connect(aether_host_connection *, const char *, size_t name_size,
+    aether_host_status aether_host_connect(aether_host_connection*, const char*, size_t name_size,
                                            uint32_t max_capacity, aether_host_policy,
                                            uint64_t deadline_ns);
-    aether_host_status aether_host_progress(aether_host_connection *, uint64_t now_ns);
-    aether_host_native_view aether_host_connection_view(const aether_host_connection *);
-    aether_host_status aether_host_connection_close(aether_host_connection *);
-    aether_host_status aether_host_consume_wake(aether_host_connection *);
-    aether_host_status aether_host_notify_peer(aether_host_connection *);
+    aether_host_status aether_host_progress(aether_host_connection*, uint64_t now_ns);
+    aether_host_native_view aether_host_connection_view(const aether_host_connection*);
+    aether_host_status aether_host_connection_close(aether_host_connection*);
+    aether_host_status aether_host_consume_wake(aether_host_connection*);
+    aether_host_status aether_host_notify_peer(aether_host_connection*);
     /* Raw messages include notifications routed by caller-chosen distinct contracts.
      * Published means committed even if notification fails: never resend for wake failure. */
-    aether_host_send_result aether_host_send(aether_host_connection *, uint64_t expected_generation,
-                                             uint32_t contract, const uint8_t *, size_t);
-    aether_host_receive_result aether_host_receive(aether_host_connection *, uint8_t *,
+    aether_host_send_result aether_host_send(aether_host_connection*, uint64_t expected_generation,
+                                             uint32_t contract, const uint8_t*, size_t);
+    aether_host_receive_result aether_host_receive(aether_host_connection*, uint8_t*,
                                                    size_t capacity);
-    aether_host_send_result aether_host_shutdown_send(aether_host_connection *);
-    aether_host_submission aether_host_rpc_submit(aether_host_rpc *, uint32_t contract,
-                                                  const uint8_t *, size_t, int deadline_enabled,
+    aether_host_send_result aether_host_shutdown_send(aether_host_connection*);
+    aether_host_submission aether_host_rpc_submit(aether_host_rpc*, uint32_t contract,
+                                                  const uint8_t*, size_t, int deadline_enabled,
                                                   uint64_t deadline);
-    aether_host_rpc_status aether_host_rpc_cancel(aether_host_rpc *, aether_host_key);
-    aether_host_rpc_status aether_host_rpc_expire(aether_host_rpc *, uint64_t tick);
-    aether_host_rpc_status aether_host_rpc_accept(aether_host_rpc *, uint32_t contract,
-                                                  const uint8_t *, size_t);
-    aether_host_rpc_status aether_host_rpc_accept_decoded(aether_host_rpc *, aether_host_key,
+    aether_host_rpc_status aether_host_rpc_cancel(aether_host_rpc*, aether_host_key);
+    aether_host_rpc_status aether_host_rpc_expire(aether_host_rpc*, uint64_t tick);
+    aether_host_rpc_status aether_host_rpc_accept(aether_host_rpc*, uint32_t contract,
+                                                  const uint8_t*, size_t);
+    aether_host_rpc_status aether_host_rpc_accept_decoded(aether_host_rpc*, aether_host_key,
                                                           uint32_t contract, uint32_t remote_status,
-                                                          const uint8_t *, size_t);
-    aether_host_completion aether_host_rpc_poll(const aether_host_rpc *, aether_host_key);
-    aether_host_completion aether_host_rpc_collect(aether_host_rpc *, aether_host_key, uint8_t *,
+                                                          const uint8_t*, size_t);
+    aether_host_completion aether_host_rpc_poll(const aether_host_rpc*, aether_host_key);
+    aether_host_completion aether_host_rpc_collect(aether_host_rpc*, aether_host_key, uint8_t*,
                                                    size_t);
-    aether_host_rpc_status aether_host_rpc_shutdown(aether_host_rpc *);
-    aether_host_rpc_status aether_host_rpc_transport_failed(aether_host_rpc *);
-    size_t aether_host_rpc_outstanding(const aether_host_rpc *);
+    aether_host_rpc_status aether_host_rpc_shutdown(aether_host_rpc*);
+    aether_host_rpc_status aether_host_rpc_transport_failed(aether_host_rpc*);
+    size_t aether_host_rpc_outstanding(const aether_host_rpc*);
     /* Decode borrows supplied frame until caller reuses it. Failure returns empty metadata. */
-    aether_host_request aether_host_decode_request(const uint8_t *, size_t);
-    aether_host_send_result aether_host_respond(aether_host_connection *,
+    aether_host_request aether_host_decode_request(const uint8_t*, size_t);
+    aether_host_send_result aether_host_respond(aether_host_connection*,
                                                 uint64_t expected_generation, uint32_t contract,
                                                 aether_host_key, uint32_t remote_status,
-                                                const uint8_t *, size_t);
+                                                const uint8_t*, size_t);
 #ifdef __cplusplus
 }
 #endif

@@ -18,9 +18,9 @@ struct byte_io_result
 };
 struct byte_io
 {
-    void *context{};
-    byte_io_result (*read)(void *, std::span<std::uint8_t>) noexcept {};
-    byte_io_result (*write)(void *, std::span<const std::uint8_t>) noexcept {};
+    void* context{};
+    byte_io_result (*read)(void*, std::span<std::uint8_t>) noexcept {};
+    byte_io_result (*write)(void*, std::span<const std::uint8_t>) noexcept {};
 };
 enum class byte_endpoint_status
 {
@@ -36,16 +36,16 @@ struct byte_feed_result
 };
 struct byte_endpoint
 {
-    void *context{};
-    std::span<const std::uint8_t> (*tx_view)(void *) noexcept {};
-    bool (*tx_consume)(void *, std::size_t) noexcept {};
-    byte_feed_result (*feed)(void *, std::span<const std::uint8_t>, std::size_t) noexcept {};
-    bool (*reset_rx)(void *) noexcept {};
+    void* context{};
+    std::span<const std::uint8_t> (*tx_view)(void*) noexcept {};
+    bool (*tx_consume)(void*, std::size_t) noexcept {};
+    byte_feed_result (*feed)(void*, std::span<const std::uint8_t>, std::size_t) noexcept {};
+    bool (*reset_rx)(void*) noexcept {};
 };
 struct rpc_byte_endpoint
 {
-    core::stream_rpc_bridge &bridge;
-    core::rpc_tracker &tracker;
+    core::stream_rpc_bridge& bridge;
+    core::rpc_tracker& tracker;
     [[nodiscard]] byte_endpoint endpoint() noexcept;
 };
 enum class byte_pump_status
@@ -75,17 +75,17 @@ struct byte_pump_result
  */
 class byte_stream_pump
 {
-  public:
+public:
     byte_stream_pump(byte_io io, byte_endpoint endpoint, std::span<std::uint8_t> scratch) noexcept;
-    byte_stream_pump(const byte_stream_pump &) = delete;
-    byte_stream_pump &operator=(const byte_stream_pump &) = delete;
+    byte_stream_pump(const byte_stream_pump&) = delete;
+    byte_stream_pump& operator=(const byte_stream_pump&) = delete;
     [[nodiscard]] byte_pump_result progress(byte_pump_budget budget) noexcept;
     /// Explicit transport interruption/timeout recovery; stop device access first.
     /// Clears RX scratch and endpoint RX only; accepted TX and pending RPC survive.
     [[nodiscard]] bool reset_rx() noexcept;
     [[nodiscard]] std::size_t buffered() const noexcept;
 
-  private:
+private:
     byte_io m_io;
     byte_endpoint m_endpoint;
     std::span<std::uint8_t> m_scratch;

@@ -119,7 +119,7 @@ consumer checks, installs selected SDKs and creates their archives. Dirty/untrac
 working-tree source never enters the package. Source archives exclude submodule
 contents; dependency packages are not bundled. The Linux default inventory contains core/wire, pure-C99 lite, standalone shared
 memory, Linux IPC, byte-stream (including core/wire), and architecture-independent
-IDL tooling SDKs. Each archive
+IDL tooling and Python stream SDKs. Each archive
 records its exact source revision and is extracted before consumer validation.
 An explicit `AETHER_PACKAGE_SDKS=hosted-dev` selection builds a Linux POSIX
 development SDK containing core/shared memory and hosted IPC. Its manifest marks

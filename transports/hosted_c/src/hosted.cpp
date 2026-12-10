@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 #include "aether/hosted.h"
+
 #include "aether/core/rpc.hpp"
 #include "aether/transports/linux_ipc.hpp"
+
 #include <cstdint>
 #include <limits>
 #include <new>
@@ -106,15 +108,16 @@ unattempted(aether_host_error error = AETHER_HOST_ERROR_INVALID_ARGUMENT) noexce
 {
     return {error, 0, AETHER_HOST_PUB_INVALID_ARGUMENT, AETHER_HOST_PENDING};
 }
-bool bytes_valid(const void *pointer, std::size_t size) noexcept
+bool bytes_valid(const void* pointer, std::size_t size) noexcept
 {
     return size == 0 || pointer;
 }
-template <class T> aether_host_requirement requirement() noexcept
+template <class T>
+aether_host_requirement requirement() noexcept
 {
     return {AETHER_HOST_OK, sizeof(T), alignof(T)};
 }
-aether_host_status check_storage(void *storage, std::size_t size,
+aether_host_status check_storage(void* storage, std::size_t size,
                                  aether_host_requirement needed) noexcept
 {
     if (needed.status != AETHER_HOST_OK || !storage ||
@@ -122,7 +125,7 @@ aether_host_status check_storage(void *storage, std::size_t size,
         return AETHER_HOST_INVALID_ARGUMENT;
     return size < needed.size ? AETHER_HOST_INSUFFICIENT_STORAGE : AETHER_HOST_OK;
 }
-bool overlap(void *first, std::size_t first_size, void *second, std::size_t second_size) noexcept
+bool overlap(void* first, std::size_t first_size, void* second, std::size_t second_size) noexcept
 {
     const auto a = reinterpret_cast<std::uintptr_t>(first),
                b = reinterpret_cast<std::uintptr_t>(second);
@@ -132,22 +135,14 @@ error publication_error(shared_status value) noexcept
 {
     switch (value)
     {
-    case shared_status::ok:
-        return error::ok;
-    case shared_status::invalid_argument:
-        return error::invalid_argument;
-    case shared_status::full:
-        return error::full;
-    case shared_status::empty:
-        return error::empty;
-    case shared_status::closed:
-        return error::closed;
-    case shared_status::stale_generation:
-        return error::stale_generation;
-    case shared_status::insufficient_capacity:
-        return error::insufficient_capacity;
-    default:
-        return error::transport_failure;
+        case shared_status::ok: return error::ok;
+        case shared_status::invalid_argument: return error::invalid_argument;
+        case shared_status::full: return error::full;
+        case shared_status::empty: return error::empty;
+        case shared_status::closed: return error::closed;
+        case shared_status::stale_generation: return error::stale_generation;
+        case shared_status::insufficient_capacity: return error::insufficient_capacity;
+        default: return error::transport_failure;
     }
 }
 } // namespace
@@ -159,33 +154,33 @@ struct aether_host_connection
 {
     ipc_connection native;
     aether_host_policy policy{};
-    aether_host_rpc *borrower{};
+    aether_host_rpc* borrower{};
     std::uint64_t rpc_generation{}, last_request_id{};
 };
 namespace
 {
-peer_policy native_policy(aether_host_connection &connection) noexcept
+peer_policy native_policy(aether_host_connection& connection) noexcept
 {
-    return {&connection, [](void *context, peer_identity peer) noexcept
+    return {&connection, [](void* context, peer_identity peer) noexcept
             {
-                const auto &policy = static_cast<aether_host_connection *>(context)->policy;
+                const auto& policy = static_cast<aether_host_connection*>(context)->policy;
                 return !policy.authorize ||
                        policy.authorize(policy.context, {peer.pid, peer.uid, peer.gid}) != 0;
             }};
 }
 struct capture
 {
-    aether_host_connection *connection;
+    aether_host_connection* connection;
     aether_host_send_result result{unattempted()};
 };
-message_sender sender(capture &state) noexcept
+message_sender sender(capture& state) noexcept
 {
-    return {&state, [](void *context) noexcept
-            { return static_cast<capture *>(context)->connection->native.generation(); },
-            [](void *context, std::uint64_t generation, std::uint32_t contract,
+    return {&state, [](void* context) noexcept
+            { return static_cast<capture*>(context)->connection->native.generation(); },
+            [](void* context, std::uint64_t generation, std::uint32_t contract,
                std::span<const std::uint8_t> payload) noexcept
             {
-                auto &value = *static_cast<capture *>(context);
+                auto& value = *static_cast<capture*>(context);
                 if (generation != value.connection->native.generation())
                 {
                     value.result = unattempted(AETHER_HOST_ERROR_STALE_GENERATION);
@@ -206,13 +201,15 @@ aether_host_completion completion(completion_result result) noexcept
 struct aether_host_rpc
 {
     capture sending;
-    pending_request *entries;
+    pending_request* entries;
     std::size_t capacity, outstanding{};
     rpc_tracker tracker;
-    aether_host_rpc(aether_host_connection *connection, pending_request *storage, std::size_t count,
+    aether_host_rpc(aether_host_connection* connection, pending_request* storage, std::size_t count,
                     std::uint64_t first) noexcept
-        : sending{connection}, entries(storage), capacity(count),
-          tracker(sender(sending), {storage, count}, first)
+        : sending{connection}
+        , entries(storage)
+        , capacity(count)
+        , tracker(sender(sending), {storage, count}, first)
     {
     }
 };
@@ -241,8 +238,8 @@ extern "C"
                 alignof(aether_host_rpc) > alignof(pending_request) ? alignof(aether_host_rpc)
                                                                     : alignof(pending_request)};
     }
-    aether_host_status aether_host_listener_init(void *storage, size_t size,
-                                                 aether_host_listener **output)
+    aether_host_status aether_host_listener_init(void* storage, size_t size,
+                                                 aether_host_listener** output)
     {
         if (!output)
             return AETHER_HOST_INVALID_ARGUMENT;
@@ -256,8 +253,8 @@ extern "C"
         *output = ::new (storage) aether_host_listener;
         return AETHER_HOST_OK;
     }
-    aether_host_status aether_host_connection_init(void *storage, size_t size,
-                                                   aether_host_connection **output)
+    aether_host_status aether_host_connection_init(void* storage, size_t size,
+                                                   aether_host_connection** output)
     {
         if (!output)
             return AETHER_HOST_INVALID_ARGUMENT;
@@ -271,9 +268,9 @@ extern "C"
         *output = ::new (storage) aether_host_connection;
         return AETHER_HOST_OK;
     }
-    aether_host_status aether_host_rpc_init(void *storage, size_t size,
-                                            aether_host_connection *connection, size_t count,
-                                            uint64_t first, aether_host_rpc **output)
+    aether_host_status aether_host_rpc_init(void* storage, size_t size,
+                                            aether_host_connection* connection, size_t count,
+                                            uint64_t first, aether_host_rpc** output)
     {
         if (!output || !connection || first == 0)
             return AETHER_HOST_INVALID_ARGUMENT;
@@ -299,13 +296,13 @@ extern "C"
             connection->rpc_generation = generation;
             connection->last_request_id = 0;
         }
-        void *pending = static_cast<std::byte *>(storage) + pending_offset;
-        auto *entries = ::new (pending) pending_request[count];
+        void* pending = static_cast<std::byte*>(storage) + pending_offset;
+        auto* entries = ::new (pending) pending_request[count];
         *output = ::new (storage) aether_host_rpc(connection, entries, count, first);
         connection->borrower = *output;
         return AETHER_HOST_OK;
     }
-    aether_host_status aether_host_listener_destroy(aether_host_listener **handle)
+    aether_host_status aether_host_listener_destroy(aether_host_listener** handle)
     {
         if (!handle)
             return AETHER_HOST_INVALID_ARGUMENT;
@@ -316,7 +313,7 @@ extern "C"
         }
         return AETHER_HOST_OK;
     }
-    aether_host_status aether_host_connection_destroy(aether_host_connection **handle)
+    aether_host_status aether_host_connection_destroy(aether_host_connection** handle)
     {
         if (!handle)
             return AETHER_HOST_INVALID_ARGUMENT;
@@ -329,16 +326,16 @@ extern "C"
         }
         return AETHER_HOST_OK;
     }
-    aether_host_status aether_host_rpc_destroy(aether_host_rpc **handle)
+    aether_host_status aether_host_rpc_destroy(aether_host_rpc** handle)
     {
         if (!handle)
             return AETHER_HOST_INVALID_ARGUMENT;
         if (*handle)
         {
-            auto *value = *handle;
+            auto* value = *handle;
             if (value->outstanding)
                 return AETHER_HOST_BUSY;
-            auto *entries = value->entries;
+            auto* entries = value->entries;
             const auto count = value->capacity;
             value->sending.connection->borrower = nullptr;
             value->~aether_host_rpc();
@@ -348,26 +345,26 @@ extern "C"
         }
         return AETHER_HOST_OK;
     }
-    aether_host_status aether_host_listener_open(aether_host_listener *listener, const char *name,
+    aether_host_status aether_host_listener_open(aether_host_listener* listener, const char* name,
                                                  size_t size)
     {
         if (!listener || !name || size == 0)
             return AETHER_HOST_INVALID_ARGUMENT;
         return convert(listener->native.open({name, size}));
     }
-    aether_host_status aether_host_listener_close(aether_host_listener *listener)
+    aether_host_status aether_host_listener_close(aether_host_listener* listener)
     {
         if (!listener)
             return AETHER_HOST_INVALID_ARGUMENT;
         listener->native.close();
         return AETHER_HOST_OK;
     }
-    int aether_host_listener_handle(const aether_host_listener *listener)
+    int aether_host_listener_handle(const aether_host_listener* listener)
     {
         return listener ? listener->native.native_handle() : -1;
     }
-    aether_host_status aether_host_listener_accept(aether_host_listener *listener,
-                                                   aether_host_connection *connection,
+    aether_host_status aether_host_listener_accept(aether_host_listener* listener,
+                                                   aether_host_connection* connection,
                                                    uint32_t capacity, uint64_t generation,
                                                    aether_host_policy policy, uint64_t deadline)
     {
@@ -381,7 +378,7 @@ extern "C"
         return convert(listener->native.accept(connection->native, {capacity, generation},
                                                native_policy(*connection), deadline));
     }
-    aether_host_status aether_host_connect(aether_host_connection *connection, const char *name,
+    aether_host_status aether_host_connect(aether_host_connection* connection, const char* name,
                                            size_t size, uint32_t capacity,
                                            aether_host_policy policy, uint64_t deadline)
     {
@@ -395,12 +392,12 @@ extern "C"
         return convert(connection->native.start_connect({name, size}, capacity,
                                                         native_policy(*connection), deadline));
     }
-    aether_host_status aether_host_progress(aether_host_connection *connection, uint64_t tick)
+    aether_host_status aether_host_progress(aether_host_connection* connection, uint64_t tick)
     {
         return connection ? convert(connection->native.progress(tick))
                           : AETHER_HOST_INVALID_ARGUMENT;
     }
-    aether_host_native_view aether_host_connection_view(const aether_host_connection *connection)
+    aether_host_native_view aether_host_connection_view(const aether_host_connection* connection)
     {
         if (!connection)
             return {AETHER_HOST_INVALID_ARGUMENT,
@@ -411,13 +408,13 @@ extern "C"
                     0,
                     0,
                     {0, 0, 0}};
-        const auto &native = connection->native;
+        const auto& native = connection->native;
         const auto peer = native.peer();
         return {AETHER_HOST_OK,       convert(native.state()),       native.control_handle(),
                 native.wake_handle(), native.control_events(),       native.last_errno(),
                 native.generation(),  {peer.pid, peer.uid, peer.gid}};
     }
-    aether_host_status aether_host_connection_close(aether_host_connection *connection)
+    aether_host_status aether_host_connection_close(aether_host_connection* connection)
     {
         if (!connection)
             return AETHER_HOST_INVALID_ARGUMENT;
@@ -426,19 +423,19 @@ extern "C"
         connection->native.close();
         return AETHER_HOST_OK;
     }
-    aether_host_status aether_host_consume_wake(aether_host_connection *connection)
+    aether_host_status aether_host_consume_wake(aether_host_connection* connection)
     {
         return connection ? convert(connection->native.consume_wake())
                           : AETHER_HOST_INVALID_ARGUMENT;
     }
-    aether_host_status aether_host_notify_peer(aether_host_connection *connection)
+    aether_host_status aether_host_notify_peer(aether_host_connection* connection)
     {
         return connection ? convert(connection->native.notify_peer())
                           : AETHER_HOST_INVALID_ARGUMENT;
     }
-    aether_host_send_result aether_host_send(aether_host_connection *connection,
+    aether_host_send_result aether_host_send(aether_host_connection* connection,
                                              uint64_t generation, uint32_t contract,
-                                             const uint8_t *bytes, size_t size)
+                                             const uint8_t* bytes, size_t size)
     {
         if (!connection || !bytes_valid(bytes, size))
             return unattempted();
@@ -447,15 +444,15 @@ extern "C"
         state.result.error = convert(status);
         return state.result;
     }
-    aether_host_receive_result aether_host_receive(aether_host_connection *connection,
-                                                   uint8_t *bytes, size_t capacity)
+    aether_host_receive_result aether_host_receive(aether_host_connection* connection,
+                                                   uint8_t* bytes, size_t capacity)
     {
         if (!connection || !bytes_valid(bytes, capacity))
             return {AETHER_HOST_PUB_INVALID_ARGUMENT, 0, 0};
         const auto received = connection->native.receive({bytes, capacity});
         return {convert(received.status), received.contract_id, received.size};
     }
-    aether_host_send_result aether_host_shutdown_send(aether_host_connection *connection)
+    aether_host_send_result aether_host_shutdown_send(aether_host_connection* connection)
     {
         if (!connection)
             return unattempted();
@@ -463,8 +460,8 @@ extern "C"
         return {convert(publication_error(result.publication)), 1, convert(result.publication),
                 convert(result.notification)};
     }
-    aether_host_submission aether_host_rpc_submit(aether_host_rpc *rpc, uint32_t contract,
-                                                  const uint8_t *bytes, size_t size, int enabled,
+    aether_host_submission aether_host_rpc_submit(aether_host_rpc* rpc, uint32_t contract,
+                                                  const uint8_t* bytes, size_t size, int enabled,
                                                   uint64_t deadline)
     {
         if (!rpc || !bytes_valid(bytes, size) || (enabled != 0 && enabled != 1))
@@ -480,39 +477,39 @@ extern "C"
         return {
             convert(result.status), {result.key.generation, result.key.id}, rpc->sending.result};
     }
-    aether_host_rpc_status aether_host_rpc_cancel(aether_host_rpc *rpc, aether_host_key key)
+    aether_host_rpc_status aether_host_rpc_cancel(aether_host_rpc* rpc, aether_host_key key)
     {
         return rpc ? convert(rpc->tracker.cancel({key.generation, key.id}))
                    : AETHER_HOST_RPC_INVALID_ARGUMENT;
     }
-    aether_host_rpc_status aether_host_rpc_expire(aether_host_rpc *rpc, uint64_t tick)
+    aether_host_rpc_status aether_host_rpc_expire(aether_host_rpc* rpc, uint64_t tick)
     {
         return rpc ? convert(rpc->tracker.expire(tick)) : AETHER_HOST_RPC_INVALID_ARGUMENT;
     }
-    aether_host_rpc_status aether_host_rpc_accept(aether_host_rpc *rpc, uint32_t contract,
-                                                  const uint8_t *bytes, size_t size)
+    aether_host_rpc_status aether_host_rpc_accept(aether_host_rpc* rpc, uint32_t contract,
+                                                  const uint8_t* bytes, size_t size)
     {
         return rpc && bytes_valid(bytes, size)
                    ? convert(rpc->tracker.accept_response(contract, {bytes, size}))
                    : AETHER_HOST_RPC_INVALID_ARGUMENT;
     }
-    aether_host_rpc_status aether_host_rpc_accept_decoded(aether_host_rpc *rpc, aether_host_key key,
+    aether_host_rpc_status aether_host_rpc_accept_decoded(aether_host_rpc* rpc, aether_host_key key,
                                                           uint32_t contract, uint32_t status,
-                                                          const uint8_t *bytes, size_t size)
+                                                          const uint8_t* bytes, size_t size)
     {
         return rpc && bytes_valid(bytes, size)
                    ? convert(rpc->tracker.accept_response({key.generation, key.id}, contract,
                                                           status, {bytes, size}))
                    : AETHER_HOST_RPC_INVALID_ARGUMENT;
     }
-    aether_host_completion aether_host_rpc_poll(const aether_host_rpc *rpc, aether_host_key key)
+    aether_host_completion aether_host_rpc_poll(const aether_host_rpc* rpc, aether_host_key key)
     {
         return rpc ? completion(rpc->tracker.poll({key.generation, key.id}))
                    : aether_host_completion{AETHER_HOST_RPC_INVALID_ARGUMENT,
                                             AETHER_HOST_RPC_VACANT, 0, 0};
     }
-    aether_host_completion aether_host_rpc_collect(aether_host_rpc *rpc, aether_host_key key,
-                                                   uint8_t *bytes, size_t capacity)
+    aether_host_completion aether_host_rpc_collect(aether_host_rpc* rpc, aether_host_key key,
+                                                   uint8_t* bytes, size_t capacity)
     {
         if (!rpc || !bytes_valid(bytes, capacity))
             return {AETHER_HOST_RPC_INVALID_ARGUMENT, AETHER_HOST_RPC_VACANT, 0, 0};
@@ -521,25 +518,25 @@ extern "C"
             --rpc->outstanding;
         return completion(result);
     }
-    aether_host_rpc_status aether_host_rpc_shutdown(aether_host_rpc *rpc)
+    aether_host_rpc_status aether_host_rpc_shutdown(aether_host_rpc* rpc)
     {
         if (!rpc)
             return AETHER_HOST_RPC_INVALID_ARGUMENT;
         rpc->tracker.shutdown();
         return AETHER_HOST_RPC_OK;
     }
-    aether_host_rpc_status aether_host_rpc_transport_failed(aether_host_rpc *rpc)
+    aether_host_rpc_status aether_host_rpc_transport_failed(aether_host_rpc* rpc)
     {
         if (!rpc)
             return AETHER_HOST_RPC_INVALID_ARGUMENT;
         rpc->tracker.transport_failed();
         return AETHER_HOST_RPC_OK;
     }
-    size_t aether_host_rpc_outstanding(const aether_host_rpc *rpc)
+    size_t aether_host_rpc_outstanding(const aether_host_rpc* rpc)
     {
         return rpc ? rpc->outstanding : 0;
     }
-    aether_host_request aether_host_decode_request(const uint8_t *bytes, size_t size)
+    aether_host_request aether_host_decode_request(const uint8_t* bytes, size_t size)
     {
         if (!bytes_valid(bytes, size))
             return {AETHER_HOST_RPC_INVALID_ARGUMENT, {0, 0}, nullptr, 0};
@@ -551,10 +548,10 @@ extern "C"
                 decoded.payload.data(),
                 decoded.payload.size()};
     }
-    aether_host_send_result aether_host_respond(aether_host_connection *connection,
+    aether_host_send_result aether_host_respond(aether_host_connection* connection,
                                                 uint64_t generation, uint32_t contract,
                                                 aether_host_key key, uint32_t remote,
-                                                const uint8_t *bytes, size_t size)
+                                                const uint8_t* bytes, size_t size)
     {
         if (!connection || !bytes_valid(bytes, size))
             return unattempted();

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "aether/transports/linux_service.hpp"
+
 #include <limits>
 namespace aether::transports
 {
@@ -13,8 +14,11 @@ bool linux_service::routed(std::span<const std::uint32_t> routes, std::uint32_t 
 linux_service::linux_service(std::span<service_slot> slots, std::span<const std::uint32_t> requests,
                              std::span<const std::uint32_t> notifications, service_handler handler,
                              service_options options) noexcept
-    : m_slots(slots), m_requests(requests), m_notifications(notifications), m_handler(handler),
-      m_options(options)
+    : m_slots(slots)
+    , m_requests(requests)
+    , m_notifications(notifications)
+    , m_handler(handler)
+    , m_options(options)
 {
     m_valid = slots.data() && !slots.empty() && handler.request && options.max_clients > 0 &&
               options.max_clients <= slots.size() && options.handshake_timeout_ns > 0 &&
@@ -40,7 +44,7 @@ linux_service::linux_service(std::span<service_slot> slots, std::span<const std:
             if (notifications[i] == notifications[j])
                 m_valid = false;
     }
-    for (auto &slot : slots)
+    for (auto& slot : slots)
         if (slot.active || slot.connection.state() != ipc_state::closed)
             m_valid = false;
 }
@@ -48,7 +52,7 @@ linux_service::~linux_service()
 {
     m_listener.close();
     if (m_valid)
-        for (auto &slot : m_slots)
+        for (auto& slot : m_slots)
             if (slot.active)
                 close(slot, true);
 }
@@ -72,7 +76,7 @@ service_status linux_service::set_max_clients(std::size_t limit) noexcept
     m_options.max_clients = limit;
     return service_status::ok;
 }
-void linux_service::close(service_slot &slot, bool forced) noexcept
+void linux_service::close(service_slot& slot, bool forced) noexcept
 {
     if (slot.pending)
         ++m_counts.responses_abandoned;
@@ -85,7 +89,7 @@ void linux_service::close(service_slot &slot, bool forced) noexcept
     --m_active;
     ++m_counts.disconnected;
 }
-void linux_service::flush(service_slot &slot) noexcept
+void linux_service::flush(service_slot& slot) noexcept
 {
     if (!slot.pending)
         return;
@@ -114,14 +118,14 @@ service_progress linux_service::progress(std::uint64_t now, std::size_t session_
         return {service_status::stopped};
     if (m_running && !m_exhausted && m_active < m_options.max_clients && session_budget)
     {
-        for (auto &slot : m_slots)
+        for (auto& slot : m_slots)
         {
             if (slot.active)
                 continue;
             const peer_policy policy{
-                this, [](void *context, peer_identity peer) noexcept
+                this, [](void* context, peer_identity peer) noexcept
                 {
-                    const auto &self = *static_cast<linux_service *>(context);
+                    const auto& self = *static_cast<linux_service*>(context);
                     return (!self.m_options.restrict_uid ||
                             peer.uid == self.m_options.allowed_uid) &&
                            (!self.m_options.additional_policy.authorize ||
@@ -157,7 +161,7 @@ service_progress linux_service::progress(std::uint64_t now, std::size_t session_
     for (std::size_t examined = 0; examined < limit; ++examined)
     {
         const auto index = (start + examined) % m_slots.size();
-        auto &slot = m_slots[index];
+        auto& slot = m_slots[index];
         if (!slot.active)
             continue;
         ++result.sessions;
@@ -278,9 +282,9 @@ broadcast_result linux_service::broadcast(std::uint32_t contract,
     broadcast_result result;
     for (std::size_t i = 0; i < m_slots.size(); ++i)
     {
-        auto &delivery = deliveries[i];
+        auto& delivery = deliveries[i];
         delivery = {};
-        auto &slot = m_slots[i];
+        auto& slot = m_slots[i];
         if (!slot.active || slot.connection.state() != ipc_state::ready)
             continue;
         delivery.matched = true;
@@ -309,7 +313,7 @@ service_session_view linux_service::session(std::size_t index) const noexcept
 {
     if (!m_valid || index >= m_slots.size())
         return {};
-    const auto &slot = m_slots[index];
+    const auto& slot = m_slots[index];
     return {slot.active,
             slot.connection.generation(),
             slot.connection.state(),

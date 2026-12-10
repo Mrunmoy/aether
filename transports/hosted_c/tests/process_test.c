@@ -1,16 +1,18 @@
 /* SPDX-License-Identifier: MIT */
 #define _GNU_SOURCE 1
 #include "aether/hosted.h"
-#include <errno.h>
+
 #include <fcntl.h>
 #include <poll.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#include <errno.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/wait.h>
 #include <time.h>
-#include <unistd.h>
 
 #define RPC_CONTRACT UINT32_C(0xf0000001)
 #define NOTIFICATION_CONTRACT UINT32_C(0xe0000002)
@@ -43,7 +45,7 @@ static void pause_fd(int descriptor, uint64_t deadline)
     CHECK(now_ns() < deadline);
     CHECK(poll(&event, 1, 1) >= 0 || errno == EINTR);
 }
-static void wait_connection(aether_host_connection *connection, uint64_t deadline)
+static void wait_connection(aether_host_connection* connection, uint64_t deadline)
 {
     aether_host_native_view view = aether_host_connection_view(connection);
     struct pollfd events[2] = {{view.control_handle, view.control_events, 0},
@@ -51,7 +53,7 @@ static void wait_connection(aether_host_connection *connection, uint64_t deadlin
     CHECK(now_ns() < deadline);
     CHECK(poll(events, 2, 1) >= 0 || errno == EINTR);
 }
-static void *aligned_storage(uint8_t *storage, size_t capacity, aether_host_requirement needed)
+static void* aligned_storage(uint8_t* storage, size_t capacity, aether_host_requirement needed)
 {
     uintptr_t start = (uintptr_t)storage;
     size_t skip;
@@ -60,9 +62,9 @@ static void *aligned_storage(uint8_t *storage, size_t capacity, aether_host_requ
     CHECK(skip <= capacity && needed.size <= capacity - skip);
     return storage + skip;
 }
-static int authorize(void *context, aether_host_peer peer)
+static int authorize(void* context, aether_host_peer peer)
 {
-    unsigned *calls = (unsigned *)context;
+    unsigned* calls = (unsigned*)context;
     ++*calls;
     return peer.uid == (uint32_t)geteuid() && peer.pid > 0;
 }
@@ -85,8 +87,8 @@ static void receive_signal(int fd, char expected, uint64_t deadline)
         pause_fd(fd, deadline);
     }
 }
-static aether_host_receive_result receive_message(aether_host_connection *connection,
-                                                  uint8_t *bytes, size_t capacity,
+static aether_host_receive_result receive_message(aether_host_connection* connection,
+                                                  uint8_t* bytes, size_t capacity,
                                                   uint64_t deadline)
 {
     for (;;)
@@ -100,7 +102,7 @@ static aether_host_receive_result receive_message(aether_host_connection *connec
         wait_connection(connection, deadline);
     }
 }
-static uint64_t get64(const uint8_t *bytes)
+static uint64_t get64(const uint8_t* bytes)
 {
     uint64_t value = 0;
     unsigned index;
@@ -108,7 +110,7 @@ static uint64_t get64(const uint8_t *bytes)
         value |= (uint64_t)bytes[index] << (index * 8);
     return value;
 }
-static uint32_t get32(const uint8_t *bytes)
+static uint32_t get32(const uint8_t* bytes)
 {
     uint32_t value = 0;
     unsigned index;
@@ -116,18 +118,18 @@ static uint32_t get32(const uint8_t *bytes)
         value |= (uint32_t)bytes[index] << (index * 8);
     return value;
 }
-static int client(const char *name, int commands, int reports)
+static int client(const char* name, int commands, int reports)
 {
     uint8_t connection_bytes[4096], rpc_bytes[16384], extra_bytes[16384];
-    aether_host_connection *connection = NULL;
-    aether_host_rpc *rpc = NULL;
-    aether_host_rpc *extra = NULL;
+    aether_host_connection* connection = NULL;
+    aether_host_rpc* rpc = NULL;
+    aether_host_rpc* extra = NULL;
     aether_host_requirement connection_size = aether_host_connection_requirement();
     aether_host_requirement rpc_size = aether_host_rpc_requirement(4);
-    void *connection_storage =
+    void* connection_storage =
         aligned_storage(connection_bytes, sizeof(connection_bytes), connection_size);
-    void *rpc_storage = aligned_storage(rpc_bytes, sizeof(rpc_bytes), rpc_size);
-    void *extra_storage = aligned_storage(extra_bytes, sizeof(extra_bytes), rpc_size);
+    void* rpc_storage = aligned_storage(rpc_bytes, sizeof(rpc_bytes), rpc_size);
+    void* extra_storage = aligned_storage(extra_bytes, sizeof(extra_bytes), rpc_size);
     uint64_t deadline = now_ns() + TIMEOUT_NS;
     unsigned policy_calls = 0, index, replies = 0, notifications = 0;
     aether_host_policy policy = {&policy_calls, authorize};
@@ -140,7 +142,7 @@ static int client(const char *name, int commands, int reports)
     CHECK(aether_host_connection_init(connection_storage, connection_size.size - 1, &connection) ==
               AETHER_HOST_INSUFFICIENT_STORAGE &&
           connection == NULL);
-    CHECK(aether_host_connection_init((uint8_t *)connection_storage + 1, connection_size.size,
+    CHECK(aether_host_connection_init((uint8_t*)connection_storage + 1, connection_size.size,
                                       &connection) == AETHER_HOST_INVALID_ARGUMENT &&
           connection == NULL);
     CHECK(aether_host_connection_init(connection_storage, connection_size.size, &connection) ==
@@ -285,11 +287,11 @@ static int client(const char *name, int commands, int reports)
     close(reports);
     return 0;
 }
-static void server(const char *executable)
+static void server(const char* executable)
 {
     uint8_t listener_bytes[4096], connection_bytes[4096];
-    aether_host_listener *listener = NULL;
-    aether_host_connection *connection = NULL;
+    aether_host_listener* listener = NULL;
+    aether_host_connection* connection = NULL;
     aether_host_requirement listener_size = aether_host_listener_requirement();
     aether_host_requirement connection_size = aether_host_connection_requirement();
     unsigned policy_calls = 0, index;
@@ -321,7 +323,7 @@ static void server(const char *executable)
         CHECK(fcntl(commands[0], F_SETFD, 0) == 0 && fcntl(reports[1], F_SETFD, 0) == 0);
         snprintf(input, sizeof(input), "%d", commands[0]);
         snprintf(output, sizeof(output), "%d", reports[1]);
-        execl(executable, executable, "--client", name, input, output, (char *)NULL);
+        execl(executable, executable, "--client", name, input, output, (char*)NULL);
         _exit(127);
     }
     close(commands[0]);
@@ -402,7 +404,7 @@ static void server(const char *executable)
     puts("Pure C99 hosted API: real fork/exec, caller storage, raw notifications/full lane, async "
          "reverse RPC, cancel/expire/late/collect/failure and lifecycle passed");
 }
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     alarm(25);
     if (argc == 5 && strcmp(argv[1], "--client") == 0)
