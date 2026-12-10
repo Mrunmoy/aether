@@ -17,7 +17,8 @@ target_include_directories(aether_core PUBLIC
     $<INSTALL_INTERFACE:include>)
 target_compile_features(aether_core PUBLIC cxx_std_20)
 if(MSVC)
-    target_compile_options(aether_core PRIVATE /W4 /WX /GR-)
+    target_compile_options(aether_core PRIVATE /W4 /WX /GR- /EHs-c-)
+    target_compile_definitions(aether_core PRIVATE _HAS_EXCEPTIONS=0)
 else()
     target_compile_options(aether_core PRIVATE
         -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror

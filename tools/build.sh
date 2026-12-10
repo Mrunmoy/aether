@@ -43,6 +43,15 @@ case "$operation" in
     examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
     ipc) run_host ipc -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_SHARED_MEMORY=ON ;;
     native) run_host native -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_LINUX_IPC=ON ;;
+    byte-stream) run_host byte-stream -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_BYTE_STREAM=ON ;;
+    hosted)
+        hosted_options=(-DAETHER_BUILD_HOSTED_IPC=ON -DAETHER_SHARED_MEMORY_TESTS=OFF)
+        if [[ "$(uname -s)" == Linux ]]; then
+            hosted_options+=(-DAETHER_HOSTED_IPC_POSIX_TEST=ON)
+        else
+            hosted_options+=(-DAETHER_HOSTED_IPC_UNQUALIFIED_PLATFORM=ON -DAETHER_SHARED_MEMORY_UNQUALIFIED_PLATFORM=ON)
+        fi
+        run_host hosted -DCMAKE_BUILD_TYPE=Release "${hosted_options[@]}" ;;
     daq) "$root_dir/qualification/daq/run.sh" "${2:-8}" "${3:-HEAD}" ;;
     tsan)
         tsan_compiler="${AETHER_TSAN_CXX:-}"
@@ -148,7 +157,7 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native daq noalloc benchmark codegen format format-fix clean
+  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native byte-stream hosted daq noalloc benchmark codegen format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t

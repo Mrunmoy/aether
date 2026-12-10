@@ -82,7 +82,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build committed source and core SDK
+      - name: Build committed source and independent SDKs
         env:
           SELECTED_SHA: ${{ needs.gate.outputs.sha }}
         run: tools/release.sh package --sha "$SELECTED_SHA" --out "$RUNNER_TEMP/package"
@@ -130,4 +130,4 @@ jobs:
           gh release create "$VERSION" release-package/* \
             --repo Mrunmoy/aether --target "$SELECTED_SHA" \
             --title "Aether $VERSION" --generate-notes \
-            --notes 'Assets contain the independent C++20 core and C99 protocol SDK. Source archive excludes submodule contents. Integrated acceptance is an owner-maintained exact-commit gate; consult repository qualification records for platform and dependency evidence.'
+            --notes 'Assets contain independently packaged runtimes and IDL tooling; consult each SDK manifest for its components and platform. Source archive excludes submodule contents. Integrated acceptance is an owner-maintained exact-commit gate; consult repository qualification records for platform and dependency evidence.'

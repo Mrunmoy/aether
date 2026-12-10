@@ -1,0 +1,35 @@
+Start testing: Dec 10 13:43 AEDT
+----------------------------------------------------------
+1/2 Testing: aether_byte_pump_tests
+1/2 Test: aether_byte_pump_tests
+Command: "/tmp/aether-byte-stream-build/aether_byte_pump_tests"
+Directory: /tmp/aether-byte-stream-build
+"aether_byte_pump_tests" start time: Dec 10 13:43 AEDT
+Output:
+----------------------------------------------------------
+bounded pump partial IO, interruption, budgets, retained RX and reset passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"aether_byte_pump_tests" end time: Dec 10 13:43 AEDT
+"aether_byte_pump_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: aether_pty_tests
+2/2 Test: aether_pty_tests
+Command: "/tmp/aether-byte-stream-build/aether_pty_tests"
+Directory: /tmp/aether-byte-stream-build
+"aether_pty_tests" start time: Dec 10 13:43 AEDT
+Output:
+----------------------------------------------------------
+PTY process: 100 RPC + 100 notifications each direction; 64-byte notifications; partial IO, injected EINTR, RX reset and backpressure passed
+<end of output>
+Test time =  10.85 sec
+----------------------------------------------------------
+Test Passed.
+"aether_pty_tests" end time: Dec 10 13:43 AEDT
+"aether_pty_tests" time elapsed: 00:00:10
+----------------------------------------------------------
+
+End testing: Dec 10 13:43 AEDT

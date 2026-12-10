@@ -38,6 +38,10 @@ jobs:
           tools/build.sh debug
           tools/build.sh release
           tools/build.sh consume
+          tools/build.sh byte-stream
+      - name: Native hosted adapter qualification
+        if: runner.os != 'Linux'
+        run: tools/build.sh hosted
       - name: Generator and release gate tests
         run: |
           python3 -m pip install 'pytest>=7,<9'
@@ -64,6 +68,10 @@ jobs:
           tools/build.sh noalloc
           tools/build.sh examples
           tools/build.sh ipc
+          tools/build.sh native
+          tools/build.sh hosted
+          tools/build.sh byte-stream
+          tools/build.sh tsan
       - name: Independently configured C99 library
         run: |
           cmake -S protocol -B build/c99-only -DCMAKE_BUILD_TYPE=Release

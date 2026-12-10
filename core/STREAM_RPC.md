@@ -8,7 +8,7 @@ clock, implicit connection establishment, or background progress.
 
 Construct the bridge with a nonzero session generation and disjoint exclusive
 TX/RX spans. Each must hold `k_wire_overhead + max_payload` bytes. The maximum
-wire payload is configurable from 4 through 48 bytes; default storage is 84
+wire payload is configurable from 4 through 64 bytes; the default maximum remains 48 and default storage is 84
 bytes per direction. Invalid configuration reports generation zero and rejects
 operations. The bridge, storage, and decoder context must outlive its sender and
 tracker. All access is caller-serialized, including transport/device activity.
@@ -36,13 +36,29 @@ smaller maxima reserve four bytes for status.
 
 This representation is shared with the portable C99 service runtime. The bridge
 uses the common wire and stream implementations, not legacy Aether-lite framing.
-It is a client-side request/response bridge; notifications and other wire kinds
-are reported as rejected kinds. It does not route them to application handlers.
+It is a client-side request/response bridge with optional notification dispatch.
+`notification_sender()` publishes a notification using the same TX slot, with zero
+correlation and a nonzero contract. Notifications can use the configured 64-byte
+ceiling with 100-byte TX/RX storage; RPC request/response capacities remain 48/44.
+An optional `stream_notification_handler` receives the nonzero contract and borrowed
+payload. It may accept, reject unknown contracts, or return backpressure. A stale
+generation, nonzero notification correlation or reserved contract0 is rejected
+before callback dispatch. Without a callback notifications are explicitly rejected.
+
+Backpressure leaves the ready decoder frame intact and consumes no subsequent
+input. Retry `feed(tracker, {}, 0, frame_budget)` after application capacity becomes
+available. The handler must have no application side effects on backpressure,
+must not retain payload views, throw or reenter the bridge/tracker. Each attempt
+counts against that call's frame budget, including repeated blocked attempts;
+notification accepted/rejected/backpressure/malformed counters are separate. A
+blocked attempt is not a retired frame. Accepted/rejected frames retire exactly
+once. This API adds no notification queue.
 
 ## TX acceptance and partial writes
 
 Submission is accepted only after a complete envelope has been encoded into TX
-storage. Until every byte is consumed, another submission returns `full` without
+storage. Until every byte is consumed, another publication returns `error::full`
+(`rpc_status::transport_rejected` with transport status full for a tracker) without
 acceptance or identity consumption. `tx_view()` borrows the remaining bytes.
 Write a prefix through the injected serial/USB transport, then call
 `tx_consume(actual_bytes_written)`. Excess consumption is rejected without changing
@@ -64,7 +80,9 @@ frame budget consumes nothing. Buffered decoder suffixes may yield frames withou
 consuming new input, including with a zero byte budget. Input must not alias RX
 storage. Application response views never escape the feed call.
 
-Every valid envelope receives exactly one per-call disposition: completed,
+Every examined valid envelope receives exactly one per-call disposition (a blocked
+notification may be examined again on a later call): notification accepted, rejected,
+backpressured or malformed, completed,
 wrong kind, stale generation, malformed response, late response, duplicate,
 unknown request, contract mismatch, or another explicit RPC rejection. Decoder
 rejections are counted separately. `last_rpc_status` describes the last response
@@ -101,3 +119,12 @@ fragmented and concatenated responses, frame/byte budgets, out-of-order results,
 malformed/unknown/late/duplicate replies, generation/contract mismatch, copied
 response lifetime, and abort with pending TX/RX. Execution is a host-side protocol
 model; no physical serial or USB hardware qualification is implied.
+
+`reset_rx()` is explicit interruption/timeout recovery: it discards partial or
+blocked inbound frames while preserving accepted TX and tracker state. It does
+not replay application callbacks, retract remote work, flush a hardware device,
+or cancel pending requests. The caller must coordinate device input and choose
+RPC deadlines/abort policy. Permanent `abort(tracker)` remains the session failure
+operation. The optional `aether::byte_stream` transport drives these APIs using
+bounded injected nonblocking reads/writes; its PTY fixture is host evidence, not
+serial/USB hardware qualification.

@@ -1,0 +1,49 @@
+
+common.cpp.obj:
+                 U _ZN6aether10transports14shared_channel4sendEjSt4spanIKhLy18446744073709551615EE
+                 U _ZN6aether10transports14shared_channel6attachESt4spanISt4byteLy18446744073709551615EEy
+                 U _ZN6aether10transports14shared_channel7receiveESt4spanIhLy18446744073709551615EE
+                 U _ZN6aether10transports14shared_channel8shutdownEv
+                 U _ZN6aether10transports17hosted_connection11notify_peerEv
+                 U _ZN6aether10transports17hosted_connection5closeEv
+                 U _ZN6aether10transports18shared_region_sizeEj
+                 U _ZN6aether10transports24initialize_shared_regionESt4spanISt4byteLy18446744073709551615EEjy
+                 U abort
+
+windows.cpp.obj:
+                 U BCryptGenRandom
+                 U _ZN6aether10transports17hosted_connection11parse_offerEv
+                 U _ZN6aether10transports17hosted_connection13attach_regionEb
+                 U _ZN6aether10transports17hosted_connection13prepare_offerEv
+                 U _ZN6aether10transports17hosted_connection4failENS0_13hosted_statusEj
+                 U _ZN6aether10transports18shared_region_sizeEj
+                 U __imp_AddAccessAllowedAce
+                 U __imp_CancelIoEx
+                 U __imp_CloseHandle
+                 U __imp_ConnectNamedPipe
+                 U __imp_CreateEventW
+                 U __imp_CreateFileMappingW
+                 U __imp_CreateFileW
+                 U __imp_CreateNamedPipeW
+                 U __imp_EqualSid
+                 U __imp_GetCurrentProcess
+                 U __imp_GetLastError
+                 U __imp_GetNamedPipeClientProcessId
+                 U __imp_GetNamedPipeServerProcessId
+                 U __imp_GetOverlappedResult
+                 U __imp_GetTokenInformation
+                 U __imp_InitializeAcl
+                 U __imp_InitializeSecurityDescriptor
+                 U __imp_MapViewOfFile
+                 U __imp_OpenEventW
+                 U __imp_OpenFileMappingW
+                 U __imp_OpenProcess
+                 U __imp_OpenProcessToken
+                 U __imp_ReadFile
+                 U __imp_ResetEvent
+                 U __imp_SetEvent
+                 U __imp_SetLastError
+                 U __imp_SetSecurityDescriptorDacl
+                 U __imp_UnmapViewOfFile
+                 U __imp_WriteFile
+                 U memcpy

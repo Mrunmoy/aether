@@ -41,6 +41,7 @@ def main():
                f"-DAETHER_LITE_CORE_BUILD_TESTS={'ON' if args.test else 'OFF'}",
                f"-DAETHER_CORE_BUILD_EXAMPLES={'ON' if args.examples or args.test else 'OFF'}",
                f"-DAETHER_BUILD_LITE_CORE={'ON' if args.test else 'OFF'}",
+               f"-DAETHER_BUILD_BYTE_STREAM={'ON' if args.test else 'OFF'}",
                f"-DAETHER_BUILD_LINUX_IPC={'ON' if args.test and platform.system() == 'Linux' else 'OFF'}"]
     if args.sanitizers:
         flags = f"-fsanitize={args.sanitizers} -fno-omit-frame-pointer"
