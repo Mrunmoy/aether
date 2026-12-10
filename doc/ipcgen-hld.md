@@ -1,198 +1,97 @@
-# ipcgen High-Level Design
+# Portable IDL generator: high-level design
 
-## 1. Purpose
+Aether's generator turns one bounded service contract into C++20, C99 or hosted
+Python application codecs. The generated bindings connect to explicit runtime
+APIs; they do not choose a transport, create a receiver thread, own an event loop
+or allocate communication queues. Start with the runnable
+[portable temperature example](../examples/portable/README.md) and the
+[IDL cookbook](idl-cookbook.md).
 
-ipcgen is an IDL-to-C++ code generator for the aether framework. It reads
-a service interface definition file (`.idl`) and produces type-safe C++
-server and client classes that handle all marshaling, dispatch, and
-notification routing. The developer implements pure virtual handlers
-(server) and calls typed methods (client) — no manual serialization.
+## Contract and runtime boundaries
 
-## 2. Scope
+The contract defines field types/capacities and explicit method/event identities.
+The CLI supplies a nonzero service ID and schema version. Names determine source
+symbols, not routing identities. This keeps routing stable across source renames
+and makes compatibility decisions visible in review.
 
-This document covers the code generator tool at `tools/ipcgen/`. For the
-IPC runtime it generates code against, see [aether-hld.md](aether-hld.md).
+| Output | Runtime integration | Application responsibility |
+| --- | --- | --- |
+| `core_cpp` (default) | Typed client around `rpc_tracker`; stateless server decode/respond helpers; notification/topic helpers | Drive transport, deadlines and completion collection; execute service work once; retain prepared responses when publication is full |
+| `core_c` | C99 records/codecs and registration helpers for `aether_lite_context` | Supply bounded runtime buffers, callbacks, byte I/O and shutdown |
+| `core_python` | Standalone checked codecs and explicit wire-session `Client` | Supply I/O/readiness, bounded outstanding-call policy, monotonic ticks and completion collection |
 
-## 3. System context
+The Python [stream adapter](../tools/aether_stream/README.md) adds caller-driven
+nonblocking byte progress without a receiver thread. Python remains a hosted,
+allocating language; C/C++ storage guarantees do not imply Python hard real-time
+behavior. The optional C++ `blocking_rpc` adapter sits above asynchronous RPC and
+requires a caller-provided deadline-bounded driver; it is not a second runtime.
 
-```mermaid
-graph TD
-    IDL[".idl file<br/>(input)"]
-
-    subgraph "ipcgen"
-        LEX["Lexer"]
-        PAR["Parser"]
-        EMT["Emitter"]
-
-        LEX --> PAR --> EMT
-    end
-
-    IDL --> LEX
-
-    EMT --> TH["FooTypes.h<br/>(shared enums & structs)"]
-    EMT --> SH["server/Foo.h<br/>server/Foo.cpp"]
-    EMT --> CH["client/Foo.h<br/>client/Foo.cpp"]
-```
-
-ipcgen is a build-time tool. It runs once per IDL file and produces C++
-source files that are compiled alongside the application. The generated
-code depends on `ServiceBase` and `ClientBase` from the aether runtime.
-
-## 4. IDL language
-
-### 4.1 Overview
-
-The IDL describes a single service interface consisting of:
-
-- **Enums** — named integer constants
-- **Structs** — fixed-size data types with typed fields
-- **Service block** — RPC methods with `[in]` and `[out]` parameters
-- **Notifications block** — server-to-client broadcasts with `[in]` parameters
-
-### 4.2 Type system
-
-| Category | IDL syntax | C++ mapping |
-|----------|-----------|-------------|
-| Integers | `uint8`, `uint16`, `uint32`, `uint64`, `int8`..`int64` | `uint8_t`, `uint16_t`, etc. |
-| Floats | `float32`, `float64` | `float`, `double` |
-| Boolean | `bool` | `bool` |
-| Arrays | `T[N]` (any scalar, enum, or struct) | `std::array<T, N>` |
-| Strings | `string[N]` (bounded, null-terminated) | `char[N+1]` |
-| User-defined | enum name, struct name | Same name in C++ |
-
-All types have fixed, known sizes at compile time. There are no
-variable-length types — this keeps the wire format simple (`memcpy`-based)
-and structs POD-compatible.
-
-### 4.3 Parameter directions
-
-| Direction | Meaning | Server handler | Client method |
-|-----------|---------|----------------|---------------|
-| `[in]` | Client sends to server | Pass by value | Pass by value |
-| `[out]` | Server returns to client | Pass by pointer | Pass by pointer |
-
-Strings are special: `[in] string[N]` maps to `const char *`, `[out] string[N]`
-maps to `char *`.
-
-### 4.4 Service IDs
-
-Each service gets a `kServiceId` derived from the service name using
-FNV-1a 32-bit hash. This eliminates manual ID assignment and ensures
-consistent IDs across server and client.
-
-## 5. Generated output
-
-For a service named `Foo` with enums/structs, ipcgen produces five files:
-
-### 5.1 `FooTypes.h` (shared)
-
-- Enum definitions with explicit `uint32_t` underlying type
-- Struct definitions with typed fields
-- `#include <array>` only when array fields exist (not for string-only structs)
-
-### 5.2 `server/Foo.h`
-
-- Class `Foo` inheriting `ServiceBase`
-- `kServiceId` constant
-- `MethodId` and `NotifyId` enums
-- Pure virtual `handleXxx()` methods — the developer implements these
-- Concrete `notifyXxx()` methods — the developer calls these to broadcast
-- `onRequest()` override declaration
-
-### 5.3 `server/Foo.cpp`
-
-- `onRequest()` — switch/case dispatcher that:
-  1. Unmarshals `[in]` params from the request buffer
-  2. Calls the appropriate `handleXxx()` virtual
-  3. Marshals `[out]` params into the response buffer
-- `notifyXxx()` methods — marshal params and call `sendNotify()`
-
-### 5.4 `client/Foo.h`
-
-- Class `Foo` inheriting `ClientBase`
-- `kServiceId` constant
-- `MethodId` and `NotifyId` enums
-- Public RPC methods (e.g., `int GetDeviceCount(uint32_t *count, uint32_t timeoutMs = 2000)`)
-- Protected virtual `onXxx()` notification callbacks (default no-op)
-- `onNotification()` override declaration
-
-### 5.5 `client/Foo.cpp`
-
-- RPC method implementations — marshal `[in]` params, call `call()`,
-  unmarshal `[out]` params
-- `onNotification()` — switch/case dispatcher that unmarshals notification
-  params and calls the appropriate `onXxx()` virtual callback
-
-## 6. Pipeline
-
-The code generation pipeline has three stages:
+## Pipeline
 
 ```mermaid
-graph LR
-    A["IDL text"] --> B["Lexer"]
-    B --> C["Token stream"]
-    C --> D["Parser"]
-    D --> E["AST"]
-    E --> F["Emitter"]
-    F --> G["C++ files"]
+flowchart LR
+    IDL[IDL text] --> Tokens[Lexer tokens]
+    Tokens --> AST[Portable parser / AST]
+    AST --> Schema[Bounds / identities / layout validation]
+    Schema --> CPP[C++20 header]
+    Schema --> C[C99 header and source]
+    Schema --> PY[Python module]
+    Schema --> Manifest[Deterministic JSON manifest]
 ```
 
-### 6.1 Lexer (`lexer.py`)
+Validation finishes before the output directory is created. Emitters build their
+outputs in memory before the CLI writes files. Invalid schemas therefore produce
+no partial generated contract; filesystem failures during writing are still
+ordinary I/O failures, not an atomic multi-file filesystem transaction.
 
-Converts IDL source text into a flat list of tokens. Handles keywords,
-identifiers, numbers, symbols, bracketed attributes (`[method=1]`, `[in]`,
-`[out]`), single-line comments (`//`), and block comments (`/* */`).
+## Bounded portable representation
 
-### 6.2 Parser (`parser.py`)
+Supported values include explicit-width integers, booleans, enums, IEEE-754
+float32/float64, declared structures, fixed arrays, bounded sequences and bounded
+UTF-8 text. Scalar/structure layouts use explicit little-endian fields, never
+native struct padding or pointer values. A sequence carries a two-byte count;
+`string[N]` carries a two-byte UTF-8 byte count with no terminator.
 
-Recursive-descent parser that builds an AST from the token stream. The AST
-consists of `IdlFile` containing lists of `EnumDef`, `StructDef`, `Method`,
-and `Notification` nodes. Validates type correctness, uniqueness, and
-structural constraints during parsing — see ipcgen LLD for the full
-validation rules table.
+Every worst-case encoding must fit its declared value/RPC/event budget. Current
+standalone values are at most 64 bytes; generated RPC application payloads are
+at most 48 request bytes / 44 response bytes, including their six-byte schema and
+method prefix. This makes required storage reviewable before deployment. Larger
+paths, batches or data blocks need a different contract or shared-buffer data
+path; the generator does not silently truncate or add a hidden bulk channel.
 
-### 6.3 Emitter (`emitter.py`)
+Codecs validate before committing caller output. Generated C/C++ values have
+fixed storage; Python rejects invalid input through `CodecError`. The
+[representation reference](core-idl.md) defines UTF-8 validation, float/NaN
+semantics, signed integers, enum validation, prefix encoding and exact versions.
 
-Takes the AST and produces C++ source strings. Each output file has its own
-emit function. The emitter handles:
+## Transport independence
 
-- Type resolution (IDL type to C++ type)
-- Parameter declaration formatting (value, pointer, array, string variants)
-- Wire size calculations for marshaling offsets
-- `#include` dependency tracking (e.g., `<array>` only when needed)
-- Namespace wrapping
+Generated application payloads can travel through an Aether complete-message
+sender. Byte transports use the common wire envelope and explicit framing
+adapters. `stream_rpc_bridge` connects a C++ tracker to that envelope; the C99 lite
+runtime dispatches decoded requests to registered handlers. Transport negotiation
+selects wire limits, while generated schema versions still match exactly.
 
-## 7. Key design decisions
+Shared-buffer publication uses descriptors and explicit leases rather than
+copying acquisition payloads into every subscriber queue. Generated topic codecs
+do not create mappings, grant access or release leases automatically. Platform
+integration must provide those policies and preserve caller-owned lifetimes.
 
-| Decision | Rationale |
-|----------|-----------|
-| Fixed-size wire format only | Keeps serialization trivial (`memcpy`); structs remain POD |
-| `string[N]` not `std::string` | Embedded-friendly; fixed wire size; no heap allocation |
-| `char *` for string params, not `std::array<char, N>` | Idiomatic C++; natural interop with C strings |
-| FNV-1a hash for service IDs | Deterministic, no manual assignment, collision-resistant |
-| Single IDL file per service | Keeps the tool simple; no cross-file dependencies |
-| Pure virtual handlers | Clean separation: generated code handles plumbing, user code handles logic |
-| Separate server/client directories | Prevents accidental linking of both into one binary |
+## Installation, verification and evolution
 
-## 8. CLI usage
+The standalone `aether_ipcgen` CMake package installs a Python launcher and
+exports `AETHER_IPCGEN_COMMAND`; consumers can generate code without importing
+the repository. `core_cpp` is the CLI default, and every backend requires
+`--service-id` and `--schema-version`. The cookbook contains commands verified
+against both the current module and a fresh installed generator.
 
-```bash
-python3 -m ipcgen <input.idl> --outdir <output_dir>
-```
+The deterministic manifest records IDs, fields, bounds and encoded sizes. It is
+an input to review, not an automatic compatibility oracle. Do not reuse method
+IDs for changed meanings. Change the schema version when an existing contract's
+shape or semantics change. Source compatibility does not imply wire compatibility.
 
-Creates `<output_dir>/server/` and `<output_dir>/client/` subdirectories
-and writes the generated files.
-
-## 9. Testing
-
-| Test file | Scope | Tests |
-|-----------|-------|-------|
-| `test_hash.py` | FNV-1a hash | 3 |
-| `test_lexer.py` | Tokenization | 14 |
-| `test_parser.py` | Parsing and AST validation | 80 |
-| `test_server_emitter.py` | Server code generation | 8 |
-| `test_client_emitter.py` | Client code generation | 8 |
-| `test_types_emitter.py` | Types header + detailed emission | 43 |
-| `test_end_to_end.py` | Full pipeline (IDL → files) | 7 |
-
-All tests use pytest and run as part of `python3 build.py -t`.
+Generated-code qualification includes native C/C++ execution, Python golden
+vectors and actual Cortex-M0 emulation. Each evidence record states its source,
+tools and platform scope; it does not establish every target or final integrated
+release acceptance. See [low-level design](ipcgen-lld.md),
+[portable contracts](core-idl.md) and [migration guidance](MIGRATION_IDL_2.md).
