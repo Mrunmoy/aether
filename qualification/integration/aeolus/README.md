@@ -45,13 +45,17 @@ submits at most two requests (eight attempts in the initial capacity probe) and
 scans at most eight retained tickets. Exhausting
 the receive budget reschedules one coalesced readiness source so drained wake
 credits cannot strand remaining shared messages. No recursive dispatch occurs.
-A one-millisecond skip-period timer supplies monotonic deadline progression and
-resumes the modeled stall. A second timer slot is filled/cancelled to verify
+One-shot timers target the nearest actual handshake/watchdog, pending-RPC, modeled
+stall-resumption or explicit idle-probe deadline. The timer is cancelled/rearmed
+only when that nearest deadline changes; there is no periodic progress fallback.
+After draining/collecting all calls, the client waits idle for 25 ms and requires
+exactly one deadline callback, recording actual idle elapsed time, source callbacks
+and wait cycles. A second timer slot is filled/cancelled to verify
 explicit timer-capacity rejection; there is no deferred-work capacity.
 
 The standalone comparison uses the same program/application logic, storage,
-payloads, native transport, bounds and deadlines, but uses native `poll` with a
-caller timeout and no initialized Aeolus executor/reactor. The executable still
+payloads, native transport, bounds and deadlines, but uses native `poll` with the same nearest-real-deadline
+timeout and no initialized Aeolus executor/reactor. The executable still
 links Aeolus for its alternate mode and monotonic clock helper. This is an
 execution-mechanism baseline, not a separately dependency-free binary. Three
 repetitions alternate mode order. Context switches and elapsed times are retained
@@ -82,7 +86,9 @@ lower priority to at least nice10; a fail-stop alarm bounds hangs. It preserves
 source/package/binary hashes, compiler commands, complete logs, exact terminal
 counts and per-process context switches/RSS. Source-derived copy inventory counts
 shared frame movement and RPC framing/collection, including repeated local frame
-encoding on rejected full-lane attempts; it is not hardware memory traffic. Explicit Aether notification/read attempts are counted; they are not
+encoding on rejected full-lane attempts; it is not hardware memory traffic. Publication and capacity notifications are combined into at most one peer wake
+per progress activation (including half-close). Explicit Aether notification/read
+attempts are counted; they are not
 scheduler wakeup counts. Aeolus dispatched readiness/timer counts are separate.
 
 An initial development check is not exact-commit evidence. Only a successful

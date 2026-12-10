@@ -110,8 +110,12 @@ def main():
                     assert (record['submitted'], record['collected'], record['responded'],
                             record['cancelled'], record['timed_out'], record['late']) == (128, 128, 112, 8, 8, 8)
                     assert record['send_full'] > 0
+                    assert record['idle_duration_ns'] == 25000000
+                    assert record['idle_elapsed_ns'] >= record['idle_duration_ns']
+                    assert record['idle_timer_callbacks'] == 1
                 else:
                     assert record['server_sent'] == 120 and record['server_omitted'] == 8
+                assert record['max_wakes_per_progress'] <= 1
                 if mode == 'aeolus':
                     assert 0 < record['max_dispatch'] <= 4
                     assert record['aeolus_timers'] > 0 and record['aeolus_notifications'] > 0
@@ -140,6 +144,9 @@ def main():
                               'aeolus_source_capacity_per_process': 8,
                               'aeolus_fd_watch_capacity_per_process': 3,
                               'aeolus_timer_capacity_per_process': 2,
+                              'timer_policy': 'one-shot nearest actual deadline, rearm only on change',
+                              'idle_probe_ns': 25000000,
+                              'max_native_notifications_per_progress': 1,
                               'aeolus_deferred_work_capacity': 0,
                               'extra_payload_staging_queues': 0,
                               'server_retained_response_slots': 1,

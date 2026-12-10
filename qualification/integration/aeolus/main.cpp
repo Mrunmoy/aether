@@ -9,6 +9,7 @@
 #include <aeolus/platforms/linux_epoll.hpp>
 #include <aether/core/rpc.hpp>
 #include <aether/transports/linux_ipc.hpp>
+#include <algorithm>
 #include <array>
 #include <cerrno>
 #include <cstdio>
@@ -26,7 +27,7 @@ constexpr std::uint32_t k_total = 128;
 constexpr std::uint32_t k_contract = 7101;
 constexpr std::uint32_t k_capacity = 4;
 constexpr std::size_t k_window = 8;
-constexpr std::uint64_t k_tick = 1000000;
+constexpr std::uint64_t k_idle = 25000000;
 constexpr std::uint64_t k_watchdog = 10000000000ULL;
 void check(bool value, int line)
 {
@@ -76,6 +77,7 @@ struct ticket
     request_key key{};
     std::uint32_t sequence{};
     bool live{};
+    std::uint64_t deadline{};
 };
 struct watch
 {
@@ -95,6 +97,8 @@ struct session
     bool continuation_pending{};
     bool first_peer_wake{};
     bool initial_client_batch{true};
+    bool notification_pending{};
+    bool server_resumed{};
     ipc_listener listener;
     ipc_connection connection;
     std::array<pending_request, k_window> pending{};
@@ -112,7 +116,14 @@ struct session
     aeolus::timer_id timer{};
     std::array<watch, 3> descriptors{};
     std::uint64_t start{now()};
-    std::uint64_t next_tick{start + k_tick};
+    std::uint64_t armed_deadline{};
+    std::uint64_t idle_deadline{};
+    std::uint32_t timer_arms{}, timer_cancels{}, progress_calls{}, idle_timer_start{},
+        idle_source_start{};
+    std::uint32_t idle_timer_callbacks{}, idle_source_callbacks{}, idle_loop_start{},
+        idle_wait_cycles{};
+    std::uint32_t max_wakes_per_progress{};
+    std::uint64_t idle_elapsed{};
     std::uint64_t server_resume{};
     std::uint32_t submitted{}, received{}, responded{}, cancelled{}, expired{}, late{};
     std::uint32_t sent_responses{}, omitted{}, collected{}, callbacks{}, timer_callbacks{};
@@ -128,9 +139,12 @@ struct session
         ++self.callbacks;
         self.progress();
     }
-    static void tick(const aeolus::timer_event&, void* raw) noexcept
+    static void tick(const aeolus::timer_event& event, void* raw) noexcept
     {
         auto& self = *static_cast<session*>(raw);
+        CHECK(event.id == self.timer && event.actual_ns >= event.scheduled_ns);
+        self.timer = {};
+        self.armed_deadline = 0;
         ++self.timer_callbacks;
         self.progress();
     }
@@ -142,8 +156,48 @@ struct session
     }
     void notify()
     {
-        CHECK(connection.notify_peer() == ipc_status::ok);
-        ++wake_writes;
+        notification_pending = true;
+    }
+    void flush_notifications()
+    {
+        if (notification_pending)
+        {
+            CHECK(connection.notify_peer() == ipc_status::ok);
+            ++wake_writes;
+            notification_pending = false;
+        }
+    }
+    std::uint64_t desired_deadline() const
+    {
+        auto next = start + k_watchdog;
+        if (server && server_resume != 0 && !server_resumed)
+            next = std::min(next, server_resume);
+        if (idle_deadline != 0)
+            next = std::min(next, idle_deadline);
+        if (rpc)
+            for (const auto& item : tickets)
+                if (item.live && rpc->poll(item.key).status == rpc_status::pending)
+                    next = std::min(next, item.deadline);
+        return next;
+    }
+    void update_timer()
+    {
+        if (!integrated || done)
+            return;
+        const auto desired = desired_deadline();
+        if (timer.valid() && armed_deadline == desired)
+            return;
+        if (timer.valid())
+        {
+            CHECK(executor.cancel_timer(timer) == aeolus::status::ok);
+            ++timer_cancels;
+        }
+        const auto result =
+            executor.register_timer(desired, 0, aeolus::timer_policy::one_shot, tick, this);
+        CHECK(result.ok());
+        timer = result.value();
+        armed_deadline = desired;
+        ++timer_arms;
     }
     void sync_watch(std::size_t index, int fd, aeolus::event_mask interest)
     {
@@ -203,10 +257,7 @@ struct session
             const auto registered = executor.register_source(source, this);
             CHECK(registered.ok());
             continuation = registered.value();
-            const auto registered_timer = executor.register_timer(
-                next_tick, k_tick, aeolus::timer_policy::periodic_skip, tick, this);
-            CHECK(registered_timer.ok());
-            timer = registered_timer.value();
+            update_timer();
             const auto probe = executor.register_timer(start + k_watchdog, 0,
                                                        aeolus::timer_policy::one_shot, tick, this);
             CHECK(probe.ok());
@@ -350,7 +401,7 @@ struct session
                 break;
             }
             CHECK(result.status == rpc_status::ok);
-            item = {result.key, submitted, true};
+            item = {result.key, submitted, true, deadline};
             if (submitted % 16 == 14)
             {
                 CHECK(rpc->cancel(result.key) == rpc_status::ok);
@@ -371,6 +422,8 @@ struct session
     {
         if (done)
             return;
+        ++progress_calls;
+        const auto wakes_before = wake_writes;
         const auto current = now();
         CHECK(current - start < k_watchdog);
         maximum_threads = static_cast<std::uint32_t>(entries("/proc/self/task"));
@@ -407,7 +460,9 @@ struct session
                 server_resume = current + 5000000;
             // A five-ms modeled processing stall fills the bounded request lane.
             // Wake credits still drain; the already registered timer resumes work.
-            if (!server || (first_peer_wake && current >= server_resume))
+            if (server && server_resume != 0 && current >= server_resume)
+                server_resumed = true;
+            if (!server || (first_peer_wake && server_resumed))
                 receive_messages();
             if (server)
             {
@@ -417,6 +472,8 @@ struct session
                     CHECK(closed.publication == shared_status::ok &&
                           closed.notification == ipc_status::ok);
                     ++wake_writes;
+                    notification_pending =
+                        false; // shutdown wake also covers this activation's data/space.
                     shutdown_sent = true;
                 }
                 done = shutdown_sent && incoming_closed;
@@ -424,18 +481,36 @@ struct session
             else
             {
                 client_work(current);
-                if (collected == k_total && incoming_closed && !shutdown_sent)
+                if (collected == k_total && incoming_closed && idle_deadline == 0)
                 {
+                    idle_deadline = current + k_idle;
+                    idle_timer_start = timer_callbacks;
+                    idle_source_start = callbacks;
+                    idle_loop_start = cycles;
+                }
+                if (idle_deadline != 0 && current >= idle_deadline && !shutdown_sent)
+                {
+                    idle_timer_callbacks = timer_callbacks - idle_timer_start;
+                    idle_source_callbacks = callbacks - idle_source_start;
+                    idle_wait_cycles = cycles - idle_loop_start;
+                    idle_elapsed = current - (idle_deadline - k_idle);
+                    CHECK(idle_timer_callbacks == 1 && idle_elapsed >= k_idle);
                     const auto closed = connection.shutdown_send();
                     CHECK(closed.publication == shared_status::ok &&
                           closed.notification == ipc_status::ok);
                     ++wake_writes;
+                    notification_pending =
+                        false; // shutdown wake also covers this activation's data/space.
                     shutdown_sent = true;
                     done = true;
                 }
             }
         }
+        flush_notifications();
+        CHECK(wake_writes - wakes_before <= 1);
+        max_wakes_per_progress = std::max(max_wakes_per_progress, wake_writes - wakes_before);
         update_watches();
+        update_timer();
     }
     void loop()
     {
@@ -462,15 +537,21 @@ struct session
                                connection.control_events(), 0},
                               {connection.wake_handle(), POLLIN, 0}};
                 const auto current = now();
-                const auto timeout = continuation_pending || current >= next_tick ? 0 : 1;
-                CHECK(::poll(fds, 3, timeout) >= 0);
+                const auto deadline = desired_deadline();
+                const auto timeout =
+                    continuation_pending || current >= deadline
+                        ? 0
+                        : static_cast<int>((deadline - current + 999999) / 1000000);
+                const bool continued = continuation_pending;
+                const int ready = ::poll(fds, 3, timeout);
+                CHECK(ready >= 0);
                 continuation_pending = false;
-                if (now() >= next_tick)
-                {
+                if (now() >= deadline)
                     ++timer_callbacks;
-                    next_tick = now() + k_tick;
-                }
-                ++callbacks;
+                else if (ready == 0 && !continued)
+                    continue;
+                if (ready > 0 || continued)
+                    ++callbacks;
                 progress();
             }
         }
@@ -488,7 +569,11 @@ struct session
             CHECK(stats.timers_fired > 0 && stats.notifications_dispatched > 0);
         if (integrated)
         {
-            CHECK(executor.cancel_timer(timer) == aeolus::status::ok);
+            if (timer.valid())
+            {
+                CHECK(executor.cancel_timer(timer) == aeolus::status::ok);
+                ++timer_cancels;
+            }
             for (auto& slot : descriptors)
                 if (slot.id.valid())
                     CHECK(reactor.unwatch_fd(slot.id) == aeolus::status::ok);
@@ -503,28 +588,34 @@ struct session
         CHECK(entries("/proc/self/task") == 1);
         rusage after{};
         CHECK(::getrusage(RUSAGE_SELF, &after) == 0);
-        std::printf("{\"mode\":\"%s\",\"role\":\"%s\",\"pid\":%d,\"threads\":1,\"submitted\":%u,"
-                    "\"received\":%u,\"responded\":%u,\"cancelled\":%u,\"timed_out\":%u,\"late\":%"
-                    "u,\"collected\":%u,\"server_sent\":%u,\"server_omitted\":%u,\"send_full\":%u,"
-                    "\"response_full\":%u,\"wake_write_calls\":%u,\"wake_read_calls\":%u,\"request_"
-                    "transport_bytes\":%llu,\"response_transport_bytes\":%llu,\"source_callbacks\":"
-                    "%u,\"timer_callbacks\":%u,\"loop_cycles\":%u,\"max_dispatch\":%u,\"modified_"
-                    "watches\":%u,\"aeolus_work_accepted\":%llu,\"aeolus_notifications\":%llu,"
-                    "\"aeolus_timers\":%llu,\"voluntary_switches\":%ld,\"involuntary_switches\":%"
-                    "ld,\"max_rss_kib\":%ld,\"elapsed_ns\":%llu,\"aeolus_storage_bytes\":%zu,"
-                    "\"pending_storage_bytes\":%zu,\"connection_bytes\":%zu}\n",
-                    integrated ? "aeolus" : "standalone", server ? "server" : "client", ::getpid(),
-                    submitted, received, responded, cancelled, expired, late, collected,
-                    sent_responses, omitted, send_rejected, response_full, wake_writes, wake_reads,
-                    static_cast<unsigned long long>(request_bytes),
-                    static_cast<unsigned long long>(response_bytes), callbacks, timer_callbacks,
-                    cycles, max_dispatch, modified_watches,
-                    static_cast<unsigned long long>(stats.accepted_work),
-                    static_cast<unsigned long long>(stats.notifications_dispatched),
-                    static_cast<unsigned long long>(stats.timers_fired),
-                    after.ru_nvcsw - before.ru_nvcsw, after.ru_nivcsw - before.ru_nivcsw,
-                    after.ru_maxrss, static_cast<unsigned long long>(now() - start),
-                    sizeof(storage), sizeof(pending), sizeof(connection));
+        std::printf(
+            "{\"mode\":\"%s\",\"role\":\"%s\",\"pid\":%d,\"threads\":1,\"submitted\":%u,"
+            "\"received\":%u,\"responded\":%u,\"cancelled\":%u,\"timed_out\":%u,\"late\":%"
+            "u,\"collected\":%u,\"server_sent\":%u,\"server_omitted\":%u,\"send_full\":%u,"
+            "\"response_full\":%u,\"wake_write_calls\":%u,\"wake_read_calls\":%u,\"request_"
+            "transport_bytes\":%llu,\"response_transport_bytes\":%llu,\"source_callbacks\":"
+            "%u,\"timer_callbacks\":%u,\"loop_cycles\":%u,\"max_dispatch\":%u,\"modified_"
+            "watches\":%u,\"aeolus_work_accepted\":%llu,\"aeolus_notifications\":%llu,"
+            "\"aeolus_timers\":%llu,\"voluntary_switches\":%ld,\"involuntary_switches\":%"
+            "ld,\"max_rss_kib\":%ld,\"elapsed_ns\":%llu,\"aeolus_storage_bytes\":%zu,"
+            "\"pending_storage_bytes\":%zu,\"connection_bytes\":%zu,"
+            "\"timer_arms\":%u,\"timer_cancels\":%u,\"progress_calls\":%u,"
+            "\"idle_duration_ns\":%llu,\"idle_timer_callbacks\":%u,\"idle_source_callbacks\":%u,"
+            "\"idle_elapsed_ns\":%llu,\"idle_wait_cycles\":%u,\"max_wakes_per_progress\":%u}\n",
+            integrated ? "aeolus" : "standalone", server ? "server" : "client", ::getpid(),
+            submitted, received, responded, cancelled, expired, late, collected, sent_responses,
+            omitted, send_rejected, response_full, wake_writes, wake_reads,
+            static_cast<unsigned long long>(request_bytes),
+            static_cast<unsigned long long>(response_bytes), callbacks, timer_callbacks, cycles,
+            max_dispatch, modified_watches, static_cast<unsigned long long>(stats.accepted_work),
+            static_cast<unsigned long long>(stats.notifications_dispatched),
+            static_cast<unsigned long long>(stats.timers_fired), after.ru_nvcsw - before.ru_nvcsw,
+            after.ru_nivcsw - before.ru_nivcsw, after.ru_maxrss,
+            static_cast<unsigned long long>(now() - start), sizeof(storage), sizeof(pending),
+            sizeof(connection), timer_arms, timer_cancels, progress_calls,
+            static_cast<unsigned long long>(server ? 0 : k_idle), idle_timer_callbacks,
+            idle_source_callbacks, static_cast<unsigned long long>(idle_elapsed), idle_wait_cycles,
+            max_wakes_per_progress);
         CHECK(stats.accepted_work == 0);
         std::fflush(stdout);
     }
