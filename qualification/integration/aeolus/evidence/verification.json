@@ -1,0 +1,61 @@
+{
+  "fixture_commit": "7cd0d42e6d49ec799fabc8cc226cd66cb72ffef6",
+  "runs": 6,
+  "process_records": 12,
+  "all_terminal_accounting_verified": true,
+  "threads_per_process": 1,
+  "all_deferred_work_counts_zero": true,
+  "idle_clients": [
+    {
+      "mode": "standalone",
+      "repetition": 1,
+      "idle_elapsed_ns": 25154568,
+      "idle_timer_callbacks": 1,
+      "idle_source_callbacks": 0,
+      "idle_wait_cycles": 1
+    },
+    {
+      "mode": "aeolus",
+      "repetition": 1,
+      "idle_elapsed_ns": 25154660,
+      "idle_timer_callbacks": 1,
+      "idle_source_callbacks": 0,
+      "idle_wait_cycles": 1
+    },
+    {
+      "mode": "aeolus",
+      "repetition": 2,
+      "idle_elapsed_ns": 25150508,
+      "idle_timer_callbacks": 1,
+      "idle_source_callbacks": 0,
+      "idle_wait_cycles": 1
+    },
+    {
+      "mode": "standalone",
+      "repetition": 2,
+      "idle_elapsed_ns": 25177745,
+      "idle_timer_callbacks": 1,
+      "idle_source_callbacks": 0,
+      "idle_wait_cycles": 1
+    },
+    {
+      "mode": "standalone",
+      "repetition": 3,
+      "idle_elapsed_ns": 25147102,
+      "idle_timer_callbacks": 1,
+      "idle_source_callbacks": 0,
+      "idle_wait_cycles": 1
+    },
+    {
+      "mode": "aeolus",
+      "repetition": 3,
+      "idle_elapsed_ns": 25151368,
+      "idle_timer_callbacks": 1,
+      "idle_source_callbacks": 0,
+      "idle_wait_cycles": 1
+    }
+  ],
+  "max_native_wakes_per_progress": 1,
+  "source_and_binary_checksums_reverified_from_bundles": true,
+  "sdk_hashes_reverified_after_execution": true
+}

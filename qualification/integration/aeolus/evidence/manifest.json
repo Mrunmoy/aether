@@ -1,0 +1,79 @@
+{
+  "aeolus_package_build_commit_stamp": "c15354acaf6fb9f0c4a7e03b4a1d0967bbbfd24d",
+  "aeolus_package_sha256": "9d0d7f4b019219b1241610ef3af65c201d24d653012f407fe99f8334d75e9812",
+  "aether_sdk_commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+  "aether_sdk_sha256": "96f8ac43fc0c2ac289bd3a9418767c530113ec1aa81a96eb9c22cbcd9f25ebf6",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "architecture": "x86_64",
+  "binary_sha256": "e2608ec6196d033eba03c4f179530157077e6a74f73ea39839e2c8e49aee03bf",
+  "compiler_commands": [
+    {
+      "command": "/usr/bin/c++  -isystem /tmp/aether-aeolus-7cd0d42/aether/include -isystem /tmp/aether-aeolus-7cd0d42/aeolus/aeolus-0.1.0-linux-x86_64/include -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror -fno-exceptions -fno-rtti -std=c++20 -o CMakeFiles/integration.dir/main.cpp.o -c /tmp/aether-aeolus-7cd0d42/source/qualification/integration/aeolus/main.cpp",
+      "directory": "/tmp/aether-aeolus-7cd0d42/build",
+      "file": "/tmp/aether-aeolus-7cd0d42/source/qualification/integration/aeolus/main.cpp"
+    }
+  ],
+  "cpu_models": [
+    "Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz"
+  ],
+  "fixture_revision": "7cd0d42e6d49ec799fabc8cc226cd66cb72ffef6",
+  "inventory": {
+    "aeolus_deferred_work_capacity": 0,
+    "aeolus_fd_watch_capacity_per_process": 3,
+    "aeolus_source_capacity_per_process": 8,
+    "aeolus_timer_capacity_per_process": 2,
+    "aether_spsc_lanes_per_connection": 2,
+    "application_threads_per_process": 1,
+    "copy_basis": "Source-derived logical payload copies, not measured memory bus traffic. Per-process result rows include frame re-encoding on full-lane rejection. Excludes metadata, initialization, validation and OS control messages.",
+    "extra_payload_staging_queues": 0,
+    "idle_probe_ns": 25000000,
+    "lane_capacity": 4,
+    "max_dispatch_operations_per_run_once": 4,
+    "max_messages_drained_per_callback": 2,
+    "max_native_notifications_per_progress": 1,
+    "max_submissions_per_callback": 8,
+    "normal_submissions_per_callback": 2,
+    "payload_bytes": 32,
+    "pending_rpc_capacity": 8,
+    "processes": 2,
+    "rpc_payload_copy_bytes_accepted_path": 15104,
+    "server_retained_response_slots": 1,
+    "shared_payload_copy_bytes_total": 24768,
+    "timer_policy": "one-shot nearest actual deadline, rearm only on change"
+  },
+  "limits": [
+    "No injected EINTR timeout retry or wake-write failure qualification",
+    "No Ouroboros integration or final all-three acceptance",
+    "Finite host qualification, no new eight-hour campaign",
+    "Baseline shares this executable and clock helper but initializes no Aeolus dispatcher/reactor",
+    "Context-switch and elapsed counters are observations, not superiority benchmarks"
+  ],
+  "load_average": [
+    6.69775390625,
+    7.5556640625,
+    7.49755859375
+  ],
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "resolved_packages": {
+    "aeolus_DIR:PATH": "/tmp/aether-aeolus-7cd0d42/aeolus/aeolus-0.1.0-linux-x86_64/lib/cmake/aeolus",
+    "aether_core_DIR:PATH": "/tmp/aether-aeolus-7cd0d42/aether/lib/cmake/aether_core",
+    "aether_linux_ipc_DIR:PATH": "/tmp/aether-aeolus-7cd0d42/aether/lib/cmake/aether_linux_ipc",
+    "aether_shared_memory_DIR:PATH": "/tmp/aether-aeolus-7cd0d42/aether/lib/cmake/aether_shared_memory",
+    "aether_wire_DIR:PATH": "/tmp/aether-aeolus-7cd0d42/aether/lib/cmake/aether_wire"
+  },
+  "source_archive_sha256": "665c850ed888f774e24eff502233a9ec8c92ed7430ba055ff8a25c9dadc2b809",
+  "source_stamp_is_not_binary_reproducibility_proof": true
+}

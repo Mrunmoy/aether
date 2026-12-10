@@ -110,3 +110,5 @@ intentionally fires in a passing run. Single-owner callback delivery does not
 establish arbitrary concurrent notification/registration or fd-reuse correctness.
 Aeolus synchronization is its hosted mutex adapter; no claim of lock-free progress
 or suitability for interrupt context is made.
+
+Retained exact-source results and limits: [evidence/RESULT.md](evidence/RESULT.md).
