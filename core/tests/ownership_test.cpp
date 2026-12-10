@@ -23,17 +23,40 @@ struct platform_state
     bool fail{};
     buffer_descriptor last{};
     ownership_status authorization_result{ownership_status::ok};
+    std::size_t authorization_calls{};
+    std::uint64_t last_owner{};
+    std::uint64_t last_borrower{};
+    buffer_descriptor candidate{};
+    ownership_operation operation{ownership_operation::register_resource};
+    std::uint64_t mapped_owner{};
+    std::uint64_t mapped_generation{};
 };
-ownership_status authorize(void* context, std::uint64_t caller, std::uint64_t owner, std::uint64_t borrower,
-                           buffer_descriptor, ownership_operation operation) noexcept
+ownership_status authorize(void* context, std::uint64_t caller, std::uint64_t owner,
+                           std::uint64_t borrower, buffer_descriptor descriptor,
+                           ownership_operation operation) noexcept
 {
-    const auto& state = *static_cast<platform_state*>(context);
+    auto& state = *static_cast<platform_state*>(context);
+    ++state.authorization_calls;
+    state.last_owner = owner;
+    state.last_borrower = borrower;
+    state.candidate = descriptor;
+    state.operation = operation;
     if (state.authorization_result != ownership_status::ok)
     {
         return state.authorization_result;
     }
     const auto expected = operation == ownership_operation::release_lease ? borrower : owner;
-    return caller == expected ? ownership_status::ok : ownership_status::permission_denied;
+    if (caller != expected)
+    {
+        return ownership_status::permission_denied;
+    }
+    if (operation == ownership_operation::register_resource ||
+        operation == ownership_operation::transfer_producer)
+    {
+        state.mapped_owner = operation == ownership_operation::transfer_producer ? borrower : owner;
+        state.mapped_generation = descriptor.generation;
+    }
+    return ownership_status::ok;
 }
 ownership_status reclaim(void* context, buffer_descriptor descriptor) noexcept
 {
@@ -162,7 +185,7 @@ int main()
     resource_entry guarded_resources[1];
     lease_entry guarded_leases[1];
     ownership_ledger guarded(guarded_resources, guarded_leases,
-                              {&guarded_state, authorize, reclaim});
+                             {&guarded_state, authorize, reclaim});
     guarded_state.authorization_result = ownership_status::reclaim_failed;
     CHECK(guarded.register_resource(1, 1, 16).status == ownership_status::permission_denied);
     CHECK(guarded.counts().resources == 0);
@@ -170,8 +193,10 @@ int main()
     const auto guarded_resource = guarded.register_resource(1, 1, 16);
     CHECK(guarded_resource.status == ownership_status::ok);
     guarded_state.authorization_result = ownership_status::reclaim_failed;
-    CHECK(guarded.borrow(1, 2, guarded_resource.descriptor).status == ownership_status::permission_denied);
-    CHECK(guarded.release_producer(1, guarded_resource.descriptor) == ownership_status::permission_denied);
+    CHECK(guarded.borrow(1, 2, guarded_resource.descriptor).status ==
+          ownership_status::permission_denied);
+    CHECK(guarded.release_producer(1, guarded_resource.descriptor) ==
+          ownership_status::permission_denied);
     CHECK(guarded.counts().producers == 1 && guarded.counts().leases == 0);
     guarded_state.authorization_result = ownership_status::ok;
     const auto guarded_lease = guarded.borrow(1, 2, guarded_resource.descriptor);
@@ -179,7 +204,8 @@ int main()
     CHECK(guarded.release_producer(1, guarded_resource.descriptor) == ownership_status::ok);
     guarded_state.authorization_result = ownership_status::reclaim_failed;
     CHECK(guarded.release_lease(2, guarded_lease.lease) == ownership_status::permission_denied);
-    CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) == ownership_status::permission_denied);
+    CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) ==
+          ownership_status::permission_denied);
     CHECK(guarded.counts().leases == 1 && guarded.counts().resources == 1);
     CHECK(guarded.counts().pending_reclaims == 0 && guarded_state.reclaim_calls == 0);
     guarded_state.authorization_result = ownership_status::ok;
@@ -188,12 +214,99 @@ int main()
     CHECK(guarded.counts().leases == 0 && guarded.counts().pending_reclaims == 1);
     CHECK(guarded_state.reclaim_calls == 1);
     guarded_state.authorization_result = ownership_status::reclaim_failed;
-    CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) == ownership_status::permission_denied);
+    CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) ==
+          ownership_status::permission_denied);
     CHECK(guarded.counts().pending_reclaims == 1 && guarded_state.reclaim_calls == 1);
     guarded_state.authorization_result = ownership_status::ok;
     guarded_state.fail = false;
     CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) == ownership_status::ok);
     CHECK(guarded.counts().resources == 0 && guarded_state.reclaim_calls == 2);
+    // Exclusive transfer rotates identity only after a quiescent, authorized
+    // transition; every rejected precondition must precede the platform callback.
+    platform_state transfer_state;
+    resource_entry transfer_resources[1];
+    lease_entry transfer_leases[1];
+    ownership_ledger transfer(transfer_resources, transfer_leases,
+                              {&transfer_state, authorize, reclaim});
+    const auto original = transfer.register_resource(11, 11, 128);
+    CHECK(original.status == ownership_status::ok);
+    CHECK(transfer_state.mapped_owner == 11 && transfer_state.mapped_generation == 1);
+    auto calls = transfer_state.authorization_calls;
+    auto partial = original.descriptor;
+    partial.offset = 1;
+    --partial.length;
+    CHECK(transfer.transfer_producer(11, 22, partial).status == ownership_status::invalid_argument);
+    partial = original.descriptor;
+    --partial.length;
+    CHECK(transfer.transfer_producer(11, 22, partial).status == ownership_status::invalid_argument);
+    CHECK(transfer_state.authorization_calls == calls);
+    CHECK(transfer.counts().resources == 1 && transfer.counts().producers == 1);
+
+    const auto held = transfer.borrow(11, 33, original.descriptor);
+    CHECK(held.status == ownership_status::ok);
+    calls = transfer_state.authorization_calls;
+    CHECK(transfer.transfer_producer(11, 22, original.descriptor).status == ownership_status::busy);
+    CHECK(transfer_state.authorization_calls == calls);
+    CHECK(transfer.counts().leases == 1 && transfer_state.reclaim_calls == 0);
+    CHECK(transfer.release_lease(33, held.lease) == ownership_status::ok);
+    transfer_state.authorization_result = ownership_status::reclaim_failed;
+    const auto denied = transfer.transfer_producer(11, 22, original.descriptor);
+    CHECK(denied.status == ownership_status::permission_denied);
+    CHECK(denied.descriptor.generation == 0);
+    CHECK(transfer_state.mapped_owner == 11 && transfer_state.mapped_generation == 1);
+    CHECK(transfer.counts().resources == 1 && transfer.counts().producers == 1);
+    CHECK(transfer.counts().leases == 0 && transfer_state.reclaim_calls == 0);
+    transfer_state.authorization_result = ownership_status::ok;
+    const auto transferred = transfer.transfer_producer(11, 22, original.descriptor);
+    CHECK(transferred.status == ownership_status::ok);
+    CHECK(transferred.descriptor.index == original.descriptor.index);
+    CHECK(transferred.descriptor.generation == original.descriptor.generation + 1);
+    CHECK(transferred.descriptor.offset == 0 && transferred.descriptor.length == 128);
+    CHECK(transfer_state.operation == ownership_operation::transfer_producer);
+    CHECK(transfer_state.last_owner == 11 && transfer_state.last_borrower == 22);
+    CHECK(transfer_state.candidate.generation == transferred.descriptor.generation);
+    CHECK(transfer_state.candidate.index == transferred.descriptor.index);
+    CHECK(transfer_state.candidate.offset == 0 && transfer_state.candidate.length == 128);
+    CHECK(transfer_state.mapped_owner == 22 && transfer_state.mapped_generation == 2);
+    CHECK(transfer.counts().resources == 1 && transfer.counts().producers == 1);
+    CHECK(transfer.counts().leases == 0 && transfer_state.reclaim_calls == 0);
+    calls = transfer_state.authorization_calls;
+    CHECK(transfer.transfer_producer(11, 33, original.descriptor).status ==
+          ownership_status::stale_handle);
+    CHECK(transfer.release_producer(11, original.descriptor) == ownership_status::stale_handle);
+    CHECK(transfer.borrow(11, 33, original.descriptor).status == ownership_status::stale_handle);
+    CHECK(transfer_state.authorization_calls == calls);
+    CHECK(transfer.transfer_producer(11, 33, transferred.descriptor).status ==
+          ownership_status::permission_denied);
+    CHECK(transfer.release_producer(11, transferred.descriptor) ==
+          ownership_status::permission_denied);
+    CHECK(transfer.borrow(11, 33, transferred.descriptor).status ==
+          ownership_status::permission_denied);
+    CHECK(transfer_state.mapped_owner == 22 && transfer_state.mapped_generation == 2);
+    const auto new_lease = transfer.borrow(22, 33, transferred.descriptor);
+    CHECK(new_lease.status == ownership_status::ok);
+    CHECK(transfer.release_producer(22, transferred.descriptor) == ownership_status::ok);
+    calls = transfer_state.authorization_calls;
+    CHECK(transfer.transfer_producer(22, 44, transferred.descriptor).status ==
+          ownership_status::producer_released);
+    CHECK(transfer_state.authorization_calls == calls);
+    CHECK(transfer.counts().leases == 1 && transfer_state.reclaim_calls == 0);
+    transfer_state.fail = true;
+    CHECK(transfer.release_lease(33, new_lease.lease) == ownership_status::reclaim_failed);
+    CHECK(transfer.counts().pending_reclaims == 1);
+    calls = transfer_state.authorization_calls;
+    CHECK(transfer.transfer_producer(22, 44, transferred.descriptor).status ==
+          ownership_status::producer_released);
+    CHECK(transfer_state.authorization_calls == calls);
+    CHECK(transfer_state.reclaim_calls == 1 && transfer.counts().pending_reclaims == 1);
+    transfer_state.fail = false;
+    CHECK(transfer.retry_reclaim(22, transferred.descriptor) == ownership_status::ok);
+    CHECK(transfer_state.last.generation == transferred.descriptor.generation);
+    CHECK(transfer_state.reclaim_calls == 2 && transfer.counts().resources == 0);
+    CHECK(transfer.transfer_producer(22, 44, transferred.descriptor).status ==
+          ownership_status::stale_handle);
+    CHECK(invalid.transfer_producer(1, 2, {}).status == ownership_status::invalid_argument);
+
     std::printf("ownership checks passed; resource=%zu lease=%zu ledger=%zu bytes\n",
                 sizeof(resource_entry), sizeof(lease_entry), sizeof(ownership_ledger));
 }

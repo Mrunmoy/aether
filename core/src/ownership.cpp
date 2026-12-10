@@ -92,6 +92,46 @@ resource_result ownership_ledger::register_resource(std::uint64_t caller, std::u
     return {exhausted ? ownership_status::generation_exhausted : ownership_status::full};
 }
 
+resource_result ownership_ledger::transfer_producer(std::uint64_t caller, std::uint64_t new_owner,
+                                                    buffer_descriptor descriptor) noexcept
+{
+    const auto status = validate(descriptor);
+    if (status != ownership_status::ok)
+    {
+        return {status};
+    }
+    auto& resource = m_resources[descriptor.index];
+    if (descriptor.offset != 0 || descriptor.length != resource.m_size)
+    {
+        return {ownership_status::invalid_argument};
+    }
+    if (!resource.m_producer)
+    {
+        return {ownership_status::producer_released};
+    }
+    if (resource.m_leases != 0)
+    {
+        return {ownership_status::busy};
+    }
+    if (resource.m_generation == std::numeric_limits<std::uint64_t>::max())
+    {
+        return {ownership_status::generation_exhausted};
+    }
+    const buffer_descriptor candidate{descriptor.index, resource.m_generation + 1, 0,
+                                      resource.m_size};
+    // No fallible local work may follow the platform's permission transition.
+    const auto permission =
+        m_platform.authorize(m_platform.context, caller, resource.m_owner, new_owner, candidate,
+                             ownership_operation::transfer_producer);
+    if (permission != ownership_status::ok)
+    {
+        return {ownership_status::permission_denied};
+    }
+    resource.m_owner = new_owner;
+    resource.m_generation = candidate.generation;
+    return {ownership_status::ok, candidate};
+}
+
 lease_result ownership_ledger::borrow(std::uint64_t caller, std::uint64_t borrower,
                                       buffer_descriptor descriptor) noexcept
 {

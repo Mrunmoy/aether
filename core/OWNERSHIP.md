@@ -1,4 +1,4 @@
-# Shared-buffer borrowing ledger
+# Shared-buffer ownership ledger
 
 `ownership_ledger` records producer ownership and bounded read-only leases without
 allocating, mapping, moving or copying payload storage. It is an independent
@@ -38,6 +38,38 @@ Authorization callbacks therefore cannot report `reclaim_failed` as though a
 reference had already been retired; that result is reserved for an actual
 reclamation failure after retirement.
 
+## Exclusive producer transfer
+
+`transfer_producer(caller, new_owner, descriptor)` transfers the single producer
+reference without copying or reclaiming the resource. The descriptor must name
+the current full resource. A live producer, zero outstanding leases and an
+unexhausted generation are required. Failed preconditions reject before any
+platform callback or ledger mutation. An already released producer, including a
+resource awaiting reclamation retry, cannot be transferred.
+
+Before calling, the old producer must quiesce all of its CPU and device access.
+The authorization callback receives the old owner, the proposed new owner in the
+`borrower` argument, `ownership_operation::transfer_producer`, and the candidate
+**new-generation** full descriptor. This callback must authenticate the caller
+and transactionally perform any required platform permission/mapping transition.
+Success means that transition committed; any other return must preserve the old
+identity and access and leave no new authorization behind. Every non-`ok` result
+is normalized to `permission_denied`. A rejected transfer does not consume a
+generation, so a later retry may present the same candidate.
+
+After callback success the ledger changes the owner and generation with no
+remaining fallible work. It returns the new descriptor and retains exactly one
+producer reference. All old descriptors become stale. The new owner may begin
+access only after the operation returns success. Numeric owner identities,
+including whether transferring to the same identity is permitted, are platform
+policy; the ledger does not grant authority from the caller's integer alone.
+
+The operation does not revoke access itself, program an MMU, synchronize DMA or
+prove quiescence. There is no forced-transfer path while borrowers remain.
+Generation exhaustion rejects rather than wraps, preserving the current owner's
+valid reference so it can still release the resource. The platform can refuse
+any transfer it cannot implement atomically under its own permission model.
+
 ## Borrow, deliver and release
 
 `borrow(caller, borrower, descriptor)` retains a read-only lease over an authorized
@@ -45,7 +77,8 @@ range. Bounds use subtraction (`length <= size - offset`) after checking the
 offset, avoiding offset-plus-length overflow. An empty range at the end is valid.
 Borrowing is accepted only while producer ownership remains active. This narrow
 API does not support extending or transferring existing leases after producer
-release, exclusive ownership transfer, or concurrent mutation.
+release or concurrent mutation. Exclusive producer transfer is a separate
+operation, available only when no leases remain.
 
 The producer must finish writes and synchronize devices before making a borrowed
 range available. Payload contents must remain stable while any consumer can
@@ -56,7 +89,7 @@ reservation through the authorized cleanup path. Partial fan-out does not roll
 back previously accepted leases: each successful subscriber reservation must be
 accounted for independently. Exhaustion leaves existing reservations unchanged.
 
-`release_producer` requires the original full-resource descriptor, closes further
+`release_producer` requires the current full-resource descriptor, closes further
 borrowing, and ends producer access. Each consumer calls `release_lease` only
 when it and all devices acting for it have stopped accessing the buffer. The
 platform may authorize a supervisor to perform cleanup only after access has
@@ -88,7 +121,7 @@ leaves platform resources requiring external recovery.
 ## Bounds and qualification
 
 Registration scans at most the resource capacity; borrowing scans at most the
-lease capacity. Releases and retry perform constant local work. Snapshot work
+lease capacity. Exclusive transfer, releases and retry perform constant local work. Snapshot work
 is linear in resource capacity. Callback work and hardware synchronization bounds
 are supplied by the platform. The ledger uses no allocation, atomics, locks,
 threads, or scheduler. It does not claim ISR safety or concurrent progress.
@@ -97,6 +130,10 @@ Tests cover capacity-one resources and leases, partial fan-out exhaustion,
 authorized release accounting, independent subscriber release order, producer
 release before consumers, failed reclaim retention/retry, stale resource and
 lease reuse, permission denial, zero-sized ranges, maximal integer extents and
-subtraction-checked ranges. They use callbacks rather than actual shared-memory
+subtraction-checked ranges. Transfer tests cover pre-callback validation, busy
+leases, denied transitions with unchanged ownership, candidate descriptor
+semantics, stale old descriptors, old-owner rejection with a new descriptor,
+new-owner borrowing/release and pending-reclaim rejection. They use callbacks
+rather than actual shared-memory
 mappings or device revocation. Generation exhaustion is guarded in production
 but a full 64-bit rollover campaign has not been executed.

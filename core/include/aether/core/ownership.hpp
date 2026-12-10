@@ -40,11 +40,15 @@ enum class ownership_operation
     borrow,
     release_producer,
     release_lease,
-    retry_reclaim
+    retry_reclaim,
+    transfer_producer
 };
 
 /** Platform callbacks authenticate caller and authorize the complete operation.
- * borrower identifies the lease holder (owner for producer operations). The
+ * borrower identifies the lease holder, or the new owner for transfer_producer
+ * (the current owner for other producer operations). Transfer authorization sees
+ * the candidate new-generation full descriptor. Its success commits the platform
+ * permission/mapping transition; failure must preserve old identity and access. The
  * context owns resource mappings. Callbacks must not reenter, throw, retain
  * argument references, or invalidate ledger storage. reclaim returns ok only
  * after reclamation commits; failure must preserve the resource for retry.
@@ -111,10 +115,10 @@ struct ownership_counts
     std::size_t pending_reclaims{};
 };
 
-/** Bounded, serialized read-only borrowing ledger. Storage and platform context
- * must outlive the ledger and be exclusive to it. No allocator, mapper or lock.
- * All operations and actual producer/consumer/device access require external
- * lifetime coordination. Destruction does not revoke or reclaim resources.
+/** Bounded, serialized producer ownership and read-only borrowing ledger. Storage and platform
+ * context must outlive the ledger and be exclusive to it. No allocator, mapper or lock. All
+ * operations and actual producer/consumer/device access require external lifetime coordination.
+ * Destruction does not revoke or reclaim resources.
  */
 class ownership_ledger
 {
@@ -128,6 +132,14 @@ public:
 
     [[nodiscard]] resource_result register_resource(std::uint64_t caller, std::uint64_t owner,
                                                     std::uint64_t size) noexcept;
+    /** Exclusively transfer a full resource with no outstanding leases.
+     * Caller must first quiesce old producer/device access. On success the new
+     * owner receives the sole producer reference and a new generation; the old
+     * descriptor is stale. New owner access begins only after successful return.
+     * Rejection preserves ledger ownership and invokes no reclaim callback.
+     */
+    [[nodiscard]] resource_result transfer_producer(std::uint64_t caller, std::uint64_t new_owner,
+                                                    buffer_descriptor descriptor) noexcept;
     /// Retain a read-only range for borrower, while producer ownership is active.
     [[nodiscard]] lease_result borrow(std::uint64_t caller, std::uint64_t borrower,
                                       buffer_descriptor descriptor) noexcept;
