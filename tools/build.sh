@@ -53,6 +53,26 @@ case "$operation" in
         fi
         run_host hosted -DCMAKE_BUILD_TYPE=Release "${hosted_options[@]}" ;;
     daq) "$root_dir/qualification/daq/run.sh" "${2:-8}" "${3:-HEAD}" ;;
+    soak)
+        campaign="${2:-}"
+        duration="${3:-10}"
+        revision="${4:-HEAD}"
+        if (( $# > 4 )) || [[ ! "$duration" =~ ^[0-9]{1,5}$ ]] ||
+            (( 10#$duration < 1 || 10#$duration > 28800 )); then
+            printf 'Usage: tools/build.sh soak shared|rpc|lifecycle|stream|daq [seconds:1..28800] [revision]\n' >&2
+            exit 2
+        fi
+        case "$campaign" in
+            shared|rpc|lifecycle)
+                "$root_dir/qualification/processes/run.sh" --mode "$campaign" \
+                    --seconds "$duration" --revision "$revision" --seed 20261210 ;;
+            stream)
+                nice -n 10 "$root_dir/qualification/stream/run.sh" \
+                    --seconds "$duration" --revision "$revision" --seed 20261210 ;;
+            daq) "$root_dir/qualification/daq/run.sh" "$duration" "$revision" ;;
+            *) printf 'Unknown campaign: %s\n' "$campaign" >&2; exit 2 ;;
+        esac ;;
+
     tsan)
         tsan_compiler="${AETHER_TSAN_CXX:-}"
         if [[ -z "$tsan_compiler" ]]; then
@@ -160,13 +180,15 @@ Current independent-core operations:
   debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native byte-stream hosted daq noalloc benchmark codegen format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
-Hosted migration baseline: python3 build.py -t
+Independent runtime and generator checks: python3 build.py -t
 ARM compiles the core for M0/M0+/M4/M7/A9 and prints footprint/dependencies.
 Supply a qualified arm-none-eabi toolchain through PATH; no firmware execution
 is claimed by arm. emulate runs the Cortex-M0 firmware smoke in QEMU microbit.
 arm64 requires an AArch64 Linux C/C++ toolchain and qemu-aarch64 in PATH;
 it executes core/C99 tests and the DAQ model in user-mode emulation.
-Soak qualification is not yet implemented by this script; requesting it fails.
+soak shared|rpc|lifecycle|stream|daq [seconds:1..28800] [revision]
+  Default: 10-second commit-pinned smoke. Request 28800 only after feature freeze.
+  Each campaign preserves its own evidence directory; no duration is implied by build success.
 HELP
         ;;
     *) printf 'Unsupported or not yet implemented operation: %s\n' "$operation" >&2; exit 2 ;;
