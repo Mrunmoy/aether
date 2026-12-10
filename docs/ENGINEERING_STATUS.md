@@ -168,3 +168,25 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
   ASan/UBSan with default leak detection. The expanded archive cross-compiled
   for M0/M0+/M4/M7/A9; the existing channel/wire firmware smoke still passed.
   This does not mean every new module has executed on an MCU or RTOS.
+
+### 2026-12-10 — process transport and DAQ model
+
+- Added an independently selectable Linux SPSC shared-region transport with
+  pointer-free versioned metadata, complete-message release publication and
+  acquire consumption. Capacity is a checked power of two, including one.
+- `tools/build.sh ipc` passed the core suite plus actual independent-process
+  transport qualification: 100,000 sends and receives in each direction through
+  different virtual mappings, payload/sequence checks, producer shutdown and
+  coordinated fresh-generation reconstruction after child termination.
+- This transport is Linux same-ABI qualified only. It does not enforce malicious
+  peer isolation or implement native connection/wakeup primitives. Recovery
+  requires all accesses quiesced; rebuilding while a view is active is invalid.
+- `tools/build.sh examples` passed the DAQ model and seven module tests. Over
+  1,000 simulated 25ms ticks, each fast subscriber received 1,000 blocks; storage
+  received 815 and explicitly rejected 185 during repeated stalls. All 1,000
+  resources and 3,815 leases were retired, with final counts zero. This is a
+  deterministic model, not the required multiprocess DAQ or real-time benchmark.
+- `tools/build.sh noalloc` passed all seven module tests with replacement C++
+  allocation operators and linker interception of direct C allocation calls.
+  This catches allocation from linked test/core objects; it is not a claim
+  that the hosted C runtime itself performs no internal allocations.

@@ -7,9 +7,13 @@ project(aether
 )
 
 option(AETHER_CORE_ONLY "Build only the independent C++20 communication core" OFF)
+option(AETHER_BUILD_SHARED_MEMORY "Build the independent Linux shared-memory transport" OFF)
 if(AETHER_CORE_ONLY)
     enable_testing()
     add_subdirectory(core)
+    if(AETHER_BUILD_SHARED_MEMORY)
+        add_subdirectory(transports/shared_memory)
+    endif()
     return()
 endif()
 

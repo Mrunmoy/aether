@@ -29,6 +29,8 @@ if(AETHER_CORE_BUILD_FUZZ)
 endif()
 
 option(AETHER_CORE_BUILD_TESTS "Build standalone core tests" ON)
+option(AETHER_CORE_BUILD_EXAMPLES "Build independent hosted core examples" OFF)
+option(AETHER_CORE_DETECT_ALLOCATIONS "Abort core tests on intercepted allocations (Linux)" OFF)
 if(AETHER_CORE_BUILD_TESTS)
     enable_testing()
     add_executable(aether_core_tests tests/channel_test.cpp)
@@ -52,6 +54,25 @@ if(AETHER_CORE_BUILD_TESTS)
     add_executable(aether_pubsub_tests tests/pubsub_test.cpp)
     target_link_libraries(aether_pubsub_tests PRIVATE aether::core)
     add_test(NAME aether_pubsub_tests COMMAND aether_pubsub_tests)
+    if(AETHER_CORE_DETECT_ALLOCATIONS)
+        if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+            message(FATAL_ERROR "Core allocation interception currently requires Linux")
+        endif()
+        foreach(module core wire endpoint rpc ownership stream pubsub)
+            target_sources(aether_${module}_tests PRIVATE tests/allocation_guard.cpp)
+            target_link_options(aether_${module}_tests PRIVATE
+                -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free
+                -Wl,--wrap=aligned_alloc -Wl,--wrap=posix_memalign)
+        endforeach()
+    endif()
+endif()
+
+if(AETHER_CORE_BUILD_EXAMPLES)
+    add_executable(aether_daq_model examples/daq/main.cpp)
+    target_link_libraries(aether_daq_model PRIVATE aether::core)
+    if(AETHER_CORE_BUILD_TESTS)
+        add_test(NAME aether_daq_model COMMAND aether_daq_model)
+    endif()
 endif()
 
 include(GNUInstallDirs)
@@ -60,6 +81,10 @@ set_target_properties(aether_core PROPERTIES EXPORT_NAME core)
 install(TARGETS aether_core EXPORT aetherCoreTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/aether_core)
+install(FILES README.md ENDPOINTS.md WIRE.md RPC.md OWNERSHIP.md PUBSUB.md STREAM.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/aether_core)
 install(EXPORT aetherCoreTargets NAMESPACE aether::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aether_core)
 configure_package_config_file(cmake/aether_coreConfig.cmake.in
