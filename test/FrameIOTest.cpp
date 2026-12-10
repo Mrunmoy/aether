@@ -305,3 +305,59 @@ TEST(FrameIOTest, WriteFrameOversizedPayloadRejected)
     // Ring should be untouched.
     EXPECT_TRUE(ring->isEmpty());
 }
+
+TEST(FrameIOTest, InvalidWriteArgumentsPreservePendingFrame)
+{
+    auto ring = std::make_unique<IpcRing>();
+    const uint8_t payload[] = {1, 2, 3};
+    const auto header = makeHeader(FRAME_REQUEST, 1, 1, 1, sizeof(payload));
+    ASSERT_EQ(writeFrame(ring.get(), header, payload, sizeof(payload)), IPC_SUCCESS);
+    const auto available = ring->readAvailable();
+
+    EXPECT_EQ(writeFrame(nullptr, header, payload, sizeof(payload)), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(writeFrame(ring.get(), header, nullptr, sizeof(payload)), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(writeFrame(ring.get(), header, payload, sizeof(payload) - 1), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(ring->readAvailable(), available);
+
+    FrameHeader received{};
+    uint8_t bytes[sizeof(payload)]{};
+    ASSERT_EQ(readFrame(ring.get(), &received, bytes, sizeof(bytes)), IPC_SUCCESS);
+    EXPECT_EQ(std::memcmp(bytes, payload, sizeof(payload)), 0);
+    EXPECT_TRUE(ring->isEmpty());
+}
+
+TEST(FrameIOTest, InvalidReadArgumentsPreservePendingFrame)
+{
+    auto ring = std::make_unique<IpcRing>();
+    const uint8_t payload[] = {1, 2, 3};
+    const auto header = makeHeader(FRAME_REQUEST, 1, 1, 1, sizeof(payload));
+    ASSERT_EQ(writeFrame(ring.get(), header, payload, sizeof(payload)), IPC_SUCCESS);
+    const auto available = ring->readAvailable();
+    FrameHeader received{};
+    uint8_t bytes[sizeof(payload)]{};
+    std::vector<uint8_t> allocated;
+
+    EXPECT_FALSE(peekFrameHeader(nullptr, &received));
+    EXPECT_FALSE(peekFrameHeader(ring.get(), nullptr));
+    EXPECT_EQ(readFrame(nullptr, &received, bytes, sizeof(bytes)), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(readFrame(ring.get(), nullptr, bytes, sizeof(bytes)), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(readFrame(ring.get(), &received, nullptr, sizeof(bytes)), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(readFrameAlloc(nullptr, &received, &allocated), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(readFrameAlloc(ring.get(), nullptr, &allocated), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(readFrameAlloc(ring.get(), &received, nullptr), IPC_ERR_INVALID_ARGUMENT);
+    EXPECT_EQ(ring->readAvailable(), available);
+
+    ASSERT_EQ(readFrame(ring.get(), &received, bytes, sizeof(bytes)), IPC_SUCCESS);
+    EXPECT_EQ(std::memcmp(bytes, payload, sizeof(payload)), 0);
+    EXPECT_TRUE(ring->isEmpty());
+}
+
+TEST(FrameIOTest, NullDestinationAcceptsEmptyPayload)
+{
+    auto ring = std::make_unique<IpcRing>();
+    const auto header = makeHeader(FRAME_NOTIFY, 1, 1, 1, 0);
+    ASSERT_EQ(writeFrame(ring.get(), header, nullptr, 0), IPC_SUCCESS);
+    FrameHeader received{};
+    EXPECT_EQ(readFrame(ring.get(), &received, nullptr, 0), IPC_SUCCESS);
+    EXPECT_TRUE(ring->isEmpty());
+}

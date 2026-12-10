@@ -18,12 +18,20 @@ namespace aether::ipc
     constexpr uint32_t kMaxPayload = kRingSize - static_cast<uint32_t>(sizeof(FrameHeader));
 
     // Write a complete frame (header + payload) to a ring buffer.
-    // The write is atomic: either the entire frame is written, or
-    // nothing is written if insufficient space.
-    // Returns IPC_SUCCESS or IPC_ERR_RING_FULL.
+    // Invalid arguments and insufficient capacity leave the ring unchanged.
+    // Header and payload are published separately by the legacy ring API;
+    // complete-message transactional publication requires a transport redesign.
+    // Exactly one producer and one consumer must own the ring.
+    // Returns IPC_SUCCESS, IPC_ERR_INVALID_ARGUMENT or IPC_ERR_RING_FULL.
     inline int writeFrame(IpcRing *ring, const FrameHeader &header, const uint8_t *payload,
                           uint32_t payloadBytes)
     {
+        if (ring == nullptr || (payloadBytes > 0 && payload == nullptr) ||
+            header.payloadBytes != payloadBytes)
+        {
+            return IPC_ERR_INVALID_ARGUMENT;
+        }
+
         // Guard against integer overflow in the totalBytes computation.
         if (payloadBytes > kMaxPayload)
         {
@@ -56,7 +64,8 @@ namespace aether::ipc
     // Returns true if a complete header is available, false otherwise.
     inline bool peekFrameHeader(const IpcRing *ring, FrameHeader *header)
     {
-        if (ring->readAvailable() < sizeof(FrameHeader))
+        if (ring == nullptr || header == nullptr ||
+            ring->readAvailable() < sizeof(FrameHeader))
         {
             return false;
         }
@@ -73,10 +82,16 @@ namespace aether::ipc
     //   3. readFrame() to consume header + payload
     //
     // Returns IPC_SUCCESS, or IPC_ERR_DISCONNECTED if not enough data,
-    // or IPC_ERR_RING_FULL if payload buffer is too small.
+    // IPC_ERR_RING_FULL if payload buffer is too small, or
+    // IPC_ERR_INVALID_ARGUMENT for null required pointers.
     inline int readFrame(IpcRing *ring, FrameHeader *header, uint8_t *payload,
                          uint32_t payloadBufSize)
     {
+        if (ring == nullptr || header == nullptr)
+        {
+            return IPC_ERR_INVALID_ARGUMENT;
+        }
+
         FrameHeader hdr{};
         if (!peekFrameHeader(ring, &hdr))
         {
@@ -100,6 +115,11 @@ namespace aether::ipc
             return IPC_ERR_RING_FULL;
         }
 
+        if (hdr.payloadBytes > 0 && payload == nullptr)
+        {
+            return IPC_ERR_INVALID_ARGUMENT;
+        }
+
         // Consume header
         if (!ring->skip(sizeof(FrameHeader)))
         {
@@ -121,7 +141,7 @@ namespace aether::ipc
 
     // Read a complete frame with heap-allocated payload.
     // Convenience wrapper that resizes the vector to fit.
-    // Returns IPC_SUCCESS or IPC_ERR_DISCONNECTED.
+    // Returns IPC_SUCCESS, IPC_ERR_DISCONNECTED or IPC_ERR_INVALID_ARGUMENT.
     int readFrameAlloc(IpcRing *ring, FrameHeader *header, std::vector<uint8_t> *payload);
 
 } // namespace aether::ipc

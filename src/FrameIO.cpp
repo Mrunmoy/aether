@@ -5,6 +5,11 @@ namespace aether::ipc
 
     int readFrameAlloc(IpcRing *ring, FrameHeader *header, std::vector<uint8_t> *payload)
     {
+        if (ring == nullptr || header == nullptr || payload == nullptr)
+        {
+            return IPC_ERR_INVALID_ARGUMENT;
+        }
+
         FrameHeader hdr{};
         if (!peekFrameHeader(ring, &hdr))
         {
