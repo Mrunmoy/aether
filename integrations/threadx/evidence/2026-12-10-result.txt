@@ -1,0 +1,21 @@
+Execution: actual ThreadX Linux GNU simulator port, Linux x86-64
+Not MCU emulation or physical hardware execution
+Kernel revision: 4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae
+Selected kernel archive SHA-256: f1605e683ec4ff00d3b3858fa21968d97bf28dc33948f8db5be36412ff935d76
+Compiler: GCC 11.4.0
+Configuration: Release, TX_LINUX_MULTI_CORE, default upstream Linux debug option
+Executable SHA-256: 44f176eb0126aad71ac043fe27e9fe6c8846f87c8c69f0ef1348ba392e14133d
+Executable text/data/BSS bytes: 59835 / 1192 / 82552
+Terminal result: PASS, process exit 0
+Native one-shot timer completions: 1
+Native task notifications: 128
+Async RPC responses: 64
+Slow subscriber explicit rejections: 63
+Reclaimed resources: 64
+Remaining resources/producers/leases: 0 / 0 / 0
+Task deletion: completed server task terminated/deleted successfully
+Platform limitations: hosted pthreads/allocation belong to ThreadX simulator;
+active C++ task cancellation is not qualified (see README lifecycle finding).
+Source-file hashes are recorded in the adjacent manifest. Rerun after the final
+source commit for release qualification; this is a development snapshot.
+Command: THREADX_REPO=/path/to/threadx integrations/threadx/run.sh

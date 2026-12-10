@@ -24,6 +24,7 @@ case "$operation" in
             -DCMAKE_BUILD_TYPE=Release >&2
         cmake --build build/core-benchmark -j "${AETHER_JOBS:-2}" >&2
         build/core-benchmark/core/aether_core_benchmark ;;
+    threadx) "$root_dir/integrations/threadx/run.sh" ;;
     freertos) "$root_dir/integrations/freertos/run.sh" ;;
     noalloc) run_host noalloc -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_DETECT_ALLOCATIONS=ON ;;
     examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
@@ -92,7 +93,7 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm emulate freertos consume examples ipc noalloc benchmark format format-fix clean
+  debug release sanitizers tsan clang arm emulate freertos threadx consume examples ipc noalloc benchmark format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t

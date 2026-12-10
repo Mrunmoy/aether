@@ -220,3 +220,18 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
 - Authorization callback errors now normalize to permission_denied. This prevents
   a callback's reclaim_failed value from being mistaken for an already retired
   lease. Regression tests verify that denied releases retain ownership.
+
+### 2026-12-10 — ThreadX and measured inline costs
+
+- `THREADX_REPO=/path/to/threadx tools/build.sh threadx` passed actual ThreadX
+  Linux GNU simulator execution at kernel commit
+  `4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae`: one timer completion, 128 native
+  notifications, 64 RPC responses, 63 subscriber rejections and 64 reclaimed
+  resources, with zero final ownership counts.
+- Quiescent task deletion is qualified. Immediate cancellation of an active
+  C++ task caused the simulator's pthread cancellation to unwind through noexcept
+  frames. That mode remains unqualified; the dependency was not modified and the
+  limitation is retained in the integration documentation.
+- Added a revision-pinned inline benchmark sample with raw CSV, binary hash,
+  compiler/host metadata and ABI sizes. [Performance report](PERFORMANCE.md)
+  labels batch-average statistics and the remaining measurement coverage.
