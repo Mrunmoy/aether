@@ -1,0 +1,11 @@
+Timer with period zero, disabling
+Native timer completions=1
+Native notifications=128
+RPC responses=64
+Slow subscriber rejected=63
+Buffers reclaimed=64
+Client thread writable stack bytes=6144
+Client thread observed used bytes=852
+Server thread writable stack bytes=4096
+Server thread observed used bytes=480
+AETHER ZEPHYR RUNTIME PASS

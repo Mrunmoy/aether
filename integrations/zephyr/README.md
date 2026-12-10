@@ -86,3 +86,15 @@ The build approach references Clio's committed fixture at
 `949cdd5386ea114e6f83e10b701c94c3c1ac2cb9`; existing MIT attribution is preserved.
 No Clio library is linked. Zephyr and CMSIS retain their licenses in the archived
 sources and are not vendored into Aether.
+
+## Native stack observation
+
+With `CONFIG_INIT_STACKS` and `CONFIG_THREAD_STACK_INFO`, the fixture queries
+`k_thread_stack_space_get` after joining the server. The recorded QEMU execution
+observed 852 bytes used of 6,144 writable bytes in the current client thread and
+480 of 4,096 in the server. Sizes come from the pinned kernel's `stack_info.size`.
+No live stack is repainted. Fill-pattern observations include execution through
+sampling, exclude later reporting and the separate interrupt/exception stack,
+and are not worst-case bounds: reserved-but-unwritten bytes can remain undetected.
+Updated runtime counters, exact source/kernel/ELF hashes and footprint are retained
+in `evidence/stack-*`. No Zephyr or CMSIS repository was modified.

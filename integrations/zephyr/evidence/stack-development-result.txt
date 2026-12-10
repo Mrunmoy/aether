@@ -1,0 +1,12 @@
+Actual Zephyr Cortex-M3 QEMU execution, 2026-12-10
+Kernel4c6971ba90a3231092758d876d03f8d73b41554e and CMSIS inputs archived read-only.
+GNU Arm15.2.Rel1 / QEMU8.2.7 / lm3s6965evb / kernel version4.4.99.
+RuntimePASS:1native timer,128notifications,64RPC,63slow rejects,64reclaims.
+Native k_thread_stack_space_get with INIT_STACKS+THREAD_STACK_INFO:
+current client observed852/6144 writable bytes; joined server480/4096.
+Counts derive from initialized fill pattern and native stack_info.size; no
+active stack repaint. Includes call history through sampling, excludes later
+reporting and separate interrupt/exception stack. Not a worst-case bound;
+untouched reserved frame bytes can remain undetected. No physical timing claim.
+ELF text25092/data136/bss14975; source/input/ELF hashes retained adjacent.
+Development snapshot, not frozen-candidate or eight-hour qualification.

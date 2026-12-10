@@ -5,6 +5,9 @@ Start with [Aether in five minutes](AetherIn5Minutes.md) and the
 
 Current reference documentation:
 
+- [Architecture](architecture-guide.md), [high-level design](aether-hld.md),
+  [low-level specifications](aether-lld.md).
+
 - [Core channels](../core/README.md), [endpoints](../core/ENDPOINTS.md),
   [RPC](../core/RPC.md), [blocking adapter](../core/BLOCKING.md).
 - [Ownership](../core/OWNERSHIP.md), [subscriptions](../core/PUBSUB.md),

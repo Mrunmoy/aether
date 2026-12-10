@@ -277,6 +277,19 @@ void client_task()
     console_u32("RPC responses=", delivered);
     console_u32("Slow subscriber rejected=", slow_rejected);
     console_u32("Buffers reclaimed=", reclaimed);
+    // Query the native kernel's initialized-stack pattern. The server has joined;
+    // the client is the current thread. No live stack is repainted by this fixture.
+    std::size_t client_unused{}, server_unused{};
+    CHECK(k_thread_stack_space_get(k_current_get(), &client_unused) == 0);
+    CHECK(k_thread_stack_space_get(&server_thread, &server_unused) == 0);
+    const auto client_bytes = k_current_get()->stack_info.size;
+    const auto server_bytes = server_thread.stack_info.size;
+    CHECK(client_unused > 64 && client_unused <= client_bytes);
+    CHECK(server_unused > 64 && server_unused <= server_bytes);
+    console_u32("Client thread writable stack bytes=", static_cast<std::uint32_t>(client_bytes));
+    console_u32("Client thread observed used bytes=", static_cast<std::uint32_t>(client_bytes - client_unused));
+    console_u32("Server thread writable stack bytes=", static_cast<std::uint32_t>(server_bytes));
+    console_u32("Server thread observed used bytes=", static_cast<std::uint32_t>(server_bytes - server_unused));
     console_puts("AETHER ZEPHYR RUNTIME PASS\n");
     finish(0);
 }
