@@ -1,0 +1,100 @@
+# Independent SDK packages
+
+`tools/release_gate.py package` builds local SDK archives from one exact committed
+snapshot. It never publishes, tags, pushes, or dispatches a workflow. Local package
+success does not satisfy or bypass the separate release eligibility checks.
+
+```sh
+python3 tools/release_gate.py package --sha FULL_40_CHARACTER_COMMIT --out /tmp/aether-sdks
+```
+
+The output directory must be empty. The command preserves a `git archive` source
+archive and emits separate SDK archives selected by `AETHER_PACKAGE_SDKS`:
+
+| Selection | Archive label | Contents and imported CMake targets |
+|---|---|---|
+| `core` | `core-wire` | C++20 core plus C99 wire protocol; `aether::core`, `aether::wire` |
+| `lite` | `lite-c99` | C99 portable service runtime plus wire; `aether::lite_core`, `aether::wire` |
+| `shared` | `shared-memory` | Standalone Linux shared-memory transport, no core/wire dependency; `aether::shared_memory` |
+| `linux` | `linux-ipc` | Linux shared-memory/native IPC plus core/wire dependencies; `aether::shared_memory`, `aether::linux_ipc` |
+| `idl` | `idl` | Architecture-independent Python generator, launcher and `aether_ipcgen` CMake config |
+
+Linux defaults to all five. Other hosts default to core, lite and IDL; requesting
+shared-memory or native Linux packaging on another host fails explicitly. For example:
+
+```sh
+AETHER_PACKAGE_SDKS=core,lite python3 tools/release_gate.py package --sha FULL_SHA --out /tmp/embedded-sdks
+AETHER_PACKAGE_SDKS=idl python3 tools/release_gate.py package --sha FULL_SHA --out /tmp/tooling-sdk
+```
+
+Each library SDK is self-contained for its stated targets. Wire/core dependencies
+are intentionally included where needed, so recipients can choose one SDK without
+reconstructing a dependency graph. Use separate prefixes when combining SDKs;
+CMake resolves matching dependencies through `CMAKE_PREFIX_PATH`. The Linux
+shared sender is opt-in through `find_package(aether_shared_memory 2 CONFIG
+REQUIRED COMPONENTS sender)` and its `aether::shared_sender` target. No external
+Ouroboros/Vortex, RTOS, USB or other optional dependency is fetched or bundled.
+Source archives retain submodule references without embedding submodule contents.
+
+## Consuming extracted archives
+
+Extract into a fresh prefix and use ordinary imported packages:
+
+```cmake
+find_package(aether_core 2 CONFIG REQUIRED)
+find_package(aether_lite_core 2 CONFIG REQUIRED)
+target_link_libraries(application PRIVATE aether::core aether::lite_core)
+```
+
+Installed tooling runs without the checkout or PYTHONPATH configuration:
+
+```sh
+python3 /path/to/idl-prefix/bin/aether-ipcgen.py service.idl --backend core_c \
+  --service-id 42 --schema-version 3 --outdir generated
+```
+
+Its CMake config exposes `AETHER_IPCGEN_EXECUTABLE` and the command list
+`AETHER_IPCGEN_COMMAND` (Python interpreter plus relocatable launcher):
+
+```cmake
+find_package(aether_ipcgen 2 CONFIG REQUIRED)
+execute_process(COMMAND ${AETHER_IPCGEN_COMMAND} "${CMAKE_CURRENT_SOURCE_DIR}/service.idl"
+  --backend core_cpp --service-id 42 --schema-version 3 --outdir "${CMAKE_CURRENT_BINARY_DIR}/generated"
+  COMMAND_ERROR_IS_FATAL ANY)
+```
+
+The tooling SDK requires Python 3.9+ and uses only the standard library at runtime.
+It includes legacy emitters for migration, but legacy generated runtime dependencies
+are not provided by these independent SDKs. Portable `core_cpp`, `core_c` and
+`core_python` behavior and limits are documented in `core-idl.md`.
+
+## Qualification and provenance
+
+Packaging requires native C/C++20 tools, CMake/CTest, Python with tar extraction
+filters, and pytest when IDL is selected. Every selected library is built and its
+committed tests executed before installation. Archives are then extracted to new
+prefixes. Separate consumers compile/link/run only imported installed targets;
+Aether package cache paths are checked to reject resolution outside extracted SDKs.
+Core and C99 smoke consumers execute; the standalone shared-memory consumer
+links and runs without core/wire in its extracted prefix. Linux additionally runs a shared-channel
+sender consumer and independent-process native IPC tests. IDL qualification uses
+only the extracted launcher to generate C/C++/Python contracts, then executes the
+installed-library C++→C99 and Python→C99 negotiated-service consumers. Selecting
+IDL alone builds temporary core/lite SDKs for these tests without distributing
+those unrequested archives.
+
+Each SDK includes `AETHER_SDK.json` with the full source commit, source archive
+SHA-256, version, SDK scope, platform/architecture and CMake-detected compiler
+identity/version. Output `provenance.json` describes the selected archives and
+qualification scope; `SHA256SUMS` covers all completed output files except itself.
+A failed command may leave partial archives, but it does not produce the final
+checksum/provenance success set. Do not distribute partial output.
+
+Tar entries are sorted and normalize ownership, permissions and modification times
+to the committed source epoch; gzip headers omit filenames and use timestamp zero.
+`SOURCE_DATE_EPOCH` is supplied to builds. Archive determinism means identical
+committed inputs, compiler/toolchain, build configuration and native environment;
+it is not a claim that different compiler versions produce identical libraries.
+No wall-clock timestamp or temporary installation path is deliberately embedded
+in SDK provenance. Repeat-build checksum comparison is required for final frozen
+release packages. Native package tests are not physical-board or RTOS evidence.

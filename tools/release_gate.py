@@ -104,33 +104,169 @@ def check(args):
 
 
 def package(args):
+    # Packaging remains local. Release eligibility and dispatch gates above/below
+    # are deliberately unchanged; no successful local build authorizes release.
+    import gzip
+    import shutil
+    import sys
+
     sha = exact_revision(args.sha)
     version = source_version(sha)
+    epoch = int(command("git", "show", "-s", "--format=%ct", sha))
+    defaults = "core,lite,shared,linux,idl" if platform.system() == "Linux" else "core,lite,idl"
+    selected = set(os.environ.get("AETHER_PACKAGE_SDKS", defaults).split(","))
+    if not selected or not selected <= {"core", "lite", "shared", "linux", "idl"}:
+        raise ValueError("AETHER_PACKAGE_SDKS must select core,lite,shared,linux,idl (comma-separated)")
+    if selected.intersection({"shared", "linux"}) and platform.system() != "Linux":
+        raise ValueError("Shared-memory/native Linux SDK packaging requires native Linux execution")
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("package output directory must be empty")
     source = out / f"aether-source-{version}-{sha[:12]}.tar.gz"
     subprocess.run(["git", "archive", "--format=tar.gz", f"--output={source}", sha], cwd=ROOT, check=True)
+    source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+    env = dict(os.environ, SOURCE_DATE_EPOCH=str(epoch), PYTHONDONTWRITEBYTECODE="1",
+               PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+    # IDL's actual compiled consumers require test-only core/lite installations,
+    # even when only the architecture-independent tooling archive is requested.
+    needed = selected | ({"core", "lite"} if "idl" in selected else set())
+    packages = []
+
+    def run(arguments, cwd):
+        subprocess.run([str(item) for item in arguments], cwd=cwd, env=env, check=True)
+
+    def deterministic_archive(path, directory):
+        with path.open("wb") as stream:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
+                with tarfile.open(fileobj=compressed, mode="w", format=tarfile.PAX_FORMAT) as archive:
+                    for item in sorted(directory.rglob("*")):
+                        info = archive.gettarinfo(str(item), arcname=item.relative_to(directory).as_posix())
+                        info.uid = info.gid = 0
+                        info.uname = info.gname = ""
+                        info.mtime = epoch
+                        info.pax_headers = {}
+                        info.mode = 0o755 if item.is_dir() or info.mode & 0o111 else 0o644
+                        if info.isfile():
+                            with item.open("rb") as content:
+                                archive.addfile(info, content)
+                        else:
+                            archive.addfile(info)
+
     with tempfile.TemporaryDirectory(prefix="aether-package-") as temporary:
-        snapshot = Path(temporary) / "source"
+        work = Path(temporary)
+        snapshot = work / "source"
         snapshot.mkdir()
-        # Trusted local commit archive; reject links escaping extraction root.
         with tarfile.open(source) as archive:
             archive.extractall(snapshot, filter="data")
-        subprocess.run(["bash", "tools/build.sh", "release"], cwd=snapshot, check=True)
-        subprocess.run(["bash", "tools/build.sh", "consume"], cwd=snapshot, check=True)
-        install = Path(temporary) / "install"
-        subprocess.run(["cmake", "--install", "build/core-release", "--config", "Release", "--prefix", str(install)], cwd=snapshot, check=True)
-        sdk = out / f"aether-core-sdk-{version}-{platform.system().lower()}-{platform.machine()}.tar.gz"
-        with tarfile.open(sdk, "w:gz") as archive:
-            archive.add(install, arcname=".")
+        if "idl" in selected and not (snapshot / "tools/ipcgen/CMakeLists.txt").is_file():
+            raise ValueError("selected commit predates the installable IDL SDK; select older supported SDKs explicitly")
+        prefixes = {}
+        configurations = {
+            "core": (snapshot / "core", []),
+            "lite": (snapshot / "aether-lite/portable", []),
+            "shared": (snapshot / "transports/shared_memory", []),
+            "linux": (snapshot, ["-DAETHER_CORE_ONLY=ON", "-DAETHER_BUILD_LINUX_IPC=ON"]),
+            "idl": (snapshot / "tools/ipcgen", []),
+        }
+        labels = {"core": "core-wire", "lite": "lite-c99", "shared": "shared-memory", "linux": "linux-ipc", "idl": "idl"}
+        for component in sorted(needed):
+            source_dir, options = configurations[component]
+            build = work / ("build-" + component)
+            install = work / ("install-" + component)
+            run(["cmake", "-S", source_dir, "-B", build, "-DCMAKE_BUILD_TYPE=Release",
+                 "-DCMAKE_INSTALL_LIBDIR=lib", *options], snapshot)
+            run(["cmake", "--build", build, "--config", "Release", "--parallel", "2"], snapshot)
+            if component == "idl":
+                run([sys.executable, "-m", "pytest", "tools/ipcgen/test/", "-q"], snapshot)
+            else:
+                run(["ctest", "--test-dir", build, "-C", "Release", "--output-on-failure",
+                     "--no-tests=error", "--timeout", "60"], snapshot)
+            run(["cmake", "--install", build, "--config", "Release", "--prefix", install], snapshot)
+            compilers = {}
+            for language in ("C", "CXX"):
+                descriptions = sorted((build / "CMakeFiles").glob(f"*/CMake{language}Compiler.cmake"))
+                if descriptions:
+                    description = descriptions[0].read_text()
+                    fields = {}
+                    for field in ("ID", "VERSION", "FRONTEND_VARIANT"):
+                        match = re.search(rf'set\(CMAKE_{language}_COMPILER_{field} "([^\"]*)"\)', description)
+                        if match:
+                            fields[field.lower()] = match.group(1)
+                    compilers[language] = fields
+            manifest = {"repository": REPOSITORY, "commit": sha, "version": version,
+                        "sdk": labels[component], "source_archive_sha256": source_hash,
+                        "source_epoch": epoch, "configuration": "Release", "compilers": compilers,
+                        "platform": "any-python3" if component == "idl" else platform.system().lower(),
+                        "architecture": "any" if component == "idl" else platform.machine(),
+                        "scope": "local committed-source package qualification; not release authorization"}
+            (install / "AETHER_SDK.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+            suffix = "any" if component == "idl" else f"{platform.system().lower()}-{platform.machine()}"
+            filename = f"aether-{labels[component]}-sdk-{version}-{sha[:12]}-{suffix}.tar.gz"
+            archive_path = (out if component in selected else work) / filename
+            deterministic_archive(archive_path, install)
+            extracted = work / "extracted" / component
+            extracted.mkdir(parents=True)
+            with tarfile.open(archive_path) as archive:
+                archive.extractall(extracted, filter="data")
+            prefixes[component] = extracted
+            if component in selected:
+                packages.append({"sdk": component, "archive": filename, "manifest": manifest})
+
+        def consume(name, original, components, executable=None, options=(), ctest=False):
+            consumer = work / "consumers" / name
+            shutil.copytree(original, consumer)
+            build = work / "consumers" / (name + "-build")
+            prefix = ";".join(str(prefixes[item]) for item in components)
+            run(["cmake", "-S", consumer, "-B", build, "-DCMAKE_BUILD_TYPE=Release",
+                 f"-DCMAKE_PREFIX_PATH={prefix}", "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+                 "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF", *options], consumer)
+            for line in (build / "CMakeCache.txt").read_text().splitlines():
+                if re.match(r"aether_\w+_DIR:PATH=", line):
+                    resolved = Path(line.split("=", 1)[1]).resolve()
+                    if not any(resolved.is_relative_to(root) for root in prefixes.values()):
+                        raise ValueError("consumer resolved Aether outside extracted archives: " + line)
+            run(["cmake", "--build", build, "--config", "Release", "--parallel", "2"], consumer)
+            if ctest:
+                run(["ctest", "--test-dir", build, "-C", "Release", "--output-on-failure",
+                     "--no-tests=error", "--timeout", "60"], consumer)
+            if executable:
+                candidates = [build / "Release" / (executable + ".exe"), build / "Release" / executable,
+                              build / (executable + ".exe"), build / executable]
+                binary = next((path for path in candidates if path.is_file()), None)
+                if binary is None:
+                    raise ValueError("installed consumer binary missing: " + executable)
+                run([binary], consumer)
+
+        if "core" in needed:
+            consume("core", snapshot / "core/examples/consume", ["core"], "consumer")
+        if "lite" in needed:
+            consume("lite", snapshot / "aether-lite/portable/tests/consumer", ["lite"], "aether_lite_consumer")
+        if "shared" in selected:
+            consume("standalone-shared", snapshot / "transports/shared_memory/tests/consumer",
+                    ["shared"], "consumer")
+        if "linux" in selected:
+            consume("shared", snapshot / "transports/shared_memory/tests/consumer", ["linux"],
+                    "consumer", options=["-DWITH_SENDER=ON"])
+            # Preserve the existing consumer's relative reference to its process test.
+            linux_source = work / "linux-consumer-source"
+            shutil.copytree(snapshot / "transports/linux_ipc/tests", linux_source)
+            (linux_source / "consumer" / "linux_ipc_test.cpp").write_bytes((linux_source / "linux_ipc_test.cpp").read_bytes())
+            project = linux_source / "consumer" / "CMakeLists.txt"
+            project.write_text(project.read_text().replace("../linux_ipc_test.cpp", "linux_ipc_test.cpp"))
+            consume("linux", linux_source / "consumer", ["linux"], ctest=True)
+        if "idl" in selected:
+            contracts = work / "contract-source"
+            shutil.copytree(snapshot / "tools/package_consumers/contracts", contracts)
+            for name in ("events.idl", "sensor.idl", "cross_service.c", "cross_service.h", "cross_main.c", "cross_cpp.cpp"):
+                shutil.copy2(snapshot / "tools/ipcgen/test/fixtures/core" / name, contracts / name)
+            consume("contracts", contracts, ["idl", "core", "lite"], ctest=True)
     provenance = {"repository": REPOSITORY, "commit": sha, "version": version,
-                  "scope": "independent core SDK; not final integrated acceptance",
+                  "scope": "local SDK build/tests and extracted consumers; not final release acceptance",
                   "source_archive": "git archive; submodule contents are not embedded",
-                  "platform": platform.platform(), "cmake": command("cmake", "--version").splitlines()[0],
-                  "compiler": command(os.environ.get("CXX", "c++"), "--version").splitlines()[0]}
-    (out / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
+                  "source_archive_sha256": source_hash, "sdks": packages,
+                  "platform": platform.platform(), "cmake": command("cmake", "--version").splitlines()[0]}
+    (out / "provenance.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
     files = sorted(out.iterdir())
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files))
     print(out)

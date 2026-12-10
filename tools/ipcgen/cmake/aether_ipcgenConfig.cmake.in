@@ -1,0 +1,6 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(Python3 3.9 COMPONENTS Interpreter)
+set(AETHER_IPCGEN_EXECUTABLE "${PACKAGE_PREFIX_DIR}/bin/aether-ipcgen.py")
+set(AETHER_IPCGEN_COMMAND "${Python3_EXECUTABLE};${AETHER_IPCGEN_EXECUTABLE}")
+check_required_components(aether_ipcgen)
