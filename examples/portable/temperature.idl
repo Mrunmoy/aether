@@ -1,0 +1,4 @@
+service Temperature {
+    [method=1] int Read([in] string[12] requestedName,
+                       [out] float32 celsius, [out] string[12] sensorName);
+};
