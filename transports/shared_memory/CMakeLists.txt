@@ -1,11 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_shared_memory LANGUAGES CXX)
+project(aether_shared_memory VERSION 2.0.0 LANGUAGES CXX)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "This shared-memory ABI is currently qualified only on Linux")
 endif()
 add_library(aether_shared_memory STATIC src/shared_memory.cpp)
 add_library(aether::shared_memory ALIAS aether_shared_memory)
-target_include_directories(aether_shared_memory PUBLIC include)
+target_include_directories(aether_shared_memory PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>)
 target_compile_features(aether_shared_memory PUBLIC cxx_std_20)
 target_compile_options(aether_shared_memory PRIVATE
     -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror
@@ -19,6 +21,26 @@ if(AETHER_SHARED_MEMORY_TESTS)
     add_test(NAME aether_shared_memory_tests COMMAND aether_shared_memory_tests)
     set_tests_properties(aether_shared_memory_tests PROPERTIES TIMEOUT 60)
 endif()
+
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+set_target_properties(aether_shared_memory PROPERTIES EXPORT_NAME shared_memory)
+install(TARGETS aether_shared_memory EXPORT aetherSharedMemoryTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES README.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/aether_shared_memory)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../../LICENSE
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/aether_shared_memory)
+install(EXPORT aetherSharedMemoryTargets NAMESPACE aether::
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aether_shared_memory)
+configure_package_config_file(cmake/aether_shared_memoryConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/aether_shared_memoryConfig.cmake
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aether_shared_memory)
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/aether_shared_memoryConfigVersion.cmake
+    VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/aether_shared_memoryConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/aether_shared_memoryConfigVersion.cmake
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aether_shared_memory)
 
 if(TARGET aether_core)
     add_library(aether_shared_sender INTERFACE)

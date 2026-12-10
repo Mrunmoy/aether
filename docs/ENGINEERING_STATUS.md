@@ -235,3 +235,19 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
 - Added a revision-pinned inline benchmark sample with raw CSV, binary hash,
   compiler/host metadata and ABI sizes. [Performance report](PERFORMANCE.md)
   labels batch-average statistics and the remaining measurement coverage.
+### 2026-12-10 — portable protocol, typed contracts and SDK components
+
+- Committed exclusive producer transfer (`fb3fad2`), shared C99 protocol and
+  caller-driven C++/C99 RPC interoperability (`3c7d218`), and checked fixed-size
+  typed asynchronous IDL contracts (`8daa5ae`). The latter is an additive backend;
+  bounded variable fields and typed notifications remain ongoing work.
+- Rebuilt `/tmp/aether-lite-integrated` and ran its complete CTest suite: 14/14
+  passed, including ownership, stream RPC, C99 service interoperability, and
+  real-process shared-memory RPC. This is development qualification, not endurance.
+- Built and installed the standalone shared-memory SDK, archived and extracted
+  it, then compiled and executed `transports/shared_memory/tests/consumer` with
+  only the extracted prefix. Repeated with `WITH_SENDER=ON` and independently
+  installed core/wire packages; both passed with GCC 11.4.
+- Release publication remains deferred until real installed Aeolus/Ouroboros
+  integration and all independent final qualification complete. Reference
+  adapters cannot satisfy that gate; no dependency implementation was modified.

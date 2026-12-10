@@ -7,23 +7,36 @@ operation="${1:-help}"
 run_host() {
     local mode="$1"
     shift
+    local configuration=Release
+    case "$mode" in debug|sanitizers|tsan) configuration=Debug ;; esac
     cmake -S . -B "build/core-$mode" -DAETHER_CORE_ONLY=ON "$@"
-    cmake --build "build/core-$mode" -j "${AETHER_JOBS:-2}"
-    ctest --test-dir "build/core-$mode" --output-on-failure
+    cmake --build "build/core-$mode" --config "$configuration" -j "${AETHER_JOBS:-2}"
+    ctest --test-dir "build/core-$mode" -C "$configuration" --output-on-failure
+}
+run_executable() {
+    local directory="$1" name="$2" configuration="$3" candidate
+    for candidate in "$directory/$configuration/$name.exe" "$directory/$configuration/$name" \
+        "$directory/$name.exe" "$directory/$name"; do
+        if [[ -f "$candidate" ]]; then "$candidate"; return; fi
+    done
+    printf 'Built executable not found: %s/%s\n' "$directory" "$name" >&2
+    return 1
 }
 case "$operation" in
     debug) run_host debug -DCMAKE_BUILD_TYPE=Debug ;;
     release) run_host release -DCMAKE_BUILD_TYPE=Release ;;
     sanitizers)
         run_host sanitizers -DCMAKE_BUILD_TYPE=Debug \
+            '-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
             '-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
             '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined' ;;
     benchmark)
         cmake -S . -B build/core-benchmark -DAETHER_CORE_ONLY=ON \
             -DAETHER_CORE_BUILD_TESTS=OFF -DAETHER_CORE_BUILD_BENCHMARKS=ON \
             -DCMAKE_BUILD_TYPE=Release >&2
-        cmake --build build/core-benchmark -j "${AETHER_JOBS:-2}" >&2
-        build/core-benchmark/core/aether_core_benchmark ;;
+        cmake --build build/core-benchmark --config Release -j "${AETHER_JOBS:-2}" >&2
+        run_executable build/core-benchmark/core aether_core_benchmark Release ;;
+    zephyr) "$root_dir/integrations/zephyr/run.sh" ;;
     threadx) "$root_dir/integrations/threadx/run.sh" ;;
     freertos) "$root_dir/integrations/freertos/run.sh" ;;
     noalloc) run_host noalloc -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_DETECT_ALLOCATIONS=ON ;;
@@ -31,9 +44,27 @@ case "$operation" in
     ipc) run_host ipc -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_SHARED_MEMORY=ON ;;
     tsan)
         run_host tsan -DCMAKE_BUILD_TYPE=Debug \
+            '-DCMAKE_C_FLAGS=-fsanitize=thread -fno-omit-frame-pointer' \
             '-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer' \
             '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=thread' ;;
-    clang) run_host clang -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="${AETHER_CLANG_CXX:-clang++}" ;;
+    clang)
+        clang_compiler="${AETHER_CLANG_CXX:-}"
+        if [[ -z "$clang_compiler" ]]; then
+            if command -v clang++-20 >/dev/null; then clang_compiler=clang++-20; else clang_compiler=clang++; fi
+        fi
+        clang_options=()
+        if [[ -n "${AETHER_CLANG_FLAGS:-}" ]]; then
+            clang_options+=("-DCMAKE_CXX_FLAGS=$AETHER_CLANG_FLAGS")
+        elif [[ "$(uname -s)" == Linux ]] && command -v g++ >/dev/null; then
+            clang_help="$("$clang_compiler" --help)"
+            if [[ "$clang_help" == *--gcc-install-dir* ]]; then
+                gcc_install_dir="$(dirname "$(g++ -print-libgcc-file-name)")"
+                clang_options+=("-DCMAKE_CXX_FLAGS=--gcc-install-dir=$gcc_install_dir")
+            fi
+        fi
+        run_host clang -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$clang_compiler" \
+            -DCMAKE_C_COMPILER="${AETHER_CLANG_CC:-${clang_compiler/clang++/clang}}" "${clang_options[@]}" ;;
+    codegen) PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/ -q ;;
     arm)
         command -v arm-none-eabi-g++ >/dev/null
         for cpu in cortex-m0 cortex-m0plus cortex-m4 cortex-m7 cortex-a9; do
@@ -53,6 +84,7 @@ case "$operation" in
             -ffreestanding -fno-exceptions -fno-rtti -fno-threadsafe-statics -nostdlib \
             -Icore/include core/examples/baremetal/smoke.cpp \
             core/examples/baremetal/runtime.cpp build/core-cortex-m0/core/libaether_core.a \
+            build/core-cortex-m0/core/protocol/libaether_wire.a \
             -Wl,-T,core/examples/baremetal/microbit.ld \
             -Wl,-Map,build/core-cortex-m0/smoke.map -lgcc \
             -o build/core-cortex-m0/smoke.elf
@@ -65,21 +97,21 @@ case "$operation" in
         "$0" release
         stage_dir="$(mktemp -d)"
         trap 'rm -rf "$stage_dir"' EXIT
-        cmake --install build/core-release --prefix "$stage_dir/install"
+        cmake --install build/core-release --config Release --prefix "$stage_dir/install"
         tar -czf "$stage_dir/core.tar.gz" -C "$stage_dir/install" .
         mkdir "$stage_dir/extracted"
         tar -xzf "$stage_dir/core.tar.gz" -C "$stage_dir/extracted"
         cp -R core/examples/consume "$stage_dir/consumer"
         cmake -S "$stage_dir/consumer" -B "$stage_dir/build" \
             -DCMAKE_PREFIX_PATH="$stage_dir/extracted"
-        cmake --build "$stage_dir/build" -j "${AETHER_JOBS:-2}"
-        "$stage_dir/build/consumer" ;;
+        cmake --build "$stage_dir/build" --config Release -j "${AETHER_JOBS:-2}"
+        run_executable "$stage_dir/build" consumer Release ;;
     format|format-fix)
         command -v clang-format >/dev/null
         if [[ "$operation" == format ]]; then
-            find core transports integrations -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
+            find core transports integrations protocol -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.c' -o -name '*.h' \) -print0 | xargs -0 clang-format --dry-run --Werror
         else
-            find core transports integrations -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format -i
+            find core transports integrations protocol -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.c' -o -name '*.h' \) -print0 | xargs -0 clang-format -i
         fi ;;
     clean) rm -rf build/core-* ;;
     all|validate)
@@ -93,7 +125,7 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm emulate freertos threadx consume examples ipc noalloc benchmark format format-fix clean
+  debug release sanitizers tsan clang arm emulate freertos threadx zephyr consume examples ipc noalloc benchmark codegen format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t

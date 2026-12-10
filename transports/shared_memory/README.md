@@ -144,3 +144,23 @@ batches of sixteen requests with persistent contexts and different virtual
 mappings. The server responds in reverse order. Exactly 16,000 requests produce
 12,000 collected responses, 2,000 cancellations and 2,000 timeouts; all 4,000 late
 responses are rejected. This remains finite qualification rather than endurance.
+## Installed consumption
+
+The standalone CMake project installs the `aether_shared_memory` package and
+`aether::shared_memory` target without requiring the communication core:
+
+```cmake
+find_package(aether_shared_memory 2 REQUIRED CONFIG)
+target_link_libraries(application PRIVATE aether::shared_memory)
+```
+
+Applications using the optional direct RPC sender explicitly request its core
+dependency. This adapter adds no staging channel or receiver thread:
+
+```cmake
+find_package(aether_shared_memory 2 REQUIRED CONFIG COMPONENTS sender)
+target_link_libraries(application PRIVATE aether::shared_sender)
+```
+
+Both forms are exercised by `tests/consumer` against installed, extracted SDKs.
+The package retains the Linux/compiler/atomic ABI requirements described below.
