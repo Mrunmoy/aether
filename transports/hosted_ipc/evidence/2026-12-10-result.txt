@@ -20,8 +20,8 @@ Snapshot and inputs
 -------------------
 Parent checkout HEAD at evidence recording:
 fc43dcac09dd07971e4d5017c0897e6be1009491.
-The new transports/hosted_ipc module was uncommitted. Other agents were editing
-other modules concurrently. Source hashes identify the exact adapter/test inputs;
+The new transports/hosted_ipc module was uncommitted, and other modules had
+working-tree edits. Source hashes identify the exact adapter/test inputs;
 installed-input archive hashes identify actual linked dependencies. Do not infer
 that the entire checkout HEAD or later source tree is represented by this result.
 

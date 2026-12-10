@@ -1,0 +1,17 @@
+campaign=persistent_processes
+base_revision=0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551
+requested_seconds=8
+seed=20261210
+operation_limit=0
+started_utc=2026-12-10T03:33:30Z
+platform=Linux 6.8.0-149-generic x86_64
+build_type=Release
+mode=rpc
+pace_us=1000
+nice_increment=10
+commit_pinned=true
+source_mode=git_archive
+source_sha256=4e2ee04f207e8dda73e7df0e42197fe411d04beb8b6b11de7d6aaba851be4be1
+binary_sha256=8c042d3be95f9a75f17968689663cb44e089bf1ff1f0ba8d0092795643ce2f43
+runner_exit_code=0
+finished_utc=2026-12-10T03:33:50Z

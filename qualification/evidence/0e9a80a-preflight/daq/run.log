@@ -1,0 +1,14 @@
+consumer=0 typed_service=1001 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=0 threads=1 maxrss_kib=896 voluntary_switches=321 involuntary_switches=8
+consumer=0 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+consumer=1 typed_service=1002 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=1 threads=1 maxrss_kib=1024 voluntary_switches=251 involuntary_switches=7
+consumer=1 accepted=246 rejected=74 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=2 wake_batches=126
+consumer=2 typed_service=1003 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=2 threads=1 maxrss_kib=896 voluntary_switches=321 involuntary_switches=5
+consumer=2 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+consumer=3 typed_service=1004 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=3 threads=1 maxrss_kib=768 voluntary_switches=321 involuntary_switches=4
+consumer=3 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+PASS seconds=8 produced=320 reclaimed=320 peak_resources=65 peak_leases=67 configured_acquisition_bytes_per_second=163840 shared_bytes=674368 parent_maxrss_kib=3584 parent_voluntary_switches=791 parent_involuntary_switches=33
+elapsed_ns=8000630273 parent_threads=1 integrity_failures=0 remaining_resources=0 remaining_leases=0
