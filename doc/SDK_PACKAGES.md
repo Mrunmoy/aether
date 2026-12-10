@@ -43,6 +43,10 @@ REQUIRED COMPONENTS sender)` and its `aether::shared_sender` target. No external
 ecosystem, RTOS, USB or other optional dependency is fetched or bundled.
 The current tree has no mandatory ecosystem dependency gitlinks; external
 dependency contents are not embedded in these SDKs.
+Runnable examples and consumer source fixtures are supplied in the accompanying
+source archive, not duplicated inside each SDK archive. Build them against the
+extracted SDK prefixes as described below and in `examples/portable/README.md`.
+The Python stream SDK includes the project licence at `share/aether-stream/LICENSE`.
 
 ## Consuming extracted archives
 

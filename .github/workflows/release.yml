@@ -85,7 +85,9 @@ jobs:
       - name: Build committed source and independent SDKs
         env:
           SELECTED_SHA: ${{ needs.gate.outputs.sha }}
-        run: tools/release.sh package --sha "$SELECTED_SHA" --out "$RUNNER_TEMP/package"
+        run: |
+          python3 -m pip install 'pytest>=7,<9'
+          tools/release.sh package --sha "$SELECTED_SHA" --out "$RUNNER_TEMP/package"
       - uses: actions/upload-artifact@v4
         with:
           name: authorized-release-package
