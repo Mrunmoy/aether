@@ -34,6 +34,22 @@ case "$operation" in
             arm-none-eabi-size "build/core-$cpu/core/libaether_core.a"
             arm-none-eabi-nm -u "build/core-$cpu/core/libaether_core.a"
         done ;;
+    emulate)
+        command -v qemu-system-arm >/dev/null
+        command -v timeout >/dev/null
+        "$0" arm
+        arm-none-eabi-g++ -std=c++20 -mcpu=cortex-m0 -mthumb -Os \
+            -ffreestanding -fno-exceptions -fno-rtti -fno-threadsafe-statics -nostdlib \
+            -Icore/include core/examples/baremetal/smoke.cpp \
+            core/examples/baremetal/runtime.cpp build/core-cortex-m0/core/libaether_core.a \
+            -Wl,-T,core/examples/baremetal/microbit.ld \
+            -Wl,-Map,build/core-cortex-m0/smoke.map -lgcc \
+            -o build/core-cortex-m0/smoke.elf
+        timeout 20 qemu-system-arm -M microbit -nographic \
+            -semihosting-config enable=on,target=native -kernel build/core-cortex-m0/smoke.elf
+        arm-none-eabi-size build/core-cortex-m0/smoke.elf
+        sha256sum build/core-cortex-m0/smoke.elf
+        printf 'Cortex-M0 QEMU firmware smoke passed (not physical execution).\n' ;;
     consume)
         "$0" release
         stage_dir="$(mktemp -d)"
@@ -67,13 +83,14 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm consume format format-fix clean
+  debug release sanitizers tsan clang arm emulate consume format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t
 ARM compiles the core for M0/M0+/M4/M7/A9 and prints footprint/dependencies.
 Supply a qualified arm-none-eabi toolchain through PATH; no firmware execution
-is claimed. ARM64, examples, emulate, benchmark and soak qualification are not yet
+is claimed by arm. emulate runs the Cortex-M0 firmware smoke in QEMU microbit.
+ARM64, examples, benchmark and soak qualification are not yet
 implemented by this script. Requesting them fails; no platform pass is implied.
 HELP
         ;;

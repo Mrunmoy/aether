@@ -112,3 +112,17 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
 - Review corrected readiness guidance to acknowledge before draining; the final
   condition check and native wait arming require platform serialization. Added
   a queue/readiness functional test; no native wait implementation is implied.
+
+### 2026-12-10 — bare-metal execution
+
+- `tools/build.sh emulate` passed with ARM Embedded 12.3.rel1 and QEMU 8.2.7
+  from the existing immutable Nix store. Executed the public channel and wire
+  APIs in a Cortex-M0 microbit firmware image, including exhaustion and stale
+  generation checks. This is emulator execution, not physical hardware.
+- Image text size: 1,840 bytes; data/BSS zero. Stack usage is not yet measured.
+  Firmware SHA-256:
+  `deb1519144c7227c4287438df58a60fca4c1691d4d0c8ad40f3c67e75f08e798`.
+- Initial freestanding link exposed compiler-required memset/memcpy and ARM
+  wide-shift helpers. The example now supplies byte operations and links libgcc;
+  no allocation or hosted C++ runtime was added. Core host `nm` evidence alone
+  must not be generalized to all architectures.
