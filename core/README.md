@@ -55,10 +55,12 @@ Additional portable modules are documented separately:
 - [Native readiness and endpoint registration](ENDPOINTS.md).
 - [Versioned bounded wire envelopes](WIRE.md).
 - [Caller-driven asynchronous RPC](RPC.md).
+- [Optional synchronous driver](BLOCKING.md).
 - [Shared-buffer ownership ledger](OWNERSHIP.md).
 - [Independent subscription progress](PUBSUB.md).
 - [Incremental stream framing](STREAM.md).
 
 These modules remain opt-in building blocks with explicit caller serialization.
-The hosted runtime has not yet been migrated to them. Build the root with
-`-DAETHER_CORE_ONLY=ON` to avoid hosted dependencies, or use `tools/build.sh`.
+The default root build selects these independent modules. Optional native Linux
+IPC and C99 service targets are selectable separately; `tools/build.sh` exercises
+their public contracts without mandatory ecosystem dependencies.

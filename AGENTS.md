@@ -9,8 +9,9 @@ for narrow corrections during migration. C99 firmware stays independently C99.
 currently contain the legacy hosted implementation. `tools/ipcgen/` contains the
 IDL compiler and pytest suite; `test/` contains hosted Google Test coverage.
 
-Use `tools/build.sh help` for current portable-core checks. Hosted changes must
-also pass `python3 build.py -t`, with pinned submodules present. Do not silently
+Use `tools/build.sh help` for current portable/native checks. Runtime and IDL
+changes must also pass `python3 build.py -t`; default builds need no ecosystem
+submodules. The explicit migration baseline is separate from these SDKs. Do not silently
 skip required tests or represent a model as actual platform execution.
 
 Core storage is caller-owned, bounded and allocation-free. No exceptions, RTTI,

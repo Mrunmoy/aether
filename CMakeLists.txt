@@ -1,12 +1,12 @@
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.20)
 
 project(aether
     VERSION 2.0.0
     LANGUAGES CXX
-    DESCRIPTION "IPC framework — UDS signaling, shared memory transport, FD passing"
+    DESCRIPTION "Portable communication infrastructure"
 )
 
-option(AETHER_CORE_ONLY "Build only the independent C++20 communication core" OFF)
+option(AETHER_CORE_ONLY "Build the independent portable runtime (OFF selects migration baseline)" ON)
 option(AETHER_BUILD_SHARED_MEMORY "Build the independent Linux shared-memory transport" OFF)
 option(AETHER_BUILD_LITE_CORE "Build the portable C99 service runtime" OFF)
 option(AETHER_BUILD_LINUX_IPC "Build caller-driven native Linux IPC" OFF)

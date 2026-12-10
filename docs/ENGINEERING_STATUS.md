@@ -314,3 +314,16 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
   rejection. All 128 RPCs reached accounted terminal states. Every process had
   one thread. Raw results, binary/source/SDK hashes are retained in
   `docs/evidence/daq-process-648f82e.txt`. This is not eight-hour endurance.
+
+### 2026-12-10 — default independent build and standard helper
+
+- Root CMake now defaults to the independent C++20/C99 runtime without ecosystem
+  submodules. A fresh default configure/build/CTest passed 11/11. The migration
+  baseline remains explicitly selectable while hosted transport migration finishes.
+- Replaced the legacy fat-archive build helper with portable/native build/test
+  operations and exact-commit SDK packaging. `python3 build.py -t --build-dir
+  /tmp/aether-helper-qualification` passed native/core/C99 tests and all 358
+  generator tests. Dedicated build cleanup checks for a CMake cache before
+  deleting nonempty output; it no longer removes all qualification directories.
+- README now describes current APIs and evidence instead of unsupported latency
+  comparisons with unrelated systems or obsolete default build instructions.
