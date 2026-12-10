@@ -1,0 +1,19 @@
+Start testing: Dec 10 14:04 AEDT
+----------------------------------------------------------
+1/1 Testing: aether_linux_service_tests
+1/1 Test: aether_linux_service_tests
+Command: "/tmp/aether-linux-service-build/aether_linux_service_tests"
+Directory: /tmp/aether-linux-service-build
+"aether_linux_service_tests" start time: Dec 10 14:04 AEDT
+Output:
+----------------------------------------------------------
+Linux service: two real clients, maxclients, full response retention, partial broadcast, disconnect, graceful/deadline stop and UID rejection passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"aether_linux_service_tests" end time: Dec 10 14:04 AEDT
+"aether_linux_service_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 10 14:04 AEDT
