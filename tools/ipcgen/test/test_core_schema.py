@@ -42,7 +42,7 @@ def test_identity_bounds(service, version):
     ("enum E {}; service Foo {};", "has no values"),
     ("service Foo {[method=1] int Read([in] float32 value);};", "unsupported field type"),
     ("service Foo {[method=1] int Read([in] string[8] value);};", "unsupported field type"),
-    ("service Foo {}; notifications Foo {[notify=1] void Ready();};", "notifications"),
+    ("service Foo {}; notifications Foo {[notify=1] void Ready();};", "routing contract ID collision"),
     ("service Foo {[method=1] int Read([in] uint8[65] value);};", "array bound"),
     ("service Foo {[method=1] int Read([in] uint8[43] value);};", "exceed RPC capacities"),
     ("service Foo {[method=1] int Read([out] uint8[39] value);};", "exceed RPC capacities"),

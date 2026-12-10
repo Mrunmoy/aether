@@ -1,4 +1,4 @@
-"""Validated fixed-size schema model for the allocation-free core_cpp backend."""
+"""Validated bounded schema model for the allocation-free core_cpp backend."""
 
 import json
 import re
@@ -49,6 +49,17 @@ class MethodLayout:
     name: str
     request_size: int
     response_size: int
+    request_minimum: int
+    response_minimum: int
+
+
+@dataclass(frozen=True)
+class EventLayout:
+    event: object
+    name: str
+    identity: int
+    size: int
+    minimum: int
 
 
 @dataclass(frozen=True)
@@ -60,6 +71,9 @@ class CoreSchema:
     names: dict
     sizes: dict
     methods: tuple
+    minimum_sizes: dict
+    notifications: tuple
+    topics: tuple
 
 
 def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSchema:
@@ -67,15 +81,14 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
     service_name = checked_name(idl.service_name)
     checked_integer(service_id, 1, 0xffffffff, "service ID")
     checked_integer(version, 1, 0xffff, "schema version")
-    if idl.notifications:
-        raise ValueError("core_cpp: notifications are not supported; use a legacy backend until kind routing is defined")
-
     names = {}
     sizes = dict(SCALAR_WIDTHS)
+    minimum_sizes = dict(SCALAR_WIDTHS)
     depths = {name: 0 for name in SCALAR_WIDTHS}
     exported = {
         "client", "server", "detail", "codec_status", "codec_result", "completion_result",
         "response_result", "request_info", "k_service_id", "k_schema_version", "k_schema_prefix_size",
+        "bounded_sequence", "notifications",
     }
 
     def reserve(name):
@@ -88,9 +101,12 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
         reserve(f"encode_{name}")
         reserve(f"decode_{name}")
         reserve(f"k_{name}_encoded_size")
+        reserve(f"k_{name}_max_encoded_size")
+        reserve(f"k_{name}_min_encoded_size")
 
     def fields_size(fields, containing_name):
         total = 0
+        minimum = 0
         maximum_depth = 0
         field_names = set()
         for item in fields:
@@ -100,12 +116,21 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
             field_names.add(field_name)
             if item.type_name not in sizes:
                 raise ValueError(f"core_cpp: unsupported field type {item.type_name!r}; strings and floats are not supported")
-            count = 1 if item.array_size is None else checked_integer(item.array_size, 1, 64, "array bound")
-            total += sizes[item.type_name] * count
+            max_count = getattr(item, "max_count", None)
+            if max_count is not None and item.array_size is not None:
+                raise ValueError("core_cpp: a field cannot have both fixed and variable bounds")
+            if max_count is not None:
+                count = checked_integer(max_count, 1, 64, "sequence bound")
+                total += 2 + sizes[item.type_name] * count
+                minimum += 2
+            else:
+                count = 1 if item.array_size is None else checked_integer(item.array_size, 1, 64, "array bound")
+                total += sizes[item.type_name] * count
+                minimum += minimum_sizes[item.type_name] * count
             maximum_depth = max(maximum_depth, depths[item.type_name])
             if total > 64:
-                raise ValueError("core_cpp: encoded value exceeds the 64-byte fixed-value limit")
-        return total, maximum_depth
+                raise ValueError("core_cpp: encoded value exceeds the 64-byte bounded-value limit")
+        return total, minimum, maximum_depth
 
     for enum in idl.enums:
         name = checked_name(enum.name)
@@ -123,6 +148,7 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
             checked_integer(value.value, 0, 0xffffffff, "enum value")
         names[enum.name] = name
         sizes[enum.name] = 4
+        minimum_sizes[enum.name] = 4
         depths[enum.name] = 0
 
     for struct in idl.structs:
@@ -132,11 +158,12 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
         reserve_type(name)
         if not struct.fields:
             raise ValueError(f"core_cpp: struct {struct.name!r} has no fields")
-        size, depth = fields_size(struct.fields, name)
+        size, minimum, depth = fields_size(struct.fields, name)
         if depth >= 16:
             raise ValueError("core_cpp: structure nesting exceeds 16 levels")
         names[struct.name] = name
         sizes[struct.name] = size
+        minimum_sizes[struct.name] = minimum
         depths[struct.name] = depth + 1
 
     methods = []
@@ -161,22 +188,57 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
             seen_params.add(normalized)
             if param.direction not in ("in", "out"):
                 raise ValueError("core_cpp: invalid parameter direction")
-        request_size, _ = fields_size([p for p in method.params if p.direction == "in"], f"{name}_request")
-        response_size, _ = fields_size([p for p in method.params if p.direction == "out"], f"{name}_response")
+        request_size, request_minimum, _ = fields_size([p for p in method.params if p.direction == "in"], f"{name}_request")
+        response_size, response_minimum, _ = fields_size([p for p in method.params if p.direction == "out"], f"{name}_response")
         request_size += 6
         response_size += 6
         if request_size > 48 or response_size > 44:
             raise ValueError(
                 f"core_cpp: method {method.name!r} encoded request/response sizes "
                 f"{request_size}/{response_size} exceed RPC capacities 48/44 (including 6-byte schema prefix)")
-        methods.append(MethodLayout(method, name, request_size, response_size))
-    return CoreSchema(idl, service_name, service_id, version, names, sizes, tuple(methods))
+        methods.append(MethodLayout(method, name, request_size, response_size,
+                                    request_minimum + 6, response_minimum + 6))
+
+    routes = {service_id}
+
+    def events(items, kind):
+        layouts = []
+        event_names = set()
+        for event in items:
+            name = checked_name(event.name)
+            identity = event.notify_id if kind == "notification" else event.topic_id
+            checked_integer(identity, 1, 0xffffffff, f"{kind} ID")
+            if identity in routes:
+                raise ValueError(f"core_cpp: routing contract ID collision for {kind} {event.name!r}")
+            routes.add(identity)
+            if name in event_names:
+                raise ValueError(f"core_cpp: duplicate {kind} identifier {event.name!r}")
+            event_names.add(name)
+            suffix = "notification" if kind == "notification" else "event"
+            reserve_type(f"{name}_{suffix}")
+            if kind == "topic":
+                reserve(f"{name}_topic")
+                reserve(f"{name}_subscription")
+                reserve(f"{name}_subscription_result")
+            if any(p.direction != "in" for p in event.params):
+                raise ValueError(f"core_cpp: {kind} fields must be [in]")
+            maximum, minimum, _ = fields_size(event.params, f"{name}_{suffix}")
+            if maximum + 6 > 64:
+                raise ValueError(f"core_cpp: {kind} {event.name!r} maximum encoding exceeds 64 bytes")
+            layouts.append(EventLayout(event, name, identity, maximum + 6, minimum + 6))
+        return tuple(layouts)
+
+    notifications = events(idl.notifications, "notification")
+    topics = events(getattr(idl, "topics", []), "topic")
+    return CoreSchema(idl, service_name, service_id, version, names, sizes, tuple(methods),
+                      minimum_sizes, notifications, topics)
 
 
 def emit_core_manifest(schema: CoreSchema) -> str:
     """Deterministic identity/layout inventory; no paths, timestamps or host ABI sizes."""
     def fields(items):
-        return [{"name": p.name, "type": p.type_name, "array_size": p.array_size} for p in items]
+        return [{"name": p.name, "type": p.type_name, "array_size": p.array_size,
+                 "max_count": getattr(p, "max_count", None)} for p in items]
     document = {
         "encoding": "aether-core-cpp-v1",
         "service": schema.idl.service_name,
@@ -184,12 +246,20 @@ def emit_core_manifest(schema: CoreSchema) -> str:
         "schema_version": schema.version,
         "enums": [{"name": e.name, "values": [{"name": v.name, "value": v.value} for v in e.values]}
                   for e in schema.idl.enums],
-        "structs": [{"name": s.name, "encoded_size": schema.sizes[s.name], "fields": fields(s.fields)}
+        "structs": [{"name": s.name, "encoded_size": schema.sizes[s.name],
+                     "minimum_encoded_size": schema.minimum_sizes[s.name], "fields": fields(s.fields)}
                     for s in schema.idl.structs],
         "methods": [{"name": m.method.name, "id": m.method.method_id,
                      "request_size": m.request_size, "response_size": m.response_size,
+                     "request_minimum_size": m.request_minimum, "response_minimum_size": m.response_minimum,
                      "request": fields([p for p in m.method.params if p.direction == "in"]),
                      "response": fields([p for p in m.method.params if p.direction == "out"])}
                     for m in schema.methods],
+        "notifications": [{"name": event.event.name, "contract_id": event.identity,
+                           "maximum_encoded_size": event.size, "minimum_encoded_size": event.minimum,
+                           "fields": fields(event.event.params)} for event in schema.notifications],
+        "topics": [{"name": event.event.name, "contract_id": event.identity,
+                    "maximum_encoded_size": event.size, "minimum_encoded_size": event.minimum,
+                    "fields": fields(event.event.params)} for event in schema.topics],
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"

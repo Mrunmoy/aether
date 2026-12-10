@@ -1,0 +1,9 @@
+struct Shadow { uint8[max=2] boundedSequence; };
+struct Batch { uint16[max=3] samples; };
+struct VariableNested { Batch[max=2] batches; };
+struct Nested { Batch[2] batches; };
+service Telemetry {
+    [method=7] int Exchange([in] Batch value, [out] Batch result);
+};
+notifications Telemetry { [notify=100] void Ready([in] Batch value); };
+topics Telemetry { [topic=200] void Data([in] Batch value); };

@@ -19,6 +19,7 @@ from .aether_lite_emitter import emit_aether_lite_h, emit_aether_lite_c
 from .types import fnv1a_32
 from .core_schema import validate_core_schema, emit_core_manifest
 from .core_emitter import emit_core_header
+from .core_parser import CoreParser
 
 
 def main():
@@ -49,7 +50,13 @@ def main():
         text = f.read()
 
     tokens = tokenize(text)
-    idl = Parser(tokens).parse()
+    if args.backend == "core_cpp":
+        try:
+            idl = CoreParser(tokens).parse()
+        except SyntaxError as error:
+            parser.error(str(error))
+    else:
+        idl = Parser(tokens).parse()
 
     name = idl.service_name
 
