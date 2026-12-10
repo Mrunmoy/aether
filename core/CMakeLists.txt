@@ -94,10 +94,13 @@ if(AETHER_CORE_BUILD_TESTS)
 endif()
 
 if(AETHER_CORE_BUILD_EXAMPLES)
+    add_executable(aether_elysium_boundary examples/elysium/main.cpp)
+    target_link_libraries(aether_elysium_boundary PRIVATE aether::core)
     add_executable(aether_daq_model examples/daq/main.cpp)
     target_link_libraries(aether_daq_model PRIVATE aether::core)
     if(AETHER_CORE_BUILD_TESTS)
         add_test(NAME aether_daq_model COMMAND aether_daq_model)
+        add_test(NAME aether_elysium_boundary COMMAND aether_elysium_boundary)
     endif()
 endif()
 
