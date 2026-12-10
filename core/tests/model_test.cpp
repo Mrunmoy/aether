@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "aether/core/rpc.hpp"
+#include "aether/core/ownership.hpp"
 #include <array>
 #include <cstdio>
 #include <cstdlib>
@@ -192,6 +193,152 @@ void rpc_model()
         CHECK(terminal.state == (item.state == rpc_state::pending ? rpc_state::transport_failure : item.state));
     }
 }
+
+struct reclaim_model
+{
+    bool fail{};
+    std::size_t attempts{}, completed{};
+    static ownership_status authorize(void *, std::uint64_t, std::uint64_t, std::uint64_t,
+                                      buffer_descriptor, ownership_operation) noexcept
+    { return ownership_status::ok; }
+    static ownership_status reclaim(void *context, buffer_descriptor) noexcept
+    {
+        auto &self = *static_cast<reclaim_model *>(context);
+        ++self.attempts;
+        if (self.fail) return ownership_status::busy;
+        ++self.completed;
+        return ownership_status::ok;
+    }
+};
+void ownership_model()
+{
+    std::uint64_t rng = seed;
+    resource_entry resources[3];
+    lease_entry leases[8];
+    reclaim_model callbacks;
+    ownership_ledger subject(resources, leases, {&callbacks, reclaim_model::authorize, reclaim_model::reclaim});
+    struct resource { bool active{}, producer{}; buffer_descriptor descriptor{}; };
+    struct lease { bool active{}; lease_handle handle{}; std::uint32_t resource_index{}; };
+    std::array<resource, 3> model{};
+    std::array<lease, 8> borrows{};
+    std::size_t registered = 0, reclaimed = 0;
+    auto references = [&](std::size_t index)
+    {
+        std::size_t count = 0;
+        for (const auto &item : borrows) if (item.active && item.resource_index == index) ++count;
+        return count;
+    };
+    for (step = 0; step < 50000; ++step)
+    {
+        const auto index = static_cast<std::size_t>(next(rng) % model.size());
+        auto &item = model[index];
+        callbacks.fail = next(rng) % 4 == 0;
+        auto retire = [&](resource &value)
+        {
+            if (value.producer || references(value.descriptor.index) != 0) return ownership_status::ok;
+            if (callbacks.fail) return ownership_status::reclaim_failed;
+            value.active = false;
+            ++reclaimed;
+            return ownership_status::ok;
+        };
+        switch (next(rng) % 6)
+        {
+            case 0:
+            {
+                bool available = false;
+                for (const auto &value : model) if (!value.active) available = true;
+                const auto created = subject.register_resource(1, 1, 256);
+                CHECK(created.status == (available ? ownership_status::ok : ownership_status::full));
+                if (available)
+                {
+                    CHECK(created.descriptor.index < model.size());
+                    auto &target = model[created.descriptor.index];
+                    CHECK(!target.active && created.descriptor.generation > target.descriptor.generation);
+                    target = {true, true, created.descriptor};
+                    ++registered;
+                }
+                break;
+            }
+            case 1:
+                if (item.active)
+                {
+                    bool available = false;
+                    for (const auto &value : borrows) if (!value.active) available = true;
+                    auto range = item.descriptor;
+                    range.offset = next(rng) % 257;
+                    range.length = 256 - range.offset;
+                    const auto borrowed = subject.borrow(1, 2, range);
+                    CHECK(borrowed.status == (!item.producer ? ownership_status::producer_released :
+                        available ? ownership_status::ok : ownership_status::full));
+                    if (borrowed.status == ownership_status::ok)
+                    {
+                        CHECK(borrowed.lease.index < borrows.size());
+                        auto &target = borrows[borrowed.lease.index];
+                        CHECK(!target.active && borrowed.lease.generation > target.handle.generation);
+                        target = {true, borrowed.lease, static_cast<std::uint32_t>(index)};
+                    }
+                }
+                break;
+            case 2:
+                if (item.active)
+                {
+                    auto expected = ownership_status::producer_released;
+                    if (item.producer) { item.producer = false; expected = retire(item); }
+                    CHECK(subject.release_producer(1, item.descriptor) == expected);
+                }
+                break;
+            case 3:
+            {
+                auto &borrowed = borrows[static_cast<std::size_t>(next(rng) % borrows.size())];
+                if (borrowed.active)
+                {
+                    borrowed.active = false;
+                    const auto expected = retire(model[borrowed.resource_index]);
+                    CHECK(subject.release_lease(2, borrowed.handle) == expected);
+                    CHECK(subject.release_lease(2, borrowed.handle) == ownership_status::stale_handle);
+                }
+                break;
+            }
+            case 4:
+                if (item.active)
+                {
+                    const auto expected = item.producer || references(index) != 0 ?
+                        ownership_status::busy : retire(item);
+                    CHECK(subject.retry_reclaim(1, item.descriptor) == expected);
+                }
+                break;
+            case 5:
+                if (item.active)
+                {
+                    const auto before = item.descriptor;
+                    const auto expected = !item.producer ? ownership_status::producer_released :
+                        references(index) != 0 ? ownership_status::busy : ownership_status::ok;
+                    const auto moved = subject.transfer_producer(1, 3, before);
+                    CHECK(moved.status == expected);
+                    if (expected == ownership_status::ok)
+                    {
+                        CHECK(moved.descriptor.generation > before.generation);
+                        item.descriptor = moved.descriptor;
+                        CHECK(subject.release_producer(1, before) == ownership_status::stale_handle);
+                    }
+                }
+                break;
+        }
+        ownership_counts expected{};
+        for (std::size_t i = 0; i < model.size(); ++i)
+        {
+            if (!model[i].active) { CHECK(references(i) == 0); continue; }
+            ++expected.resources;
+            expected.producers += model[i].producer ? 1U : 0U;
+            expected.leases += references(i);
+            expected.pending_reclaims += !model[i].producer && references(i) == 0 ? 1U : 0U;
+        }
+        const auto actual = subject.counts();
+        CHECK(actual.resources == expected.resources && actual.producers == expected.producers);
+        CHECK(actual.leases == expected.leases && actual.pending_reclaims == expected.pending_reclaims);
+        CHECK(registered == reclaimed + actual.resources && callbacks.completed == reclaimed);
+    }
+}
 } // namespace
 int main()
 {
@@ -201,6 +348,7 @@ int main()
         channel_model(1);
         channel_model(7);
         rpc_model();
+        ownership_model();
     }
-    std::puts("Stateful model: four seeds, 600000 total channel/RPC transitions passed");
+    std::puts("Stateful model: four seeds, 800000 total channel/RPC/ownership transitions passed");
 }

@@ -1,6 +1,6 @@
-# Stateful channel and RPC checks
+# Stateful channel, RPC and ownership checks
 
-`aether_model_tests` runs 600,000 deterministic transitions across four recorded
+`aether_model_tests` runs 800,000 deterministic transitions across four recorded
 seeds: 1, 20261210, 0x9e3779b97f4a7c15 and 0xffffffffffffffff. A failed check prints
 seed, transition and source line. Every operation uses public APIs; production
 storage and private counters are not mutated by the test.
@@ -20,6 +20,15 @@ unknown-request rejection afterward. Final transport failure followed by shutdow
 must preserve prior terminal outcomes. Outgoing requests are decoded and checked
 through the real channel but drained immediately; transport backpressure and
 connection recovery remain covered by their separate fixtures.
+
+The ownership model randomly registers/reuses three resources and eight lease
+slots, borrows subranges, releases producer/lease references in varied orders,
+transfers exclusive ownership and injects reclaim failures followed by retries.
+A separate reference graph computes resource, producer, lease and pending-reclaim
+counts after each operation. Successful reclaim callbacks must exactly account
+for all retired resources, and stale lease/producer handles must reject. The
+model assumes platform authorization and quiescence; permission denial and killed
+borrower retirement are exercised by directed and real-process fixtures.
 
 Linux GCC11.4 Release passed the full 12-test core/protocol suite with linked
 allocation interception, including this model. Clang20 ASan/UBSan/LSan passed the
