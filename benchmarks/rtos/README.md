@@ -106,3 +106,15 @@ of simulator-wide no-allocation behavior. Actual pthread scheduling was SCHED_OT
 (policy0, priority0), and each task reserved an 8 MiB host stack. Peak process RSS
 was 3,584 KiB. Exact values, samples, binary/source hashes and development snapshot
 status remain in the evidence files; this is not commit-pinned acceptance evidence.
+
+The subsequent `pinned-cf0306f-*` run uses exact committed Aether source `cf0306f`
+and the same pinned kernel, 500 samples/mode, seed 20261210 and matching conditions.
+All 2,512 raw samples and distributions verified. Its p50 values were 136,317 ns
+(native queue), 132,397 ns (channel), 133,577 ns (native semaphore) and 134,323 ns
+(endpoint); maxima ranged from 8.87 to 13.94 ms. The tails again show hosted
+scheduler variability, not a portable performance ranking. Measured wrapper
+allocation counts were zero within sampled intervals, with the limitations above.
+Both queue/storage pairs remained 272 bytes, endpoint state 88 bytes, host pthread
+stack reservation 8 MiB each, SCHED_OTHER policy0/priority0, peak RSS 3,328 KiB.
+This is commit-pinned **Linux simulator benchmark evidence**, not physical MCU,
+stack-high-water, whole-process no-allocation or endurance qualification.
