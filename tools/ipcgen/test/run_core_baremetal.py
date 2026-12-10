@@ -70,7 +70,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, required=True)
     args = parser.parse_args()
-    names = ("cmake", "arm-none-eabi-gcc", "arm-none-eabi-size", "arm-none-eabi-nm", "qemu-system-arm")
+    names = ("cmake", "arm-none-eabi-gcc", "arm-none-eabi-size", "arm-none-eabi-nm", "arm-none-eabi-objdump", "qemu-system-arm")
     tools = {name: shutil.which(name) for name in names}
     missing = [name for name, path in tools.items() if path is None]
     if missing:
@@ -100,6 +100,18 @@ def main():
     print(log, end="")
     if "AETHER GENERATED C99 CORTEX-M0 PASS" not in log:
         raise RuntimeError("Firmware pass marker missing")
+    capacity = re.findall(r"^STACK_CAPACITY_BYTES=(\d+)$", log, re.M)
+    high_water = re.findall(r"^STACK_HIGH_WATER_BYTES=(\d+)$", log, re.M)
+    if len(capacity) != 1 or len(high_water) != 1:
+        raise RuntimeError("Missing or repeated firmware stack measurement")
+    capacity, high_water = int(capacity[0]), int(high_water[0])
+    if capacity != 8192 or not 0 < high_water <= capacity - 64:
+        raise RuntimeError("Stack measurement invalid or guard exhausted")
+    disassembly = run([tools["arm-none-eabi-objdump"], "-d", image])
+    (out / "disassembly.txt").write_text(disassembly)
+    reset = re.search(r"<reset_handler>:\n(.*?)<boot_entry>", disassembly, re.S)
+    if reset is None or re.search(r"\b(?:push|pop|bl|blx|sp)\b", reset[1]):
+        raise RuntimeError("Reset must paint the stack before any C prologue or stack access")
     symbols = run([tools["arm-none-eabi-nm"], image])
     undefined = run([tools["arm-none-eabi-nm"], "-u", image])
     (out / "symbols.txt").write_text(symbols)
@@ -111,7 +123,14 @@ def main():
     size = run([tools["arm-none-eabi-size"], image])
     (out / "size.txt").write_text(size)
     evidence = {"target": "Cortex-M0", "machine": "QEMU microbit", "physical_hardware": False,
+                "stack": {"capacity_bytes": capacity, "observed_high_water_bytes": high_water,
+                          "method": "reset-time sentinel before any C stack frame; scan at end",
+                          "scope": "boot, generated checks and sampler; excludes subsequent reporting and exit",
+                          "limitations": "includes sampler overhead; overwritten bytes only, not untouched reservations or worst-case bound; interrupts disabled; emulation"},
                 "tools": {name: {"path": path, "version": run([path, "--version"]).splitlines()[0]} for name, path in tools.items()},
+                "source_sha256": {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                                  for path in (Path(__file__).resolve(), FIXTURE / "baremetal/firmware.c",
+                                               FIXTURE / "baremetal/microbit.ld", FIXTURE / "baremetal/CMakeLists.txt")},
                 "sha256": {str(path.relative_to(out)): hashlib.sha256(path.read_bytes()).hexdigest()
                            for path in (image, generated / "telemetry_core.c", generated / "telemetry_core.h",
                                         generated / "telemetry_core.py", generated / "golden_vectors.json")}}

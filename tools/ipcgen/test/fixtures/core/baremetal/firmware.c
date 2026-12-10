@@ -3,6 +3,7 @@
 #include "telemetry_core.h"
 #include "golden_vectors.h"
 
+extern uint32_t __stack_bottom__, __stack_top__;
 extern uint32_t __data_start__, __data_end__, __data_load__, __bss_start__, __bss_end__;
 static void semihost(uint32_t operation, const void* argument)
 {
@@ -104,16 +105,68 @@ static void run_checks(void)
     CHECK(aether_lite_unregister(&runtime, 100) == AETHER_LITE_OK);
     CHECK(aether_lite_shutdown(&runtime) == AETHER_LITE_OK);
 }
-__attribute__((noreturn)) void reset_handler(void)
+/* Snapshot includes this function's own frame, but excludes reporting/exit below.
+ * Sentinel scanning measures overwritten stack bytes, not untouched reservations
+ * or an analytical worst-case bound. Interrupt/exception stress is not modeled. */
+static uint32_t stack_high_water(void)
+{
+    uintptr_t cursor = (uintptr_t)&__stack_bottom__;
+    const uintptr_t top = (uintptr_t)&__stack_top__;
+    while (cursor < top && *(const volatile uint32_t*)cursor == UINT32_C(0xa5a5a5a5))
+        cursor += sizeof(uint32_t);
+    return (uint32_t)(top - cursor);
+}
+static void print_number(const char* label, uint32_t value)
+{
+    char digits[12];
+    unsigned index = sizeof(digits) - 1u;
+    digits[index] = '\0';
+    do {
+        digits[--index] = (char)('0' + value % 10u);
+        value /= 10u;
+    } while (value != 0);
+    semihost(4, label);
+    semihost(4, digits + index);
+    semihost(4, "\n");
+}
+__attribute__((noreturn, used, noinline)) void boot_entry(void)
 {
     uint32_t* destination;
     uint32_t* source = &__data_load__;
     for (destination = &__data_start__; destination != &__data_end__; ++destination) *destination = *source++;
     for (destination = &__bss_start__; destination != &__bss_end__; ++destination) *destination = 0;
     run_checks();
+    {
+        const uint32_t capacity = (uint32_t)((uintptr_t)&__stack_top__ - (uintptr_t)&__stack_bottom__);
+        const uint32_t used = stack_high_water();
+        CHECK(used > 0 && used <= capacity - 64u);
+        print_number("STACK_CAPACITY_BYTES=", capacity);
+        print_number("STACK_HIGH_WATER_BYTES=", used);
+        semihost(4, "STACK_SCOPE=boot_and_generated_checks_plus_sampler_excludes_reporting\n");
+    }
     finish(0);
 }
+/* No C prologue, calls or stack writes occur before painting. Reset starts with
+ * MSP at __stack_top__; only registers are used until boot_entry is entered. */
+__asm__(".syntax unified\n"
+        ".thumb\n"
+        ".section .text.reset_handler,\"ax\",%progbits\n"
+        ".global reset_handler\n"
+        ".type reset_handler,%function\n"
+        ".thumb_func\n"
+        "reset_handler:\n"
+        "cpsid i\n"
+        "ldr r0, =__stack_bottom__\n"
+        "ldr r1, =__stack_top__\n"
+        "ldr r2, =0xa5a5a5a5\n"
+        "1: str r2, [r0]\n"
+        "adds r0, #4\n"
+        "cmp r0, r1\n"
+        "blo 1b\n"
+        "b boot_entry\n"
+        ".size reset_handler, .-reset_handler\n"
+        ".previous\n");
 __asm__(".section .vectors,\"a\",%progbits\n"
-        ".word 0x20004000\n"
+        ".word __stack_top__\n"
         ".word reset_handler\n"
         ".previous\n");

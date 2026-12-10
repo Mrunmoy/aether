@@ -12,7 +12,7 @@ add_executable(generated_firmware firmware.c "${GENERATED_DIR}/telemetry_core.c"
 target_include_directories(generated_firmware PRIVATE "${GENERATED_DIR}")
 set_target_properties(generated_firmware PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
 target_compile_options(generated_firmware PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror)
-set(LINK_SCRIPT "${AETHER_ROOT}/protocol/examples/baremetal/microbit.ld")
+set(LINK_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/microbit.ld")
 target_link_options(generated_firmware PRIVATE -nostdlib "-T${LINK_SCRIPT}"
     "-Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/generated_firmware.map")
 set_target_properties(generated_firmware PROPERTIES LINK_DEPENDS "${LINK_SCRIPT}")
