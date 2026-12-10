@@ -311,3 +311,78 @@ that same generated C99 service in a test process. Literal byte vectors, signed
 boundaries, bounded sequences, framework errors, out-of-order completion and
 ownership of pending slots are checked. This is host interoperability evidence,
 not embedded board, protected-domain, or network security qualification.
+
+## Native compiler qualification
+
+The generated-code pytest checks use the standalone CMake project at
+`tools/ipcgen/test/fixtures/core/host`, rather than invoking `gcc`/`g++` directly.
+CMake 3.20+, Python/pytest, and a working native C/C++20 toolchain are required.
+Missing tools or unsupported compilers fail the required checks; they are not
+silently skipped. `CC`, `CXX`, and `CMAKE_GENERATOR` follow normal CMake selection.
+Each test builds Release and executes checks that remain active under `NDEBUG`.
+Single- and multi-configuration output paths and Windows `.exe` names are handled.
+
+GNU/Clang/AppleClang use the existing strict warning set with warnings as errors,
+C99/C++20, exceptions disabled and RTTI disabled. MSVC uses `/W4 /WX`, C++20,
+`/permissive-`, disabled exception/RTTI support, and its C11 mode for the C99 source
+subset (MSVC does not provide a C99 mode). The hosted test harness disables MSVC's
+CRT deprecation diagnostics for its bounded `sscanf` use; runtime bounds checks
+remain active. Linux C++ executables retain allocation interception. Other hosts
+execute the same behavior tests without the Linux linker-specific interception.
+
+Examples for native CI jobs:
+
+```sh
+# Linux GCC (or substitute a complete Clang + standard-library toolchain)
+CC=gcc CXX=g++ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/ -q
+# macOS with Xcode command-line tools and CMake available
+CC=clang CXX=clang++ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/ -q
+```
+
+```powershell
+# Windows runner with Visual Studio C++ tools, CMake, Python and pytest installed
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1"
+$env:CMAKE_GENERATOR = "Visual Studio 17 2022"
+py -m pytest tools/ipcgen/test/ -q
+```
+
+Development evidence includes Linux GCC and a complete Clang 19 toolchain. A local
+system Clang installation lacking its selected libstdc++ failed at CMake's compiler
+check, as intended; a complete toolchain passed. Compiler-aware configuration is
+not evidence of Windows or macOS execution: those native CI runs remain required.
+
+## Generated service Cortex-M0 smoke
+
+With `arm-none-eabi-*`, `qemu-system-arm`, and CMake on PATH, run:
+
+```sh
+python3 tools/ipcgen/test/run_core_baremetal.py --build-dir build/generated-cortex-m0
+```
+
+This separate cross-toolchain check is required when invoked and fails on missing
+tools. It is not an optional/skipped native pytest test. The runner regenerates
+`telemetry_core.c/.h` and the Python module from `events.idl` into its output
+folder. The generated Python client/codecs produce negotiated offer/ack,
+request/response and notification wire vectors in separate `.json` and `.h`
+artifacts. Firmware source includes these bytes; it does not substitute code
+snippets into generated handlers. The ARM build compiles the actual generated C99
+source and links public `aether::lite_core`/`aether::wire` libraries. It configures
+no C++ compiler and reuses the same-repository protocol fixture's linker layout,
+minimal byte operations, and attributed semihosting startup pattern.
+
+QEMU's `microbit` Cortex-M0 executes negotiation, partial/empty/maximal bounded
+requests, generated callback responses, schema-version rejection before callback
+execution, incoming/outgoing notifications, one-byte input/output, and response
+backpressure without handler reruns. Complete response bytes, including metadata
+and CRC, must equal the host-produced golden vectors. Semihosting returns both a
+success exit status and a pass marker within a 20-second execution budget.
+The runner records tool versions, ELF/source/vector hashes, image size, symbols,
+undefined symbols and execution log; unexpected allocation/C++ runtime symbols or
+unresolved symbols fail qualification.
+
+The development ARM GCC 12.3.1 / QEMU 8.2.7 run passed with an 8,448-byte text image
+and zero static data/BSS. Runtime contexts and scratch use stack storage, so zero
+BSS does **not** mean zero RAM use. This smoke does not measure stack high-water,
+interrupt safety, timing, physical UART/USB, or physical-board operation. It is
+actual emulator execution of generated service code, not native-host execution or
+cross-compilation alone. Run against the final source revision for release evidence.

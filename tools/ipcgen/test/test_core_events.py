@@ -1,9 +1,5 @@
 """Portable-only bounded sequences and caller-routed typed event contracts."""
 import json
-import os
-import shutil
-import subprocess
-import sys
 
 import pytest
 
@@ -12,6 +8,7 @@ from ipcgen.core_schema import validate_core_schema, emit_core_manifest
 from ipcgen.core_emitter import emit_core_header
 from ipcgen.lexer import tokenize
 from .conftest import parse
+from .core_build import build_generated, command
 from .test_core_emitter import ROOT, FIXTURES, run_cli
 
 
@@ -56,23 +53,8 @@ def test_generated_variable_events_execute(tmp_path):
     result = run_cli(FIXTURES / "events.idl", tmp_path, "--backend", "core_cpp",
                      "--service-id", "42", "--schema-version", "3")
     assert result.returncode == 0, result.stderr
-    compiler = shutil.which(os.environ.get("CXX", "g++"))
-    assert compiler
-    command = [compiler, "-std=c++20", "-O2", "-DNDEBUG", "-Wall", "-Wextra", "-Wpedantic",
-               "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Werror", "-fno-exceptions", "-fno-rtti",
-               "-I", str(ROOT / "core/include"), "-I", str(tmp_path), str(FIXTURES / "events.cpp")]
-    command += [str(ROOT / f"core/src/{source}.cpp") for source in
-                ("channel", "sender", "rpc", "ownership", "pubsub")]
-    if sys.platform.startswith("linux"):
-        command += [str(ROOT / "core/tests/allocation_guard.cpp")]
-        command += [f"-Wl,--wrap={name}" for name in
-                    ("malloc", "calloc", "realloc", "free", "aligned_alloc", "posix_memalign")]
-    executable = tmp_path / "events-test"
-    command += ["-o", str(executable)]
-    compiled = subprocess.run(command, capture_output=True, text=True, timeout=60)
-    assert compiled.returncode == 0, compiled.stderr
-    executed = subprocess.run([str(executable)], capture_output=True, text=True, timeout=30)
-    assert executed.returncode == 0, executed.stderr
+    executable = build_generated(tmp_path, "events")("events-test")
+    executed = command([executable], timeout=30)
     assert "bounded events passed" in executed.stdout
 
 

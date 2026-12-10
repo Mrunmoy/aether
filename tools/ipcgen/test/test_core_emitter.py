@@ -1,15 +1,14 @@
 """Compile and execute generated C++20 bindings rather than only matching text."""
 
 import json
-import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
 from ipcgen.core_schema import validate_core_schema
 from ipcgen.core_emitter import emit_core_header
 from .conftest import parse
+from .core_build import build_generated, command
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -49,9 +48,6 @@ def test_cli_additive_backend_and_validation(tmp_path):
 
 
 def test_generated_code_executes_with_allocation_interception(tmp_path):
-    compiler_name = os.environ.get("CXX", "g++")
-    compiler = shutil.which(compiler_name)
-    assert compiler is not None, f"Required C++20 compiler unavailable: {compiler_name}"
     schema = validate_core_schema(parse((FIXTURES / "sensor.idl").read_text()), 42, 3)
     (tmp_path / "sensor_core.hpp").write_text(emit_core_header(schema))
     shadow_schema = validate_core_schema(parse("""
@@ -62,19 +58,6 @@ def test_generated_code_executes_with_allocation_interception(tmp_path):
     """), 43, 1)
     (tmp_path / "core_core.hpp").write_text(emit_core_header(shadow_schema))
     (tmp_path / "shadow.cpp").write_text('#include "core_core.hpp"\n')
-    executable = tmp_path / "generated-core-test"
-    command = [compiler, "-std=c++20", "-O2", "-DNDEBUG", "-Wall", "-Wextra", "-Wpedantic",
-               "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Werror", "-fno-exceptions", "-fno-rtti",
-               "-I", str(ROOT / "core/include"), "-I", str(tmp_path), str(FIXTURES / "exercise.cpp"),
-               str(tmp_path / "shadow.cpp"),
-               str(ROOT / "core/src/channel.cpp"), str(ROOT / "core/src/sender.cpp"), str(ROOT / "core/src/rpc.cpp")]
-    if sys.platform.startswith("linux"):
-        command += [str(ROOT / "core/tests/allocation_guard.cpp")]
-        command += [f"-Wl,--wrap={name}" for name in
-                    ("malloc", "calloc", "realloc", "free", "aligned_alloc", "posix_memalign")]
-    command += ["-o", str(executable)]
-    compiled = subprocess.run(command, text=True, capture_output=True, timeout=60)
-    assert compiled.returncode == 0, compiled.stdout + compiled.stderr
-    executed = subprocess.run([str(executable)], text=True, capture_output=True, timeout=30)
-    assert executed.returncode == 0, executed.stdout + executed.stderr
+    executable = build_generated(tmp_path, "sensor")("generated-core-test")
+    executed = command([executable], timeout=30)
     assert "generated core_cpp codecs and async bindings passed" in executed.stdout

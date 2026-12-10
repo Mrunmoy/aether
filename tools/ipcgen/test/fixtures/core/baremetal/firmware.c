@@ -1,0 +1,119 @@
+/* SPDX-License-Identifier: MIT */
+/* Startup/semihosting adapted from protocol/examples/baremetal/firmware.c. */
+#include "telemetry_core.h"
+#include "golden_vectors.h"
+
+extern uint32_t __data_start__, __data_end__, __data_load__, __bss_start__, __bss_end__;
+static void semihost(uint32_t operation, const void* argument)
+{
+    register uint32_t operation_register __asm__("r0") = operation;
+    register const void* argument_register __asm__("r1") = argument;
+    __asm__ volatile("bkpt 0xab" : "+r"(operation_register) : "r"(argument_register) : "memory");
+}
+__attribute__((noreturn)) static void finish(uint32_t code)
+{
+    const uint32_t arguments[] = {0x20026u, code};
+    semihost(4, code == 0 ? "AETHER GENERATED C99 CORTEX-M0 PASS\n" : "AETHER GENERATED C99 CORTEX-M0 FAIL\n");
+    semihost(0x20, arguments);
+    for (;;) {}
+}
+static void check(int condition, uint32_t line)
+{
+    if (!condition) finish(line);
+}
+#define CHECK(value) check((value), __LINE__)
+struct application { unsigned calls; unsigned notifications; };
+static uint32_t exchange(void* context, const telemetry_exchange_request* request,
+                         telemetry_exchange_response* response)
+{
+    struct application* app = (struct application*)context;
+    size_t i;
+    ++app->calls;
+    response->result = request->value;
+    for (i = 0; i < response->result.samples.size; ++i)
+        response->result.samples.values[i] = (uint16_t)(response->result.samples.values[i] + 1u);
+    return 7;
+}
+static void ready(void* context, const telemetry_ready_notification* notification)
+{
+    struct application* app = (struct application*)context;
+    CHECK(notification->value.samples.size == 1 && notification->value.samples.values[0] == 99);
+    ++app->notifications;
+}
+static void feed(aether_lite_context* runtime, const uint8_t* bytes, size_t size)
+{
+    size_t i;
+    for (i = 0; i < size; ++i)
+    {
+        const aether_lite_feed_result result = aether_lite_feed(runtime, bytes + i, 1, 1, 1);
+        CHECK(result.consumed == 1);
+    }
+}
+static void compare_and_drain(aether_lite_context* runtime, const uint8_t* expected, size_t size)
+{
+    size_t i;
+    for (i = 0; i < size; ++i)
+    {
+        aether_lite_tx_result view = aether_lite_tx_view(runtime);
+        CHECK(view.status == AETHER_LITE_OK && view.size == size - i);
+        CHECK(view.data[0] == expected[i]);
+        CHECK(aether_lite_tx_consume(runtime, 1) == AETHER_LITE_OK);
+    }
+    CHECK(aether_lite_tx_view(runtime).size == 0);
+}
+static void run_checks(void)
+{
+    aether_lite_context runtime;
+    aether_lite_registration registrations[2];
+    uint8_t rx[100], tx[100], response[64];
+    struct application app = {0, 0};
+    telemetry_handlers handlers = {&app, exchange, ready};
+    aether_lite_config config = {77, 64, registrations, 2, rx, sizeof(rx), tx, sizeof(tx), response, sizeof(response)};
+    telemetry_ready_notification notification = {0};
+    CHECK(aether_lite_init(&runtime, config) == AETHER_LITE_OK);
+    CHECK(aether_lite_require_negotiation(&runtime) == AETHER_LITE_OK);
+    CHECK(telemetry_register_service(&runtime, &handlers) == AETHER_LITE_OK);
+    CHECK(telemetry_register_ready(&runtime, &handlers) == AETHER_LITE_OK);
+    feed(&runtime, k_offer, sizeof(k_offer));
+    CHECK(app.calls == 0);
+    compare_and_drain(&runtime, k_ack, sizeof(k_ack));
+    feed(&runtime, k_request, sizeof(k_request));
+    CHECK(app.calls == 1);
+    {
+        aether_lite_feed_result blocked = aether_lite_feed(&runtime, k_request, sizeof(k_request), sizeof(k_request), 1);
+        CHECK(blocked.status == AETHER_LITE_BACKPRESSURE && blocked.consumed == 0 && app.calls == 1);
+    }
+    compare_and_drain(&runtime, k_response, sizeof(k_response));
+    CHECK(app.calls == 1);
+    feed(&runtime, k_empty_request, sizeof(k_empty_request));
+    compare_and_drain(&runtime, k_empty_response, sizeof(k_empty_response));
+    feed(&runtime, k_max_request, sizeof(k_max_request));
+    compare_and_drain(&runtime, k_max_response, sizeof(k_max_response));
+    CHECK(app.calls == 3);
+    feed(&runtime, k_bad_request, sizeof(k_bad_request));
+    compare_and_drain(&runtime, k_bad_response, sizeof(k_bad_response));
+    CHECK(app.calls == 3);
+    feed(&runtime, k_notification, sizeof(k_notification));
+    CHECK(app.notifications == 1 && aether_lite_tx_view(&runtime).size == 0);
+    notification.value.samples.size = 1;
+    notification.value.samples.values[0] = 99;
+    CHECK(telemetry_send_ready(&runtime, &notification) == AETHER_LITE_OK);
+    CHECK(telemetry_send_ready(&runtime, &notification) == AETHER_LITE_BACKPRESSURE);
+    compare_and_drain(&runtime, k_notification, sizeof(k_notification));
+    CHECK(aether_lite_unregister(&runtime, TELEMETRY_SERVICE_ID) == AETHER_LITE_OK);
+    CHECK(aether_lite_unregister(&runtime, 100) == AETHER_LITE_OK);
+    CHECK(aether_lite_shutdown(&runtime) == AETHER_LITE_OK);
+}
+__attribute__((noreturn)) void reset_handler(void)
+{
+    uint32_t* destination;
+    uint32_t* source = &__data_load__;
+    for (destination = &__data_start__; destination != &__data_end__; ++destination) *destination = *source++;
+    for (destination = &__bss_start__; destination != &__bss_end__; ++destination) *destination = 0;
+    run_checks();
+    finish(0);
+}
+__asm__(".section .vectors,\"a\",%progbits\n"
+        ".word 0x20004000\n"
+        ".word reset_handler\n"
+        ".previous\n");

@@ -1,6 +1,5 @@
 """Actual generated Python/C++ clients exchange portable frames with generated C99 handlers."""
 import importlib.util
-from pathlib import Path
 import subprocess
 import sys
 
@@ -9,13 +8,8 @@ import pytest
 from ipcgen.core_c_emitter import emit_core_c
 from ipcgen.core_schema import validate_core_schema
 from .test_core_events import portable
+from .core_build import build_generated, command
 from .test_core_emitter import ROOT, FIXTURES, run_cli
-
-
-def command(args):
-    result = subprocess.run([str(x) for x in args], capture_output=True, text=True, timeout=60)
-    assert result.returncode == 0, result.stdout + result.stderr
-    return result
 
 
 def load(path):
@@ -34,23 +28,8 @@ def cross(tmp_path_factory):
             result = run_cli(FIXTURES / f"{fixture}.idl", directory, "--backend", backend,
                              "--service-id", "42", "--schema-version", "3")
             assert result.returncode == 0, result.stderr
-    warnings = ["-O2", "-DNDEBUG", "-Wall", "-Wextra", "-Wpedantic", "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Werror"]
-    includes = [argument for path in (directory, FIXTURES, ROOT / "core/include", ROOT / "protocol/include", ROOT / "aether-lite/portable/include") for argument in ("-I", str(path))]
-    sources = [directory / "telemetry_core.c", directory / "sensor_core.c", FIXTURES / "cross_service.c",
-               ROOT / "aether-lite/portable/src/lite.c"]
-    sources += [ROOT / f"protocol/src/{name}.c" for name in ("wire", "stream", "negotiation")]
-    objects = []
-    for index, source in enumerate(sources):
-        target = directory / f"c{index}.o"
-        command(["gcc", "-std=c99", *warnings, *includes, "-c", source, "-o", target])
-        objects.append(target)
-    service = directory / "service"
-    command(["gcc", "-std=c99", *warnings, *includes, FIXTURES / "cross_main.c", *objects, "-o", service])
-    cpp = directory / "cross-cpp"
-    cpp_sources = [ROOT / f"core/src/{name}.cpp" for name in ("channel", "sender", "rpc", "stream_rpc", "stream", "wire")]
-    guard = [ROOT / "core/tests/allocation_guard.cpp"] + [f"-Wl,--wrap={n}" for n in ("malloc", "calloc", "realloc", "free", "aligned_alloc", "posix_memalign")] if sys.platform.startswith("linux") else []
-    command(["g++", "-std=c++20", "-fno-exceptions", "-fno-rtti", *warnings, *includes,
-             FIXTURES / "cross_cpp.cpp", *cpp_sources, *objects, *guard, "-o", cpp])
+    executable = build_generated(directory, "cross")
+    service, cpp = executable("service"), executable("cross-cpp")
     return directory, service, cpp, load(directory / "telemetry_core.py")
 
 
@@ -170,7 +149,7 @@ def test_portable_backends_deterministic_and_empty(tmp_path):
             before = path.read_bytes()
             second = run_cli(fixture, tmp_path, "--backend", backend, "--service-id", "42", "--schema-version", "3")
             assert second.returncode == 0 and path.read_bytes() == before
-        command(["gcc", "-std=c99", "-Wall", "-Wextra", "-Werror", "-Wpedantic", "-I", ROOT / "protocol/include", "-I", ROOT / "aether-lite/portable/include", "-c", tmp_path / "empty_core.c", "-o", tmp_path / "empty.o"])
+        build_generated(tmp_path, "empty")
 
 
 def test_python_scalar_and_enum_bounds(cross):
