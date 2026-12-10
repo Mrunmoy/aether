@@ -17,10 +17,13 @@ archive and emits separate SDK archives selected by `AETHER_PACKAGE_SDKS`:
 | `lite` | `lite-c99` | C99 portable service runtime plus wire; `aether::lite_core`, `aether::wire` |
 | `shared` | `shared-memory` | Standalone Linux shared-memory transport, no core/wire dependency; `aether::shared_memory` |
 | `linux` | `linux-ipc` | Linux shared-memory/native IPC plus core/wire dependencies; `aether::shared_memory`, `aether::linux_ipc` |
+| `byte` | `byte-stream` | Bounded byte pump and core/wire; Linux also includes serial-device support; `aether::byte_stream` |
+| `hosted-dev` | `hosted-development` | Explicit opt-in Linux POSIX development adapter plus core/shared closure; `aether::hosted_ipc`; native macOS/Windows unqualified |
 | `idl` | `idl` | Architecture-independent Python generator, launcher and `aether_ipcgen` CMake config |
 
-Linux defaults to all five. Other hosts default to core, lite and IDL; requesting
-shared-memory or native Linux packaging on another host fails explicitly. For example:
+Linux defaults to six: core, lite, shared, linux, byte and IDL.
+The hosted-development SDK is never selected by default. Other hosts default to core, lite and IDL; requesting
+shared-memory, native Linux or hosted-development packaging on another host fails explicitly. For example:
 
 ```sh
 AETHER_PACKAGE_SDKS=core,lite python3 tools/release_gate.py package --sha FULL_SHA --out /tmp/embedded-sdks
@@ -33,7 +36,7 @@ reconstructing a dependency graph. Use separate prefixes when combining SDKs;
 CMake resolves matching dependencies through `CMAKE_PREFIX_PATH`. The Linux
 shared sender is opt-in through `find_package(aether_shared_memory 2 CONFIG
 REQUIRED COMPONENTS sender)` and its `aether::shared_sender` target. No external
-Ouroboros/Vortex, RTOS, USB or other optional dependency is fetched or bundled.
+ecosystem, RTOS, USB or other optional dependency is fetched or bundled.
 Source archives retain submodule references without embedding submodule contents.
 
 ## Consuming extracted archives
@@ -77,7 +80,11 @@ prefixes. Separate consumers compile/link/run only imported installed targets;
 Aether package cache paths are checked to reject resolution outside extracted SDKs.
 Core and C99 smoke consumers execute; the standalone shared-memory consumer
 links and runs without core/wire in its extracted prefix. Linux additionally runs a shared-channel
-sender consumer and independent-process native IPC tests. IDL qualification uses
+sender consumer and independent-process native IPC tests. Byte-stream packaging
+runs the pump, Linux serial/PTY fixtures and extracted consumer; C99 lite is only
+a build/test dependency for the PTY fixture and is omitted from the byte archive.
+Hosted-development manifests explicitly record development-only status and absent
+native macOS/Windows qualification. IDL qualification uses
 only the extracted launcher to generate C/C++/Python contracts, then executes the
 installed-library C++→C99 and Python→C99 negotiated-service consumers. Selecting
 IDL alone builds temporary core/lite SDKs for these tests without distributing
