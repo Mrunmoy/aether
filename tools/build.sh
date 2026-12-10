@@ -49,7 +49,7 @@ case "$operation" in
     noalloc) run_host noalloc -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_DETECT_ALLOCATIONS=ON ;;
     examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
     ipc) run_host ipc -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_SHARED_MEMORY=ON ;;
-    native) run_host native -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_LINUX_IPC=ON -DAETHER_BUILD_LINUX_SERVICE=ON ;;
+    native) run_host native -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_LINUX_IPC=ON -DAETHER_BUILD_LINUX_SERVICE=ON -DAETHER_BUILD_HOSTED_C=ON ;;
     byte-stream) run_host byte-stream -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_BYTE_STREAM=ON ;;
     hosted)
         hosted_options=(-DAETHER_BUILD_HOSTED_IPC=ON -DAETHER_SHARED_MEMORY_TESTS=OFF)

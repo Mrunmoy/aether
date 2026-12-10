@@ -1,0 +1,50 @@
+  wrote /tmp/aether-idl-retirement-m0/generated/telemetry_schema.json
+  wrote /tmp/aether-idl-retirement-m0/generated/telemetry_core.h
+  wrote /tmp/aether-idl-retirement-m0/generated/telemetry_core.c
+
+Generated 3 files for service 'telemetry' (serviceId=0x0000002a, backend=core_c)
+  wrote /tmp/aether-idl-retirement-m0/generated/telemetry_schema.json
+  wrote /tmp/aether-idl-retirement-m0/generated/telemetry_core.py
+
+Generated 2 files for service 'telemetry' (serviceId=0x0000002a, backend=core_python)
+  wrote /tmp/aether-idl-retirement-m0/generated/floats_schema.json
+  wrote /tmp/aether-idl-retirement-m0/generated/floats_core.h
+  wrote /tmp/aether-idl-retirement-m0/generated/floats_core.c
+
+Generated 3 files for service 'floats' (serviceId=0x0000002b, backend=core_c)
+  wrote /tmp/aether-idl-retirement-m0/generated/labels_schema.json
+  wrote /tmp/aether-idl-retirement-m0/generated/labels_core.h
+  wrote /tmp/aether-idl-retirement-m0/generated/labels_core.c
+
+Generated 3 files for service 'labels' (serviceId=0x0000002c, backend=core_c)
+-- The C compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-idl-retirement-m0/firmware
+[  8%] Building C object lite/protocol/CMakeFiles/aether_wire.dir/src/stream.c.obj
+[ 16%] Building C object lite/protocol/CMakeFiles/aether_wire.dir/src/wire.c.obj
+[ 25%] Building C object lite/protocol/CMakeFiles/aether_wire.dir/src/negotiation.c.obj
+[ 33%] Linking C static library libaether_wire.a
+[ 33%] Built target aether_wire
+[ 41%] Building C object lite/CMakeFiles/aether_lite_core.dir/src/lite.c.obj
+[ 50%] Linking C static library libaether_lite_core.a
+[ 50%] Built target aether_lite_core
+[ 58%] Building C object CMakeFiles/generated_firmware.dir/tmp/aether-idl-retirement-m0/generated/telemetry_core.c.obj
+[ 66%] Building C object CMakeFiles/generated_firmware.dir/firmware.c.obj
+[ 75%] Building C object CMakeFiles/generated_firmware.dir/tmp/aether-idl-retirement-m0/generated/floats_core.c.obj
+[ 83%] Building C object CMakeFiles/generated_firmware.dir/tmp/aether-idl-retirement-m0/generated/labels_core.c.obj
+[ 91%] Building C object CMakeFiles/generated_firmware.dir/tmp/aether-portable-core/protocol/examples/baremetal/runtime.c.obj
+[100%] Linking C executable generated_firmware
+[100%] Built target generated_firmware
+STACK_CAPACITY_BYTES=8192
+STACK_HIGH_WATER_BYTES=1312
+STACK_SCOPE=boot_and_generated_checks_plus_sampler_excludes_reporting
+AETHER GENERATED C99 CORTEX-M0 PASS
+   text	   data	    bss	    dec	    hex	filename
+  12640	      0	      0	  12640	   3160	/tmp/aether-idl-retirement-m0/firmware/generated_firmware
+Generated C99 service executed in Cortex-M0 QEMU; no physical-board qualification implied.

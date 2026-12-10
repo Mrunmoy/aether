@@ -102,8 +102,8 @@ The launching application must inherit an already nonblocking fd (for Python
 Python. The CLI emits terminal completion JSON; exit zero means protocol
 completion, even when application `remote_status` is nonzero. Framework/transport
 failures exit nonzero. The timeout bounds the whole exchange, not each phase.
-Installed imports use `PYTHONPATH=<prefix>/share/aether-stream/python`. This
-standalone install is not yet part of the release-gated IDL SDK inventory.
+Installed imports use `PYTHONPATH=<prefix>/share/aether-stream/python`. The release packaging command selects this independent SDK with
+`AETHER_PACKAGE_SDKS=python`; it is separate from the IDL generator archive.
 
 ## Qualification
 
@@ -117,7 +117,8 @@ uses blocking host I/O deliberately; the Python adapter does not.
 
 To qualify against extracted SDKs, set `AETHER_STREAM_IPCGEN` to the installed
 `bin/aether-ipcgen.py` and `AETHER_STREAM_SDK_PREFIX` to the extracted C99 lite
-prefix before running the same tests. Linux fd/socketpair/PTY behavior is exercised;
+prefix before running the same tests. Set `AETHER_STREAM_PACKAGE_PREFIX` to the
+extracted Python stream prefix to exercise its installed module and CLI too. Linux fd/socketpair/PTY behavior is exercised;
 no native Windows/macOS serial, physical UART, cross-process hard-real-time or
 hardware throughput qualification is implied. Other platforms may supply their
 own nonblocking callbacks, subject to the same contract.

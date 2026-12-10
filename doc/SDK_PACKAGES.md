@@ -16,14 +16,18 @@ archive and emits separate SDK archives selected by `AETHER_PACKAGE_SDKS`:
 | `core` | `core-wire` | C++20 core plus C99 wire protocol; `aether::core`, `aether::wire` |
 | `lite` | `lite-c99` | C99 portable service runtime plus wire; `aether::lite_core`, `aether::wire` |
 | `shared` | `shared-memory` | Standalone Linux shared-memory transport, no core/wire dependency; `aether::shared_memory` |
-| `linux` | `linux-ipc` | Linux shared-memory/native IPC plus core/wire dependencies; `aether::shared_memory`, `aether::linux_ipc` |
+| `linux` | `linux-ipc` | Linux shared-memory/native IPC, bounded multi-client service and hosted C99 API plus core/wire dependencies; `aether::shared_memory`, `aether::linux_ipc`, `aether::linux_service`, `aether::hosted_c` |
 | `byte` | `byte-stream` | Bounded byte pump and core/wire; Linux also includes serial-device support; `aether::byte_stream` |
 | `hosted-dev` | `hosted-development` | Explicit opt-in Linux POSIX development adapter plus core/shared closure; `aether::hosted_ipc`; native macOS/Windows unqualified |
 | `idl` | `idl` | Architecture-independent Python generator, launcher and `aether_ipcgen` CMake config |
+| `python` | `python-stream` | Architecture-independent caller-driven Python stream adapter and `bin/aether-stream.py` CLI; Python 3.9+ standard library |
 
-Linux defaults to six: core, lite, shared, linux, byte and IDL.
+Linux defaults to seven: core, lite, shared, linux, byte, IDL and Python stream.
 The hosted-development SDK is never selected by default. Other hosts default to core, lite and IDL; requesting
-shared-memory, native Linux or hosted-development packaging on another host fails explicitly. For example:
+shared-memory, native Linux, hosted-development or Python stream packaging on another host fails explicitly.
+The Python source archive is architecture independent, but its package qualification
+currently requires native Linux socketpair/PTY execution. Other-host defaults do
+not silently omit required Python tests. For example:
 
 ```sh
 AETHER_PACKAGE_SDKS=core,lite python3 tools/release_gate.py package --sha FULL_SHA --out /tmp/embedded-sdks
@@ -67,20 +71,38 @@ execute_process(COMMAND ${AETHER_IPCGEN_COMMAND} "${CMAKE_CURRENT_SOURCE_DIR}/se
 ```
 
 The tooling SDK requires Python 3.9+ and uses only the standard library at runtime.
-It includes legacy emitters for migration, but legacy generated runtime dependencies
-are not provided by these independent SDKs. Portable `core_cpp`, `core_c` and
-`core_python` behavior and limits are documented in `core-idl.md`.
+The former legacy emitters were removed in 2.0. `core_cpp` is the default; every
+backend requires explicit nonzero service/schema identities. Portable `core_cpp`,
+`core_c` and `core_python` behavior and limits are documented in `core-idl.md`;
+`MIGRATION_IDL_2.md` documents the intentional API and wire break.
+
+
+The independent Python stream launcher does not require PYTHONPATH:
+
+```sh
+python3 /path/to/python-prefix/bin/aether-stream.py --module generated/service_core.py \
+  --fd 3 --generation 77 --method read --request '{}' --timeout-ms 5000
+```
+
+The descriptor must be explicitly inherited, configured and nonblocking; the CLI
+borrows it and performs one negotiated RPC. For imports use
+`PYTHONPATH=/path/to/python-prefix/share/aether-stream/python` and
+`from aether_stream import StreamClient, FDIO`. Generation still requires the
+separate IDL SDK. The adapter has no worker or internal waits; the CLI owns its
+selector loop. See [its lifecycle contract](../tools/aether_stream/README.md).
 
 ## Qualification and provenance
 
 Packaging requires native C/C++20 tools, CMake/CTest, Python with tar extraction
-filters, and pytest when IDL is selected. Every selected library is built and its
+filters, and pytest when IDL or Python stream is selected. Every selected library is built and its
 committed tests executed before installation. Archives are then extracted to new
 prefixes. Separate consumers compile/link/run only imported installed targets;
 Aether package cache paths are checked to reject resolution outside extracted SDKs.
 Core and C99 smoke consumers execute; the standalone shared-memory consumer
 links and runs without core/wire in its extracted prefix. Linux additionally runs a shared-channel
-sender consumer and independent-process native IPC tests. Byte-stream packaging
+sender consumer, independent-process native IPC tests, bounded multi-client service
+consumer and pure-C99 hosted API process consumer. The static hosted C99 API
+requires a C++ final linker/runtime, documented by its imported target. Byte-stream packaging
 runs the pump, Linux serial/PTY fixtures and extracted consumer; C99 lite is only
 a build/test dependency for the PTY fixture and is omitted from the byte archive.
 Hosted-development manifests explicitly record development-only status and absent
@@ -88,7 +110,12 @@ native macOS/Windows qualification. IDL qualification uses
 only the extracted launcher to generate C/C++/Python contracts, then executes the
 installed-library C++→C99 and Python→C99 negotiated-service consumers. Selecting
 IDL alone builds temporary core/lite SDKs for these tests without distributing
-those unrequested archives.
+those unrequested archives. Selecting Python stream also builds temporary IDL,
+core and lite test dependencies, runs the same installed generated-contract
+consumers, and executes the stream adapter tests against the extracted Python
+module and launcher with the extracted IDL/lite peers. None of those test-only
+dependencies is embedded in the Python archive. Its manifest records Linux-only
+execution qualification and no physical UART/native macOS/Windows claim.
 
 Each SDK includes `AETHER_SDK.json` with the full source commit, source archive
 SHA-256, version, SDK scope, platform/architecture and CMake-detected compiler

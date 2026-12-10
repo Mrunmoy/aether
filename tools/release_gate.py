@@ -113,12 +113,14 @@ def package(args):
     sha = exact_revision(args.sha)
     version = source_version(sha)
     epoch = int(command("git", "show", "-s", "--format=%ct", sha))
-    defaults = "core,lite,shared,linux,byte,idl" if platform.system() == "Linux" else "core,lite,idl"
+    defaults = "core,lite,shared,linux,byte,idl,python" if platform.system() == "Linux" else "core,lite,idl"
     selected = set(os.environ.get("AETHER_PACKAGE_SDKS", defaults).split(","))
-    if not selected or not selected <= {"core", "lite", "shared", "linux", "byte", "hosted-dev", "idl"}:
-        raise ValueError("AETHER_PACKAGE_SDKS must select core,lite,shared,linux,byte,hosted-dev,idl (comma-separated)")
+    if not selected or not selected <= {"core", "lite", "shared", "linux", "byte", "hosted-dev", "idl", "python"}:
+        raise ValueError("AETHER_PACKAGE_SDKS must select core,lite,shared,linux,byte,hosted-dev,idl,python (comma-separated)")
     if selected.intersection({"shared", "linux", "hosted-dev"}) and platform.system() != "Linux":
         raise ValueError("Shared-memory/native Linux/hosted-dev SDK packaging requires native Linux execution")
+    if "python" in selected and platform.system() != "Linux":
+        raise ValueError("Python SDK qualification currently requires native Linux socketpair/PTY execution")
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -131,6 +133,8 @@ def package(args):
     # IDL's actual compiled consumers require test-only core/lite installations,
     # even when only the architecture-independent tooling archive is requested.
     needed = selected | ({"core", "lite"} if "idl" in selected else set())
+    if "python" in selected:
+        needed.update({"core", "lite", "idl"})  # Test dependencies, not Python archive contents.
     if "byte" in selected:
         needed.add("core")
         if platform.system() == "Linux":
@@ -172,13 +176,15 @@ def package(args):
             "core": (snapshot / "core", []),
             "lite": (snapshot / "aether-lite/portable", []),
             "shared": (snapshot / "transports/shared_memory", []),
-            "linux": (snapshot, ["-DAETHER_CORE_ONLY=ON", "-DAETHER_BUILD_LINUX_IPC=ON"]),
+            "linux": (snapshot, ["-DAETHER_CORE_ONLY=ON", "-DAETHER_BUILD_LINUX_IPC=ON",
+                                 "-DAETHER_BUILD_LINUX_SERVICE=ON", "-DAETHER_BUILD_HOSTED_C=ON"]),
             "byte": (snapshot / "transports/byte_stream", []),
             "hosted-dev": (snapshot / "transports/hosted_ipc", ["-DAETHER_HOSTED_IPC_POSIX_TEST=ON"]),
             "idl": (snapshot / "tools/ipcgen", []),
+            "python": (snapshot / "tools/aether_stream", []),
         }
-        labels = {"core": "core-wire", "lite": "lite-c99", "shared": "shared-memory", "linux": "linux-ipc", "byte": "byte-stream", "hosted-dev": "hosted-development", "idl": "idl"}
-        for component in (item for item in ("core", "lite", "shared", "linux", "byte", "hosted-dev", "idl") if item in needed):
+        labels = {"core": "core-wire", "lite": "lite-c99", "shared": "shared-memory", "linux": "linux-ipc", "byte": "byte-stream", "hosted-dev": "hosted-development", "idl": "idl", "python": "python-stream"}
+        for component in (item for item in ("core", "lite", "shared", "linux", "byte", "hosted-dev", "idl", "python") if item in needed):
             source_dir, options = configurations[component]
             build = work / ("build-" + component)
             install = work / ("install-" + component)
@@ -195,7 +201,7 @@ def package(args):
             run(["cmake", "--build", build, "--config", "Release", "--parallel", "2"], snapshot)
             if component == "idl":
                 run([sys.executable, "-m", "pytest", "tools/ipcgen/test/", "-q"], snapshot)
-            else:
+            elif component != "python":
                 run(["ctest", "--test-dir", build, "-C", "Release", "--output-on-failure",
                      "--no-tests=error", "--timeout", "60"], snapshot)
             if component in ("byte", "hosted-dev"):
@@ -217,9 +223,21 @@ def package(args):
             manifest = {"repository": REPOSITORY, "commit": sha, "version": version,
                         "sdk": labels[component], "source_archive_sha256": source_hash,
                         "source_epoch": epoch, "configuration": "Release", "compilers": compilers,
-                        "platform": "any-python3" if component == "idl" else platform.system().lower(),
-                        "architecture": "any" if component == "idl" else platform.machine(),
+                        "platform": "any-python3" if component in ("idl", "python") else platform.system().lower(),
+                        "architecture": "any" if component in ("idl", "python") else platform.machine(),
                         "scope": "local committed-source package qualification; not release authorization"}
+            if component == "python":
+                manifest["qualification"] = {
+                    "native_test_os": "Linux", "socketpair_pty_tests": True,
+                    "architecture_independent_source": True,
+                    "macos_native_qualified": False, "windows_native_qualified": False,
+                    "physical_uart_qualified": False, "runtime_dependencies": ["Python >= 3.9"],
+                    "idl_core_lite_are_test_only": True}
+            if component == "linux":
+                manifest["qualification"] = {
+                    "native_test_os": "Linux",
+                    "installed_components": ["core", "wire", "shared_memory", "linux_ipc", "linux_service", "hosted_c"],
+                    "service_and_c99_process_consumers": True}
             if component == "byte":
                 manifest["qualification"] = {
                     "native_test_os": platform.system(), "bounded_pump_tests": True,
@@ -233,7 +251,7 @@ def package(args):
                     "embedded_dependencies": ["core", "wire", "shared_memory"],
                     "scope": "Linux POSIX development tests; not Darwin/Windows native qualification"}
             (install / "AETHER_SDK.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-            suffix = "any" if component == "idl" else f"{platform.system().lower()}-{platform.machine()}"
+            suffix = "any" if component in ("idl", "python") else f"{platform.system().lower()}-{platform.machine()}"
             filename = f"aether-{labels[component]}-sdk-{version}-{sha[:12]}-{suffix}.tar.gz"
             archive_path = (out if component in selected else work) / filename
             deterministic_archive(archive_path, install)
@@ -287,6 +305,14 @@ def package(args):
             project = linux_source / "consumer" / "CMakeLists.txt"
             project.write_text(project.read_text().replace("../linux_ipc_test.cpp", "linux_ipc_test.cpp"))
             consume("linux", linux_source / "consumer", ["linux"], ctest=True)
+            for module, fixture in (("linux_service", "service_test.cpp"), ("hosted_c", "process_test.c")):
+                test_source = snapshot / "transports" / module / "tests"
+                copied = work / (module + "-consumer-source")
+                shutil.copytree(test_source / "consumer", copied)
+                shutil.copy2(test_source / fixture, copied / fixture)
+                project = copied / "CMakeLists.txt"
+                project.write_text(project.read_text().replace("../" + fixture, fixture))
+                consume(module, copied, ["linux"], ctest=True)
         for component, module, fixture in (("byte", "byte_stream", "pump_test.cpp"),
                                             ("hosted-dev", "hosted_ipc", "hosted_ipc_test.cpp")):
             if component not in selected:
@@ -298,12 +324,19 @@ def package(args):
             project = copied / "CMakeLists.txt"
             project.write_text(project.read_text().replace("../" + fixture, fixture))
             consume(component, copied, [component], ctest=True)
-        if "idl" in selected:
+        if "idl" in needed:
             contracts = work / "contract-source"
             shutil.copytree(snapshot / "tools/package_consumers/contracts", contracts)
             for name in ("events.idl", "sensor.idl", "cross_service.c", "cross_service.h", "cross_main.c", "cross_cpp.cpp"):
                 shutil.copy2(snapshot / "tools/ipcgen/test/fixtures/core" / name, contracts / name)
             consume("contracts", contracts, ["idl", "core", "lite"], ctest=True)
+        if "python" in selected:
+            # Tests import and launch the extracted module, using generated C99
+            # peers from extracted IDL/lite. No native libraries enter the archive.
+            env.update(AETHER_STREAM_PACKAGE_PREFIX=str(prefixes["python"]),
+                       AETHER_STREAM_IPCGEN=str(prefixes["idl"] / "bin/aether-ipcgen.py"),
+                       AETHER_STREAM_SDK_PREFIX=str(prefixes["lite"]))
+            run([sys.executable, "-m", "pytest", "tools/aether_stream/tests", "-q"], snapshot)
     provenance = {"repository": REPOSITORY, "commit": sha, "version": version,
                   "scope": "local SDK build/tests and extracted consumers; not final release acceptance",
                   "source_archive": "git archive; submodule contents are not embedded",

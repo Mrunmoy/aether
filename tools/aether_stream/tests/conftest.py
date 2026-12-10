@@ -7,6 +7,9 @@ import sys
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
+PACKAGE_PREFIX = os.environ.get("AETHER_STREAM_PACKAGE_PREFIX")
+if PACKAGE_PREFIX:
+    sys.path.insert(0, str(Path(PACKAGE_PREFIX) / "share/aether-stream/python"))
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
@@ -47,6 +50,10 @@ def service(generated):
 
 @pytest.fixture(scope="session")
 def stream_launcher(tmp_path_factory):
+    if PACKAGE_PREFIX:
+        launcher = Path(PACKAGE_PREFIX) / "bin/aether-stream.py"
+        assert launcher.is_file()
+        return launcher
     directory = tmp_path_factory.mktemp("stream-installed")
     run(["cmake", "-S", ROOT / "tools/aether_stream", "-B", directory / "build",
          f"-DCMAKE_INSTALL_PREFIX={directory / 'prefix'}"])

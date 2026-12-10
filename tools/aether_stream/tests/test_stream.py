@@ -10,7 +10,14 @@ import tty
 
 import pytest
 
-from tools.aether_stream import Backpressure, FDIO, StreamClient, StreamError
+if os.environ.get("AETHER_STREAM_PACKAGE_PREFIX"):
+    from pathlib import Path
+    import aether_stream
+    from aether_stream import Backpressure, FDIO, StreamClient, StreamError
+    assert Path(aether_stream.__file__).resolve().is_relative_to(
+        Path(os.environ["AETHER_STREAM_PACKAGE_PREFIX"]).resolve())
+else:
+    from tools.aether_stream import Backpressure, FDIO, StreamClient, StreamError
 
 
 class MemoryIO:

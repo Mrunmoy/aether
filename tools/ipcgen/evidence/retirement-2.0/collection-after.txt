@@ -1,0 +1,157 @@
+tools/ipcgen/test/test_core_cross.py::test_generated_cpp_c_service
+tools/ipcgen/test/test_core_cross.py::test_generated_python_c_service
+tools/ipcgen/test/test_core_cross.py::test_python_lifecycle_and_rejections
+tools/ipcgen/test/test_core_cross.py::test_c_identifier_collisions[enum Service {Id=1,}; service T {};]
+tools/ipcgen/test/test_core_cross.py::test_c_identifier_collisions[service T {}; notifications T {[notify=9] void Service();};]
+tools/ipcgen/test/test_core_cross.py::test_c_identifier_collisions[service T {[method=1] int Context();};]
+tools/ipcgen/test/test_core_cross.py::test_c_identifier_collisions[service T {[method=1] int Ready();}; notifications T {[notify=9] void Ready();};]
+tools/ipcgen/test/test_core_cross.py::test_c_identifier_collisions[struct RegisterReady {uint8 x;}; service T {}; notifications T {[notify=9] void Ready();};]
+tools/ipcgen/test/test_core_cross.py::test_portable_backends_deterministic_and_empty
+tools/ipcgen/test/test_core_cross.py::test_python_scalar_and_enum_bounds
+tools/ipcgen/test/test_core_cross.py::test_python_backend_name_collision
+tools/ipcgen/test/test_core_cross.py::test_c_reserved_field_rejected
+tools/ipcgen/test/test_core_emitter.py::test_cli_default_portable_backend_and_validation
+tools/ipcgen/test/test_core_emitter.py::test_generated_code_executes_with_allocation_interception
+tools/ipcgen/test/test_core_emitter.py::test_removed_backends_fail_before_output
+tools/ipcgen/test/test_core_emitter.py::test_all_backends_require_explicit_nonzero_identities
+tools/ipcgen/test/test_core_events.py::test_variable_layout_and_routes
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {[method=1] int X([in] uint8[max=0] x);};-bound]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {[method=1] int X([in] uint8[max=65] x);};-sequence bound]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {[method=1] int X([in] uint8[max=41] x);};-RPC capacities]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; topics T {[topic=42] void X();};-routing contract]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; topics T {[topic=0] void X();};-topic ID]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; topics T {[topic=2] void X([out] uint8 x);};-must be]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; topics Other {[topic=2] void X();};-mismatch]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; topics T {[topic=2] void X(); [topic=2] void Y();};-duplicate]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; notifications T {[notify=2] void X();}; topics T {[topic=2] void Y();};-routing contract]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; topics T {[topic=2] void X([in] uint8[max=57] x);};-64 bytes]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[struct DataEvent {uint8 x;}; service T {}; topics T {[topic=2] void Data();};-collision]
+tools/ipcgen/test/test_core_events.py::test_invalid_portable_schemas[service T {}; topics T {}; topics T {};-duplicate]
+tools/ipcgen/test/test_core_events.py::test_generated_variable_events_execute
+tools/ipcgen/test/test_core_events.py::test_exact_event_and_sequence_limits
+tools/ipcgen/test/test_core_floats.py::test_portable_float_backends
+tools/ipcgen/test/test_core_schema.py::test_layout_and_deterministic_manifest
+tools/ipcgen/test/test_core_schema.py::test_identity_bounds[0-1]
+tools/ipcgen/test/test_core_schema.py::test_identity_bounds[4294967296-1]
+tools/ipcgen/test/test_core_schema.py::test_identity_bounds[1-0]
+tools/ipcgen/test/test_core_schema.py::test_identity_bounds[1-65536]
+tools/ipcgen/test/test_core_schema.py::test_identity_bounds[-1-1]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=0] int Read();};-method ID]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=4294967296] int Read();};-method ID]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[enum E { X=4294967296, }; service Foo {};-enum value]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[enum E {}; service Foo {};-has no values]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int Read([in] string[63] value);};-UTF-8 byte capacity]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int Read([in] string[64] value);};-UTF-8 byte capacity]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {}; notifications Foo {[notify=1] void Ready();};-routing contract ID collision]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int Read([in] uint8[65] value);};-array bound]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int Read([in] uint8[43] value);};-exceed RPC capacities]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int Read([out] uint8[39] value);};-exceed RPC capacities]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[struct TooBig { uint64[9] values; }; service Foo {};-64-byte]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int Read([in] uint32 class);};-reserved identifier]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int Read([in] uint32 na\xefve);};-reserved identifier]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[struct Client {uint8 value;}; service Foo {};-generated identifier collision]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[struct GetRequest {uint8 value;}; service Foo {[method=1] int Get();};-generated identifier collision]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[service Foo {[method=1] int GetValue(); [method=2] int Get_Value();};-duplicate method]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[struct S {uint8 fooBar; uint8 foo_bar;}; service Foo {};-field identifier collision]
+tools/ipcgen/test/test_core_schema.py::test_unsupported_or_unsafe_schemas_reject[enum E {SomeValue=1, Some_Value=2,}; service Foo {};-enum identifier collision]
+tools/ipcgen/test/test_core_schema.py::test_exact_request_and_response_limits
+tools/ipcgen/test/test_core_schema.py::test_nesting_bound
+tools/ipcgen/test/test_core_text.py::test_portable_text_backends
+tools/ipcgen/test/test_core_text.py::test_text_capacity_budget
+tools/ipcgen/test/test_lexer.py::TestLexer::test_empty_input
+tools/ipcgen/test/test_lexer.py::TestLexer::test_keywords
+tools/ipcgen/test/test_lexer.py::TestLexer::test_identifiers
+tools/ipcgen/test/test_lexer.py::TestLexer::test_numbers
+tools/ipcgen/test/test_lexer.py::TestLexer::test_symbols
+tools/ipcgen/test/test_lexer.py::TestLexer::test_attributes
+tools/ipcgen/test/test_lexer.py::TestLexer::test_whitespace_and_newlines
+tools/ipcgen/test/test_lexer.py::TestLexer::test_single_line_comment
+tools/ipcgen/test/test_lexer.py::TestLexer::test_block_comment
+tools/ipcgen/test/test_lexer.py::TestLexer::test_unterminated_block_comment
+tools/ipcgen/test/test_lexer.py::TestLexer::test_unterminated_attribute
+tools/ipcgen/test/test_lexer.py::TestLexer::test_enum_struct_keywords
+tools/ipcgen/test/test_lexer.py::TestLexer::test_equals_symbol
+tools/ipcgen/test/test_lexer.py::TestLexer::test_unexpected_character
+tools/ipcgen/test/test_parser.py::TestParser::test_minimal_service
+tools/ipcgen/test/test_parser.py::TestParser::test_minimal_notifications
+tools/ipcgen/test/test_parser.py::TestParser::test_full_service
+tools/ipcgen/test/test_parser.py::TestParser::test_method_no_in_params
+tools/ipcgen/test/test_parser.py::TestParser::test_method_no_out_params
+tools/ipcgen/test/test_parser.py::TestParser::test_method_multiple_params
+tools/ipcgen/test/test_parser.py::TestParser::test_all_scalar_types
+tools/ipcgen/test/test_parser.py::TestParser::test_comments_ignored
+tools/ipcgen/test/test_parser.py::TestParser::test_empty_input
+tools/ipcgen/test/test_parser.py::TestParser::test_name_mismatch
+tools/ipcgen/test/test_parser.py::TestParser::test_unknown_type
+tools/ipcgen/test/test_parser.py::TestParser::test_out_param_no_star_needed
+tools/ipcgen/test/test_parser.py::TestParser::test_in_param_star_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_notification_with_out_param
+tools/ipcgen/test/test_parser.py::TestParser::test_missing_semicolon
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_service_block_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_notifications_block_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_method_id_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_method_name_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_notify_id_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_notify_name_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_method_attribute_trailing_garbage_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_notify_attribute_trailing_garbage_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_enum_basic
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_basic
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_with_enum_field
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_with_struct_field
+tools/ipcgen/test/test_parser.py::TestParser::test_enum_used_as_param
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_used_as_out_param
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_in_notification
+tools/ipcgen/test/test_parser.py::TestParser::test_unknown_struct_field_type
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_type_name
+tools/ipcgen/test/test_parser.py::TestParser::test_type_name_shadows_builtin
+tools/ipcgen/test/test_parser.py::TestParser::test_empty_struct_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_enum_value_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_struct_field_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_array_field
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_array_of_enum
+tools/ipcgen/test/test_parser.py::TestParser::test_param_array_in
+tools/ipcgen/test/test_parser.py::TestParser::test_param_array_out
+tools/ipcgen/test/test_parser.py::TestParser::test_notification_array_param
+tools/ipcgen/test/test_parser.py::TestParser::test_array_zero_size_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_multiple_array_fields
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_with_array_of_struct
+tools/ipcgen/test/test_parser.py::TestParser::test_nested_struct_with_arrays
+tools/ipcgen/test/test_parser.py::TestParser::test_param_array_zero_size_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_array_all_pod_types
+tools/ipcgen/test/test_parser.py::TestParser::test_non_array_field_has_none_array_size
+tools/ipcgen/test/test_parser.py::TestParser::test_non_array_param_has_none_array_size
+tools/ipcgen/test/test_parser.py::TestParser::test_duplicate_param_name_rejected
+tools/ipcgen/test/test_parser.py::TestParser::test_method_mixed_array_and_scalar_params
+tools/ipcgen/test/test_parser.py::TestParser::test_method_multiple_array_params
+tools/ipcgen/test/test_parser.py::TestParser::test_notification_multiple_array_params
+tools/ipcgen/test/test_parser.py::TestParser::test_array_of_struct_as_param
+tools/ipcgen/test/test_parser.py::TestParser::test_array_of_enum_as_param
+tools/ipcgen/test/test_parser.py::TestParser::test_array_size_1
+tools/ipcgen/test/test_parser.py::TestParser::test_large_array_size
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_array_of_struct_with_array
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_string_field
+tools/ipcgen/test/test_parser.py::TestParser::test_param_string_in
+tools/ipcgen/test/test_parser.py::TestParser::test_param_string_out
+tools/ipcgen/test/test_parser.py::TestParser::test_notification_string_param
+tools/ipcgen/test/test_parser.py::TestParser::test_string_without_size_rejected_in_struct
+tools/ipcgen/test/test_parser.py::TestParser::test_string_without_size_rejected_in_param
+tools/ipcgen/test/test_parser.py::TestParser::test_struct_mixed_string_and_scalar
+tools/aether_stream/tests/test_stream.py::test_partial_write_busy_and_correlated_frames
+tools/aether_stream/tests/test_stream.py::test_rejected_semantics_timeout_and_late
+tools/aether_stream/tests/test_stream.py::test_failure_retires_pending_and_reconnect[eof]
+tools/aether_stream/tests/test_stream.py::test_failure_retires_pending_and_reconnect[io]
+tools/aether_stream/tests/test_stream.py::test_failure_retires_pending_and_reconnect[crc]
+tools/aether_stream/tests/test_stream.py::test_failure_retires_pending_and_reconnect[size]
+tools/aether_stream/tests/test_stream.py::test_cancel_shutdown_and_budgets
+tools/aether_stream/tests/test_stream.py::test_generated_c99_service_with_selector[socketpair]
+tools/aether_stream/tests/test_stream.py::test_generated_c99_service_with_selector[pty]
+tools/aether_stream/tests/test_stream.py::test_partial_frame_deadline
+tools/aether_stream/tests/test_stream.py::test_invalid_callback_contract[bool]
+tools/aether_stream/tests/test_stream.py::test_invalid_callback_contract[negative]
+tools/aether_stream/tests/test_stream.py::test_invalid_callback_contract[large]
+tools/aether_stream/tests/test_stream.py::test_invalid_callback_contract[read_overrun]
+tools/aether_stream/tests/test_stream.py::test_invalid_callback_contract[reentrant]
+tools/aether_stream/tests/test_stream.py::test_cli_actual_generated_service
+
+155 tests collected in 0.06s
