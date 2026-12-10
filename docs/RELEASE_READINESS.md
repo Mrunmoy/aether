@@ -162,6 +162,13 @@ count toward the successful full replacement runs. The [freeze rules](../qualifi
 remain in force. Native macOS/Windows, physical timing and independently installed
 Aeolus/Ouroboros integrated acceptance remain outside these completed checks.
 
+The [actual Aeolus package fixture](../qualification/integration/aeolus/evidence/RESULT.md)
+subsequently passed six finite comparison runs using extracted SDKs, with exact
+RPC accounting, one thread/process and no periodic polling fallback. Its retained
+queue/copy/timer/wake/context-switch observations are scoped evidence; they do not
+close the missing Ouroboros/all-three acceptance gate or the dependency-owner
+review questions. Publication remains disabled.
+
 ## Historical preparation evidence (2026-12-10)
 
 - `python3 -m unittest discover -s tools/test -p test_release_gate.py -v` passed

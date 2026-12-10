@@ -26,7 +26,7 @@ Required final configurations:
 | Configuration | Required evidence | Current status |
 |---|---|---|
 | Aether alone | Caller-driven communication, no ecosystem linkage | Independently qualified; five eight-hour campaigns passed |
-| Aether + Aeolus | Event-driven IPC without internal receiver threads | Not qualified |
+| Aether + Aeolus | Event-driven IPC without internal receiver threads | Actual package fixture passed six finite comparison runs; final dependency provenance/failure-path review remains open |
 | Aether + Ouroboros | Bounded communication buffers through installed package | Not qualified |
 | All three | Independent-process DAQ, async RPC, subscriptions, timers, shared-buffer ownership and backpressure | Not qualified |
 
@@ -483,3 +483,32 @@ reported; aggregate ranges and checkpoint/peak observations do not prove zero
 allocation or exclude every leak. Interrupted attempts remain preserved and
 contribute no accepted duration. Final installed ecosystem integration remains
 pending, and no publication or dependency repository modification occurred.
+
+### 2026-12-10 — actual installed Aeolus integration and local delivery audit
+
+The actual Aether Linux SDK and Aeolus 0.1.0 Linux package were independently
+extracted and consumed by fixture `7cd0d42`. All six alternating native-poll/Aeolus
+runs passed (12 process records): each client collected 128 requests as 112
+responses, eight cancellations and eight expirations, with eight late cancelled
+replies. Each process remained single-threaded and restored its descriptor census.
+The final fixture uses nearest-deadline one-shot timers, zero deferred-work slots,
+coalesced continuations and at most one peer wake per progress activation. Every
+25 ms idle probe observed one deadline callback, zero source callbacks and one
+wait. Preliminary periodic-timer evidence remains explicitly superseded.
+
+`qualification/integration/aeolus/evidence/RESULT.md` retains the exact package,
+source and binary identities, raw output, source-derived copies and per-process
+context switches. The small scheduling-dependent samples establish accounting,
+not performance superiority. Response-output-full retry and dependency EINTR/wake
+error paths were not exercised; owner review is recorded in
+`docs/AEOLUS_OWNER_REVIEW.md`. No dependency source was changed.
+
+The delivery audit maps the required artifacts in `docs/LOCAL_CANDIDATE.md` and
+records 13 repeated, qualified SDK archive identities in
+`docs/CANDIDATE_PACKAGES.json`. Internal recovery/tool-session metadata is preserved
+privately and excluded from the public endurance archive; that archive's 2,799
+qualification entries were freshly extracted and verified with identical terminal
+results. Original baseline ancestry and both original tag refs remain unchanged.
+Ouroboros/all-three acceptance and unavailable native-platform/physical execution
+remain explicitly deferred. Final local main and recovery artifacts are finalized
+separately after these engineering commits; nothing is published.

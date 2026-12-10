@@ -151,6 +151,13 @@ C-only shared-library process consumer. Full inventories, shared-library symlink
 targets, manifests, checksums and raw logs are in the
 [all-eight SDK evidence](../tools/package_evidence/0e9a80a-all/README.md).
 
+The Python archive from that run is superseded by the corrected `e1a86cf`
+package, which includes the missing project licence. Two exact-source runs
+passed extracted tests and reproduced all outputs; see the
+[corrected Python evidence](../tools/package_evidence/e1a86cf-python/README.md).
+The [candidate inventory](../docs/CANDIDATE_PACKAGES.json) identifies all 13
+selected SDKs with actual build revisions and hashes, excluding the old Python archive.
+
 The implementation is frozen at `4837ebb22b55e2f71282a32a65f57d23179eef22`.
 [Recorded blob comparison](../qualification/evidence/0e9a80a-native/README.md)
 establishes unchanged runtime/build inputs through that revision; the native
@@ -158,6 +165,7 @@ package runs keep their actual `0e9a80a` provenance. Separately, the corrected
 [ARM SDK repeat](../tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md)
 built all five profiles twice at `4837ebb`, with byte-identical archives, 20
 installed C99/C++ consumers and four M0 QEMU executions. Other ARM profiles remain
-compile/link-only. Native macOS/Windows execution, physical timing, incomplete
-eight-hour campaigns and final installed Aeolus/Ouroboros integration are not
-qualified by these package results. Publication requires separate owner authorization.
+compile/link-only. All [five eight-hour campaigns](../qualification/evidence/4837ebb-endurance/README.md)
+passed separately. Native macOS/Windows execution, physical timing and final
+installed Aeolus/Ouroboros integration are not qualified by these package results.
+Publication requires separate owner authorization.

@@ -17,6 +17,9 @@ This branch is a breaking 2.0.0 candidate with a [frozen runtime](qualification/
 All [five continuous eight-hour campaigns](qualification/evidence/4837ebb-endurance/README.md)
 passed independent qualification. Final installed Aeolus/Ouroboros integration
 remains pending.
+[Actual Aeolus package results](qualification/integration/aeolus/evidence/RESULT.md)
+and the [local candidate delivery index](docs/LOCAL_CANDIDATE.md) retain the
+executed scope and remaining acceptance gates.
 [Capabilities and limits](docs/CAPABILITIES.md) distinguish
 implemented behavior from actual execution evidence. Nothing here authorizes
 publication.

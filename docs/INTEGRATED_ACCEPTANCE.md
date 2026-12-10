@@ -66,6 +66,11 @@ publication. Reference adapters do not close the gap. The release workflow's
 complete evidence the owner has accepted; it remains separate from publication
 authorization. No acceptance value or publication permission is set by this work.
 
-Current status: independent development is ongoing; no final integrated acceptance
-has been recorded. The finite process fixtures and RTOS runs in this repository
-are not substitutes for the five required continuous eight-hour campaigns.
+Current status: independent qualification includes all five completed continuous
+eight-hour campaigns. [Actual Aeolus installed-package integration](../qualification/integration/aeolus/evidence/RESULT.md)
+passed six finite standalone/Aeolus comparison runs with exact accounting,
+single-threaded processes, nearest-deadline timers and bounded notification work.
+Dependency provenance/failure-path questions remain in the
+[owner review](AEOLUS_OWNER_REVIEW.md). Ouroboros and all-three acceptance remain pending. No final
+integrated acceptance has been recorded. Independent evidence does not replace
+the installed ecosystem configurations and overhead accounting required above.

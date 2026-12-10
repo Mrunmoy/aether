@@ -1,8 +1,8 @@
 # Frozen candidate capability and evidence matrix
 
 The implementation is frozen at `4837ebb22b55e2f71282a32a65f57d23179eef22`.
-This matrix records completed independent qualification and its limits; it does
-not declare completed endurance or final integrated release acceptance. See the
+This matrix records completed independent qualification, including all five
+eight-hour campaigns, and its limits. It does not declare final integrated release acceptance. See the
 [freeze record](../qualification/FREEZE.md).
 
 | Component | Implemented behavior | Execution evidence / limits |
@@ -12,7 +12,7 @@ not declare completed endurance or final integrated release acceptance. See the
 | Asynchronous RPC | Bounded retained completions, direct sender injection, cancellation, deadlines, late/duplicate rejection | Host tests and independent Linux processes; cancellation does not cancel remote execution |
 | Shared-buffer ledger | Read-only leases, exclusive transfer, quiescent borrower retirement and reclaim retry | Exact model/RTOS accounting; mapping and device revocation remain platform-owned |
 | Subscriptions | Independent per-subscriber queues, explicit partial fan-out, cleanup | Native five-process DAQ with repeated storage stalls and exact lease/RPC accounting; final integrated endurance pending |
-| Wire/parser | Shared C99 implementation, explicit LE/CRC, bounded incremental parser | C/C++ golden vectors and bounded negotiation; 100,000 wire-codec fuzz iterations plus parser recovery tests; incremental-parser endurance remains pending |
+| Wire/parser | Shared C99 implementation, explicit LE/CRC, bounded incremental parser | C/C++ golden vectors and bounded negotiation; 100,000 wire-codec fuzz iterations plus parser recovery tests; eight-hour incremental-parser campaign passed with exact frame/byte accounting |
 | Native Linux IPC | Resumable connection, authenticated local peer policy, batched native wakes, cleanup/reconnect | Real fork+exec clients, 2000 batched RPCs, killed peers, FD/thread census and sanitizers |
 | Multi-client Linux services | Caller-owned slots, bounded dispatch, retained replies, per-peer partial broadcast and stop/drain | Native multiple processes, sanitizers and extracted installed consumer; no receiver thread |
 | Byte streams and serial | Injected bounded pump, bidirectional notifications, Linux termios device adapter | Real PTY/C99 exchanges, saturation, partial I/O and sanitizers; no physical USB qualification |
@@ -30,7 +30,8 @@ not declare completed endurance or final integrated release acceptance. See the
 | Hosted C API | Queried caller placement storage, async RPC, raw notifications and explicit native progress | Pure-C99 process sources, sanitizers and extracted static/shared consumers; versioned shared-library consumer configures only C; static target requires a C++ final linker |
 | Python stream adapter | Bounded partial I/O, selector readiness, explicit deadlines/reconnect and CLI | 16 tests with real C99 PTY/socketpair and installed CLI; Python heap allocation is permitted |
 | ARM SDK profiles | Core/wire/C99 lite for M0/M0+/M4/M7/A9 | Two exact frozen builds: 20 extracted C/C++ compile/link consumers, four M0 QEMU executions, five byte-identical SDK archives; other profiles compile/link only |
-| Aeolus / Ouroboros | Integration boundary remains optional | Installed qualified-package integration not yet performed |
+| Aeolus | Optional installed executor/native readiness integration; no deferred-work queue | Six finite comparison runs passed with real IPC, one thread/process, one-shot deadlines and idle/wake accounting; owner provenance/failure-path review remains open |
+| Ouroboros | Bounded-buffer integration remains optional | Qualified replacement package and all-three acceptance pending |
 
 The obsolete runtime, receiver-thread Python implementation, generator backends,
 mandatory dependency gitlinks and old application examples have been retired from
@@ -52,8 +53,15 @@ retain exact source, tool and artifact hashes. Finite
 [ThreadX simulator](../benchmarks/rtos/evidence/frozen-4837ebb/README.md)
 measurements are complete within their stated scope.
 
-Five eight-hour campaigns launched on 2026-12-10 at 03:45 UTC against the frozen
-revision. They remain incomplete qualification until their terminal evidence
-establishes duration and accounting. Native macOS/Windows execution, physical
+All [five eight-hour campaigns](../qualification/evidence/4837ebb-endurance/README.md)
+passed against the frozen revision, with verified duration, integrity, ownership
+and cleanup accounting. Interrupted attempts contribute no accepted time.
+Native macOS/Windows execution, physical
 timing and qualified installed Aeolus/Ouroboros integration remain unestablished.
 Publication remains separately owner-authorized.
+
+The [actual Aeolus package fixture](../qualification/integration/aeolus/evidence/RESULT.md)
+establishes its stated finite integration scope, not all-three acceptance or
+unexecuted dependency failure paths. Its standalone comparison shares the same
+executable and clock helper; independently dependency-free operation is established
+by the separate core/native SDK and endurance evidence.

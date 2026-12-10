@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "path_base": "All file fields are relative to the final local delivery directory, not the repository root.",
   "version": "2.0.0",
   "frozen_runtime_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
   "scope": "Qualified local SDK inventory with exact historical build provenance; not final integrated release acceptance. Final delivery source archive and Git log are generated separately at the final local main commit.",

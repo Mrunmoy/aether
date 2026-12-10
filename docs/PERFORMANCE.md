@@ -108,9 +108,9 @@ stack bytes. Data/BSS being zero does not mean zero RAM usage. The overwritten-b
 measurement includes sampler overhead and is a lower bound, not a worst-case stack
 proof. Interrupts were disabled; no physical-device timing or ISR stack bound is
 claimed. See the retained [candidate embedded evidence](../qualification/evidence/0e9a80a-embedded/RESULT.md)
-for the actual `0e9a80a` run and its source/tool identity. Five separate eight-hour
-campaigns are still awaiting terminal acceptance; the finite measurements above
-do not substitute for them.
+for the actual `0e9a80a` run and its source/tool identity. All
+[five separate eight-hour campaigns](../qualification/evidence/4837ebb-endurance/README.md)
+have passed; their endurance evidence is separate from the finite measurements above.
 
 
 ## Supplemental one-way notification and fan-out measurements

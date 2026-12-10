@@ -42,6 +42,7 @@ pointers. Publication, release, retirement and reclamation have distinct outcome
 | Freestanding ARM installed consumers | [Five ARM profiles](../tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md): 20 C99/C++ links and four Cortex-M0 emulator executions across two identical package builds |
 | Performance and footprint | [Performance report](PERFORMANCE.md), [ThreadX finite samples](../benchmarks/rtos/evidence/frozen-4837ebb/README.md), [one-way/fan-out measurements](../benchmarks/supplemental/evidence/2fa5ea9/README.md) |
 | CI and release preparation | [Readiness and owner setup](RELEASE_READINESS.md); workflows prepared locally, not executed on GitHub |
+| Actual optional Aeolus package integration | [Six finite comparison runs](../qualification/integration/aeolus/evidence/RESULT.md): real IPC, exact RPC accounting, one thread/process, nearest-deadline timers, batched wakes and idle checks; separate owner provenance/failure-path review remains open |
 
 Exact source revisions are retained rather than relabeled as later executions.
 The recorded 156-entry runtime/build inventory is identical from native
@@ -57,6 +58,8 @@ Python SDK from `e1a86cf`, and five ARM profiles from `4837ebb`. The superseded
 Python archive is excluded. Three corresponding qualification source archives
 retain their original provenance; the final delivery source archive identifies
 the final local-main commit separately.
+Inventory `packages/...` and `sources/...` paths are relative to the final local
+delivery directory, not this repository.
 
 These are qualified artifacts with their actual build revisions, not silently
 restamped binaries. ARM profiles use software floating point. Cortex-M0+/M4/M7/A9
