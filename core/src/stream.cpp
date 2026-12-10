@@ -1,167 +1,83 @@
 // SPDX-License-Identifier: MIT
 #include "aether/core/stream.hpp"
 
-#include <limits>
-
 namespace aether::core
 {
 namespace
 {
-constexpr std::uint8_t k_magic[] = {'A', 'T', 'H', 'R'};
-bool overlaps(std::span<const std::uint8_t> input, std::span<std::uint8_t> output) noexcept
+static_assert(static_cast<int>(stream_status::progress) == AETHER_STREAM_PROGRESS);
+static_assert(static_cast<int>(stream_status::frame_ready) == AETHER_STREAM_FRAME_READY);
+static_assert(static_cast<int>(stream_status::invalid_argument) == AETHER_STREAM_INVALID_ARGUMENT);
+static_assert(static_cast<int>(stream_status::no_frame) == AETHER_STREAM_NO_FRAME);
+static_assert(static_cast<int>(wire_kind::message) == AETHER_WIRE_MESSAGE);
+static_assert(static_cast<int>(wire_kind::notification) == AETHER_WIRE_NOTIFICATION);
+static_assert(static_cast<int>(wire_kind::request) == AETHER_WIRE_REQUEST);
+static_assert(static_cast<int>(wire_kind::response) == AETHER_WIRE_RESPONSE);
+static_assert(static_cast<int>(wire_kind::cancellation) == AETHER_WIRE_CANCELLATION);
+
+wire_status convert_status(aether_wire_status status) noexcept
 {
-    if (input.empty() || output.empty())
+    switch (status)
     {
-        return false;
+        case AETHER_WIRE_OK: return wire_status::ok;
+        case AETHER_WIRE_INVALID_ARGUMENT: return wire_status::invalid_argument;
+        case AETHER_WIRE_INSUFFICIENT_CAPACITY: return wire_status::insufficient_capacity;
+        case AETHER_WIRE_INCOMPLETE: return wire_status::incomplete;
+        case AETHER_WIRE_MALFORMED: return wire_status::malformed;
+        case AETHER_WIRE_UNSUPPORTED_VERSION: return wire_status::unsupported_version;
+        case AETHER_WIRE_INTEGRITY_FAILURE: return wire_status::integrity_failure;
+        case AETHER_WIRE_PAYLOAD_LIMIT: return wire_status::payload_limit;
     }
-    const auto source = reinterpret_cast<std::uintptr_t>(input.data());
-    const auto destination = reinterpret_cast<std::uintptr_t>(output.data());
-    return source >= destination ? source - destination < output.size()
-                                 : destination - source < input.size();
+    return wire_status::malformed;
+}
+
+wire_decode_result convert_frame(const aether_wire_decode_result& result) noexcept
+{
+    const auto status = convert_status(result.status);
+    if (status != wire_status::ok)
+    {
+        return {status};
+    }
+    return {status,
+            {static_cast<wire_kind>(result.metadata.kind), result.metadata.generation,
+             result.metadata.correlation, result.metadata.contract_id},
+            {result.payload, result.payload_size},
+            result.consumed};
 }
 } // namespace
 
 stream_decoder::stream_decoder(std::span<std::uint8_t> storage, std::uint32_t max_payload) noexcept
-    : m_max_payload(max_payload)
+    : m_valid(aether_stream_init(&m_state, storage.data(), storage.size(), max_payload) ==
+              AETHER_STREAM_PROGRESS)
 {
-    const auto length = static_cast<std::uint64_t>(max_payload);
-    if (length > std::numeric_limits<std::size_t>::max() - k_wire_overhead ||
-        storage.data() == nullptr)
-    {
-        return;
-    }
-    const auto required = k_wire_overhead + static_cast<std::size_t>(length);
-    if (storage.size() < required)
-    {
-        return;
-    }
-    m_storage = storage.first(required);
-    m_valid = true;
-}
-
-bool stream_decoder::prefix_matches(std::size_t offset) const noexcept
-{
-    const auto remaining = m_size - offset;
-    const auto count = remaining < 4 ? remaining : 4;
-    for (std::size_t i = 0; i < count; ++i)
-    {
-        if (m_storage[offset + i] != k_magic[i])
-        {
-            return false;
-        }
-    }
-    return true;
-}
-
-void stream_decoder::discard_prefix(std::size_t count) noexcept
-{
-    const auto remaining = m_size - count;
-    for (std::size_t i = 0; i < remaining; ++i)
-    {
-        m_storage[i] = m_storage[count + i];
-    }
-    m_size = remaining;
-}
-
-void stream_decoder::resynchronize(std::size_t start) noexcept
-{
-    for (std::size_t offset = start; offset < m_size; ++offset)
-    {
-        if (prefix_matches(offset))
-        {
-            discard_prefix(offset);
-            return;
-        }
-    }
-    m_size = 0;
 }
 
 stream_result stream_decoder::feed(std::span<const std::uint8_t> input,
                                    std::size_t byte_budget) noexcept
 {
-    if (!m_valid || (!input.empty() && input.data() == nullptr) || overlaps(input, m_storage))
+    if (!m_valid)
     {
         return {stream_status::invalid_argument};
     }
-    if (m_ready.status == wire_status::ok)
-    {
-        return {stream_status::frame_ready, 0, 0, m_ready};
-    }
-    stream_result result{stream_status::progress};
-    const auto limit = input.size() < byte_budget ? input.size() : byte_budget;
-    while (true)
-    {
-        if (m_size != 0 && !prefix_matches(0))
-        {
-            resynchronize(1);
-        }
-        if (m_size >= k_wire_header_size)
-        {
-            const auto decoded = decode_wire(m_storage.first(m_size), m_max_payload);
-            if (decoded.status == wire_status::ok)
-            {
-                m_ready = decoded;
-                result.status = stream_status::frame_ready;
-                result.frame = decoded;
-                return result;
-            }
-            if (decoded.status != wire_status::incomplete)
-            {
-                // Each rejection removes at least one byte; suffix scans are bounded.
-                if (result.rejected != std::numeric_limits<std::size_t>::max())
-                {
-                    ++result.rejected;
-                }
-                resynchronize(1);
-                continue;
-            }
-        }
-        if (result.consumed == limit)
-        {
-            return result;
-        }
-        // Valid configured lengths always complete by capacity. This fallback
-        // also keeps storage bounded if a future codec changes that contract.
-        if (m_size == m_storage.size())
-        {
-            resynchronize(1);
-            continue;
-        }
-        m_storage[m_size] = input[result.consumed];
-        ++m_size;
-        ++result.consumed;
-    }
+    const auto result = aether_stream_feed(&m_state, input.data(), input.size(), byte_budget);
+    return {static_cast<stream_status>(result.status), result.consumed, result.rejected,
+            convert_frame(result.frame)};
 }
 
 stream_status stream_decoder::consume() noexcept
 {
-    if (!m_valid)
-    {
-        return stream_status::invalid_argument;
-    }
-    if (m_ready.status != wire_status::ok)
-    {
-        return stream_status::no_frame;
-    }
-    const auto consumed = m_ready.consumed;
-    m_ready = {wire_status::incomplete};
-    discard_prefix(consumed);
-    return stream_status::progress;
+    return m_valid ? static_cast<stream_status>(aether_stream_consume(&m_state))
+                   : stream_status::invalid_argument;
 }
 
 stream_status stream_decoder::reset() noexcept
 {
-    if (!m_valid)
-    {
-        return stream_status::invalid_argument;
-    }
-    m_ready = {wire_status::incomplete};
-    m_size = 0;
-    return stream_status::progress;
+    return m_valid ? static_cast<stream_status>(aether_stream_reset(&m_state))
+                   : stream_status::invalid_argument;
 }
 
 std::size_t stream_decoder::buffered() const noexcept
 {
-    return m_size;
+    return m_valid ? aether_stream_buffered(&m_state) : 0;
 }
 } // namespace aether::core

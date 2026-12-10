@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "aether/core/wire.hpp"
+#include "aether/wire.h"
 
 #include <array>
 #include <cstdio>
@@ -36,6 +37,25 @@ int main()
     CHECK(result.status == wire_status::ok);
     CHECK(result.size == golden.size());
     CHECK(encoded == golden);
+    // Both language entry points share one C implementation and this independent vector.
+    const aether_wire_metadata c_metadata{AETHER_WIRE_REQUEST, metadata.generation,
+                                          metadata.correlation, metadata.contract_id};
+    std::array<std::uint8_t, 39> c_encoded{};
+    const auto c_result = aether_wire_encode(c_metadata, payload, sizeof(payload), c_encoded.data(),
+                                             c_encoded.size(), 3);
+    CHECK(c_result.status == AETHER_WIRE_OK && c_encoded == golden);
+    const auto from_c = decode_wire(c_encoded, 3);
+    CHECK(from_c.status == wire_status::ok && from_c.metadata.kind == wire_kind::request);
+    CHECK(from_c.metadata.generation == metadata.generation);
+    CHECK(from_c.metadata.correlation == metadata.correlation);
+    CHECK(from_c.metadata.contract_id == metadata.contract_id);
+    CHECK(from_c.payload.size() == 3 && from_c.payload[2] == 0xc3);
+    const auto from_cpp = aether_wire_decode(encoded.data(), encoded.size(), 3);
+    CHECK(from_cpp.status == AETHER_WIRE_OK && from_cpp.metadata.kind == AETHER_WIRE_REQUEST);
+    CHECK(from_cpp.metadata.generation == metadata.generation);
+    CHECK(from_cpp.metadata.correlation == metadata.correlation);
+    CHECK(from_cpp.metadata.contract_id == metadata.contract_id);
+    CHECK(from_cpp.payload_size == 3 && from_cpp.payload[2] == 0xc3);
     const auto decoded = decode_wire(golden, 3);
     CHECK(decoded.status == wire_status::ok);
     CHECK(decoded.consumed == golden.size());
@@ -52,6 +72,7 @@ int main()
         CHECK(incomplete.payload.empty());
         CHECK(incomplete.consumed == 0);
         CHECK(incomplete.metadata.generation == 0);
+        CHECK(incomplete.metadata.kind == wire_kind::message);
     }
     for (std::size_t i = 0; i < golden.size(); ++i)
     {

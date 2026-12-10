@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(aether_lite_consumer LANGUAGES C)
+find_package(aether_lite_core 2 CONFIG REQUIRED)
+add_executable(aether_lite_consumer main.c)
+set_target_properties(aether_lite_consumer PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
+target_link_libraries(aether_lite_consumer PRIVATE aether::lite_core)

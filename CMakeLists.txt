@@ -1,16 +1,20 @@
 cmake_minimum_required(VERSION 3.14)
 
 project(aether
-    VERSION 1.2.0
+    VERSION 2.0.0
     LANGUAGES CXX
     DESCRIPTION "IPC framework — UDS signaling, shared memory transport, FD passing"
 )
 
 option(AETHER_CORE_ONLY "Build only the independent C++20 communication core" OFF)
 option(AETHER_BUILD_SHARED_MEMORY "Build the independent Linux shared-memory transport" OFF)
+option(AETHER_BUILD_LITE_CORE "Build the portable C99 service runtime" OFF)
 if(AETHER_CORE_ONLY)
     enable_testing()
     add_subdirectory(core)
+    if(AETHER_BUILD_LITE_CORE)
+        add_subdirectory(aether-lite/portable)
+    endif()
     if(AETHER_BUILD_SHARED_MEMORY)
         add_subdirectory(transports/shared_memory)
     endif()

@@ -209,6 +209,18 @@ rpc_status rpc_tracker::accept_response(std::uint32_t contract_id,
         return rpc_status::invalid_argument;
     }
     const request_key key{decode(frame.data(), 8), decode(frame.data() + 8, 8)};
+    return accept_response(key, contract_id, static_cast<std::uint32_t>(decode(frame.data() + 16, 4)),
+                           frame.subspan(k_rpc_response_prefix));
+}
+
+rpc_status rpc_tracker::accept_response(request_key key, std::uint32_t contract_id,
+                                        std::uint32_t remote_status,
+                                        std::span<const std::uint8_t> payload) noexcept
+{
+    if (!valid_bytes(payload, k_rpc_response_capacity))
+    {
+        return rpc_status::invalid_argument;
+    }
     const rpc_status status = check_key(key);
     if (status != rpc_status::ok)
     {
@@ -228,11 +240,11 @@ rpc_status rpc_tracker::accept_response(std::uint32_t contract_id,
         return entry->m_state == rpc_state::responded ? rpc_status::duplicate_response
                                                       : rpc_status::late_response;
     }
-    entry->m_remote_status = static_cast<std::uint32_t>(decode(frame.data() + 16, 4));
-    entry->m_size = frame.size() - k_rpc_response_prefix;
+    entry->m_remote_status = remote_status;
+    entry->m_size = payload.size();
     for (std::size_t i = 0; i < entry->m_size; ++i)
     {
-        entry->m_payload[i] = frame[k_rpc_response_prefix + i];
+        entry->m_payload[i] = payload[i];
     }
     entry->m_state = rpc_state::responded;
     return rpc_status::ok;

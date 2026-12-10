@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "aether/core/wire.hpp"
+#include "aether/stream.h"
 
 namespace aether::core
 {
@@ -47,13 +48,7 @@ public:
     [[nodiscard]] std::size_t buffered() const noexcept;
 
 private:
-    void discard_prefix(std::size_t count) noexcept;
-    void resynchronize(std::size_t start) noexcept;
-    [[nodiscard]] bool prefix_matches(std::size_t offset) const noexcept;
-    std::span<std::uint8_t> m_storage;
-    std::uint32_t m_max_payload{};
-    std::size_t m_size{};
+    aether_stream m_state{};
     bool m_valid{};
-    wire_decode_result m_ready{wire_status::incomplete};
 };
 } // namespace aether::core

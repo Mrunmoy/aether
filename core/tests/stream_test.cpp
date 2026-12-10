@@ -137,5 +137,46 @@ int main()
     std::uint8_t empty_frame[36]{};
     CHECK(encode_wire(metadata, {}, empty_frame, 0).status == wire_status::ok);
     CHECK(empty_payload_decoder.feed(empty_frame, 36).status == stream_status::frame_ready);
+    // Interleave pure-C and C++ contexts, each decoding the other language's output.
+    std::uint8_t c_storage[39]{};
+    std::uint8_t cpp_storage[39]{};
+    aether_stream c_parser{};
+    CHECK(aether_stream_init(&c_parser, c_storage, sizeof(c_storage), 3) == AETHER_STREAM_PROGRESS);
+    stream_decoder cpp_parser(cpp_storage, 3);
+    std::uint8_t c_frame[39]{};
+    const std::uint8_t c_payload[]{44, 55, 66};
+    const aether_wire_metadata c_metadata{AETHER_WIRE_NOTIFICATION, 7, 8, 9};
+    CHECK(aether_wire_encode(c_metadata, c_payload, sizeof(c_payload), c_frame, sizeof(c_frame), 3)
+              .status == AETHER_WIRE_OK);
+    for (std::size_t i = 0; i < frame.size(); ++i)
+    {
+        const auto c_progress =
+            aether_stream_feed(&c_parser, frame.data() + i, frame.size() - i, 1);
+        const auto cpp_progress = cpp_parser.feed(std::span(c_frame).subspan(i), 1);
+        CHECK(c_progress.consumed == 1 && cpp_progress.consumed == 1);
+        if (i + 1 != frame.size())
+        {
+            CHECK(c_progress.status == AETHER_STREAM_PROGRESS);
+            CHECK(cpp_progress.status == stream_status::progress);
+            CHECK(cpp_progress.frame.status == wire_status::incomplete);
+            CHECK(cpp_progress.frame.metadata.kind == wire_kind::message);
+        }
+        else
+        {
+            CHECK(c_progress.status == AETHER_STREAM_FRAME_READY);
+            CHECK(c_progress.frame.metadata.contract_id == metadata.contract_id);
+            CHECK(c_progress.frame.payload[0] == 11);
+            CHECK(cpp_progress.status == stream_status::frame_ready);
+            CHECK(cpp_progress.frame.metadata.contract_id == c_metadata.contract_id);
+            CHECK(cpp_progress.frame.metadata.kind == wire_kind::notification);
+            CHECK(cpp_progress.frame.payload[0] == 44);
+        }
+    }
+    CHECK(aether_stream_consume(&c_parser) == AETHER_STREAM_PROGRESS);
+    CHECK(aether_stream_reset(&c_parser) == AETHER_STREAM_PROGRESS);
+    const auto cpp_still_ready = cpp_parser.feed({}, 0);
+    CHECK(cpp_still_ready.status == stream_status::frame_ready);
+    CHECK(cpp_still_ready.frame.payload[0] == 44 && cpp_still_ready.consumed == 0);
+    CHECK(cpp_parser.consume() == stream_status::progress);
     std::puts("stream checks passed");
 }

@@ -142,6 +142,10 @@ public:
     /// Process one complete response payload received through caller-driven dispatch.
     [[nodiscard]] rpc_status accept_response(std::uint32_t contract_id,
                                              std::span<const std::uint8_t> frame) noexcept;
+    /// Accept already decoded transport metadata, without rebuilding a local RPC prefix.
+    [[nodiscard]] rpc_status accept_response(request_key key, std::uint32_t contract_id,
+                                             std::uint32_t remote_status,
+                                             std::span<const std::uint8_t> payload) noexcept;
     /// Return pending or terminal metadata without releasing the entry.
     [[nodiscard]] completion_result poll(request_key key) const noexcept;
     /// Copy and collect a terminal result; insufficient output retains completion.

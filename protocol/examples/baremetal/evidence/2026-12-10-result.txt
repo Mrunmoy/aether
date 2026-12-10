@@ -1,0 +1,21 @@
+Execution: pure-C protocol firmware on QEMU microbit Cortex-M0
+Not physical hardware or RTOS execution
+Compiler: ARM Embedded GCC 12.3.rel1 (GNU 12.3.1), C99
+Emulator: QEMU 8.2.7
+Build: MinSizeRel, C-only CMake project, -nostdlib, libgcc integer helpers
+Firmware SHA-256: 856abef684970ed92a9e6f679848ee3e1b4a265649676974792b1ba37a7957ce
+Image text/data/BSS bytes: 2836 / 0 / 0
+Terminal result: PASS, process exit 0
+Golden envelope decode and byte-identical encode: passed
+Bounded output rejection preserving destination: passed
+Fragmented input and two independent stream contexts: passed
+Ready-frame backpressure and context independence: passed
+CRC corruption recovery and partial-frame reset: passed
+Undefined symbols: none
+Allocation or C++ runtime entry points detected: none
+C++ compiler configured: no
+Formatting and shell syntax checks: passed
+Stack high-water and physical timing: not measured
+Command: protocol/examples/baremetal/run.sh (ARM compiler and QEMU supplied through PATH)
+This is development-snapshot evidence. Exact source-file hashes are adjacent;
+rerun against the final committed source for release qualification.

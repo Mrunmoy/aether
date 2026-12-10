@@ -1,6 +1,7 @@
 # Bounded inline message channel
 
-This initial C++20 core target has no ecosystem or operating-system dependencies.
+This C++20 core target has no ecosystem or operating-system dependencies.
+Its wire/stream APIs share the independently consumable C99 `aether::wire` library.
 It provides one unidirectional FIFO channel backed by caller-owned message slots.
 It is independently buildable while the hosted library migration is in progress:
 
