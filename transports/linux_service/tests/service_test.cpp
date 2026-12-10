@@ -209,6 +209,64 @@ void wait_report(linux_service &service, process &child, char expected)
         tick(deadline);
     }
 }
+void fairness_test()
+{
+    service_slot slots[2];
+    std::size_t calls[2]{};
+    const std::uint32_t requests[]{rpc_contract};
+    const service_handler handler{
+        calls, [](void *context, service_peer peer, std::uint32_t,
+                  std::span<const std::uint8_t>, std::span<std::uint8_t>) noexcept
+        {
+            CHECK(peer.slot < 2);
+            ++static_cast<std::size_t *>(context)[peer.slot];
+            return service_reply{};
+        }};
+    linux_service service(slots, requests, {}, handler, {2, 8, timeout_ns});
+    char name[80]{};
+    std::snprintf(name, sizeof(name), "aether-service-fair-%d", ::getpid());
+    CHECK(service.start(name, 901) == service_status::ok);
+    ipc_connection clients[2];
+    const auto deadline = now() + timeout_ns;
+    for (auto &connection : clients)
+        CHECK(connection.start_connect(name, 8, {}, deadline) == ipc_status::pending);
+    while (clients[0].state() != ipc_state::ready || clients[1].state() != ipc_state::ready ||
+           service.session(0).state != ipc_state::ready ||
+           service.session(1).state != ipc_state::ready)
+    {
+        CHECK(service.progress(now(), 2, 0).status == service_status::ok);
+        for (auto &connection : clients)
+        {
+            const auto status = connection.progress(now());
+            CHECK(status == ipc_status::ok || status == ipc_status::pending);
+        }
+        tick(deadline);
+    }
+    pending_request pending[2][4];
+    rpc_tracker first(clients[0].sender(), pending[0]);
+    rpc_tracker second(clients[1].sender(), pending[1]);
+    for (unsigned i = 0; i < 4; ++i)
+    {
+        CHECK(first.submit(rpc_contract, {}).status == rpc_status::ok);
+        CHECK(second.submit(rpc_contract, {}).status == rpc_status::ok);
+    }
+    for (unsigned i = 0; i < 4; ++i)
+    {
+        const auto progressed = service.progress(now(), 2, 1);
+        CHECK(progressed.status == service_status::ok && progressed.sessions == 2 &&
+              progressed.requests == 1);
+    }
+    // Both clients still have backlog: full scans cannot favor one indefinitely.
+    CHECK(calls[0] == 2 && calls[1] == 2);
+    for (unsigned i = 0; i < 4; ++i)
+        CHECK(service.progress(now(), 2, 1).requests == 1);
+    CHECK(calls[0] == 4 && calls[1] == 4);
+    CHECK(service.counts().responses_sent == 8);
+    const auto stop_now = now();
+    CHECK(service.stop(stop_now, stop_now) == service_status::ok);
+    CHECK(service.progress(stop_now, 2, 0).status == service_status::ok);
+    CHECK(service.stopped());
+}
 void tests()
 {
     handler_state state;
@@ -372,5 +430,6 @@ int main(int argc, char **argv)
         return 0;
     }
     ::alarm(25);
+    fairness_test();
     tests();
 }

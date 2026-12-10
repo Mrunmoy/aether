@@ -51,7 +51,9 @@ exactly-once execution or remote cancellation.
    wait. A caller timer must drive handshake/stop deadlines even without I/O events.
 3. `progress(now_ns, session_budget, request_budget)` performs at most one accept
    attempt, visits at most the smaller of slot count/session budget in rotating
-   order, and consumes at most request budget frames. Pending prepared responses
+   order, and consumes at most request budget frames. A full maintenance scan still
+   advances the next starting slot, so a smaller request budget cannot permanently
+   favor the first ready client. Pending prepared responses
    get priority over receiving another request in that slot. Notifications are
    cleared before receiving; freed request capacity explicitly wakes the peer.
    Client consumers likewise call `notify_peer()` after freeing response space.

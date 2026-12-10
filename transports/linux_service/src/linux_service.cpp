@@ -150,10 +150,13 @@ service_progress linux_service::progress(std::uint64_t now, std::size_t session_
         }
     }
     const auto limit = session_budget < m_slots.size() ? session_budget : m_slots.size();
+    const auto start = m_cursor;
+    // A full maintenance scan must still rotate the next dispatch opportunity.
+    if (limit != 0)
+        m_cursor = (m_cursor + (limit == m_slots.size() ? 1 : limit)) % m_slots.size();
     for (std::size_t examined = 0; examined < limit; ++examined)
     {
-        const auto index = m_cursor;
-        m_cursor = (m_cursor + 1) % m_slots.size();
+        const auto index = (start + examined) % m_slots.size();
         auto &slot = m_slots[index];
         if (!slot.active)
             continue;
