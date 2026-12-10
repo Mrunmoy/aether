@@ -60,6 +60,16 @@ def toolchain(cpu, mode):
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_SYSTEM_PROCESSOR arm)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+find_program(CMAKE_AR arm-none-eabi-ar REQUIRED)
+find_program(CMAKE_RANLIB arm-none-eabi-ranlib REQUIRED)
+# GNU archive defaults can preserve member timestamps. Set deterministic mode
+# for creation, append and index generation, for both language drivers.
+set(CMAKE_C_ARCHIVE_CREATE "<CMAKE_AR> qcD <TARGET> <LINK_FLAGS> <OBJECTS>")
+set(CMAKE_C_ARCHIVE_APPEND "<CMAKE_AR> qD <TARGET> <LINK_FLAGS> <OBJECTS>")
+set(CMAKE_C_ARCHIVE_FINISH "<CMAKE_RANLIB> -D <TARGET>")
+set(CMAKE_CXX_ARCHIVE_CREATE "<CMAKE_AR> qcD <TARGET> <LINK_FLAGS> <OBJECTS>")
+set(CMAKE_CXX_ARCHIVE_APPEND "<CMAKE_AR> qD <TARGET> <LINK_FLAGS> <OBJECTS>")
+set(CMAKE_CXX_ARCHIVE_FINISH "<CMAKE_RANLIB> -D <TARGET>")
 find_program(CMAKE_C_COMPILER arm-none-eabi-gcc REQUIRED)
 if(NOT AETHER_CONSUMER_C_ONLY)
     find_program(CMAKE_CXX_COMPILER arm-none-eabi-g++ REQUIRED)
@@ -86,7 +96,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     log = out / "commands.log"
     names = ["git", "tar", "cmake", "arm-none-eabi-gcc", "arm-none-eabi-g++",
-             "arm-none-eabi-nm", "arm-none-eabi-readelf", "arm-none-eabi-size"]
+             "arm-none-eabi-nm", "arm-none-eabi-readelf", "arm-none-eabi-size",
+             "arm-none-eabi-ar", "arm-none-eabi-ranlib"]
     if "m0" in args.targets and not args.skip_m0_execution:
         names.append("qemu-system-arm")
     tools = {}

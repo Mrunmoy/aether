@@ -1,0 +1,139 @@
+{
+  "revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+  "source": "/tmp/aether-final-0e9-source",
+  "tasks": {
+    "arm-sdk-first": {
+      "command": [
+        "python3",
+        "tools/package_arm.py",
+        "--revision",
+        "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "--output",
+        "/tmp/aether-final-0e9-qualification/arm-first",
+        "--jobs",
+        "2"
+      ],
+      "overrides": {},
+      "exit_status": 0,
+      "elapsed_seconds": 19.019,
+      "log": "/tmp/aether-final-0e9-qualification/arm-sdk-first.log",
+      "log_sha256": "6255fa874070cdc8f672085ec93d3ab3cda97af322ccfcdf73f75b52ca353596"
+    },
+    "arm-sdk-repeat": {
+      "command": [
+        "python3",
+        "tools/package_arm.py",
+        "--revision",
+        "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "--output",
+        "/tmp/aether-final-0e9-qualification/arm-repeat",
+        "--jobs",
+        "2"
+      ],
+      "overrides": {},
+      "exit_status": 0,
+      "elapsed_seconds": 20.124,
+      "log": "/tmp/aether-final-0e9-qualification/arm-sdk-repeat.log",
+      "log_sha256": "239136af1b93dbec394997401494b330ec1a2d00ac7bebdab2f93d1628e792d9"
+    },
+    "generated-m0": {
+      "command": [
+        "python3",
+        "tools/ipcgen/test/run_core_baremetal.py",
+        "--build-dir",
+        "/tmp/aether-final-0e9-qualification/generated-m0"
+      ],
+      "overrides": {},
+      "exit_status": 0,
+      "elapsed_seconds": 1.769,
+      "log": "/tmp/aether-final-0e9-qualification/generated-m0.log",
+      "log_sha256": "94636b6f991f8858be8e85a05975615c13e50a27ce1749bd3bbd92526c42597c"
+    },
+    "freertos": {
+      "command": [
+        "integrations/freertos/run.sh"
+      ],
+      "overrides": {
+        "FREERTOS_KERNEL_REPO": "/home/mrumoy/sandbox/embedded/rtos/FreeRTOS/FreeRTOS/Source",
+        "AETHER_FREERTOS_BUILD_DIR": "/tmp/aether-final-0e9-qualification/freertos"
+      },
+      "exit_status": 0,
+      "elapsed_seconds": 3.633,
+      "log": "/tmp/aether-final-0e9-qualification/freertos.log",
+      "log_sha256": "3d5b737b28635a66ac3996b34a246eec00294b76c3246ad542d0a35bfaa835c7"
+    },
+    "threadx": {
+      "command": [
+        "integrations/threadx/run.sh"
+      ],
+      "overrides": {
+        "THREADX_REPO": "/home/mrumoy/sandbox/embedded/rtos/threadx",
+        "AETHER_THREADX_BUILD_DIR": "/tmp/aether-final-0e9-qualification/threadx"
+      },
+      "exit_status": 0,
+      "elapsed_seconds": 9.359,
+      "log": "/tmp/aether-final-0e9-qualification/threadx.log",
+      "log_sha256": "7011439caf623558de575be9bfc7d06998e031a5fe76f05c0c0b37a1e0210544"
+    },
+    "zephyr": {
+      "command": [
+        "integrations/zephyr/run.sh"
+      ],
+      "overrides": {
+        "ZEPHYR_REPO": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/zephyr",
+        "CMSIS_REPO": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis",
+        "CMSIS6_REPO": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis_6",
+        "GNUARMEMB_TOOLCHAIN_PATH": "/nix/store/h2r7c7sq42jziins82y5rk7ws7gav2jv-gcc-arm-embedded-15.2.rel1",
+        "AETHER_CMAKE": "/nix/store/5qng39wihv3lfgr03cf7mqbg4lpf4m45-cmake-3.30.5/bin/cmake",
+        "ZEPHYR_PYTHON": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/.venv/bin/python",
+        "PATH": "/nix/store/h2r7c7sq42jziins82y5rk7ws7gav2jv-gcc-arm-embedded-15.2.rel1/bin:/nix/store/gmrsn4zmv9slvywpqwi2f5pikw29612a-dtc-1.7.2/bin:/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin:/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/home/mrumoy/.codex/tmp/arg0-linux/codex-arg0ZzYf8p:/home/mrumoy/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/home/mrumoy/.nvm/versions/node/v20.20.1/bin:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/tools:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/mrumoy/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources",
+        "AETHER_ZEPHYR_BUILD_DIR": "/tmp/aether-final-0e9-qualification/zephyr"
+      },
+      "exit_status": 0,
+      "elapsed_seconds": 35.267,
+      "log": "/tmp/aether-final-0e9-qualification/zephyr.log",
+      "log_sha256": "1f2888d318f44c005be03d82342af00057a0654a7a7553b4db998972e73635d2"
+    },
+    "aarch64": {
+      "command": [
+        "tools/build.sh",
+        "arm64"
+      ],
+      "overrides": {
+        "PATH": "/nix/store/9i3g254ixs9pbcr3c2n5ld3rdbjrvjii-aarch64-unknown-linux-gnu-gcc-wrapper-13.3.0/bin:/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin:/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/home/mrumoy/.codex/tmp/arg0-linux/codex-arg0ZzYf8p:/home/mrumoy/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/home/mrumoy/.nvm/versions/node/v20.20.1/bin:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/tools:/home/mrumoy/.local/bin:/home/mrumoy/.nix-profile/bin:/home/mrumoy/.local/bin:/home/mrumoy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/mrumoy/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources"
+      },
+      "exit_status": 0,
+      "elapsed_seconds": 9.539,
+      "log": "/tmp/aether-final-0e9-qualification/aarch64.log",
+      "log_sha256": "cbf0caf20bdb9607ece22d651f6622fb3ea4507754f09fec7e40111ce1839433"
+    }
+  },
+  "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+  "sdk_reproducibility": {
+    "m0": {
+      "first": "361c375c5e80101914c190606cefd5d8a63060cdf81bb49546aeed910e4c7b02",
+      "second": "6860272c5667c83199d661e3f0299e8ee2ca74c446a5391947253bf29f1ccaa0",
+      "identical": false
+    },
+    "m0plus": {
+      "first": "0e346f09cac07fc1436e722ff29bd793c6f876790b875bcb1f943510e9cc90e6",
+      "second": "e9749e4030f48c7a5a3fe47712f7af35d60c78f98b28850ff1cd425199ec0bd4",
+      "identical": false
+    },
+    "m4": {
+      "first": "6c5171af673c2db52ca5938bc8d5bb2058c0d16ed437fe7b53b0eb682af435dc",
+      "second": "b4c469b7c792d14291bc0ea50b953203e5a190eb7f2f6a2e83db2b7ffa9b216c",
+      "identical": false
+    },
+    "m7": {
+      "first": "f0dfcaa45767a4fb76bb661df2850e897c60ff532adf2a0d7d72b310896fc59d",
+      "second": "c7f7408221f02b595a58968ee89687b8089f0398587b49f9c2fdab1a144908bd",
+      "identical": false
+    },
+    "a9": {
+      "first": "8530675a4f54bd3b438433d33165f1a9bd9bd5947d59d58bedfea39d215e8164",
+      "second": "bbdf8cc223ca346c86aa3481dce906cea4188206dd36b6c2d2716125780d3b43",
+      "identical": false
+    }
+  }
+}

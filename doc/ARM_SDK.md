@@ -87,3 +87,20 @@ successfully in QEMU. Their text sizes were 5,228 bytes (C99) and 8,078 bytes
 and image hashes, tool versions, symbol/ELF audits and M0 execution logs are in
 [`tools/package_consumers/arm/evidence/f31475f`](../tools/package_consumers/arm/evidence/f31475f/RESULT.txt).
 The other four profiles have no execution qualification in this record.
+
+## Deterministic archive correction
+
+Repeated builds of candidate `0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551` found
+that all five SDK archive hashes differed. All fifteen static libraries had
+identical member payloads, but GNU ARM archive headers recorded build timestamps;
+SDK checksum files and outer archives therefore differed. Consumer qualification
+and both Cortex-M0 executions passed in each build, but SDK byte reproducibility
+failed. This failure must remain part of the candidate record.
+
+The packager now sets GNU `ar` deterministic mode for C/C++ archive creation and
+append, and `ranlib -D` for index generation. It records the archiver/indexer tool
+versions as well as compilers. The fix occurs during library construction; it
+does not rewrite completed libraries to hide the original failed evidence.
+A new exact-commit, two-build comparison is required before declaring the
+corrected packages reproducible. See the candidate qualification record for the
+actual comparison result; a successful single build is insufficient.
