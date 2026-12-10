@@ -1,0 +1,39 @@
+{
+  "commit": "41b66c7fcba33787249ea3571cdef17cb0121dd9",
+  "all_files_identical": true,
+  "files": [
+    {
+      "name": "SHA256SUMS",
+      "sha256": "e52bd174131c3884ae555f84d46425223affd20e401a0db43294a229b330ea69",
+      "identical": true
+    },
+    {
+      "name": "aether-byte-stream-sdk-v2.0.0-41b66c7fcba3-linux-x86_64.tar.gz",
+      "sha256": "6ccb6242bad41981f5f9a3ed8fe3d4db8d9cc7a46b72758a3dde6923889761b7",
+      "identical": true
+    },
+    {
+      "name": "aether-hosted-development-sdk-v2.0.0-41b66c7fcba3-linux-x86_64.tar.gz",
+      "sha256": "cfe591c01a8d554172eba13569b21599544de5995cab8862ba1f1a1adddbdc3a",
+      "identical": true
+    },
+    {
+      "name": "aether-source-v2.0.0-41b66c7fcba3.tar.gz",
+      "sha256": "4eea4fd37fcf96fb0643ab0543b0cf6cc05506fa215f8c4c81db188bbcea6262",
+      "identical": true
+    },
+    {
+      "name": "provenance.json",
+      "sha256": "c866ad6fea9ac40dcc96f199b4ee64422e661f857b0d30e9da0334880694557b",
+      "identical": true
+    }
+  ],
+  "byte_sdk_libraries": [
+    "aether_byte_stream",
+    "aether_core",
+    "aether_wire"
+  ],
+  "byte_sdk_excludes_lite": true,
+  "hosted_sdk_development_only": true,
+  "native_macos_windows_qualified": false
+}
