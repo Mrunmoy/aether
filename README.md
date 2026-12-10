@@ -13,9 +13,10 @@ byte streams. Callers own storage and drive progress. The communication core
 creates no threads, queues outside its supplied storage, allocator, executor
 or operating-system dependency.
 
-This branch is a breaking 2.0.0 development candidate. Feature freeze, five
-continuous eight-hour campaigns and final installed Aeolus/Ouroboros acceptance
-are still pending. [Capabilities and limits](docs/CAPABILITIES.md) distinguish
+This branch is a breaking 2.0.0 candidate with a [frozen runtime](qualification/FREEZE.md).
+Five continuous eight-hour campaigns are running; their terminal acceptance and
+final installed Aeolus/Ouroboros integration remain pending.
+[Capabilities and limits](docs/CAPABILITIES.md) distinguish
 implemented behavior from actual execution evidence. Nothing here authorizes
 publication.
 
