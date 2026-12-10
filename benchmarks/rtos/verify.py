@@ -25,3 +25,19 @@ for mode, stats in summary["distributions"].items():
         assert values[index] == stats[f"p{percentile}_ns"]
     assert values[-1] == stats["max_ns"]
 print(f"Verified {len(rows)} raw samples and all reported distributions")
+
+if "one_way_readiness" in summary:
+    for mode, directions in summary["one_way_readiness"].items():
+        entries = [row for row in rows if row["mode"] == mode]
+        for row in entries:
+            a, b, c, d = (int(row[key]) for key in ("forward_send_ns", "forward_wait_return_ns", "reply_send_ns", "reply_wait_return_ns"))
+            assert a <= b <= c <= d
+            assert int(row["forward_ns"]) == b-a and int(row["reply_ns"]) == d-c
+        for direction in ("forward", "reply"):
+            values = sorted(int(row[direction+"_ns"]) for row in entries)
+            stats = directions[direction]["wait_return"]
+            assert stats["samples"] == len(values)
+            for percentile in (50,95,99):
+                assert values[(len(values)*percentile+99)//100-1] == stats[f"p{percentile}_ns"]
+            assert values[-1] == stats["max_ns"]
+    print("Verified matched forward/reply wait-return timestamps and distributions")

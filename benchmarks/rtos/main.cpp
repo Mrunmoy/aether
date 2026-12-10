@@ -19,10 +19,10 @@
 namespace
 {
 using namespace aether::core;
-constexpr std::size_t maximum_samples = 4096, warmup = 64, payload_size = 32;
+constexpr std::size_t maximum_samples = 4096, payload_size = 32;
 constexpr const char* names[]{"native_queue", "aether_channel", "native_semaphore",
                               "aether_endpoint"};
-std::size_t sample_count = 500;
+std::size_t sample_count = 500, warmup = 64;
 std::uint64_t seed = 1, random_state = 1;
 const char* output_directory = nullptr;
 TX_THREAD client_thread, server_thread;
@@ -38,6 +38,12 @@ endpoint_entry endpoint_entries[2];
 endpoint_handle server_endpoint, client_endpoint;
 std::size_t active_mode{};
 std::uint64_t active_sequence{}, returned_sequence{};
+struct wake_timestamps
+{
+    std::uint64_t forward_send{}, forward_wait_return{}, reply_send{}, reply_wait_return{};
+};
+wake_timestamps active_wakes{}, wake_samples[4][maximum_samples]{};
+std::uint64_t forward_samples[4][maximum_samples]{}, reply_samples[4][maximum_samples]{};
 std::uint64_t samples[4][maximum_samples]{}, clock_samples[512]{}, sorted[maximum_samples]{};
 std::uint64_t sample_sequences[4][maximum_samples]{};
 allocation_snapshot mode_allocations[4]{};
@@ -73,8 +79,28 @@ std::uint64_t random_number()
     random_state ^= random_state << 17;
     return random_state;
 }
+int tracer_pid()
+{
+    auto* status = std::fopen("/proc/thread-self/status", "r");
+    CHECK(status);
+    char line[256]{};
+    int tracer = -1;
+    while (std::fgets(line, sizeof(line), status))
+        if (std::sscanf(line, "TracerPid: %d", &tracer) == 1)
+            break;
+    CHECK(std::fclose(status) == 0);
+    CHECK(tracer == 0); // Fail closed for tracing or unavailable tracer status.
+    return tracer;
+}
+int main_tracer_before = -1;
+int task_tracer_before[2]{-1, -1}, task_tracer_after[2]{-1, -1};
+int host_nice[2]{};
 void task_environment(std::size_t index)
 {
+    task_tracer_before[index] = tracer_pid();
+    errno = 0;
+    host_nice[index] = ::getpriority(PRIO_PROCESS, 0);
+    CHECK(errno == 0);
     pthread_attr_t attributes;
     CHECK(::pthread_getattr_np(::pthread_self(), &attributes) == 0);
     void* address = nullptr;
@@ -138,7 +164,9 @@ void server_task(ULONG)
     for (std::size_t iteration = 0; iteration < iterations; ++iteration)
     {
         CHECK(tx_semaphore_get(&server_ready, 500) == TX_SUCCESS);
+        const auto wait_return = stamp(); // Identical receiver boundary for both readiness paths.
         lock guard;
+        active_wakes.forward_wait_return = wait_return;
         acknowledge(true);
         const auto expected = payload(active_sequence);
         std::array<ULONG, payload_size / sizeof(ULONG)> bytes{};
@@ -160,8 +188,10 @@ void server_task(ULONG)
         }
         returned_sequence = active_sequence;
         ++completed[active_mode];
+        active_wakes.reply_send = stamp();
         wake(false);
     }
+    task_tracer_after[1] = tracer_pid();
 }
 void statistics(FILE* file, const char* name, const std::uint64_t* data, std::size_t count,
                 bool comma)
@@ -190,14 +220,23 @@ FILE* open_output(const char* name)
 void report()
 {
     auto* raw = open_output("samples.csv");
-    std::fputs("mode,sample,round_trip_ns,execution_sequence\n", raw);
+    std::fputs("mode,sample,round_trip_ns,execution_sequence,forward_send_ns,forward_wait_return_"
+               "ns,reply_send_ns,reply_wait_return_ns,forward_ns,reply_ns\n",
+               raw);
     for (std::size_t mode = 0; mode < 4; ++mode)
         for (std::size_t sample = 0; sample < sample_count; ++sample)
-            std::fprintf(raw, "%s,%zu,%llu,%llu\n", names[mode], sample,
-                         static_cast<unsigned long long>(samples[mode][sample]),
-                         static_cast<unsigned long long>(sample_sequences[mode][sample]));
+            std::fprintf(
+                raw, "%s,%zu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n", names[mode], sample,
+                static_cast<unsigned long long>(samples[mode][sample]),
+                static_cast<unsigned long long>(sample_sequences[mode][sample]),
+                static_cast<unsigned long long>(wake_samples[mode][sample].forward_send),
+                static_cast<unsigned long long>(wake_samples[mode][sample].forward_wait_return),
+                static_cast<unsigned long long>(wake_samples[mode][sample].reply_send),
+                static_cast<unsigned long long>(wake_samples[mode][sample].reply_wait_return),
+                static_cast<unsigned long long>(forward_samples[mode][sample]),
+                static_cast<unsigned long long>(reply_samples[mode][sample]));
     for (std::size_t sample = 0; sample < 512; ++sample)
-        std::fprintf(raw, "clock_pair,%zu,%llu,0\n", sample,
+        std::fprintf(raw, "clock_pair,%zu,%llu,0,0,0,0,0,0,0\n", sample,
                      static_cast<unsigned long long>(clock_samples[sample]));
     CHECK(std::fclose(raw) == 0);
     auto* summary = open_output("summary.json");
@@ -209,6 +248,15 @@ void report()
     for (std::size_t mode = 0; mode < 4; ++mode)
         statistics(summary, names[mode], samples[mode], sample_count, mode != 0);
     statistics(summary, "clock_pair", clock_samples, 512, true);
+    std::fputs("},\"one_way_readiness\":{", summary);
+    for (std::size_t mode = 2; mode < 4; ++mode)
+    {
+        std::fprintf(summary, "%s\"%s\":{\"forward\":{", mode == 2 ? "" : ",", names[mode]);
+        statistics(summary, "wait_return", forward_samples[mode], sample_count, false);
+        std::fputs("},\"reply\":{", summary);
+        statistics(summary, "wait_return", reply_samples[mode], sample_count, false);
+        std::fputs("}}", summary);
+    }
     std::fputs("},\"linked_allocation_observations\":[", summary);
     for (std::size_t mode = 0; mode < 4; ++mode)
         std::fprintf(summary,
@@ -228,7 +276,9 @@ void report()
         "\"host_server_stack_reserved_bytes\":%zu,\"sample_storage_bytes\":%zu,\"peak_"
         "process_rss_kib\":%ld,\"stack_high_water_supported\":false},\"host_client_"
         "policy\":%d,\"host_server_policy\":%d,\"host_client_priority\":%d,\"host_server_"
-        "priority\":%d,\"endpoint_callbacks\":%llu,\"physical_mcu_timing\":false}\n",
+        "priority\":%d,\"host_client_nice\":%d,\"host_server_nice\":%d,\"endpoint_callbacks\":%llu,"
+        "\"physical_mcu_timing\":false,\"tracer_pid\":{\"main_before\":%d,\"tasks_before\":[%d,%d],"
+        "\"tasks_after\":[%d,%d]}}\n",
         sizeof(requests) + sizeof(responses) + sizeof(request_slots) + sizeof(response_slots),
         sizeof(native_requests) + sizeof(native_responses) + sizeof(native_request_storage) +
             sizeof(native_response_storage),
@@ -236,9 +286,12 @@ void report()
         sizeof(server_ready) + sizeof(client_ready) + sizeof(mutex),
         sizeof(client_thread) + sizeof(server_thread), sizeof(client_stack) + sizeof(server_stack),
         host_stack_sizes[0], host_stack_sizes[1],
-        sizeof(samples) + sizeof(clock_samples) + sizeof(sorted) + sizeof(sample_sequences),
+        sizeof(samples) + sizeof(clock_samples) + sizeof(sorted) + sizeof(sample_sequences) +
+            sizeof(wake_samples) + sizeof(forward_samples) + sizeof(reply_samples),
         usage.ru_maxrss, host_policies[0], host_policies[1], host_priorities[0], host_priorities[1],
-        static_cast<unsigned long long>(callback_signals));
+        host_nice[0], host_nice[1], static_cast<unsigned long long>(callback_signals),
+        main_tracer_before, task_tracer_before[0], task_tracer_before[1], task_tracer_after[0],
+        task_tracer_after[1]);
     CHECK(std::fclose(summary) == 0);
 }
 void client_task(ULONG)
@@ -275,11 +328,14 @@ void client_task(ULONG)
                     CHECK(requests.send(1, 7,
                                         {reinterpret_cast<const std::uint8_t*>(bytes.data()),
                                          payload_size}) == error::ok);
+                active_wakes.forward_send = stamp();
                 wake(true);
             }
             CHECK(tx_semaphore_get(&client_ready, 500) == TX_SUCCESS);
+            const auto wait_return = stamp();
             {
                 lock guard;
+                active_wakes.reply_wait_return = wait_return;
                 acknowledge(false);
                 CHECK(returned_sequence == sequence);
                 if (mode == 0)
@@ -304,6 +360,14 @@ void client_task(ULONG)
             {
                 samples[mode][round - warmup] = elapsed;
                 sample_sequences[mode][round - warmup] = sequence;
+                CHECK(active_wakes.forward_send <= active_wakes.forward_wait_return &&
+                      active_wakes.forward_wait_return <= active_wakes.reply_send &&
+                      active_wakes.reply_send <= active_wakes.reply_wait_return);
+                wake_samples[mode][round - warmup] = active_wakes;
+                forward_samples[mode][round - warmup] =
+                    active_wakes.forward_wait_return - active_wakes.forward_send;
+                reply_samples[mode][round - warmup] =
+                    active_wakes.reply_wait_return - active_wakes.reply_send;
                 mode_allocations[mode].calls += allocation_end.calls - allocation_start.calls;
                 mode_allocations[mode].frees += allocation_end.frees - allocation_start.frees;
                 mode_allocations[mode].requested_bytes +=
@@ -313,6 +377,7 @@ void client_task(ULONG)
         // Matched pacing outside every timed interval; yields to other host work.
         CHECK(tx_thread_sleep(1) == TX_SUCCESS);
     }
+    task_tracer_after[0] = tracer_pid();
     for (const auto count : completed)
         CHECK(count == warmup + sample_count);
     CHECK(callback_signals == 2 * (warmup + sample_count));
@@ -361,7 +426,13 @@ extern "C" void tx_application_define(void*)
 }
 int main(int argc, char** argv)
 {
-    CHECK(argc == 4);
+    CHECK(argc == 4 || argc == 5);
+    if (argc == 5)
+    {
+        const auto parsed_warmup = std::from_chars(argv[4], argv[4] + std::strlen(argv[4]), warmup);
+        CHECK(parsed_warmup.ec == std::errc{} &&
+              parsed_warmup.ptr == argv[4] + std::strlen(argv[4]) && warmup <= 64);
+    }
     const auto parsed = std::from_chars(argv[1], argv[1] + std::strlen(argv[1]), sample_count);
     CHECK(parsed.ec == std::errc{} && parsed.ptr == argv[1] + std::strlen(argv[1]) &&
           sample_count >= 16 && sample_count <= maximum_samples);
@@ -372,6 +443,7 @@ int main(int argc, char** argv)
     output_directory = argv[3];
     errno = 0;
     CHECK(::nice(10) != -1 || errno == 0);
+    main_tracer_before = tracer_pid();
     tx_kernel_enter();
     return 40;
 }
