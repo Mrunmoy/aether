@@ -115,7 +115,39 @@ An enclosing build can supply `aether::linux_ipc`. Installed consumers use
 `find_package(aether_hosted_c 2 CONFIG REQUIRED)` / `aether::hosted_c`; a standalone
 C99 CMake consumer fixture is under `tests/consumer`. Its sources compile with the
 C compiler and the final static link uses a C++ linker for the implementation.
-A shared-library C-only toolchain package is not supplied by this target.
+`aether::hosted_c_shared` additionally provides `libaether_hosted_c.so.2` with
+versioned public C symbols only; C++ implementation symbols are hidden by an ELF
+version script. The shared consumer compiles and links with the C compiler. Any
+implementation runtime dependencies are carried by the shared library, not by
+application source (the validated GCC release binary needs only libc).
+The static target remains available with its explicit C++ link dependency closure.
+
+`AETHER_HOSTED_C_SHARED=ON` (default for this Linux module) enables PIC only on
+its core/wire/shared-memory/Linux-IPC static dependency closure and exports that
+build property into their installed package metadata. Standalone embedded builds
+are unaffected. A shared adapter build using independently installed archives
+requires their exported `POSITION_INDEPENDENT_CODE` certification; archives lacking
+it reject configuration. Rebuild the SDK from source with this module enabled, or
+choose `AETHER_HOSTED_C_SHARED=OFF` for static-only output. Merely setting a global
+PIC flag while consuming an existing archive cannot rebuild or certify it. The
+shared link also rejects unresolved symbols and text relocations.
+
+The installed consumer fixture runs both static and shared variants by default.
+Set `AETHER_HOSTED_CONSUMER_SHARED_ONLY=ON` to configure it with language C only
+(no C++ compiler required). For example:
+
+```sh
+cmake -S transports/hosted_c/tests/consumer -B /tmp/aether-host-consumer \
+  -DCMAKE_PREFIX_PATH=/tmp/aether-host-sdk \
+  -DAETHER_HOSTED_CONSUMER_SHARED_ONLY=ON
+cmake --build /tmp/aether-host-consumer
+ctest --test-dir /tmp/aether-host-consumer --output-on-failure
+```
+
+The shared ABI test compares every dynamic export against the public header,
+requiring exactly its versioned `aether_host_*` functions and no exported C++ API.
+The `.so` is a new ABI version 2 implementation; it does not preserve legacy C ABI
+symbols or native-layout protocol compatibility.
 
 The bounded native fixture compiles both server and client as strict C99 and
 fork/execs the client. It checks size/alignment failures, live connection/tracker
@@ -135,3 +167,16 @@ undefined references; this does not establish that all dependent Linux/kernel or
 libc behavior is allocation-free. Evidence is finite, unpinned development
 qualification, not legacy ABI compatibility, native wake-failure injection or
 endurance qualification.
+
+Shared packaging development validation: GCC 11.4 native tests passed 3/3,
+including exact verification of 34 versioned public functions; installed static
+and shared consumers passed 2/2, and a separately configured C-language-only
+consumer passed 1/1. A separate adapter build against the installed PIC-certified
+SDK passed. An older uncertified SDK correctly rejected shared configuration,
+while its static-only adapter build passed. GCC ASan/UBSan tests passed 3/3 with
+sanitizer flags supplied to both executable and shared link steps; no production
+link checks were disabled. Clang sanitizer shared linking is not qualified by
+these observations: it requires an explicitly linked compatible sanitizer runtime
+(for example the toolchain's shared ASan runtime), including its runtime loader
+search path, to satisfy `--no-undefined`. Do not remove that link check to mask a
+missing sanitizer runtime. No runtime C++ implementation source changed.

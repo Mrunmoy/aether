@@ -47,7 +47,21 @@ case "$operation" in
     threadx) "$root_dir/integrations/threadx/run.sh" ;;
     freertos) "$root_dir/integrations/freertos/run.sh" ;;
     noalloc) run_host noalloc -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_DETECT_ALLOCATIONS=ON ;;
-    examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
+    examples)
+        run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON -DAETHER_BUILD_LITE_CORE=ON
+        stage_dir="$(mktemp -d)"
+        trap 'rm -rf "$stage_dir"' EXIT
+        cmake --install build/core-examples --config Release --prefix "$stage_dir/install"
+        cmake -S tools/ipcgen -B "$stage_dir/tooling"
+        cmake --install "$stage_dir/tooling" --prefix "$stage_dir/install"
+        tar -czf "$stage_dir/sdk.tar.gz" -C "$stage_dir/install" .
+        mkdir "$stage_dir/extracted"
+        tar -xzf "$stage_dir/sdk.tar.gz" -C "$stage_dir/extracted"
+        cmake -S examples -B "$stage_dir/examples" -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$stage_dir/extracted"
+        cmake --build "$stage_dir/examples" --config Release -j "${AETHER_JOBS:-2}"
+        ctest --test-dir "$stage_dir/examples" -C Release --output-on-failure --no-tests=error ;;
+    package-arm) python3 "$root_dir/tools/package_arm.py" "${@:2}" ;;
     ipc) run_host ipc -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_SHARED_MEMORY=ON ;;
     native) run_host native -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_LINUX_IPC=ON -DAETHER_BUILD_LINUX_SERVICE=ON -DAETHER_BUILD_HOSTED_C=ON ;;
     byte-stream) run_host byte-stream -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_BYTE_STREAM=ON ;;
@@ -191,7 +205,7 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native byte-stream hosted daq noalloc benchmark codegen python format format-fix clean
+  debug release sanitizers tsan clang arm arm64 package-arm emulate freertos threadx zephyr consume examples ipc native byte-stream hosted daq noalloc benchmark codegen python format format-fix clean
   benchmark [inline|ipc|threadx]  Finite measurements; see benchmark READMEs for arguments
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message

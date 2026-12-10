@@ -1,0 +1,4 @@
+AETHER_HOSTED_2 {
+    global: aether_host_*;
+    local: *;
+};

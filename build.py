@@ -48,7 +48,8 @@ def main():
     if args.sanitizers:
         flags = f"-fsanitize={args.sanitizers} -fno-omit-frame-pointer"
         options += [f"-DCMAKE_C_FLAGS={flags}", f"-DCMAKE_CXX_FLAGS={flags}",
-                    f"-DCMAKE_EXE_LINKER_FLAGS=-fsanitize={args.sanitizers}"]
+                    f"-DCMAKE_EXE_LINKER_FLAGS=-fsanitize={args.sanitizers}",
+                    f"-DCMAKE_SHARED_LINKER_FLAGS=-fsanitize={args.sanitizers}"]
     run(["cmake", "-S", ROOT, "-B", directory, *options])
     run(["cmake", "--build", directory, "--config", "Release", "--parallel", os.environ.get("AETHER_JOBS", "2")])
     if args.test:
