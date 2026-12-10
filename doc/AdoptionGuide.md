@@ -1,83 +1,76 @@
-# Adoption Guide
+# Adopting the independent Aether runtime
 
-Use this guide when you are past "can I run it?" and are deciding whether
-Aether fits a real application.
+Choose storage and lifetime boundaries before choosing an execution adapter.
+Aether owns communication state; your OS, RTOS or application owns task scheduling,
+resource mappings, authorization and device quiescence.
 
-The goal is not to restate the full design docs. The goal is to make the
-operational model, guarantees, and common traps easy to evaluate quickly.
+## Communication and execution
 
-## What You Can Rely On
+Use a serialized local `channel` for one-context inline messages. Use the Linux
+shared-memory/native adapters for different processes; a local channel is not an
+interprocess structure. Native connection setup is resumed by the caller on control
+readiness and a caller deadline. The API exposes data/control handles instead of
+creating a receiver thread. A bounded multi-client service can hold caller-owned
+session slots and retain one response per client under backpressure.
 
-- **Typed contract by default**: the recommended path is IDL -> generated C++
-  client/server glue -> user-written business logic.
-- **Single-host focus**: Aether is for processes on the same machine, and for
-  desktop-to-device links over serial/USB. It is not a distributed RPC system.
-- **Shared-memory hot path**: payloads move through shared memory ring buffers;
-  wakeups happen over a small control channel.
-- **Cross-platform runtime**: Linux, macOS, and Windows share the same public
-  runtime model.
-- **Warnings-as-errors in CI**: CI builds compile with warnings treated as
-  errors, so new warnings fail the build.
+An event loop should consume the wake indication before draining communication,
+process a bounded amount of work, and atomically recheck/arm waiting using its
+platform's contract. Readiness is a condition, not a second payload queue.
+Do not enqueue a duplicate copy of each shared-buffer message into an executor.
+For explicit batched native sends, notify after any successful publication before
+waiting, including partial-batch/full exits. Once publication commits, a later
+wake failure does not permit retrying the same message.
 
-## Threading Guarantees
+The optional [blocking RPC adapter](../core/BLOCKING.md) delegates permission,
+clock and progress to the caller. It requires a deadline and rejects forbidden or
+recursive blocking. The platform must prevent blocking its only executor while
+waiting for work that executor must perform.
 
-- `ClientBase::call()` is synchronous and thread-safe. Multiple threads may call
-  it concurrently on the same connected client.
-- `ClientBase::connect()` / `disconnect()` are lifecycle operations, not
-  concurrent throughput APIs. Call them deliberately from one controlling
-  thread.
-- In default threaded mode, service handlers run on per-client receiver
-  threads. If multiple handlers touch shared state, you must synchronize it.
-- In RunLoop mode, dispatch moves onto the RunLoop thread. Do not call
-  synchronous `call()` from that same RunLoop thread; it prevents
-  `onDataReady()` from running and the call will typically block until its
-  timeout expires.
+## Ownership and shutdown
 
-## Ownership And Lifetime
+For inline messages, successful publication copies the bytes; source storage can
+be reused. For shared payloads, descriptors are identities and ranges, never
+cross-process pointers. The ownership ledger tracks a producer reference and
+read-only leases. Payload mappings and device access remain platform responsibilities.
 
-- The client owns the shared-memory connection setup and its receiver path.
-- The service owns accepted client connections and their runtime cleanup.
-- `disconnect()` and `stop()` are the normal shutdown boundaries. Do not rely on
-  process teardown as your cleanup strategy.
-- Generated code does not own your domain state. It only marshals, dispatches,
-  and routes callbacks.
+Stop publication before removing a subscription. Drain queued descriptors and
+release only leases whose access has ended. A terminated process must be reaped
+and device access quiesced before platform authorization permits retiring its
+held leases. Other consumers' references still prevent reclaim. Reclaim failure
+leaves an explicit retry state; it does not justify releasing a retired lease twice.
+Close/drain data and retained responses before destroying their contexts. Destroying
+an object is not an implicit distributed drain or device-revocation barrier.
 
-## Failure Semantics
+## Contracts and boundedness
 
-- Disconnection is a normal runtime event. Treat negative return codes as part
-  of the contract, not as exceptional edge cases.
-- Timeouts usually mean a blocked handler, a deadlocked RunLoop usage pattern,
-  or an unavailable peer.
-- Notification fan-out is best-effort per client. If one client stops draining
-  its ring, Aether disconnects that client rather than stalling healthy ones.
-- After changing an `.idl` file, regenerate the full output set together.
-  Partial regeneration causes avoidable mismatches.
+Keep control messages small. The portable RPC schema has six bytes of schema and
+method identity inside the 48-byte request/44-byte response application envelope.
+A field being bounded does not make it fit every transport. Long paths, large
+arrays and acquisition blocks should use an explicitly specified descriptor or
+paged protocol with ownership and capacity rules. Do not truncate silently.
 
-## Anti-Patterns
+Portable strings are strict UTF-8 with explicit byte capacity/count and no wire
+terminator. Integer and IEEE754 codecs define little-endian representation;
+Python NaN payload preservation is not promised. Read [IDL limits](core-idl.md)
+and use the same schema identity/version at both endpoints.
 
-- Calling `call()` from the RunLoop thread.
-- Doing long blocking work directly inside service handlers.
-- Ignoring return codes from RPC calls or notification sends.
-- Choosing the raw API before the generated path without a concrete reason.
-- Treating Aether like a cross-machine RPC framework.
+The independent protocol and public interfaces are a major-version transition.
+Old native-endian shared layouts and legacy serial envelopes are not compatible
+with the versioned ATHR envelope. Migrate both endpoints together or maintain a
+separately qualified translator at an explicit boundary. An old header or example
+remaining during development does not establish wire or ABI compatibility.
 
-## When Aether Is A Good Fit
+## Qualification and optional dependencies
 
-Choose Aether when you want:
+Build an installed-package consumer and run the applicable native/RTOS fixture.
+Keep source/package hashes, exact toolchains, configuration and raw outcomes.
+Use [capabilities](../docs/CAPABILITIES.md), [SDK packages](SDK_PACKAGES.md) and
+[performance limits](../docs/PERFORMANCE.md) to distinguish implemented code from
+executed target evidence. Linux POSIX surrogate tests and Wine are not native
+macOS/Windows qualification; QEMU is not physical timing evidence.
 
-- a typed contract between local processes
-- low-latency host IPC without a daemon in the middle
-- one protocol shape that can extend to serial/USB device links
-- generated glue that keeps business logic separate from framing details
-
-Choose something else when you need:
-
-- cross-machine networking
-- public internet exposure
-- service mesh / load balancing / distributed tracing semantics
-
-## Read Next
-
-- [Aether in 5 Minutes](AetherIn5Minutes.md) for the full runtime mental model
-- [architecture-guide.md](architecture-guide.md) for the visual walkthrough
-- [aether-lld.md](aether-lld.md) for detailed protocol and API behavior
+Aeolus and Ouroboros remain optional. Final integration must consume their
+completed qualified installed APIs and satisfy the four modes in
+[integrated acceptance](../docs/INTEGRATED_ACCEPTANCE.md). Reference adapters are
+only development aids. No dependency repository is patched to make an Aether test
+pass, and independent development proceeds while qualified packages are unavailable.
