@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+set -euo pipefail
+root_dir="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root_dir"
+operation="${1:-help}"
+run_host() {
+    local mode="$1"
+    shift
+    cmake -S . -B "build/core-$mode" -DAETHER_CORE_ONLY=ON "$@"
+    cmake --build "build/core-$mode" -j "${AETHER_JOBS:-2}"
+    ctest --test-dir "build/core-$mode" --output-on-failure
+}
+case "$operation" in
+    debug) run_host debug -DCMAKE_BUILD_TYPE=Debug ;;
+    release) run_host release -DCMAKE_BUILD_TYPE=Release ;;
+    sanitizers)
+        run_host sanitizers -DCMAKE_BUILD_TYPE=Debug \
+            '-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
+            '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined' ;;
+    tsan)
+        run_host tsan -DCMAKE_BUILD_TYPE=Debug \
+            '-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer' \
+            '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=thread' ;;
+    clang) run_host clang -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="${AETHER_CLANG_CXX:-clang++}" ;;
+    arm)
+        command -v arm-none-eabi-g++ >/dev/null
+        for cpu in cortex-m0 cortex-m0plus cortex-m4 cortex-m7 cortex-a9; do
+            cmake -S . -B "build/core-$cpu" -DAETHER_CORE_ONLY=ON \
+                -DAETHER_CORE_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=MinSizeRel \
+                -DCMAKE_TOOLCHAIN_FILE="$root_dir/cmake/toolchains/arm-none-eabi.cmake" \
+                -DAETHER_ARM_CPU="$cpu"
+            cmake --build "build/core-$cpu" -j "${AETHER_JOBS:-2}"
+            arm-none-eabi-size "build/core-$cpu/core/libaether_core.a"
+            arm-none-eabi-nm -u "build/core-$cpu/core/libaether_core.a"
+        done ;;
+    consume)
+        "$0" release
+        stage_dir="$(mktemp -d)"
+        trap 'rm -rf "$stage_dir"' EXIT
+        cmake --install build/core-release --prefix "$stage_dir/install"
+        tar -czf "$stage_dir/core.tar.gz" -C "$stage_dir/install" .
+        mkdir "$stage_dir/extracted"
+        tar -xzf "$stage_dir/core.tar.gz" -C "$stage_dir/extracted"
+        cp -R core/examples/consume "$stage_dir/consumer"
+        cmake -S "$stage_dir/consumer" -B "$stage_dir/build" \
+            -DCMAKE_PREFIX_PATH="$stage_dir/extracted"
+        cmake --build "$stage_dir/build" -j "${AETHER_JOBS:-2}"
+        "$stage_dir/build/consumer" ;;
+    format|format-fix)
+        command -v clang-format >/dev/null
+        mapfile -t sources < <(find core -type f \( -name '*.cpp' -o -name '*.hpp' \) | sort)
+        if [[ "$operation" == format ]]; then
+            clang-format --dry-run --Werror "${sources[@]}"
+        else
+            clang-format -i "${sources[@]}"
+        fi ;;
+    clean) rm -rf build/core-* ;;
+    all|validate)
+        "$0" debug
+        "$0" release
+        "$0" clang
+        "$0" sanitizers
+        "$0" consume
+        "$0" format ;;
+    help|-h|--help)
+        cat <<'HELP'
+Usage: tools/build.sh OPERATION
+Current independent-core operations:
+  debug release sanitizers tsan clang arm consume format format-fix clean
+  all validate   Run available core qualification (not full release acceptance)
+  help           Show this message
+Hosted migration baseline: python3 build.py -t
+ARM compiles the core for M0/M0+/M4/M7/A9 and prints footprint/dependencies.
+Supply a qualified arm-none-eabi toolchain through PATH; no firmware execution
+is claimed. ARM64, examples, emulate, benchmark and soak qualification are not yet
+implemented by this script. Requesting them fails; no platform pass is implied.
+HELP
+        ;;
+    *) printf 'Unsupported or not yet implemented operation: %s\n' "$operation" >&2; exit 2 ;;
+esac

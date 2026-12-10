@@ -1,4 +1,6 @@
-# Aether
+![Aether — The Celestial Conduit](assets/banner.png)
+
+# Aether — Portable Communication Infrastructure
 
 ![Build](https://github.com/Mrunmoy/aether/actions/workflows/ci.yml/badge.svg?branch=main&event=push)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -6,9 +8,9 @@
 
 **Shared-memory IPC with IDL code generation for C++, Python, C API, and C99 firmware targets.**
 
-> **Status:** Pre-1.0. The C++ API and wire protocol are stable and used in
-> internal projects. The IDL grammar and codegen output may still change between
-> minor versions. Bug reports and feedback are welcome.
+> **Development status:** The published line is 1.2.0. A breaking C++20 core
+> redesign is in progress toward 2.0.0. Existing hosted APIs remain during migration.
+> See [engineering status](docs/ENGINEERING_STATUS.md) for qualification boundaries.
 
 > **Important sanitizer note:** if you use **ThreadSanitizer** on Ubuntu 22.04
 > with newer HWE kernels, you may hit `FATAL: ThreadSanitizer: unexpected

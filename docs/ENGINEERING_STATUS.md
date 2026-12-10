@@ -1,0 +1,114 @@
+# Portable core engineering status
+
+## Baseline and version decision
+
+Development started from `c22a561` with a clean checkout. Published history and
+tags remain unchanged. The [release history](https://github.com/Mrunmoy/aether/releases)
+lists 1.2.0 as the latest release. The incompatible API, language and protocol
+transition therefore targets 2.0.0; it is not yet a release candidate.
+
+The legacy runtime builds with mandatory Vortex and Ouroboros dependencies,
+C++17 and fixed shared rings. The new core will be independently selectable
+without any of those dependencies. Legacy functionality is retained during
+migration so its behavior can be compared before replacement.
+
+## Acceptance boundaries
+
+Independent qualification and integrated qualification are separate obligations.
+Development reference adapters do not establish real ecosystem compatibility.
+Final acceptance requires independently installed, completed and qualified public
+packages of both Aeolus and Ouroboros, with exact versions and package checksums.
+Dependency repositories must not be modified or their uncommitted changes consumed.
+
+Required final configurations:
+
+| Configuration | Required evidence | Current status |
+|---|---|---|
+| Aether alone | Caller-driven communication, no ecosystem linkage | In development |
+| Aether + Aeolus | Event-driven IPC without internal receiver threads | Not qualified |
+| Aether + Ouroboros | Bounded communication buffers through installed package | Not qualified |
+| All three | Independent-process DAQ, async RPC, subscriptions, timers, shared-buffer ownership and backpressure | Not qualified |
+
+Integration measurements must account for queue topology, payload copies, threads,
+wakeups and context switches against equivalent standalone configurations. A
+functional demonstration alone is insufficient. Missing dependency capabilities
+or integration defects are reported to the owner rather than patched locally.
+If packages are unavailable after independent qualification, retain the qualified
+local candidate and defer integrated acceptance and publication.
+
+No feature freeze has been declared. No eight-hour campaign has started. No
+macOS, Windows, physical MCU or actual RTOS qualification is claimed by this work.
+
+## Initial audit findings
+
+The existing frame writer makes separate header and payload publications and
+therefore cannot promise atomic complete-frame visibility. The current reader
+checks the complete size before consuming, but this does not make publication
+transactional. The redesign must publish an immutable complete descriptor once.
+
+The C99 runtime has global buffers and registrations. Its handshake acknowledgment
+differs from the C++ representation. Consolidating wire definitions and vectors
+must precede cross-language interoperability claims. The existing serial
+handshake does not implement its advertised timeout.
+
+Shared memory requires a platform-specific interprocess atomic contract. A
+single-context core test cannot establish that contract or protection against
+peers with unrestricted shared-region writes.
+
+## Engineering journal
+
+### 2026-12-10 — inventory
+
+- Verified the Aether origin and preserved the original local repositories.
+- Read committed Charon and Hephaestus conventions: C++20, snake_case,
+  Allman braces, explicit ownership, and dependency-free embedded components.
+- Materialized legacy dependencies from the exact committed submodule revisions
+  for baseline comparison, without reading evolving dependency implementations.
+- Started `python3 build.py -t` for the existing hosted baseline.
+- Visually verified the selected celestial-conduit artwork and installed it as
+  `assets/banner.png`, using lossless PNG optimization.
+
+This journal records incremental evidence. It is not a completion report.
+
+### 2026-12-10 — first portable modules
+
+- Added independently buildable C++20 `aether::core`: serialized bounded inline
+  channels, endpoint registration/native readiness, and a versioned wire envelope.
+- Core storage is caller-owned. Endpoints use injected authorization and native
+  notification functions; failed wakeup delivery retains logical readiness.
+- Added an independently installed `aether_core` CMake package. Its development
+  version is 2.0.0; no release or stable protocol acceptance is implied.
+- `python3 build.py -t` built the hosted baseline, but sandbox IPC restrictions
+  prevented native socket tests. A subsequent native-permission
+  `ctest --test-dir build --output-on-failure` passed 249/249 tests.
+- `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/ -q`
+  passed 303 tests. Running without that existing build-script environment
+  setting encountered unrelated pytest-randomly/thinc seed errors.
+- `tools/build.sh release`: three core test executables passed with GCC 11.4.
+- `AETHER_CLANG_CXX=clang++-20 CXXFLAGS=--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 tools/build.sh clang`
+  configured a fresh build and passed all three tests. This host's default
+  Clang selects an incomplete GCC12 installation; explicit GCC11 selection
+  resolves its missing standard library. An initial Clang warning identified
+  a redundant narrow-integer comparison; the decoder now retains the decoded
+  length in a wide type through bounds validation.
+- `tools/build.sh sanitizers` passed all three tests with ASan/UBSan and default
+  leak detection outside the sandbox. LSan cannot qualify under ptrace.
+- `tools/build.sh consume` passed: installed archive extraction, relocated
+  package discovery and standalone executable run. This package exercises only
+  the current core; it is not a final SDK.
+- Inline channel sizes on GCC11 x86-64: channel 56 bytes, message slot 80 bytes.
+  Endpoint entry 24 bytes, registry 40 bytes. These are ABI measurements, not
+  serialized representation sizes or cross-platform footprint guarantees.
+- The selected banner was losslessly reduced from 2,996,422 to 2,896,427 bytes.
+
+The hosted FrameIO argument validation is fixed and regression-tested, but its
+split publication remains a migration issue. New core tests establish only the
+explicit serialized-access contract; no concurrency guarantee is inferred.
+- Freestanding MinSizeRel core build (`-ffreestanding -fno-threadsafe-statics`)
+  passed; `nm -u` reported no undefined symbols for the three core objects.
+- `tools/build.sh arm`, using the existing immutable Nix GCC ARM Embedded
+  12.3.rel1 toolchain, compiled M0, M0+, M4, M7 and A9 archives. This is a
+  cross-compilation check, not firmware execution or timing qualification.
+- Review corrected readiness guidance to acknowledge before draining; the final
+  condition check and native wait arming require platform serialization. Added
+  a queue/readiness functional test; no native wait implementation is implied.

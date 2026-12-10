@@ -6,6 +6,13 @@ project(aether
     DESCRIPTION "IPC framework — UDS signaling, shared memory transport, FD passing"
 )
 
+option(AETHER_CORE_ONLY "Build only the independent C++20 communication core" OFF)
+if(AETHER_CORE_ONLY)
+    enable_testing()
+    add_subdirectory(core)
+    return()
+endif()
+
 set(AETHER_SANITIZERS "" CACHE STRING
     "Comma-separated sanitizers for GCC/Clang builds (e.g. address,undefined or thread)")
 
