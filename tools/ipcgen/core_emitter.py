@@ -2,7 +2,7 @@
 
 import re
 
-from .core_schema import CoreSchema, SCALAR_WIDTHS, snake_case
+from .core_schema import CoreSchema, SCALAR_WIDTHS, snake_case, floating_types
 
 
 def emit_core_header(schema: CoreSchema) -> str:
@@ -18,6 +18,8 @@ def emit_core_header(schema: CoreSchema) -> str:
             lines.append(line)
 
     def cpp_type(name):
+        if name in ("float32", "float64"):
+            return "float" if name == "float32" else "double"
         if name == "bool":
             return "bool"
         if name in SCALAR_WIDTHS:
@@ -48,6 +50,17 @@ def emit_core_header(schema: CoreSchema) -> str:
     w("#include <cstddef>")
     w("#include <cstdint>")
     w("#include <span>")
+    if floating_types(schema):
+        w("#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)")
+        w('#error "Float codecs require non-finite and signed-zero semantics"')
+        w("#endif")
+        w("#include <limits>")
+        w("#include <climits>")
+        for kind in sorted(floating_types(schema)):
+            native = cpp_type(kind)
+            width = SCALAR_WIDTHS[kind]
+            w(f"static_assert(CHAR_BIT == 8 && sizeof({native}) == {width} && std::numeric_limits<{native}>::is_iec559);")
+            w(f"static_assert(std::bit_cast<std::uint{width * 8}_t>({native}(1.0)) == " + ("0x3f800000U);" if width == 4 else "0x3ff0000000000000ULL);"))
     w("")
     w(f"namespace aether::generated::{schema.service_name}")
     w("{")
@@ -214,7 +227,7 @@ def emit_core_header(schema: CoreSchema) -> str:
             if type_name == "bool":
                 w(f"{indent}if (raw_{suffix} > 1) {{ return codec_status::invalid_value; }}")
                 w(f"{indent}{expression} = raw_{suffix} != 0;")
-            elif type_name.startswith("int"):
+            elif (type_name.startswith("int") or type_name.startswith("float")):
                 unsigned = f"std::uint{width * 8}_t"
                 w(f"{indent}{expression} = std::bit_cast<{cpp_type(type_name)}>(static_cast<{unsigned}>(raw_{suffix}));")
             else:
@@ -222,7 +235,7 @@ def emit_core_header(schema: CoreSchema) -> str:
         else:
             if type_name == "bool":
                 encoded = f"({expression} ? 1U : 0U)"
-            elif type_name.startswith("int"):
+            elif (type_name.startswith("int") or type_name.startswith("float")):
                 encoded = f"std::bit_cast<std::uint{width * 8}_t>({expression})"
             else:
                 encoded = expression

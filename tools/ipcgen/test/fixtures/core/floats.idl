@@ -1,0 +1,5 @@
+struct FloatBatch { float32[2] fixed; float64[max=2] variable; };
+struct Sample { float32 small; float64 large; };
+service Floats {
+    [method=1] int Copy([in] Sample value, [out] Sample result);
+};

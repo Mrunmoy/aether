@@ -51,6 +51,14 @@ else()
         add_executable(events-test "${FIXTURES}/events.cpp")
         target_link_libraries(events-test PRIVATE check_core)
         guard(events-test)
+    elseif(CHECK_MODE STREQUAL "floats")
+        add_library(check_floats STATIC "${GENERATED_DIR}/floats_core.c"
+            "${AETHER_ROOT}/aether-lite/portable/src/lite.c"
+            "${AETHER_ROOT}/protocol/src/wire.c" "${AETHER_ROOT}/protocol/src/stream.c"
+            "${AETHER_ROOT}/protocol/src/negotiation.c")
+        add_executable(floats-test "${FIXTURES}/floats.cpp")
+        target_link_libraries(floats-test PRIVATE check_core check_floats)
+        guard(floats-test)
     elseif(CHECK_MODE STREQUAL "cross")
         add_library(check_firmware STATIC "${GENERATED_DIR}/telemetry_core.c" "${GENERATED_DIR}/sensor_core.c"
             "${FIXTURES}/cross_service.c" "${AETHER_ROOT}/aether-lite/portable/src/lite.c"

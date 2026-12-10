@@ -9,7 +9,7 @@ from .parser import IdlFile, Method
 
 SCALAR_WIDTHS = {
     "uint8": 1, "int8": 1, "uint16": 2, "int16": 2,
-    "uint32": 4, "int32": 4, "uint64": 8, "int64": 8, "bool": 1,
+    "uint32": 4, "int32": 4, "uint64": 8, "int64": 8, "bool": 1, "float32": 4, "float64": 8,
 }
 CPP_KEYWORDS = set("""
 alignas alignof and and_eq asm atomic_cancel atomic_commit atomic_noexcept auto
@@ -115,7 +115,7 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
                 raise ValueError(f"core_cpp: field identifier collision for {item.name!r}")
             field_names.add(field_name)
             if item.type_name not in sizes:
-                raise ValueError(f"core_cpp: unsupported field type {item.type_name!r}; strings and floats are not supported")
+                raise ValueError(f"core_cpp: unsupported field type {item.type_name!r}; strings are not supported")
             max_count = getattr(item, "max_count", None)
             if max_count is not None and item.array_size is not None:
                 raise ValueError("core_cpp: a field cannot have both fixed and variable bounds")
@@ -263,3 +263,10 @@ def emit_core_manifest(schema: CoreSchema) -> str:
                     "fields": fields(event.event.params)} for event in schema.topics],
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
+
+
+def floating_types(schema):
+    fields = [f for record in schema.idl.structs for f in record.fields]
+    fields += [f for method in schema.methods for f in method.method.params]
+    fields += [f for event in (*schema.notifications, *schema.topics) for f in event.event.params]
+    return {f.type_name for f in fields if f.type_name in ("float32", "float64")}

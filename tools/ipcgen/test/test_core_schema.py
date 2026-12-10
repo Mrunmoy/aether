@@ -40,7 +40,7 @@ def test_identity_bounds(service, version):
     ("service Foo {[method=4294967296] int Read();};", "method ID"),
     ("enum E { X=4294967296, }; service Foo {};", "enum value"),
     ("enum E {}; service Foo {};", "has no values"),
-    ("service Foo {[method=1] int Read([in] float32 value);};", "unsupported field type"),
+    ("service Foo {[method=1] int Read([in] string[4] value);};", "unsupported field type"),
     ("service Foo {[method=1] int Read([in] string[8] value);};", "unsupported field type"),
     ("service Foo {}; notifications Foo {[notify=1] void Ready();};", "routing contract ID collision"),
     ("service Foo {[method=1] int Read([in] uint8[65] value);};", "array bound"),

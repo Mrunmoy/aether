@@ -1,5 +1,5 @@
 """Allocation-free C99 codecs and explicit portable-lite registrations."""
-from .core_schema import SCALAR_WIDTHS, snake_case
+from .core_schema import SCALAR_WIDTHS, snake_case, floating_types
 
 
 def records(schema):
@@ -52,7 +52,21 @@ def emit_core_c(schema):
          f'#define {upper}_SCHEMA_VERSION {schema.version}u',
          f'typedef enum {p}_codec {{ {upper}_OK, {upper}_INVALID, {upper}_CAPACITY, {upper}_MALFORMED, {upper}_VALUE, {upper}_VERSION, {upper}_IDENTITY }} {p}_codec;']
     c = [f'#include "{p}_core.h"', '#include <string.h>']
+    if floating_types(schema):
+        c += ['#include <float.h>', '#include <limits.h>',
+              '#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)',
+              '#error "Float codecs require non-finite and signed-zero semantics"', '#endif',
+              '#if defined(__FLOAT_WORD_ORDER__) && defined(__BYTE_ORDER__) && __FLOAT_WORD_ORDER__ != __BYTE_ORDER__',
+              '#error "Mixed floating/integer byte order is unsupported"', '#endif',
+              '#if !defined(__STDC_IEC_559__) && !(defined(__FLT_IS_IEC_60559__) && defined(__DBL_IS_IEC_60559__)) && !(defined(__clang__) && (defined(__i386__) || defined(__x86_64__) || defined(__aarch64__) || defined(__wasm__) || defined(__riscv))) && !(defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64) || defined(_M_ARM) || defined(_M_ARM64)))',
+              '#error "IEEE-754 binary floating representation required"', '#endif']
+        for kind in sorted(floating_types(schema)):
+            native, prefix = ('float', 'FLT') if kind == 'float32' else ('double', 'DBL')
+            width, digits, exponent = (4, 24, 128) if kind == 'float32' else (8, 53, 1024)
+            c += [f'typedef char {p}_{kind}_representation_check[(CHAR_BIT == 8 && sizeof({native}) == {width} && FLT_RADIX == 2 && {prefix}_MANT_DIG == {digits} && {prefix}_MAX_EXP == {exponent}) ? 1 : -1];']
     def ct(t):
+        if t in ('float32', 'float64'):
+            return 'float' if t == 'float32' else 'double'
         return ('uint8_t' if t == 'bool' else t + '_t') if t in SCALAR_WIDTHS else p + '_' + schema.names[t]
     for enum in schema.idl.enums:
         name = schema.names[enum.name]
@@ -127,13 +141,18 @@ static int {p}_get(const uint8_t* input, size_t size, size_t* pos, uint64_t* val
             if t in enum_values:
                 result += [f'if (' + ' && '.join(f'{raw} != UINT32_C({v})' for v in enum_values[t]) + f') return {upper}_VALUE;']
             if reading:
-                if t.startswith('int'):
+                if t.startswith('float'):
+                    result += [f'uint{width * 8}_t bits{i} = (uint{width * 8}_t){raw};', f'memcpy(&{expr}, &bits{i}, {width});']
+                elif t.startswith('int'):
                     bits = width * 8
                     mask = (1 << bits) - 1
                     result += [f'{expr} = {raw} <= UINT64_C({mask >> 1}) ? ({ct(t)}){raw} : ({ct(t)})(-1 - (int64_t)(UINT64_C({mask}) - {raw}));']
                 else:
                     result += [f'{expr} = ({ct(t)}){raw};']
             else:
+                if t.startswith('float'):
+                    result += [f'uint{width * 8}_t bits{i};', f'memcpy(&bits{i}, &{expr}, {width});']
+                    expr = f'bits{i}'
                 result += [f'if (!{p}_put(output, pos, (uint64_t){expr}, {width})) return {upper}_CAPACITY;']
         if maximum is not None or field.array_size:
             result += ['}']
@@ -176,7 +195,7 @@ static int {p}_get(const uint8_t* input, size_t size, size_t* pos, uint64_t* val
     status = {p}_read_{name}(input, size, &pos, &temporary);
     if (status != {upper}_OK) return status;
     if (pos != size) return {upper}_MALFORMED;
-    *value = temporary;
+    memcpy(value, &temporary, sizeof(temporary));
     return {upper}_OK;
 }}''']
     h += [f'/* Borrowed callbacks/context must outlive registration; no reentrancy. Application status is 0..0x7fffffff. */', f'typedef struct {p}_handlers {{', '    void* context;']

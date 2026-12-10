@@ -2,6 +2,8 @@
 /* Startup/semihosting adapted from protocol/examples/baremetal/firmware.c. */
 #include "telemetry_core.h"
 #include "golden_vectors.h"
+#include "floats_core.h"
+#include <string.h>
 
 extern uint32_t __stack_bottom__, __stack_top__;
 extern uint32_t __data_start__, __data_end__, __data_load__, __bss_start__, __bss_end__;
@@ -61,6 +63,23 @@ static void compare_and_drain(aether_lite_context* runtime, const uint8_t* expec
         CHECK(aether_lite_tx_consume(runtime, 1) == AETHER_LITE_OK);
     }
     CHECK(aether_lite_tx_view(runtime).size == 0);
+}
+static void float_checks(void)
+{
+    /* -0.0f, +infinity; no floating arithmetic or integer conversion. */
+    static const uint8_t golden[12] = {0,0,0,0x80,0,0,0,0,0,0,0xf0,0x7f};
+    floats_sample sample;
+    uint8_t encoded[12];
+    size_t size = 99;
+    CHECK(floats_decode_sample(golden, sizeof(golden), &sample) == FLOATS_OK);
+    CHECK(floats_encode_sample(&sample, encoded, sizeof(encoded), &size) == FLOATS_OK);
+    CHECK(size == sizeof(golden));
+    for (size_t i = 0; i < size; ++i) CHECK(encoded[i] == golden[i]);
+    CHECK(floats_decode_sample(golden, sizeof(golden) - 1u, &sample) == FLOATS_MALFORMED);
+    size = 99;
+    CHECK(floats_encode_sample(&sample, encoded, sizeof(encoded) - 1u, &size) == FLOATS_CAPACITY);
+    CHECK(size == 99);
+    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
 }
 static void run_checks(void)
 {
@@ -136,6 +155,7 @@ __attribute__((noreturn, used, noinline)) void boot_entry(void)
     for (destination = &__data_start__; destination != &__data_end__; ++destination) *destination = *source++;
     for (destination = &__bss_start__; destination != &__bss_end__; ++destination) *destination = 0;
     run_checks();
+    float_checks();
     {
         const uint32_t capacity = (uint32_t)((uintptr_t)&__stack_top__ - (uintptr_t)&__stack_bottom__);
         const uint32_t used = stack_high_water();

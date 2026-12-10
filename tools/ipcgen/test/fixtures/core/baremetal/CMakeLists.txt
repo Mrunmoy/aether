@@ -7,7 +7,7 @@ endif()
 set(AETHER_WIRE_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(AETHER_LITE_CORE_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 add_subdirectory("${AETHER_ROOT}/aether-lite/portable" lite)
-add_executable(generated_firmware firmware.c "${GENERATED_DIR}/telemetry_core.c"
+add_executable(generated_firmware firmware.c "${GENERATED_DIR}/telemetry_core.c" "${GENERATED_DIR}/floats_core.c"
     "${AETHER_ROOT}/protocol/examples/baremetal/runtime.c")
 target_include_directories(generated_firmware PRIVATE "${GENERATED_DIR}")
 set_target_properties(generated_firmware PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)

@@ -17,6 +17,13 @@ def _integer(value, bits, signed=False):
 
 
 def _encode_value(name, value):
+    if name in ("float32", "float64"):
+        if type(value) is not float:
+            raise CodecError("expected floating-point value")
+        try:
+            return struct.pack("<f" if name == "float32" else "<d", value)
+        except (OverflowError, struct.error) as error:
+            raise CodecError("floating-point value outside encoded range") from error
     if name == "bool":
         if type(value) is not bool:
             raise CodecError("expected boolean")
@@ -61,6 +68,9 @@ def _read(data, position, count):
 
 
 def _decode_value(name, data, position):
+    if name in ("float32", "float64"):
+        raw, position = _read(data, position, 4 if name == "float32" else 8)
+        return struct.unpack("<f" if name == "float32" else "<d", raw)[0], position
     if name in _SCALARS or name == "bool" or name in _ENUMS:
         width, signed = _SCALARS.get(name, (1 if name == "bool" else 4, False))
         raw, position = _read(data, position, width)

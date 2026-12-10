@@ -18,14 +18,14 @@ backend and rejected for legacy backends so they cannot be silently ignored.
 ## Supported schema subset
 
 Supported values are signed and unsigned 8/16/32/64-bit integers, booleans,
-32-bit enums, structures, fixed arrays, and bounded variable sequences of those values. Enums use explicit
+IEEE-754 `float32`/`float64`, 32-bit enums, structures, fixed arrays, and bounded variable sequences of those values. Enums use explicit
 nonnegative 32-bit values; aliases are allowed. Nested structures must follow the
 existing declaration-before-use rule. Arrays have bounds from 1 through 64;
 each standalone type must encode to at most 64 bytes. Structure nesting is
 limited to 16 levels. Generated types and members use snake_case names in
 `aether::generated::<service_name>`.
 
-The backend rejects strings, floating-point values, and unsupported types rather
+The backend rejects strings and unsupported types rather
 than silently omitting them. Portable notifications and topic contracts are
 described below. Legacy backends continue to
 support their existing strings, floats, and notifications. In particular, no
@@ -386,3 +386,26 @@ BSS does **not** mean zero RAM use. This smoke does not measure stack high-water
 interrupt safety, timing, physical UART/USB, or physical-board operation. It is
 actual emulator execution of generated service code, not native-host execution or
 cross-compilation alone. Run against the final source revision for release evidence.
+
+## Portable floating-point representation
+
+`float32` and `float64` encode IEEE-754 binary32/binary64 bits in little-endian
+order, with no numeric integer conversion. This applies equally to scalar,
+nested, fixed-array and bounded-sequence fields. C++ uses `float`/`double` and
+`bit_cast` with compile-time size, IEC-559 and representation assertions. C99
+uses `memcpy` through unsigned integers; compile-time checks require matching
+sizes, radix, precision and exponents plus compiler IEC support (or documented
+MSVC native IEEE platforms / Clang x86, AArch64, WebAssembly and RISC-V targets), and reject known mixed floating/integer byte order.
+Fast-math/finite-only modes are rejected. Unsupported targets fail compilation; no arithmetic emulation is substituted.
+
+Finite values, subnormals, infinities and negative zero retain their wire bits.
+C/C++ codecs do not intentionally canonicalize NaNs; bit-pattern round trips,
+including quiet/signaling payloads, are tested on qualified compilers. Application
+floating operations or compiler modes that alter NaNs are outside that guarantee.
+Python accepts actual `float` values (not integers/bools), uses explicit `<f`/`<d`
+packing, and rejects finite binary32 overflow as `CodecError`. Python binary32
+conversion rounds to its destination precision; Python NaN conversion may quiet
+signaling NaNs or change payload/sign bits, so Python NaN payload round trips are
+not promised. All bit patterns decode; there is no cross-language canonical NaN.
+Use an unsigned integer field when opaque NaN payload preservation is required.
+Transactional output and bounded-capacity rules remain unchanged.

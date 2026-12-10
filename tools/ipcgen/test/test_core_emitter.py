@@ -41,7 +41,7 @@ def test_cli_additive_backend_and_validation(tmp_path):
     assert result.returncode != 0 and "require --backend core_cpp" in result.stderr
     assert not missing.exists()
     unsupported = tmp_path / "unsupported.idl"
-    unsupported.write_text("service Foo {[method=1] int Read([in] float32 value);};")
+    unsupported.write_text("service Foo {[method=1] int Read([in] string[4] value);};")
     result = run_cli(unsupported, missing, "--backend", "core_cpp", "--service-id", "1", "--schema-version", "1")
     assert result.returncode != 0 and "unsupported field type" in result.stderr
     assert not missing.exists()

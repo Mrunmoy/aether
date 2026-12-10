@@ -81,6 +81,8 @@ def main():
     for backend in ("core_c", "core_python"):
         print(run([sys.executable, "-m", "tools.ipcgen", FIXTURE / "events.idl", "--backend", backend,
                    "--service-id", "42", "--schema-version", "3", "--outdir", generated]), end="")
+    print(run([sys.executable, "-m", "tools.ipcgen", FIXTURE / "floats.idl", "--backend", "core_c",
+               "--service-id", "43", "--schema-version", "1", "--outdir", generated]), end="")
     golden = vectors(load(generated / "telemetry_core.py"))
     (generated / "golden_vectors.json").write_text(json.dumps({name: data.hex() for name, data in golden.items()}, indent=2) + "\n")
     lines = ["/* Generated from the host Python backend; not a firmware source template. */", "#include <stdint.h>"]
@@ -118,6 +120,8 @@ def main():
     (out / "undefined.txt").write_text(undefined)
     if undefined.strip() or re.search(r" (_Z|__cxa_|__gxx_|__aeabi_atexit|__aeabi_unwind_cpp|_?(?:malloc|calloc|realloc|free|sbrk)(?:_r)?$)", symbols, re.M):
         raise RuntimeError("Unexpected undefined, allocation or C++ runtime symbols")
+    if re.search(r" __aeabi_(?:[df]|c[df]|[iul]+2[df])", symbols):
+        raise RuntimeError("Floating arithmetic/conversion runtime helper in bit-only firmware")
     if "CMAKE_CXX_COMPILER:" in (cmake_build / "CMakeCache.txt").read_text():
         raise RuntimeError("C++ compiler configured for C-only firmware")
     size = run([tools["arm-none-eabi-size"], image])
@@ -133,7 +137,8 @@ def main():
                                                FIXTURE / "baremetal/microbit.ld", FIXTURE / "baremetal/CMakeLists.txt")},
                 "sha256": {str(path.relative_to(out)): hashlib.sha256(path.read_bytes()).hexdigest()
                            for path in (image, generated / "telemetry_core.c", generated / "telemetry_core.h",
-                                        generated / "telemetry_core.py", generated / "golden_vectors.json")}}
+                                        generated / "telemetry_core.py", generated / "golden_vectors.json",
+                                        generated / "floats_core.c", generated / "floats_core.h")}}
     (out / "qualification.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print(size, end="")
     print("Generated C99 service executed in Cortex-M0 QEMU; no physical-board qualification implied.")
