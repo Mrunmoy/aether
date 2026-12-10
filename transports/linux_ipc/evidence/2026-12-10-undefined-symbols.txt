@@ -1,0 +1,35 @@
+
+linux_ipc.cpp.o:
+                 U _ZN6aether10transports14shared_channel4sendEjSt4spanIKhLm18446744073709551615EE
+                 U _ZN6aether10transports14shared_channel6attachESt4spanISt4byteLm18446744073709551615EEm
+                 U _ZN6aether10transports14shared_channel7receiveESt4spanIhLm18446744073709551615EE
+                 U _ZN6aether10transports14shared_channel8shutdownEv
+                 U _ZN6aether10transports18shared_region_sizeEj
+                 U _ZN6aether10transports24initialize_shared_regionESt4spanISt4byteLm18446744073709551615EEjm
+                 U __errno_location
+                 U __memcpy_chk
+                 U __stack_chk_fail
+                 U accept4
+                 U bind
+                 U close
+                 U connect
+                 U eventfd
+                 U fcntl
+                 U fstat
+                 U ftruncate
+                 U geteuid
+                 U getsockopt
+                 U listen
+                 U memchr
+                 U memcpy
+                 U memfd_create
+                 U mmap
+                 U munmap
+                 U poll
+                 U read
+                 U recv
+                 U recvmsg
+                 U send
+                 U sendmsg
+                 U socket
+                 U write
