@@ -65,11 +65,10 @@ case "$operation" in
         "$stage_dir/build/consumer" ;;
     format|format-fix)
         command -v clang-format >/dev/null
-        mapfile -t sources < <(find core -type f \( -name '*.cpp' -o -name '*.hpp' \) | sort)
         if [[ "$operation" == format ]]; then
-            clang-format --dry-run --Werror "${sources[@]}"
+            find core -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
         else
-            clang-format -i "${sources[@]}"
+            find core -type f \( -name '*.cpp' -o -name '*.hpp' \) -print0 | xargs -0 clang-format -i
         fi ;;
     clean) rm -rf build/core-* ;;
     all|validate)

@@ -126,3 +126,18 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
   wide-shift helpers. The example now supplies byte operations and links libgcc;
   no allocation or hosted C++ runtime was added. Core host `nm` evidence alone
   must not be generalized to all architectures.
+
+### 2026-12-10 — asynchronous RPC and ownership
+
+- Added a bounded asynchronous request tracker on the existing channel message
+  path. Completion entries remain occupied until explicitly collected. Tests
+  cover out-of-order responses, cancellation, timeout, clock regression,
+  shutdown, transport failure, duplicate/late responses and identity exhaustion.
+  Local cancellation does not promise remote execution cancellation.
+- Added generation-aware resource and read-only lease tables. Platform callbacks
+  authorize operations and reclaim storage only after producer and all borrower
+  references retire. Failed reclamation remains retryable; no endpoint death
+  forcibly reclaims memory still accessible to consumers or devices.
+- GCC11 Release, Clang20 Release and ASan/UBSan with default leak detection passed
+  five test executables through the canonical scripts. This remains serialized
+  model qualification, not protected-process or real ecosystem integration.

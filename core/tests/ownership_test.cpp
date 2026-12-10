@@ -1,0 +1,154 @@
+// SPDX-License-Identifier: MIT
+#include "aether/core/ownership.hpp"
+
+#include <cstdio>
+#include <cstdlib>
+#include <limits>
+
+namespace
+{
+using namespace aether::core;
+void check(bool condition, int line)
+{
+    if (!condition)
+    {
+        std::fprintf(stderr, "Ownership check failed at line %d\n", line);
+        std::exit(1);
+    }
+}
+#define CHECK(condition) check((condition), __LINE__)
+struct platform_state
+{
+    std::size_t reclaim_calls{};
+    bool fail{};
+    buffer_descriptor last{};
+};
+ownership_status authorize(void*, std::uint64_t caller, std::uint64_t owner, std::uint64_t borrower,
+                           buffer_descriptor, ownership_operation operation) noexcept
+{
+    const auto expected = operation == ownership_operation::release_lease ? borrower : owner;
+    return caller == expected ? ownership_status::ok : ownership_status::permission_denied;
+}
+ownership_status reclaim(void* context, buffer_descriptor descriptor) noexcept
+{
+    auto& state = *static_cast<platform_state*>(context);
+    ++state.reclaim_calls;
+    state.last = descriptor;
+    return state.fail ? ownership_status::reclaim_failed : ownership_status::ok;
+}
+} // namespace
+
+int main()
+{
+    using namespace aether::core;
+    platform_state state;
+    const ownership_platform platform{&state, authorize, reclaim};
+    ownership_ledger invalid({}, {}, platform);
+    CHECK(invalid.register_resource(1, 1, 100).status == ownership_status::invalid_argument);
+    resource_entry resources[1];
+    lease_entry leases[1];
+    ownership_ledger ledger(resources, leases, platform);
+    CHECK(ledger.register_resource(2, 1, 100).status == ownership_status::permission_denied);
+    const auto resource = ledger.register_resource(1, 1, 100);
+    CHECK(resource.status == ownership_status::ok);
+    CHECK(resource.descriptor.generation == 1);
+    CHECK(ledger.register_resource(1, 1, 100).status == ownership_status::full);
+    CHECK(ledger.retry_reclaim(1, resource.descriptor) == ownership_status::busy);
+    CHECK(ledger.counts().resources == 1 && ledger.counts().producers == 1);
+    auto range = resource.descriptor;
+    range.offset = 90;
+    range.length = 10;
+    CHECK(ledger.borrow(2, 2, range).status == ownership_status::permission_denied);
+    const auto lease = ledger.borrow(1, 2, range);
+    CHECK(lease.status == ownership_status::ok);
+    CHECK(ledger.borrow(1, 3, range).status == ownership_status::full);
+    CHECK(ledger.counts().leases == 1);
+    CHECK(ledger.release_producer(1, range) == ownership_status::invalid_argument);
+    CHECK(ledger.release_producer(2, resource.descriptor) == ownership_status::permission_denied);
+    CHECK(ledger.release_producer(1, resource.descriptor) == ownership_status::ok);
+    CHECK(ledger.release_producer(1, resource.descriptor) == ownership_status::producer_released);
+    CHECK(ledger.borrow(1, 3, range).status == ownership_status::producer_released);
+    CHECK(ledger.counts().producers == 0 && ledger.counts().leases == 1);
+    CHECK(ledger.retry_reclaim(1, resource.descriptor) == ownership_status::busy);
+    CHECK(state.reclaim_calls == 0);
+    CHECK(ledger.release_lease(3, lease.lease) == ownership_status::permission_denied);
+    CHECK(ledger.counts().leases == 1);
+    CHECK(ledger.release_lease(2, lease.lease) == ownership_status::ok);
+    CHECK(state.reclaim_calls == 1 && state.last.length == 100 && state.last.offset == 0);
+    CHECK(ledger.counts().resources == 0 && ledger.counts().leases == 0);
+    CHECK(ledger.release_lease(2, lease.lease) == ownership_status::stale_handle);
+    CHECK(ledger.borrow(1, 2, resource.descriptor).status == ownership_status::stale_handle);
+
+    const auto next = ledger.register_resource(1, 1, 100);
+    CHECK(next.status == ownership_status::ok);
+    CHECK(next.descriptor.generation == resource.descriptor.generation + 1);
+    CHECK(ledger.release_producer(1, resource.descriptor) == ownership_status::stale_handle);
+    range = next.descriptor;
+    range.offset = 101;
+    range.length = 0;
+    CHECK(ledger.borrow(1, 2, range).status == ownership_status::invalid_argument);
+    range.offset = 90;
+    range.length = 11;
+    CHECK(ledger.borrow(1, 2, range).status == ownership_status::invalid_argument);
+    range.offset = std::numeric_limits<std::uint64_t>::max();
+    range.length = 1;
+    CHECK(ledger.borrow(1, 2, range).status == ownership_status::invalid_argument);
+    range.offset = 100;
+    range.length = 0;
+    const auto empty = ledger.borrow(1, 2, range);
+    CHECK(empty.status == ownership_status::ok);
+    CHECK(empty.lease.generation == lease.lease.generation + 1);
+    CHECK(ledger.release_lease(2, lease.lease) == ownership_status::stale_handle);
+    CHECK(ledger.release_producer(1, next.descriptor) == ownership_status::ok);
+    state.fail = true;
+    CHECK(ledger.release_lease(2, empty.lease) == ownership_status::reclaim_failed);
+    CHECK(ledger.counts().resources == 1 && ledger.counts().leases == 0);
+    CHECK(ledger.counts().pending_reclaims == 1);
+    CHECK(ledger.release_lease(2, empty.lease) == ownership_status::stale_handle);
+    CHECK(ledger.register_resource(1, 1, 100).status == ownership_status::full);
+    CHECK(ledger.retry_reclaim(2, next.descriptor) == ownership_status::permission_denied);
+    CHECK(ledger.retry_reclaim(1, next.descriptor) == ownership_status::reclaim_failed);
+    CHECK(ledger.counts().pending_reclaims == 1);
+    state.fail = false;
+    CHECK(ledger.retry_reclaim(1, next.descriptor) == ownership_status::ok);
+    CHECK(ledger.counts().resources == 0 && ledger.counts().pending_reclaims == 0);
+    CHECK(ledger.retry_reclaim(1, next.descriptor) == ownership_status::stale_handle);
+
+    resource_entry broadcast_resources[1];
+    lease_entry broadcast_leases[2];
+    ownership_ledger broadcast(broadcast_resources, broadcast_leases, platform);
+    const auto shared =
+        broadcast.register_resource(1, 1, std::numeric_limits<std::uint64_t>::max());
+    CHECK(shared.status == ownership_status::ok);
+    auto tail = shared.descriptor;
+    tail.offset = std::numeric_limits<std::uint64_t>::max() - 2;
+    tail.length = 2;
+    const auto first = broadcast.borrow(1, 2, tail);
+    const auto second = broadcast.borrow(1, 3, tail);
+    CHECK(first.status == ownership_status::ok && second.status == ownership_status::ok);
+    CHECK(broadcast.borrow(1, 4, tail).status == ownership_status::full);
+    CHECK(broadcast.counts().leases == 2);
+    const auto before = state.reclaim_calls;
+    CHECK(broadcast.release_producer(1, shared.descriptor) == ownership_status::ok);
+    CHECK(broadcast.release_lease(3, second.lease) == ownership_status::ok);
+    CHECK(state.reclaim_calls == before);
+    CHECK(broadcast.counts().leases == 1);
+    CHECK(broadcast.release_lease(2, first.lease) == ownership_status::ok);
+    CHECK(state.reclaim_calls == before + 1);
+    CHECK(broadcast.counts().resources == 0);
+
+    resource_entry unborrowed_resources[1];
+    ownership_ledger unborrowed(unborrowed_resources, {}, platform);
+    const auto unborrowed_resource = unborrowed.register_resource(1, 1, 0);
+    CHECK(unborrowed_resource.status == ownership_status::ok);
+    CHECK(unborrowed.borrow(1, 2, unborrowed_resource.descriptor).status == ownership_status::full);
+    state.fail = true;
+    CHECK(unborrowed.release_producer(1, unborrowed_resource.descriptor) ==
+          ownership_status::reclaim_failed);
+    CHECK(unborrowed.counts().pending_reclaims == 1);
+    state.fail = false;
+    CHECK(unborrowed.retry_reclaim(1, unborrowed_resource.descriptor) == ownership_status::ok);
+    CHECK(unborrowed.counts().resources == 0);
+    std::printf("ownership checks passed; resource=%zu lease=%zu ledger=%zu bytes\n",
+                sizeof(resource_entry), sizeof(lease_entry), sizeof(ownership_ledger));
+}

@@ -48,3 +48,14 @@ and capacity-one storage, maximum and oversized payloads, full rejection,
 undersized receives, close/drain/reopen, stale generations, independent
 contexts, and repeated FIFO wrap. The tests report actual object sizes for
 the selected compiler ABI; these sizes are not a wire format.
+
+Additional portable modules are documented separately:
+
+- [Native readiness and endpoint registration](ENDPOINTS.md).
+- [Versioned bounded wire envelopes](WIRE.md).
+- [Caller-driven asynchronous RPC](RPC.md).
+- [Shared-buffer ownership ledger](OWNERSHIP.md).
+
+These modules remain opt-in building blocks with explicit caller serialization.
+The hosted runtime has not yet been migrated to them. Build the root with
+`-DAETHER_CORE_ONLY=ON` to avoid hosted dependencies, or use `tools/build.sh`.
