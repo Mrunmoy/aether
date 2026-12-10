@@ -88,7 +88,7 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
     exported = {
         "client", "server", "detail", "codec_status", "codec_result", "completion_result",
         "response_result", "request_info", "k_service_id", "k_schema_version", "k_schema_prefix_size",
-        "bounded_sequence", "notifications",
+        "bounded_sequence", "bounded_utf8", "valid_utf8", "notifications",
     }
 
     def reserve(name):
@@ -114,8 +114,17 @@ def validate_core_schema(idl: IdlFile, service_id: int, version: int) -> CoreSch
             if field_name in field_names or field_name == containing_name:
                 raise ValueError(f"core_cpp: field identifier collision for {item.name!r}")
             field_names.add(field_name)
+            if item.type_name == "string":
+                if getattr(item, "max_count", None) is not None or item.array_size is None:
+                    raise ValueError("core_cpp: text requires string[N] maximum-byte capacity")
+                capacity = checked_integer(item.array_size, 1, 62, "UTF-8 byte capacity")
+                total += 2 + capacity
+                minimum += 2
+                if total > 64:
+                    raise ValueError("core_cpp: encoded value exceeds the 64-byte bounded-value limit")
+                continue
             if item.type_name not in sizes:
-                raise ValueError(f"core_cpp: unsupported field type {item.type_name!r}; strings are not supported")
+                raise ValueError(f"core_cpp: unsupported field type {item.type_name!r}")
             max_count = getattr(item, "max_count", None)
             if max_count is not None and item.array_size is not None:
                 raise ValueError("core_cpp: a field cannot have both fixed and variable bounds")
@@ -270,3 +279,10 @@ def floating_types(schema):
     fields += [f for method in schema.methods for f in method.method.params]
     fields += [f for event in (*schema.notifications, *schema.topics) for f in event.event.params]
     return {f.type_name for f in fields if f.type_name in ("float32", "float64")}
+
+
+def uses_strings(schema):
+    fields = [f for record in schema.idl.structs for f in record.fields]
+    fields += [f for method in schema.methods for f in method.method.params]
+    fields += [f for event in (*schema.notifications, *schema.topics) for f in event.event.params]
+    return any(f.type_name == "string" for f in fields)

@@ -1,0 +1,95 @@
+Bounded UTF-8 portable codec development qualification — 2026-12-10
+
+Native GCC11.4 C99/C++20 and Python:
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test -q
+........................................................................ [ 19%]
+........................................................................ [ 39%]
+........................................................................ [ 59%]
+........................................................................ [ 79%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+361 passed in 13.01s
+
+Clang20 focused native/Python check:
+CXXFLAGS=--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 CC=clang-20 CXX=clang++-20 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/test_core_text.py -q
+..                                                                       [100%]
+2 passed in 2.26s
+
+Cortex-M0 generated C99 execution:
+PATH=/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin:/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin:$PATH python3 tools/ipcgen/test/run_core_baremetal.py --build-dir /tmp/aether-generated-text
+
+The native suite compares C/C++/Python canonical bytes for empty, embedded-NUL,
+maximum8-byte text and Unicode scalar boundaries. It rejects overlong forms,
+surrogates, >U+10FFFF, invalid lead/continuation, truncation, oversized counts and
+trailing data, with unchanged native outputs. Nested text/budgets are covered.
+The actual M0 fixture executes empty/max Unicode encode/decode,13malformed
+vectors, output-capacity and invalid-encode checks alongside the earlier
+telemetry/float tests. Heap/C++/undefined/floating-helper symbol audits pass.
+This is an uncommitted working-tree snapshot in QEMU, not physical hardware.
+Stack sentinel observation includes sampler overhead and is not a worst-case
+bound. No strings exceed existing bounded value/RPC capacities; no bulk/path
+schema extension or implicit termination is introduced.
+
+STACK_CAPACITY_BYTES=8192
+STACK_HIGH_WATER_BYTES=1312
+STACK_SCOPE=boot_and_generated_checks_plus_sampler_excludes_reporting
+AETHER GENERATED C99 CORTEX-M0 PASS
+
+   text	   data	    bss	    dec	    hex	filename
+  12640	      0	      0	  12640	   3160	/tmp/aether-generated-text/firmware/generated_firmware
+
+{
+  "target": "Cortex-M0",
+  "machine": "QEMU microbit",
+  "physical_hardware": false,
+  "stack": {
+    "capacity_bytes": 8192,
+    "observed_high_water_bytes": 1312,
+    "method": "reset-time sentinel before any C stack frame; scan at end",
+    "scope": "boot, generated checks and sampler; excludes subsequent reporting and exit",
+    "limitations": "includes sampler overhead; overwritten bytes only, not untouched reservations or worst-case bound; interrupts disabled; emulation"
+  },
+  "tools": {
+    "cmake": {
+      "path": "/usr/bin/cmake",
+      "version": "cmake version 3.22.1"
+    },
+    "arm-none-eabi-gcc": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+      "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+    },
+    "arm-none-eabi-size": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+      "version": "GNU size (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "arm-none-eabi-nm": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+      "version": "GNU nm (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "arm-none-eabi-objdump": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-objdump",
+      "version": "GNU objdump (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "qemu-system-arm": {
+      "path": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "version": "QEMU emulator version 8.2.7"
+    }
+  },
+  "source_sha256": {
+    "tools/ipcgen/test/run_core_baremetal.py": "fbc0cef7a084ca84549f311101c8315e17d5c361f8aff8af2558568a2527da2d",
+    "tools/ipcgen/test/fixtures/core/baremetal/firmware.c": "3fb447ee8f4b73e5dca7c90e13f4113544c581e5e07a0310de93972f0f0619d3",
+    "tools/ipcgen/test/fixtures/core/baremetal/microbit.ld": "c3e6217943aa3d4b105d7f1d6f32a0311d8bf2c8ad383d8ee73ee633cf62e6e3",
+    "tools/ipcgen/test/fixtures/core/baremetal/CMakeLists.txt": "745cb5490ed20b4f72c3a69baab06e49a91f574e7aa41ef5d42e3548998f9038"
+  },
+  "sha256": {
+    "firmware/generated_firmware": "c686c9f4d6d377dcc0d380fa4004deba920c9b97f662445335f5d68434a00384",
+    "generated/telemetry_core.c": "6f8b606d7b006e7fca859036067eb42ed2b408d95f52387732ad7969c1429c1c",
+    "generated/telemetry_core.h": "7988fc057d8b334f615e01b44da5fb75ea62d3b440301fa55bf3cefe9619eb92",
+    "generated/telemetry_core.py": "25d8623f5e805d890052411ad8e9123afad8d0eac646e0a60ebba387baf1d68b",
+    "generated/golden_vectors.json": "12857bc7e4ead144034d14c93f1b2d6fab6ce37231915f90104d4a2d7d34ecc7",
+    "generated/floats_core.c": "e4fbeb1941c79e1c7b83b02175ed6662184a183e144666d1f863c0ff9521a96a",
+    "generated/floats_core.h": "f33d95895ae2d27ae41d7f8cc630ff6453a48c4b54ea73f724f6defc4e01a259",
+    "generated/labels_core.c": "061cf7197a54de3680ad5c35e3c9d7987fbf14dd8c6dff6f1a3b7ca6e95b877a",
+    "generated/labels_core.h": "6c33831f4cdd12eefe53b91873331fb0e812a999b8a5d78c68b6e39e96135dcb"
+  }
+}

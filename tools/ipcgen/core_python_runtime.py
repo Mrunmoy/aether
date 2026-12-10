@@ -45,7 +45,18 @@ def _encode_record(name, value):
     output = bytearray(struct.pack("<HI", SCHEMA_VERSION, identity) if identity is not None else b"")
     for field, kind, fixed, bound in fields:
         item = value[field]
-        if fixed is not None or bound is not None:
+        if kind == "string":
+            if type(item) is not str:
+                raise CodecError("expected UTF-8 text")
+            try:
+                encoded = item.encode("utf-8", "strict")
+            except UnicodeError as error:
+                raise CodecError("invalid UTF-8 text") from error
+            if len(encoded) > fixed:
+                raise CodecError("UTF-8 byte capacity exceeded")
+            output.extend(struct.pack("<H", len(encoded)))
+            output.extend(encoded)
+        elif fixed is not None or bound is not None:
             if type(item) not in (tuple, list):
                 raise CodecError("expected bounded sequence")
             if (fixed is not None and len(item) != fixed) or (bound is not None and len(item) > bound):
@@ -93,6 +104,17 @@ def _decode_record(name, data, position):
             raise CodecError("schema version or identity mismatch")
     result = {}
     for field, kind, fixed, bound in fields:
+        if kind == "string":
+            count, position = _read(data, position, 2)
+            count = int.from_bytes(count, "little")
+            if count > fixed:
+                raise CodecError("UTF-8 byte capacity exceeded")
+            raw, position = _read(data, position, count)
+            try:
+                result[field] = raw.decode("utf-8", "strict")
+            except UnicodeError as error:
+                raise CodecError("invalid UTF-8 text") from error
+            continue
         if bound is not None:
             count, position = _read(data, position, 2)
             count = int.from_bytes(count, "little")

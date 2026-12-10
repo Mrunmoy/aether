@@ -1,0 +1,3 @@
+struct Text { string[8] label; };
+struct NestedText { Text[max=2] items; };
+service Labels { [method=1] int Echo([in] Text value, [out] Text result); };

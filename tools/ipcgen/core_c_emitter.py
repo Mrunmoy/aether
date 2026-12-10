@@ -1,5 +1,5 @@
 """Allocation-free C99 codecs and explicit portable-lite registrations."""
-from .core_schema import SCALAR_WIDTHS, snake_case, floating_types
+from .core_schema import SCALAR_WIDTHS, snake_case, floating_types, uses_strings
 
 
 def records(schema):
@@ -22,7 +22,7 @@ def emit_core_c(schema):
     rs = records(schema)
     # C ordinary identifiers share a namespace: reserve the extra public declarations.
     for name in schema.names.values():
-        if name in {"handlers", "codec", "put", "get", "dispatch", "register_service"}:
+        if name in {"handlers", "codec", "put", "get", "valid_utf8", "dispatch", "register_service"}:
             raise ValueError(f"core_c: generated identifier collision for {name!r}")
     for _, fields, *_ in rs:
         if any(snake_case(field.name) == "restrict" for field in fields):
@@ -32,7 +32,7 @@ def emit_core_c(schema):
     callback_names = [m.name for m in schema.methods] + [e.name for e in schema.notifications]
     if len(callback_names) != len(set(callback_names)) or {"context", "restrict"}.intersection(callback_names):
         raise ValueError("core_c: generated handler member collision")
-    declarations = {"handlers", "codec", "put", "get", "dispatch", "register_service"}
+    declarations = {"handlers", "codec", "put", "get", "valid_utf8", "dispatch", "register_service"}
     for event in schema.notifications:
         declarations.update({f"register_{event.name}", f"send_{event.name}", f"dispatch_{event.name}"})
     if declarations.intersection(schema.names.values()):
@@ -64,7 +64,11 @@ def emit_core_c(schema):
             native, prefix = ('float', 'FLT') if kind == 'float32' else ('double', 'DBL')
             width, digits, exponent = (4, 24, 128) if kind == 'float32' else (8, 53, 1024)
             c += [f'typedef char {p}_{kind}_representation_check[(CHAR_BIT == 8 && sizeof({native}) == {width} && FLT_RADIX == 2 && {prefix}_MANT_DIG == {digits} && {prefix}_MAX_EXP == {exponent}) ? 1 : -1];']
+    if uses_strings(schema):
+        c += [utf8_validator(p + "_valid_utf8")]
     def ct(t):
+        if t == "string":
+            return "uint8_t"
         if t in ('float32', 'float64'):
             return 'float' if t == 'float32' else 'double'
         return ('uint8_t' if t == 'bool' else t + '_t') if t in SCALAR_WIDTHS else p + '_' + schema.names[t]
@@ -79,7 +83,7 @@ def emit_core_c(schema):
             h.append('    uint8_t unused;')
         for field in fields:
             t, n = ct(field.type_name), snake_case(field.name)
-            bound = getattr(field, 'max_count', None)
+            bound = field.array_size if field.type_name == 'string' else getattr(field, 'max_count', None)
             if bound is not None:
                 h.append(f'    struct {{ {t} values[{bound}]; uint16_t size; }} {n};')
             else:
@@ -111,10 +115,14 @@ static int {p}_get(const uint8_t* input, size_t size, size_t* pos, uint64_t* val
         nonlocal serial
         serial += 1
         i = serial
-        t = field.type_name
+        text = field.type_name == 'string'
+        t = 'uint8' if text else field.type_name
         width = SCALAR_WIDTHS.get(t, 4 if t in enum_values else None)
         result = []
-        maximum = getattr(field, 'max_count', None)
+        maximum = field.array_size if text else getattr(field, 'max_count', None)
+        text_expr = expr
+        if text and not reading:
+            result += [f'if ({expr}.size > {maximum}u || !{p}_valid_utf8({expr}.values, {expr}.size)) return {upper}_VALUE;']
         if maximum is not None:
             if reading:
                 result += [f'uint64_t count{i};', f'if (!{p}_get(input, size, pos, &count{i}, 2)) return {upper}_MALFORMED;',
@@ -156,6 +164,8 @@ static int {p}_get(const uint8_t* input, size_t size, size_t* pos, uint64_t* val
                 result += [f'if (!{p}_put(output, pos, (uint64_t){expr}, {width})) return {upper}_CAPACITY;']
         if maximum is not None or field.array_size:
             result += ['}']
+        if text and reading:
+            result += [f'if (!{p}_valid_utf8({text_expr}.values, {text_expr}.size)) return {upper}_VALUE;']
         return ['{'] + result + ['}']
     for name, fields, maximum, minimum, identity in rs:
         for reading in (False, True):
@@ -261,3 +271,33 @@ aether_lite_status {p}_send_{n}(aether_lite_context* runtime, const {p}_{n}_noti
 }}''']
     h += ['#ifdef __cplusplus', '}', '#endif', '#endif', '']
     return '\n'.join(h), '\n'.join(c) + '\n'
+
+
+def utf8_validator(name, cpp=False):
+    code = """static int NAME(const uint8_t* bytes, size_t size)
+{
+    size_t pos = 0;
+    while (pos < size) {
+        uint32_t point;
+        uint32_t minimum;
+        unsigned remaining;
+        const uint8_t lead = bytes[pos++];
+        if (lead < 0x80u) continue;
+        if (lead >= 0xc2u && lead <= 0xdfu) { point = lead & 0x1fu; minimum = 0x80u; remaining = 1; }
+        else if (lead >= 0xe0u && lead <= 0xefu) { point = lead & 0x0fu; minimum = 0x800u; remaining = 2; }
+        else if (lead >= 0xf0u && lead <= 0xf4u) { point = lead & 7u; minimum = 0x10000u; remaining = 3; }
+        else return 0;
+        if (remaining > size - pos) return 0;
+        while (remaining != 0) {
+            const uint8_t next = bytes[pos++];
+            if ((next & 0xc0u) != 0x80u) return 0;
+            point = (point << 6) | (next & 0x3fu);
+            --remaining;
+        }
+        if (point < minimum || point > 0x10ffffu || (point >= 0xd800u && point <= 0xdfffu)) return 0;
+    }
+    return 1;
+}""".replace('NAME', name)
+    if cpp:
+        code = code.replace('static int', 'inline bool').replace('uint8_t', 'std::uint8_t').replace('uint32_t', 'std::uint32_t').replace('size_t', 'std::size_t')
+    return code

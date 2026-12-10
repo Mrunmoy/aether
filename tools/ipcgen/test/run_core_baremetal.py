@@ -83,6 +83,8 @@ def main():
                    "--service-id", "42", "--schema-version", "3", "--outdir", generated]), end="")
     print(run([sys.executable, "-m", "tools.ipcgen", FIXTURE / "floats.idl", "--backend", "core_c",
                "--service-id", "43", "--schema-version", "1", "--outdir", generated]), end="")
+    print(run([sys.executable, "-m", "tools.ipcgen", FIXTURE / "text.idl", "--backend", "core_c",
+               "--service-id", "44", "--schema-version", "1", "--outdir", generated]), end="")
     golden = vectors(load(generated / "telemetry_core.py"))
     (generated / "golden_vectors.json").write_text(json.dumps({name: data.hex() for name, data in golden.items()}, indent=2) + "\n")
     lines = ["/* Generated from the host Python backend; not a firmware source template. */", "#include <stdint.h>"]
@@ -138,7 +140,8 @@ def main():
                 "sha256": {str(path.relative_to(out)): hashlib.sha256(path.read_bytes()).hexdigest()
                            for path in (image, generated / "telemetry_core.c", generated / "telemetry_core.h",
                                         generated / "telemetry_core.py", generated / "golden_vectors.json",
-                                        generated / "floats_core.c", generated / "floats_core.h")}}
+                                        generated / "floats_core.c", generated / "floats_core.h",
+                                        generated / "labels_core.c", generated / "labels_core.h")}}
     (out / "qualification.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print(size, end="")
     print("Generated C99 service executed in Cortex-M0 QEMU; no physical-board qualification implied.")

@@ -25,11 +25,11 @@ each standalone type must encode to at most 64 bytes. Structure nesting is
 limited to 16 levels. Generated types and members use snake_case names in
 `aether::generated::<service_name>`.
 
-The backend rejects strings and unsupported types rather
-than silently omitting them. Portable notifications and topic contracts are
+The backend rejects unsupported types rather than silently omitting them. Portable notifications and topic contracts are
 described below. Legacy backends continue to
 support their existing strings, floats, and notifications. In particular, no
-new semantics are assigned to the legacy `string[N]` representation.
+new semantics are assigned to the legacy backends’ `string[N]` representation.
+The portable backends define their own strict bounded UTF-8 representation below.
 
 The semantic pass checks service/method/version ranges, enum values, fixed bounds,
 encoded sizes, C++ keywords, ASCII identifier syntax, and collisions introduced
@@ -409,3 +409,28 @@ signaling NaNs or change payload/sign bits, so Python NaN payload round trips ar
 not promised. All bit patterns decode; there is no cross-language canonical NaN.
 Use an unsigned integer field when opaque NaN payload preservation is required.
 Transactional output and bounded-capacity rules remain unchanged.
+
+## Bounded UTF-8 text
+
+Portable `string[N]` is strict UTF-8 text with at most N encoded bytes, not N
+characters. The wire value is a little-endian `uint16` byte count followed by
+exactly that many UTF-8 bytes. There is no terminator, padding, normalization or
+BOM handling. Embedded U+0000 is accepted as a normal byte. Scalar Unicode values
+through U+10FFFF are accepted, including noncharacters; overlong encodings,
+surrogates, invalid lead/continuation bytes and truncated sequences are rejected.
+
+C++ exposes `bounded_utf8<N>` with fixed `uint8_t` `values` storage and `uint16_t`
+`size`; C99 exposes the same members in a fixed anonymous struct. These are not
+NUL-terminated C strings. Python exposes `str`, encodes/decodes strictly and
+reports `CodecError` for malformed Unicode or capacity violations. C/C++ reject
+invalid UTF-8 on encode as well as decode; failed operations preserve caller
+outputs and written-size parameters. No allocation is introduced by C/C++ codecs.
+
+Only `string[N]` syntax is supported for text; `string[max=N]` is rejected.
+Opaque bytes remain `uint8[max=N]`. A single standalone string permits 1..62
+bytes because its count also consumes the 64-byte value budget. Method prefixes
+and surrounding fields count toward the existing 48-byte request / 44-byte
+response limits (a lone string therefore permits 40/36 bytes respectively).
+Structures containing strings can use existing fixed arrays or bounded sequences.
+This supports short labels/configuration names; larger paths and bulk data need
+a separate schema/transport design and are not silently truncated.

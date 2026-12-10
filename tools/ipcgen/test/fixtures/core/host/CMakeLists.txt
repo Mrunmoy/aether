@@ -51,6 +51,14 @@ else()
         add_executable(events-test "${FIXTURES}/events.cpp")
         target_link_libraries(events-test PRIVATE check_core)
         guard(events-test)
+    elseif(CHECK_MODE STREQUAL "text")
+        add_library(check_text STATIC "${GENERATED_DIR}/labels_core.c"
+            "${AETHER_ROOT}/aether-lite/portable/src/lite.c"
+            "${AETHER_ROOT}/protocol/src/wire.c" "${AETHER_ROOT}/protocol/src/stream.c"
+            "${AETHER_ROOT}/protocol/src/negotiation.c")
+        add_executable(text-test "${FIXTURES}/text.cpp")
+        target_link_libraries(text-test PRIVATE check_core check_text)
+        guard(text-test)
     elseif(CHECK_MODE STREQUAL "floats")
         add_library(check_floats STATIC "${GENERATED_DIR}/floats_core.c"
             "${AETHER_ROOT}/aether-lite/portable/src/lite.c"

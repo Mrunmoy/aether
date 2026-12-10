@@ -3,6 +3,7 @@
 #include "telemetry_core.h"
 #include "golden_vectors.h"
 #include "floats_core.h"
+#include "labels_core.h"
 #include <string.h>
 
 extern uint32_t __stack_bottom__, __stack_top__;
@@ -63,6 +64,43 @@ static void compare_and_drain(aether_lite_context* runtime, const uint8_t* expec
         CHECK(aether_lite_tx_consume(runtime, 1) == AETHER_LITE_OK);
     }
     CHECK(aether_lite_tx_view(runtime).size == 0);
+}
+static void text_checks(void)
+{
+    static const uint8_t golden[10] = {8,0,0xf0,0x90,0x80,0x80,0xf4,0x8f,0xbf,0xbf};
+    static const uint8_t empty[2] = {0,0};
+    static const uint8_t malformed[][6] = {
+        {1,0,0x80}, {2,0,0xc0,0x80}, {3,0,0xe0,0x80,0x80},
+        {3,0,0xed,0xa0,0x80}, {4,0,0xf4,0x90,0x80,0x80},
+        {4,0,0xf0,0x80,0x80,0x80}, {1,0,0xf5}, {2,0,0xe2,0x82},
+        {2,0,0xc2,0x41}, {9,0}, {1,1}, {2,0,'a'}, {0,0,'a'}};
+    static const uint8_t sizes[] = {3,4,5,5,6,6,3,4,4,2,2,3,3};
+    labels_text value;
+    uint8_t encoded[10];
+    size_t written = 99;
+    CHECK(labels_decode_text(empty, sizeof(empty), &value) == LABELS_OK);
+    CHECK(value.label.size == 0);
+    CHECK(labels_encode_text(&value, encoded, sizeof(encoded), &written) == LABELS_OK);
+    CHECK(written == 2 && encoded[0] == 0 && encoded[1] == 0);
+    CHECK(labels_decode_text(golden, sizeof(golden), &value) == LABELS_OK);
+    CHECK(value.label.size == 8);
+    CHECK(labels_encode_text(&value, encoded, sizeof(encoded), &written) == LABELS_OK);
+    CHECK(written == sizeof(golden));
+    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
+    for (size_t n = 0; n < sizeof(sizes); ++n) {
+        CHECK(labels_decode_text(malformed[n], sizes[n], &value) != LABELS_OK);
+        CHECK(value.label.size == 8);
+        for (size_t i = 0; i < 8; ++i) CHECK(value.label.values[i] == golden[i+2]);
+    }
+    written = 99;
+    CHECK(labels_encode_text(&value, encoded, 9, &written) == LABELS_CAPACITY);
+    CHECK(written == 99);
+    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
+    value.label.size = 1;
+    value.label.values[0] = 0x80;
+    CHECK(labels_encode_text(&value, encoded, sizeof(encoded), &written) == LABELS_VALUE);
+    CHECK(written == 99);
+    for (size_t i = 0; i < sizeof(golden); ++i) CHECK(encoded[i] == golden[i]);
 }
 static void float_checks(void)
 {
@@ -156,6 +194,7 @@ __attribute__((noreturn, used, noinline)) void boot_entry(void)
     for (destination = &__bss_start__; destination != &__bss_end__; ++destination) *destination = 0;
     run_checks();
     float_checks();
+    text_checks();
     {
         const uint32_t capacity = (uint32_t)((uintptr_t)&__stack_top__ - (uintptr_t)&__stack_bottom__);
         const uint32_t used = stack_high_water();

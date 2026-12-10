@@ -14,7 +14,7 @@ def emit_core_python(schema):
              '_SCALARS = ' + repr({name: (width, name.startswith('int')) for name, width in SCALAR_WIDTHS.items() if name != 'bool' and not name.startswith('float')}),
              '_ENUMS = ' + repr({schema.names[e.name]: sorted({v.value for v in e.values}) for e in schema.idl.enums})]
     def type_name(name):
-        return name if name in SCALAR_WIDTHS else schema.names[name]
+        return name if name in SCALAR_WIDTHS or name == "string" else schema.names[name]
     descriptions = {name: ([(snake_case(f.name), type_name(f.type_name), f.array_size, getattr(f, 'max_count', None)) for f in fields], maximum, minimum, identity)
                     for name, fields, maximum, minimum, identity in rs}
     lines += ['_RECORDS = ' + repr(descriptions), '_NOTIFICATIONS = ' + repr({e.identity: e.name for e in schema.notifications})]

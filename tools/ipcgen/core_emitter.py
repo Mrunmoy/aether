@@ -2,7 +2,8 @@
 
 import re
 
-from .core_schema import CoreSchema, SCALAR_WIDTHS, snake_case, floating_types
+from .core_c_emitter import utf8_validator
+from .core_schema import CoreSchema, SCALAR_WIDTHS, snake_case, floating_types, uses_strings
 
 
 def emit_core_header(schema: CoreSchema) -> str:
@@ -27,6 +28,8 @@ def emit_core_header(schema: CoreSchema) -> str:
         return f"::aether::generated::{schema.service_name}::{schema.names[name]}"
 
     def field_type(item):
+        if item.type_name == "string":
+            return f"::aether::generated::{schema.service_name}::bounded_utf8<{item.array_size}>"
         base = cpp_type(item.type_name)
         if getattr(item, "max_count", None) is not None:
             return f"::aether::generated::{schema.service_name}::bounded_sequence<{base}, {item.max_count}>"
@@ -104,6 +107,8 @@ def emit_core_header(schema: CoreSchema) -> str:
     w("};")
     w("")
 
+    if uses_strings(schema):
+        w("template <std::size_t Capacity> using bounded_utf8 = bounded_sequence<std::uint8_t, Capacity>;")
     records = []
     enums = {}
     for enum in schema.idl.enums:
@@ -149,6 +154,8 @@ def emit_core_header(schema: CoreSchema) -> str:
         w(f"inline constexpr std::size_t k_{name}_min_encoded_size = {minimum};")
         w(f"inline constexpr std::size_t k_{name}_encoded_size = {size};")
 
+    if uses_strings(schema):
+        w(utf8_validator("valid_utf8", True))
     w("namespace detail")
     w("{")
     w("class writer")
@@ -245,7 +252,10 @@ def emit_core_header(schema: CoreSchema) -> str:
         nonlocal counter
         for item in fields:
             expression = f"value.{snake_case(item.name)}"
-            maximum = getattr(item, "max_count", None)
+            text = item.type_name == "string"
+            maximum = item.array_size if text else getattr(item, "max_count", None)
+            if text and not reading:
+                w(f"    if ({expression}.size > {maximum} || !valid_utf8({expression}.values.data(), {expression}.size)) {{ return codec_status::invalid_value; }}")
             if maximum is not None:
                 counter += 1
                 index = f"index_{counter}"
@@ -260,8 +270,10 @@ def emit_core_header(schema: CoreSchema) -> str:
                     w(f"    if (!output.put({expression}.size, 2)) {{ return codec_status::insufficient_capacity; }}")
                 w(f"    for (std::size_t {index} = 0; {index} < {expression}.size; ++{index})")
                 w("    {")
-                emit_value(item.type_name, f"{expression}.values[{index}]", reading, "        ")
+                emit_value("uint8" if text else item.type_name, f"{expression}.values[{index}]", reading, "        ")
                 w("    }")
+                if text and reading:
+                    w(f"    if (!valid_utf8({expression}.values.data(), {expression}.size)) {{ return codec_status::invalid_value; }}")
             elif item.array_size is None:
                 emit_value(item.type_name, expression, reading, "    ")
             else:
