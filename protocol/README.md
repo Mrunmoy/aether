@@ -39,7 +39,8 @@ byte. Offsets and sizes are independent of host alignment or structure padding.
 CRC starts at `FFFFFFFF`, uses the reflected polynomial `EDB88320`, and ends with
 XOR `FFFFFFFF`. It detects corruption, not authentication. The codec checks shape,
 version, bounds and integrity, not endpoint permissions, stale generations,
-application schemas or RPC terminal states. Version rejection is not negotiation.
+application schemas or RPC terminal states. The codec itself rejects unsupported versions; the optional control-contract
+negotiation below establishes an explicit bounded agreement before application traffic.
 
 `aether_wire_encode(metadata, payload, payload_size, output, output_capacity,
 max_payload)` validates all arguments and output space before writing. Rejection
@@ -135,3 +136,65 @@ installed `aether::wire` target, while pure C firmware can consume this package
 without a C++ compiler. Bidirectional C/C++ vectors and interleaved parser tests
 cover wrapper interoperability. The legacy C99 service dispatcher is still being
 migrated separately; its old frame format is not silently reinterpreted.
+
+
+## Optional version negotiation
+
+`<aether/negotiation.h>` provides fixed-size C99 offer/ACK codecs and selection;
+`<aether/negotiation.hpp>` is a header-only C++20 span facade over exactly those
+functions. Negotiation uses reserved contract **0**, a request with nonzero
+correlation, and a response echoing its generation/correlation. Both use the
+unchanged version-1 envelope and CRC. Existing golden envelope bytes are unchanged.
+Application contract registration must exclude zero.
+
+The offer payload is exactly 12 bytes:
+
+| Offset | Bytes | Meaning |
+| --- | --- | --- |
+| 0 | 1 | Minimum supported version, nonzero |
+| 1 | 1 | Maximum supported version, at least minimum |
+| 2 | 2 | Reserved zero |
+| 4 | 4 | Maximum accepted payload, little-endian, at least 16 |
+| 8 | 4 | Reserved feature bits, zero in this implementation |
+
+The ACK payload is exactly 16 bytes:
+
+| Offset | Bytes | Meaning |
+| --- | --- | --- |
+| 0 | 4 | Remote status, little-endian |
+| 4 | 1 | Selected version on success, zero on failure |
+| 5 | 3 | Reserved zero |
+| 8 | 4 | Selected maximum payload on success, zero on failure |
+| 12 | 4 | Reserved feature bits, zero |
+
+Status zero is success; `80000101` means no supported version, `80000102` malformed
+offer, `80000103` insufficient payload limit, and `80000104` an already established
+session cannot be renegotiated. Unknown statuses and noncanonical failure fields
+are rejected. Application status remains separate from these reserved framework
+values. There are no negotiated optional features yet.
+
+`aether_negotiation_select` supports only version 1 and chooses the smaller peer
+and local payload limits. The offered range must include version 1. Advertising
+other versions does not add codec support: the current implementation can reject
+a future-only offer but cannot operate a version-2 session. Future implementations
+using this bootstrap must still understand its version-1 control envelopes.
+
+Encoding rejection leaves output unchanged. Decode requires exact payload sizes
+and checks reserved fields. `decode_ack` validates the selected version and maximum
+against the original offer. `decode_response` supports RPC adapters that already
+separate the four-byte remote status from the remaining 12 response bytes. Callers
+must separately bind the ACK to the expected generation, contract and pending
+correlation; the payload helper does not authenticate an envelope.
+
+An independent offer vector for version range [1,1], maximum 64 is
+`01 01 00 00 40 00 00 00 00 00 00 00`. With local maximum 32, its ACK is
+`00 00 00 00 01 00 00 00 20 00 00 00 00 00 00 00`. These literals are tested against
+both encoder and decoder. Negotiation tests also cover disagreement, reserved
+fields, truncated payloads, limit checks and failure ACK validation.
+
+Negotiation has no clock, waiting loop or implicit retry. Applications impose a
+bounded deadline (for example an RPC deadline), handle late ACKs, and stop or
+rebuild the session under platform lifecycle coordination when agreement is
+uncertain. It supplies no authentication, downgrade resistance or resource
+permission enforcement. Only send application traffic within the confirmed
+agreement; each transport adapter must enforce or be configured for that limit.

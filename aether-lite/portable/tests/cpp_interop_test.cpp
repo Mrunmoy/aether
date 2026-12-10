@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "aether/core/stream_rpc.hpp"
 #include "aether/lite.h"
+#include "aether/negotiation.hpp"
 
 #include <algorithm>
 #include <cstdio>
@@ -96,6 +97,24 @@ int main()
     stream_rpc_bridge host(77, host_tx, host_rx, 32);
     pending_request entries[2];
     rpc_tracker tracker(host.sender(), entries);
+    CHECK(aether_lite_require_negotiation(&firmware) == AETHER_LITE_OK);
+    const aether_negotiation_offer offer{1, 1, 32};
+    std::uint8_t offer_payload[AETHER_NEGOTIATION_OFFER_SIZE]{};
+    CHECK(aether::protocol::encode_offer(offer, offer_payload).status == AETHER_NEGOTIATION_OK);
+    const auto negotiation = tracker.submit(AETHER_NEGOTIATION_CONTRACT, offer_payload);
+    CHECK(negotiation.status == rpc_status::ok);
+    transmit_request(host, firmware);
+    CHECK(calls == 0);
+    receive_response(host, tracker, firmware);
+    std::uint8_t negotiated_payload[12]{};
+    const auto negotiation_completion = tracker.take(negotiation.key, negotiated_payload);
+    CHECK(negotiation_completion.status == rpc_status::ok &&
+          negotiation_completion.state == rpc_state::responded);
+    const auto agreement =
+        aether::protocol::decode_response(offer, negotiation_completion.remote_status,
+                                          {negotiated_payload, negotiation_completion.size});
+    CHECK(agreement.status == AETHER_NEGOTIATION_OK && agreement.version == 1 &&
+          agreement.max_payload == 32);
     const std::uint8_t first_payload[]{1, 2, 3, 4, 5, 6, 7, 8};
     const auto first = tracker.submit(0x104, first_payload);
     CHECK(first.status == rpc_status::ok);
@@ -124,6 +143,28 @@ int main()
     check_completion(tracker, second.key, second_payload);
     CHECK(calls == 2 && host.tx_view().empty());
     CHECK(aether_lite_tx_view(&firmware).size == 0);
+    const std::uint8_t notification_payload[]{81, 82};
+    CHECK(aether_lite_send_notification(&firmware, 0x105, notification_payload,
+                                        sizeof(notification_payload)) == AETHER_LITE_OK);
+    const auto notification_bytes = aether_lite_tx_view(&firmware);
+    const auto notification =
+        decode_wire({notification_bytes.data, notification_bytes.size}, agreement.max_payload);
+    CHECK(notification.status == wire_status::ok &&
+          notification.metadata.kind == wire_kind::notification);
+    CHECK(notification.metadata.generation == 77 && notification.metadata.correlation == 0);
+    CHECK(notification.metadata.contract_id == 0x105 && notification.payload.size() == 2 &&
+          notification.payload[1] == 82);
+    CHECK(aether_lite_unregister(&firmware, 0x104) == AETHER_LITE_BUSY);
+    CHECK(aether_lite_tx_consume(&firmware, notification_bytes.size) == AETHER_LITE_OK);
+    CHECK(aether_lite_unregister(&firmware, 0x104) == AETHER_LITE_OK);
+    const auto removed = tracker.submit(0x104, {});
+    CHECK(removed.status == rpc_status::ok);
+    transmit_request(host, firmware);
+    receive_response(host, tracker, firmware);
+    const auto rejected = tracker.take(removed.key, {});
+    CHECK(rejected.status == rpc_status::ok &&
+          rejected.remote_status == AETHER_LITE_REMOTE_UNKNOWN_CONTRACT);
+    CHECK(rejected.size == 0 && calls == 2);
     CHECK(aether_lite_shutdown(&firmware) == AETHER_LITE_OK);
     tracker.shutdown();
     CHECK(tracker.submit(0x104, {}).status == rpc_status::stopped);

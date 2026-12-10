@@ -21,10 +21,10 @@ requirement to standalone firmware consumption.
 
 This API deliberately differs from the legacy global `al_*` runtime. It uses the
 `ATHR` version-1 envelope, not legacy `AA 55` framing. Existing generated legacy
-service code is not automatically compatible. There is no version handshake or
-capability negotiation: configure the session generation and payload limit through
-the platform before accepting input. Unknown envelope versions are rejected by
-the common parser. No hardware or legacy-host interoperability is implied.
+service code is not automatically compatible. Preconfigured sessions remain available. An optional explicit negotiation mode
+uses the shared C99 control-contract protocol before application traffic; it does
+not negotiate the platform-supplied generation. Unknown envelope versions are
+rejected by the common parser. No hardware or legacy-host interoperability is implied.
 
 ## Configuration and ownership
 
@@ -51,8 +51,8 @@ runtime lifetime. There is no ISR-safety claim or implicit synchronization.
 `aether_lite_register(context, contract_id, handler, handler_context)` adds a unique
 contract. Duplicate identifiers, exhausted slots and null handlers reject without
 changing existing registrations. Identifiers directly name callable contracts;
-there is no separate legacy service/method hierarchy. Registration removal and
-asynchronous/deferred server handlers are outside this initial API.
+there is no separate legacy service/method hierarchy. Contract zero is reserved for negotiation and cannot be registered.
+Asynchronous/deferred server handlers are outside this initial API.
 
 ## Request and notification semantics
 
@@ -80,6 +80,8 @@ bytes. The complete payload, including status, counts against `max_payload`:
 | `00000000` through `7FFFFFFF` | Application-defined status; conventionally zero is success |
 | `80000001` | Unknown contract; no handler ran |
 | `80000002` | Handler reported an invalid output length or reserved status |
+| `80000003` | Application request arrived before required negotiation completed |
+| `80000004` | Application request exceeded the negotiated payload limit |
 | Other values with bit 31 set | Reserved framework status space |
 
 A handler-reported length exceeding capacity or a returned framework-reserved
@@ -157,3 +159,59 @@ terminal completion accounting.
 
 These are host-side execution tests. They do not establish firmware hardware,
 UART/USB driver, RTOS, native transport negotiation or generated-IDL integration.
+
+
+## Negotiation, outbound notifications and unregister
+
+Call `aether_lite_require_negotiation` after initialization and before any input or
+outbound application activity. It requires configured payload and response scratch
+capacities of at least 16 bytes and rejects buffered RX/TX or an already started
+session. The configuration structure is unchanged; tiny preconfigured runtimes can
+still use a four-byte maximum and omit negotiation entirely.
+
+In negotiation mode, contract-zero requests carry the shared 12-byte offer. The
+runtime queues a canonical 16-byte ACK, checks version overlap, and selects the
+smaller configured/offered maximum. A successful ACK commits the agreement before
+TX drains; ordinary feed backpressure prevents another request being handled while
+that ACK remains queued. Unsupported/malformed offers get explicit failure ACKs
+and leave negotiation pending. Applications must check ACK status rather than
+assuming receipt means agreement.
+
+Before agreement, application requests receive `80000003` without handler execution;
+notifications and outbound notification submission return `NOT_NEGOTIATED`. After
+agreement, incoming and outgoing application payloads are checked against the
+selected maximum. Oversized requests receive `80000004`; oversized notifications
+reject locally. Effective handler response space is also limited by the agreement.
+The RX parser remains bounded by its original configured capacity.
+
+A byte-identical offer with the same generation/correlation can retransmit the
+established ACK without changing limits. A different valid offer/correlation after
+agreement gets a BUSY negotiation ACK; there is no in-place renegotiation. The
+caller must coordinate a fresh generation and reinitialization for a new agreement.
+The runtime neither authenticates peers nor imposes a negotiation timeout. The
+client owns deadlines and late-response handling. Resetting partial RX preserves
+any existing agreement; it is not a session restart.
+
+`aether_lite_send_notification` queues one version-1 notification with the configured
+generation, correlation zero and a nonzero contract. It uses the existing TX slot:
+full TX returns `BACKPRESSURE` without replacing the queued frame. Successful
+submission returns `OK`; it does not mean the driver or peer delivered the bytes.
+Use the same TX view/partial-consume API as responses, and drain or account for the
+notification before destruction. Payload limits and disjoint-storage requirements
+apply. Shutdown rejects new notifications and retains already queued output.
+
+`aether_lite_unregister` requires both RX and TX to be empty. It returns `BUSY`
+while partial input, a response or a notification is buffered. Finish/drain that
+work, or explicitly reset interrupted RX, before removal. Successful unregister
+removes the callback reference, allowing its context to be reclaimed under the
+external serialization contract. Subsequent requests get unknown-contract status;
+no delayed callback remains. Registration-slot reuse is allowed before shutdown.
+Unregister is also allowed after shutdown once TX is drained, enabling orderly
+cleanup. It does not invalidate responses already sent or revoke platform resources.
+
+Tests cover version disagreement and recovery, negotiated limits, duplicate ACK
+retransmission, rejected renegotiation, pre-agreement rejection, outbound
+notification backpressure, busy unregister with RX/TX, slot reuse and cleanup after
+shutdown. The C++ RPC interoperability test now negotiates through the public span
+facade, receives C99 notifications and verifies unknown-contract completion after
+unregistration. Wire version-1 golden vectors remain unchanged.

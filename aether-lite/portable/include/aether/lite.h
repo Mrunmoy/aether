@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef AETHER_PORTABLE_LITE_H
 #define AETHER_PORTABLE_LITE_H
+#include "aether/negotiation.h"
 #include "aether/stream.h"
 
 #ifdef __cplusplus
@@ -10,6 +11,8 @@ extern "C"
 
 #define AETHER_LITE_REMOTE_UNKNOWN_CONTRACT UINT32_C(0x80000001)
 #define AETHER_LITE_REMOTE_HANDLER_FAILURE UINT32_C(0x80000002)
+#define AETHER_LITE_REMOTE_NEGOTIATION_REQUIRED UINT32_C(0x80000003)
+#define AETHER_LITE_REMOTE_PAYLOAD_LIMIT UINT32_C(0x80000004)
 #define AETHER_LITE_APPLICATION_STATUS_MAX UINT32_C(0x7fffffff)
 #define AETHER_LITE_RESPONSE_PREFIX 4u
 
@@ -24,7 +27,10 @@ extern "C"
         AETHER_LITE_MALFORMED,
         AETHER_LITE_STALE_GENERATION,
         AETHER_LITE_UNKNOWN_CONTRACT,
-        AETHER_LITE_HANDLER_FAILURE
+        AETHER_LITE_HANDLER_FAILURE,
+        AETHER_LITE_BUSY,
+        AETHER_LITE_NOT_NEGOTIATED,
+        AETHER_LITE_PAYLOAD_LIMIT
     } aether_lite_status;
 
     /* Synchronous trusted callback. Return application status <= 0x7fffffff and set
@@ -69,6 +75,12 @@ extern "C"
         size_t tx_offset;
         int valid;
         int stopped;
+        int negotiation_required;
+        int negotiation_complete;
+        int session_started;
+        uint32_t negotiated_max_payload;
+        uint64_t negotiation_correlation;
+        aether_negotiation_offer negotiation_offer;
     } aether_lite_context;
 
     typedef struct aether_lite_feed_result
@@ -92,6 +104,18 @@ extern "C"
     aether_lite_status aether_lite_init(aether_lite_context* context, aether_lite_config config);
     aether_lite_status aether_lite_register(aether_lite_context* context, uint32_t contract_id,
                                             aether_lite_handler handler, void* handler_context);
+
+    /* Enable control-contract negotiation before any input/output activity. Requires
+     * max_payload and response scratch >=16. Existing preconfigured mode is default. */
+    aether_lite_status aether_lite_require_negotiation(aether_lite_context* context);
+    /* Removal requires no buffered RX and no queued TX. After success the callback
+     * context may be reclaimed; callers must still serialize all runtime access. */
+    aether_lite_status aether_lite_unregister(aether_lite_context* context, uint32_t contract_id);
+    /* Queue one complete notification (correlation0). Full TX rejects unchanged.
+     * Payload must not alias context-owned storage. Contract0 is reserved. */
+    aether_lite_status aether_lite_send_notification(aether_lite_context* context,
+                                                     uint32_t contract_id, const uint8_t* payload,
+                                                     size_t payload_size);
 
     /* Bounded byte consumption and complete-frame processing. A queued response
      * returns BACKPRESSURE and accepts no further input until fully consumed.

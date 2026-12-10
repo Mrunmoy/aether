@@ -117,8 +117,130 @@ static void drain(aether_lite_context* context)
     CHECK(aether_lite_tx_view(context).size == 0);
 }
 
+static void negotiation_checks(void)
+{
+    fixture state;
+    uint8_t frame[68];
+    uint8_t offer_bytes[12];
+    aether_negotiation_offer offer = {2, 2, 16};
+    aether_wire_metadata control = {AETHER_WIRE_REQUEST, 11, 900, AETHER_NEGOTIATION_CONTRACT};
+    aether_wire_encode_result encoded;
+    aether_lite_tx_result pending;
+    aether_wire_decode_result ack;
+    size_t length;
+    initialize(&state, 1);
+    CHECK(aether_lite_register(&state.runtime, 0, handle, &state.handler) ==
+          AETHER_LITE_INVALID_ARGUMENT);
+    CHECK(aether_lite_require_negotiation(&state.runtime) == AETHER_LITE_OK);
+    CHECK(aether_lite_require_negotiation(&state.runtime) == AETHER_LITE_BUSY);
+    CHECK(aether_lite_send_notification(&state.runtime, 42, NULL, 0) == AETHER_LITE_NOT_NEGOTIATED);
+    length = request(frame, AETHER_WIRE_REQUEST, 11, 1, 42);
+    CHECK(aether_lite_feed(&state.runtime, frame, length, length, 1).status ==
+          AETHER_LITE_BACKPRESSURE);
+    CHECK(remote_status(&state.runtime, 1, 4) == AETHER_LITE_REMOTE_NEGOTIATION_REQUIRED);
+    CHECK(state.handler.calls == 0);
+    drain(&state.runtime);
+    CHECK(aether_negotiation_encode_offer(offer, offer_bytes, sizeof(offer_bytes)).status ==
+          AETHER_NEGOTIATION_OK);
+    encoded =
+        aether_wire_encode(control, offer_bytes, sizeof(offer_bytes), frame, sizeof(frame), 32);
+    CHECK(encoded.status == AETHER_WIRE_OK);
+    CHECK(aether_lite_feed(&state.runtime, frame, encoded.size, encoded.size, 1).status ==
+          AETHER_LITE_BACKPRESSURE);
+    pending = aether_lite_tx_view(&state.runtime);
+    ack = aether_wire_decode(pending.data, pending.size, 32);
+    CHECK(ack.status == AETHER_WIRE_OK && ack.metadata.contract_id == 0 &&
+          ack.metadata.correlation == 900);
+    CHECK(aether_negotiation_decode_ack(offer, ack.payload, ack.payload_size).status ==
+          AETHER_NEGOTIATION_UNSUPPORTED_VERSION);
+    drain(&state.runtime);
+    offer.minimum_version = 1;
+    offer.maximum_version = 1;
+    CHECK(aether_negotiation_encode_offer(offer, offer_bytes, sizeof(offer_bytes)).status ==
+          AETHER_NEGOTIATION_OK);
+    encoded =
+        aether_wire_encode(control, offer_bytes, sizeof(offer_bytes), frame, sizeof(frame), 32);
+    CHECK(encoded.status == AETHER_WIRE_OK);
+    CHECK(aether_lite_feed(&state.runtime, frame, encoded.size, encoded.size, 1).status ==
+          AETHER_LITE_BACKPRESSURE);
+    pending = aether_lite_tx_view(&state.runtime);
+    ack = aether_wire_decode(pending.data, pending.size, 32);
+    CHECK(aether_negotiation_decode_ack(offer, ack.payload, ack.payload_size).max_payload == 16);
+    CHECK(aether_lite_send_notification(&state.runtime, 42, NULL, 0) == AETHER_LITE_BACKPRESSURE);
+    drain(&state.runtime);
+    CHECK(aether_lite_feed(&state.runtime, frame, encoded.size, encoded.size, 1).status ==
+          AETHER_LITE_BACKPRESSURE);
+    pending = aether_lite_tx_view(&state.runtime);
+    ack = aether_wire_decode(pending.data, pending.size, 32);
+    CHECK(aether_negotiation_decode_ack(offer, ack.payload, ack.payload_size).status ==
+          AETHER_NEGOTIATION_OK);
+    drain(&state.runtime);
+    ++control.correlation;
+    encoded =
+        aether_wire_encode(control, offer_bytes, sizeof(offer_bytes), frame, sizeof(frame), 32);
+    CHECK(encoded.status == AETHER_WIRE_OK);
+    CHECK(aether_lite_feed(&state.runtime, frame, encoded.size, encoded.size, 1).status ==
+          AETHER_LITE_BACKPRESSURE);
+    pending = aether_lite_tx_view(&state.runtime);
+    ack = aether_wire_decode(pending.data, pending.size, 32);
+    CHECK(aether_negotiation_decode_ack(offer, ack.payload, ack.payload_size).status ==
+          AETHER_NEGOTIATION_BUSY);
+    drain(&state.runtime);
+    {
+        uint8_t too_large[17] = {0};
+        aether_wire_metadata metadata = {AETHER_WIRE_REQUEST, 11, 901, 42};
+        CHECK(aether_lite_send_notification(&state.runtime, 42, too_large, sizeof(too_large)) ==
+              AETHER_LITE_PAYLOAD_LIMIT);
+        encoded =
+            aether_wire_encode(metadata, too_large, sizeof(too_large), frame, sizeof(frame), 32);
+        CHECK(encoded.status == AETHER_WIRE_OK);
+        CHECK(aether_lite_feed(&state.runtime, frame, encoded.size, encoded.size, 1).status ==
+              AETHER_LITE_BACKPRESSURE);
+        CHECK(remote_status(&state.runtime, 901, 4) == AETHER_LITE_REMOTE_PAYLOAD_LIMIT);
+        CHECK(state.handler.calls == 0);
+        drain(&state.runtime);
+    }
+    {
+        const uint8_t payload[2] = {71, 72};
+        CHECK(aether_lite_send_notification(&state.runtime, 42, payload, sizeof(payload)) ==
+              AETHER_LITE_OK);
+        pending = aether_lite_tx_view(&state.runtime);
+        ack = aether_wire_decode(pending.data, pending.size, 16);
+        CHECK(ack.status == AETHER_WIRE_OK && ack.metadata.kind == AETHER_WIRE_NOTIFICATION);
+        CHECK(ack.metadata.generation == 11 && ack.metadata.correlation == 0 &&
+              ack.metadata.contract_id == 42);
+        CHECK(ack.payload_size == 2 && ack.payload[0] == 71);
+        CHECK(aether_lite_send_notification(&state.runtime, 42, NULL, 0) ==
+              AETHER_LITE_BACKPRESSURE);
+        CHECK(aether_lite_unregister(&state.runtime, 42) == AETHER_LITE_BUSY);
+        CHECK(aether_lite_tx_view(&state.runtime).data == pending.data);
+        drain(&state.runtime);
+    }
+    length = request(frame, AETHER_WIRE_REQUEST, 11, 902, 42);
+    CHECK(aether_lite_feed(&state.runtime, frame, length, 10, 1).consumed == 10);
+    CHECK(aether_lite_unregister(&state.runtime, 42) == AETHER_LITE_BUSY);
+    CHECK(aether_lite_reset_rx(&state.runtime) == AETHER_LITE_OK);
+    CHECK(aether_lite_unregister(&state.runtime, 42) == AETHER_LITE_OK);
+    CHECK(aether_lite_unregister(&state.runtime, 42) == AETHER_LITE_UNKNOWN_CONTRACT);
+    CHECK(aether_lite_feed(&state.runtime, frame, length, length, 1).status ==
+          AETHER_LITE_BACKPRESSURE);
+    CHECK(remote_status(&state.runtime, 902, 4) == AETHER_LITE_REMOTE_UNKNOWN_CONTRACT);
+    CHECK(state.handler.calls == 0);
+    drain(&state.runtime);
+    CHECK(aether_lite_register(&state.runtime, 42, handle, &state.handler) == AETHER_LITE_OK);
+    CHECK(aether_lite_feed(&state.runtime, frame, length, length, 1).status ==
+          AETHER_LITE_BACKPRESSURE);
+    CHECK(state.handler.calls == 1 && remote_status(&state.runtime, 902, 8) == 7);
+    CHECK(aether_lite_shutdown(&state.runtime) == AETHER_LITE_OK);
+    CHECK(aether_lite_unregister(&state.runtime, 42) == AETHER_LITE_BUSY);
+    drain(&state.runtime);
+    CHECK(aether_lite_unregister(&state.runtime, 42) == AETHER_LITE_OK);
+    CHECK(aether_lite_send_notification(&state.runtime, 42, NULL, 0) == AETHER_LITE_STOPPED);
+}
+
 int main(void)
 {
+    negotiation_checks();
     fixture first;
     fixture second;
     uint8_t frame[68];

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_wire VERSION 2.0.0 LANGUAGES C)
 
-add_library(aether_wire STATIC src/wire.c src/stream.c)
+add_library(aether_wire STATIC src/wire.c src/stream.c src/negotiation.c)
 add_library(aether::wire ALIAS aether_wire)
 set_target_properties(aether_wire PROPERTIES
     C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF EXPORT_NAME wire)
@@ -27,6 +27,16 @@ if(AETHER_WIRE_BUILD_TESTS)
             -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror)
     endif()
     add_test(NAME aether_wire_c_tests COMMAND aether_wire_c_tests)
+    add_executable(aether_negotiation_c_tests tests/negotiation_test.c)
+    set_target_properties(aether_negotiation_c_tests PROPERTIES
+        C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
+    target_link_libraries(aether_negotiation_c_tests PRIVATE aether::wire)
+    if(NOT MSVC)
+        target_compile_options(aether_negotiation_c_tests PRIVATE
+            -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror)
+    endif()
+    add_test(NAME aether_negotiation_c_tests COMMAND aether_negotiation_c_tests)
+
 endif()
 
 include(GNUInstallDirs)
