@@ -41,7 +41,8 @@ enum class ownership_operation
     release_producer,
     release_lease,
     retry_reclaim,
-    transfer_producer
+    transfer_producer,
+    retire_borrower
 };
 
 /** Platform callbacks authenticate caller and authorize the complete operation.
@@ -115,6 +116,15 @@ struct ownership_counts
     std::size_t pending_reclaims{};
 };
 
+struct borrower_retirement
+{
+    ownership_status status{ownership_status::ok};
+    std::size_t matched{};
+    std::size_t retired{};
+    std::size_t denied{};
+    std::size_t reclaim_failures{};
+};
+
 /** Bounded, serialized producer ownership and read-only borrowing ledger. Storage and platform
  * context must outlive the ledger and be exclusive to it. No allocator, mapper or lock. All
  * operations and actual producer/consumer/device access require external lifetime coordination.
@@ -149,6 +159,15 @@ public:
     /// Caller must first end borrowed access, including in-flight device reads.
     /// reclaim_failed still retires this lease: use retry_reclaim, not release again.
     [[nodiscard]] ownership_status release_lease(std::uint64_t caller, lease_handle lease) noexcept;
+    /** Retire remaining leases after platform-confirmed borrower/device quiescence.
+     * Stop publication and drain its queued descriptors first. Authorization is
+     * checked for each lease with operation retire_borrower; rejected leases stay
+     * live. Other borrowers and producer references are never retired. Failure
+     * reports partial progress; reclamation failures still retire their leases.
+     * Borrower identity must not be reused until recovery is complete.
+     */
+    [[nodiscard]] borrower_retirement retire_borrower(std::uint64_t caller,
+                                                      std::uint64_t borrower) noexcept;
     /// Retry only after producer release and all leases retired. Full descriptor required.
     [[nodiscard]] ownership_status retry_reclaim(std::uint64_t caller,
                                                  buffer_descriptor descriptor) noexcept;

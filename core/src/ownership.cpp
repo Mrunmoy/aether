@@ -248,6 +248,51 @@ ownership_status ownership_ledger::release_lease(std::uint64_t caller, lease_han
     return reclaim(lease.m_descriptor.index);
 }
 
+borrower_retirement ownership_ledger::retire_borrower(std::uint64_t caller,
+                                                      std::uint64_t borrower) noexcept
+{
+    borrower_retirement result{configuration()};
+    if (result.status != ownership_status::ok)
+    {
+        return result;
+    }
+    for (auto& lease : m_leases)
+    {
+        if (!lease.m_active || lease.m_borrower != borrower)
+        {
+            continue;
+        }
+        ++result.matched;
+        auto& resource = m_resources[lease.m_descriptor.index];
+        const auto permission =
+            m_platform.authorize(m_platform.context, caller, resource.m_owner, borrower,
+                                 lease.m_descriptor, ownership_operation::retire_borrower);
+        if (permission != ownership_status::ok)
+        {
+            ++result.denied;
+            if (result.status == ownership_status::ok)
+            {
+                result.status = ownership_status::permission_denied;
+            }
+            continue;
+        }
+        // Only the platform can establish that all CPU/device access has ended.
+        lease.m_active = false;
+        --resource.m_leases;
+        ++result.retired;
+        const auto reclaimed = reclaim(lease.m_descriptor.index);
+        if (reclaimed != ownership_status::ok)
+        {
+            ++result.reclaim_failures;
+            if (result.status == ownership_status::ok)
+            {
+                result.status = reclaimed;
+            }
+        }
+    }
+    return result;
+}
+
 ownership_status ownership_ledger::retry_reclaim(std::uint64_t caller,
                                                  buffer_descriptor descriptor) noexcept
 {

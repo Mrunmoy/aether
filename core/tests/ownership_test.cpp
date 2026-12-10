@@ -307,6 +307,64 @@ int main()
           ownership_status::stale_handle);
     CHECK(invalid.transfer_producer(1, 2, {}).status == ownership_status::invalid_argument);
 
+    platform_state retired_state;
+    resource_entry retired_resources[1];
+    lease_entry retired_leases[2];
+    ownership_ledger retired_ledger(retired_resources, retired_leases,
+                                    {&retired_state, authorize, reclaim});
+    const auto retired_resource = retired_ledger.register_resource(1, 1, 64);
+    CHECK(retired_resource.status == ownership_status::ok);
+    const auto dead = retired_ledger.borrow(1, 2, retired_resource.descriptor);
+    const auto live = retired_ledger.borrow(1, 3, retired_resource.descriptor);
+    CHECK(dead.status == ownership_status::ok && live.status == ownership_status::ok);
+    CHECK(retired_ledger.release_producer(1, retired_resource.descriptor) == ownership_status::ok);
+    const auto retirement = retired_ledger.retire_borrower(1, 2);
+    CHECK(retirement.status == ownership_status::ok && retirement.retired == 1);
+    CHECK(retired_ledger.counts().leases == 1 && retired_state.reclaim_calls == 0);
+    CHECK(retired_ledger.release_lease(2, dead.lease) == ownership_status::stale_handle);
+    CHECK(retired_ledger.release_lease(3, live.lease) == ownership_status::ok);
+    CHECK(retired_ledger.counts().resources == 0 && retired_state.reclaim_calls == 1);
+    CHECK(invalid.retire_borrower(1, 2).status == ownership_status::invalid_argument);
+
+    struct partial_policy
+    {
+        platform_state platform;
+        bool deny_second{true};
+    } partial_policy_state;
+    resource_entry partial_resources[2];
+    lease_entry partial_leases[2];
+    ownership_ledger partial_ledger(
+        partial_resources, partial_leases,
+        {&partial_policy_state,
+         [](void* context, std::uint64_t caller, std::uint64_t owner, std::uint64_t borrower,
+            buffer_descriptor descriptor, ownership_operation operation) noexcept
+         {
+             auto& policy = *static_cast<partial_policy*>(context);
+             if (operation == ownership_operation::retire_borrower && descriptor.index == 1 &&
+                 policy.deny_second)
+                 return ownership_status::reclaim_failed;
+             return authorize(&policy.platform, caller, owner, borrower, descriptor, operation);
+         },
+         [](void* context, buffer_descriptor descriptor) noexcept
+         { return reclaim(&static_cast<partial_policy*>(context)->platform, descriptor); }});
+    const auto partial_first = partial_ledger.register_resource(1, 1, 10);
+    const auto partial_second = partial_ledger.register_resource(1, 1, 20);
+    CHECK(partial_first.status == ownership_status::ok &&
+          partial_second.status == ownership_status::ok);
+    CHECK(partial_ledger.borrow(1, 2, partial_first.descriptor).status == ownership_status::ok);
+    CHECK(partial_ledger.borrow(1, 2, partial_second.descriptor).status == ownership_status::ok);
+    CHECK(partial_ledger.release_producer(1, partial_first.descriptor) == ownership_status::ok);
+    CHECK(partial_ledger.release_producer(1, partial_second.descriptor) == ownership_status::ok);
+    const auto partial_retired = partial_ledger.retire_borrower(1, 2);
+    CHECK(partial_retired.status == ownership_status::permission_denied);
+    CHECK(partial_retired.matched == 2 && partial_retired.retired == 1 &&
+          partial_retired.denied == 1);
+    CHECK(partial_retired.reclaim_failures == 0 && partial_ledger.counts().leases == 1);
+    partial_policy_state.deny_second = false;
+    CHECK(partial_ledger.retire_borrower(1, 2).retired == 1);
+    CHECK(partial_ledger.counts().resources == 0 &&
+          partial_policy_state.platform.reclaim_calls == 2);
+
     std::printf("ownership checks passed; resource=%zu lease=%zu ledger=%zu bytes\n",
                 sizeof(resource_entry), sizeof(lease_entry), sizeof(ownership_ledger));
 }

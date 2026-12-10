@@ -137,3 +137,33 @@ new-owner borrowing/release and pending-reclaim rejection. They use callbacks
 rather than actual shared-memory
 mappings or device revocation. Generation exhaustion is guarded in production
 but a full 64-bit rollover campaign has not been executed.
+
+## Borrower termination
+
+A consumer can terminate after dequeuing a descriptor but before acknowledging
+its lease. `retire_borrower(caller, borrower)` scans the fixed lease table and
+retires that borrower's remaining leases without requiring their lost handles.
+It neither kills a process nor revokes a device mapping. The platform must first
+establish complete CPU/device quiescence and must authorize each retirement using
+the distinct `ownership_operation::retire_borrower` callback operation.
+
+Stop new publication, transfer the queue's consumer role only after quiescence,
+and finish subscription cleanup before bulk retirement. This removes queued
+leases normally; bulk retirement handles those already dequeued. Drain or discard
+old acknowledgements as stale, and never reuse the borrower identity until all
+recovery is complete. With Elysium this boundary belongs to privileged domain
+termination and device/mapping revocation, not an untrusted timeout notification.
+
+Retirement is bounded by the supplied lease capacity and permits partial progress.
+The result reports matched, retired, denied and reclamation-failure counts, with
+the first error status. Denied leases remain live. Other borrowers and producer
+references remain live. A reclamation failure still retires its lease and leaves
+the resource available for explicit `retry_reclaim` using the owner's retained
+full descriptor. Repeating borrower retirement cannot double-release retired
+leases; it does not retry resource reclamation.
+
+The Linux process test kills and reaps a consumer after it dequeues one of two
+publications without acknowledging its handle. Queue cleanup and authorized
+borrower retirement recover both references, while another active consumer's
+lease prevents reclamation until its normal release. No device or hostile-peer
+revocation guarantee is inferred from that fixture.
