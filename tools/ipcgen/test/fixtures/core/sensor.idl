@@ -1,0 +1,23 @@
+enum Mode { Off = 0, On = 2, Enabled = 2, };
+struct Sample { uint16 value; int32 delta; bool valid; };
+struct Wrapped { Sample[2] items; };
+struct Outer { Wrapped[2] groups; };
+struct Palette { Mode[2] states; };
+struct IntegerSet
+{
+    int8 a;
+    int16 b;
+    int32 c;
+    int64 d;
+    uint8 e;
+    uint16 f;
+    uint32 g;
+    uint64 h;
+    bool flag;
+};
+service Sensor
+{
+    [method=7] int Exchange([in] Sample[2] samples, [out] Sample result, [out] Mode state);
+    [method=8] int Ping([out] uint32 count);
+    [method=9] int Numbers([in] IntegerSet value, [out] IntegerSet result);
+};

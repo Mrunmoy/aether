@@ -17,21 +17,33 @@ from .c_api_emitter import (emit_c_api_server_h, emit_c_api_server_cpp,
 from .python_emitter import emit_python_client
 from .aether_lite_emitter import emit_aether_lite_h, emit_aether_lite_c
 from .types import fnv1a_32
+from .core_schema import validate_core_schema, emit_core_manifest
+from .core_emitter import emit_core_header
 
 
 def main():
     parser = argparse.ArgumentParser(description="aether IDL code generator")
     parser.add_argument("idl", help="Input .idl file")
     parser.add_argument("--outdir", required=True, help="Output directory")
-    parser.add_argument("--backend", choices=["cpp", "c_api", "python", "aether_lite"],
+    parser.add_argument("--backend", choices=["cpp", "c_api", "python", "aether_lite", "core_cpp"],
                         default="cpp",
                         help="Code generation backend: 'cpp' (default) uses "
                              "ServiceBase/ClientBase (source build); 'c_api' "
                              "generates wrappers using aether_ipc.h (SDK); "
                              "'python' generates a typed Python client module; "
                              "'aether_lite' generates C99 dispatch tables for "
-                             "bare-metal MCU firmware")
+                             "bare-metal MCU firmware; 'core_cpp' generates "
+                             "allocation-free C++20 codecs and async core bindings")
+    parser.add_argument("--service-id", type=lambda value: int(value, 0),
+                        help="Explicit stable uint32 service identity (required for core_cpp)")
+    parser.add_argument("--schema-version", type=lambda value: int(value, 0),
+                        help="Exact-match uint16 schema version (required for core_cpp)")
     args = parser.parse_args()
+    if args.backend == "core_cpp":
+        if args.service_id is None or args.schema_version is None:
+            parser.error("core_cpp requires --service-id and --schema-version")
+    elif args.service_id is not None or args.schema_version is not None:
+        parser.error("--service-id and --schema-version require --backend core_cpp")
 
     with open(args.idl) as f:
         text = f.read()
@@ -41,7 +53,17 @@ def main():
 
     name = idl.service_name
 
-    if args.backend == "aether_lite":
+    if args.backend == "core_cpp":
+        try:
+            schema = validate_core_schema(idl, args.service_id, args.schema_version)
+            files = [
+                (args.outdir, f"{schema.service_name}_core.hpp", emit_core_header(schema)),
+                (args.outdir, f"{schema.service_name}_schema.json", emit_core_manifest(schema)),
+            ]
+        except ValueError as error:
+            parser.error(str(error))
+        os.makedirs(args.outdir, exist_ok=True)
+    elif args.backend == "aether_lite":
         # Flat output: {ServiceName}.h and {ServiceName}.c in outdir.
         os.makedirs(args.outdir, exist_ok=True)
 
@@ -85,8 +107,9 @@ def main():
         print(f"  wrote {path}")
 
     backend_label = f", backend={args.backend}" if args.backend != "cpp" else ""
+    service_id = args.service_id if args.backend == "core_cpp" else fnv1a_32(name)
     print(f"\nGenerated {len(files)} files for service '{name}' "
-          f"(serviceId=0x{fnv1a_32(name):08x}{backend_label})")
+          f"(serviceId=0x{service_id:08x}{backend_label})")
 
 
 if __name__ == "__main__":
