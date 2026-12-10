@@ -31,11 +31,18 @@ case "$operation" in
             '-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
             '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined' ;;
     benchmark)
-        cmake -S . -B build/core-benchmark -DAETHER_CORE_ONLY=ON \
-            -DAETHER_CORE_BUILD_TESTS=OFF -DAETHER_CORE_BUILD_BENCHMARKS=ON \
-            -DCMAKE_BUILD_TYPE=Release >&2
-        cmake --build build/core-benchmark --config Release -j "${AETHER_JOBS:-2}" >&2
-        run_executable build/core-benchmark/core aether_core_benchmark Release ;;
+        benchmark_mode="${2:-inline}"
+        case "$benchmark_mode" in
+            ipc) python3 "$root_dir/benchmarks/ipc/run.py" "${@:3}" ;;
+            threadx) "$root_dir/benchmarks/rtos/run.sh" "${@:3}" ;;
+            inline)
+                cmake -S . -B build/core-benchmark -DAETHER_CORE_ONLY=ON \
+                    -DAETHER_CORE_BUILD_TESTS=OFF -DAETHER_CORE_BUILD_BENCHMARKS=ON \
+                    -DCMAKE_BUILD_TYPE=Release >&2
+                cmake --build build/core-benchmark --config Release -j "${AETHER_JOBS:-2}" >&2
+                run_executable build/core-benchmark/core aether_core_benchmark Release ;;
+            *) printf 'Unknown benchmark: %s\n' "$benchmark_mode" >&2; exit 2 ;;
+        esac ;;
     zephyr) "$root_dir/integrations/zephyr/run.sh" ;;
     threadx) "$root_dir/integrations/threadx/run.sh" ;;
     freertos) "$root_dir/integrations/freertos/run.sh" ;;
@@ -62,6 +69,7 @@ case "$operation" in
             printf 'Usage: tools/build.sh soak shared|rpc|lifecycle|stream|daq [seconds:1..28800] [revision]\n' >&2
             exit 2
         fi
+        duration=$((10#$duration))
         case "$campaign" in
             shared|rpc|lifecycle)
                 "$root_dir/qualification/processes/run.sh" --mode "$campaign" \
@@ -178,6 +186,7 @@ case "$operation" in
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
   debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native byte-stream hosted daq noalloc benchmark codegen format format-fix clean
+  benchmark [inline|ipc|threadx]  Finite measurements; see benchmark READMEs for arguments
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Independent runtime and generator checks: python3 build.py -t
