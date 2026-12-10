@@ -250,6 +250,17 @@ void client_task(void*)
     console_u32("RPC responses=", delivered);
     console_u32("Slow subscriber rejected=", slow_rejected);
     console_u32("Buffers reclaimed=", reclaimed);
+    // Native kernel fill-pattern observation, sampled before final reporting.
+    // This is not the separate exception/interrupt MSP stack or a worst-case bound.
+    const auto client_free = uxTaskGetStackHighWaterMark(client_task_handle);
+    const auto server_free = uxTaskGetStackHighWaterMark(server_task_handle);
+    CHECK(client_free > 32 && client_free <= 1536);
+    CHECK(server_free > 32 && server_free <= 1536);
+    console_u32("Task stack reserved bytes each=", 1536U * sizeof(StackType_t));
+    console_u32("Client task observed used bytes=",
+                static_cast<std::uint32_t>((1536U - client_free) * sizeof(StackType_t)));
+    console_u32("Server task observed used bytes=",
+                static_cast<std::uint32_t>((1536U - server_free) * sizeof(StackType_t)));
     console_puts("AETHER FREERTOS RUNTIME PASS\n");
     board_exit(0);
 }

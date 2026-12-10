@@ -78,3 +78,15 @@ committed Clio runtime fixture at `949cdd5386ea114e6f83e10b701c94c3c1ac2cb9`.
 Their existing MIT copyright notices are preserved. This fixture omits Clio's
 application ISR test and introduces no Clio dependency. FreeRTOS retains its
 upstream license in the archived source; no kernel sources are vendored here.
+
+## Observed task stacks
+
+The fixture enables the native `uxTaskGetStackHighWaterMark` API and samples both
+static task stacks after the workload. The recorded development execution observed
+780 bytes overwritten in the client and 496 in the server, out of 6,144 reserved
+bytes each. Kernel fill-pattern scanning is an observation, not a worst-case proof:
+reserved-but-unwritten frame bytes can remain undetected. It includes the task's
+call history through sampling and excludes later reporting and the separate MSP
+interrupt/exception stack. No task stack is repainted while active. Exact updated
+firmware/source hashes, native counters and footprint are in `evidence/stack-*`.
+The kernel dependency was archived read-only and was not modified.

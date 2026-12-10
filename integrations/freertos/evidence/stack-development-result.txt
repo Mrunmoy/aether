@@ -1,0 +1,12 @@
+Actual FreeRTOS Cortex-M3 QEMU execution, 2026-12-10
+Kernel:6cd736cfeb90ad31223c3c74eb17be6c454863f8, archived read-only.
+GNU Arm12.3.Rel1 / QEMU8.2.7 / mps2-an385 / MinSizeRel.
+Runtime PASS:128native notifications,64RPC responses,63slow rejects,64reclaims.
+Kernel uxTaskGetStackHighWaterMark fill-pattern observation:
+client780bytes / server496bytes used of6144reserved each.
+Includes task/kernel call frames through sampling; excludes final reporting
+and the separate interrupt/exception MSP stack. Observed overwritten-byte use
+is not a worst-case bound; untouched reserved frame bytes may not be detected.
+Physical hardware and MCU timing were not measured. No allocation symbols found.
+ELF text14136/data8/bss15152. Exact source/kernel/ELF hashes retained adjacent.
+Development working snapshot, not final commit-pinned/endurance qualification.
