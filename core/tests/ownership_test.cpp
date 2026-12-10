@@ -22,10 +22,16 @@ struct platform_state
     std::size_t reclaim_calls{};
     bool fail{};
     buffer_descriptor last{};
+    ownership_status authorization_result{ownership_status::ok};
 };
-ownership_status authorize(void*, std::uint64_t caller, std::uint64_t owner, std::uint64_t borrower,
+ownership_status authorize(void* context, std::uint64_t caller, std::uint64_t owner, std::uint64_t borrower,
                            buffer_descriptor, ownership_operation operation) noexcept
 {
+    const auto& state = *static_cast<platform_state*>(context);
+    if (state.authorization_result != ownership_status::ok)
+    {
+        return state.authorization_result;
+    }
     const auto expected = operation == ownership_operation::release_lease ? borrower : owner;
     return caller == expected ? ownership_status::ok : ownership_status::permission_denied;
 }
@@ -149,6 +155,45 @@ int main()
     state.fail = false;
     CHECK(unborrowed.retry_reclaim(1, unborrowed_resource.descriptor) == ownership_status::ok);
     CHECK(unborrowed.counts().resources == 0);
+
+    // Authorization outcomes cannot masquerade as post-retirement reclamation
+    // failure: cleanup callers rely on reclaim_failed meaning a reference ended.
+    platform_state guarded_state;
+    resource_entry guarded_resources[1];
+    lease_entry guarded_leases[1];
+    ownership_ledger guarded(guarded_resources, guarded_leases,
+                              {&guarded_state, authorize, reclaim});
+    guarded_state.authorization_result = ownership_status::reclaim_failed;
+    CHECK(guarded.register_resource(1, 1, 16).status == ownership_status::permission_denied);
+    CHECK(guarded.counts().resources == 0);
+    guarded_state.authorization_result = ownership_status::ok;
+    const auto guarded_resource = guarded.register_resource(1, 1, 16);
+    CHECK(guarded_resource.status == ownership_status::ok);
+    guarded_state.authorization_result = ownership_status::reclaim_failed;
+    CHECK(guarded.borrow(1, 2, guarded_resource.descriptor).status == ownership_status::permission_denied);
+    CHECK(guarded.release_producer(1, guarded_resource.descriptor) == ownership_status::permission_denied);
+    CHECK(guarded.counts().producers == 1 && guarded.counts().leases == 0);
+    guarded_state.authorization_result = ownership_status::ok;
+    const auto guarded_lease = guarded.borrow(1, 2, guarded_resource.descriptor);
+    CHECK(guarded_lease.status == ownership_status::ok);
+    CHECK(guarded.release_producer(1, guarded_resource.descriptor) == ownership_status::ok);
+    guarded_state.authorization_result = ownership_status::reclaim_failed;
+    CHECK(guarded.release_lease(2, guarded_lease.lease) == ownership_status::permission_denied);
+    CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) == ownership_status::permission_denied);
+    CHECK(guarded.counts().leases == 1 && guarded.counts().resources == 1);
+    CHECK(guarded.counts().pending_reclaims == 0 && guarded_state.reclaim_calls == 0);
+    guarded_state.authorization_result = ownership_status::ok;
+    guarded_state.fail = true;
+    CHECK(guarded.release_lease(2, guarded_lease.lease) == ownership_status::reclaim_failed);
+    CHECK(guarded.counts().leases == 0 && guarded.counts().pending_reclaims == 1);
+    CHECK(guarded_state.reclaim_calls == 1);
+    guarded_state.authorization_result = ownership_status::reclaim_failed;
+    CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) == ownership_status::permission_denied);
+    CHECK(guarded.counts().pending_reclaims == 1 && guarded_state.reclaim_calls == 1);
+    guarded_state.authorization_result = ownership_status::ok;
+    guarded_state.fail = false;
+    CHECK(guarded.retry_reclaim(1, guarded_resource.descriptor) == ownership_status::ok);
+    CHECK(guarded.counts().resources == 0 && guarded_state.reclaim_calls == 2);
     std::printf("ownership checks passed; resource=%zu lease=%zu ledger=%zu bytes\n",
                 sizeof(resource_entry), sizeof(lease_entry), sizeof(ownership_ledger));
 }

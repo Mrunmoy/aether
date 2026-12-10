@@ -79,7 +79,7 @@ resource_result ownership_ledger::register_resource(std::uint64_t caller, std::u
                                  ownership_operation::register_resource);
         if (permission != ownership_status::ok)
         {
-            return {permission};
+            return {ownership_status::permission_denied};
         }
         resource.m_generation = descriptor.generation;
         resource.m_owner = owner;
@@ -109,7 +109,7 @@ lease_result ownership_ledger::borrow(std::uint64_t caller, std::uint64_t borrow
                                                  borrower, descriptor, ownership_operation::borrow);
     if (permission != ownership_status::ok)
     {
-        return {permission};
+        return {ownership_status::permission_denied};
     }
     bool exhausted = false;
     for (std::size_t i = 0; i < m_leases.size(); ++i)
@@ -169,7 +169,7 @@ ownership_status ownership_ledger::release_producer(std::uint64_t caller,
                              descriptor, ownership_operation::release_producer);
     if (permission != ownership_status::ok)
     {
-        return permission;
+        return ownership_status::permission_denied;
     }
     if (!resource.m_producer)
     {
@@ -201,7 +201,7 @@ ownership_status ownership_ledger::release_lease(std::uint64_t caller, lease_han
                              lease.m_descriptor, ownership_operation::release_lease);
     if (permission != ownership_status::ok)
     {
-        return permission;
+        return ownership_status::permission_denied;
     }
     lease.m_active = false;
     --resource.m_leases;
@@ -226,7 +226,7 @@ ownership_status ownership_ledger::retry_reclaim(std::uint64_t caller,
                              descriptor, ownership_operation::retry_reclaim);
     if (permission != ownership_status::ok)
     {
-        return permission;
+        return ownership_status::permission_denied;
     }
     if (resource.m_producer || resource.m_leases != 0)
     {

@@ -32,6 +32,11 @@ Every borrow, release and reclaim retry is separately authorized with caller,
 resource owner, borrower identity, full requested range and operation. Callback
 context must authenticate the real caller; numeric identities alone are not
 credentials. Trusted ledger storage must not be writable by untrusted peers.
+Only an authorization callback result of `ok` grants permission. Every other
+callback result is normalized to `permission_denied` before any ownership change.
+Authorization callbacks therefore cannot report `reclaim_failed` as though a
+reference had already been retired; that result is reserved for an actual
+reclamation failure after retirement.
 
 ## Borrow, deliver and release
 

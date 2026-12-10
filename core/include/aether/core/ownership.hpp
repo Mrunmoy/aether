@@ -48,6 +48,9 @@ enum class ownership_operation
  * context owns resource mappings. Callbacks must not reenter, throw, retain
  * argument references, or invalidate ledger storage. reclaim returns ok only
  * after reclamation commits; failure must preserve the resource for retry.
+ * Only authorize's ok grants permission. Every other authorization result is
+ * normalized to permission_denied without changing ownership. In particular,
+ * reclaim_failed is reserved for failed reclamation after reference retirement.
  */
 struct ownership_platform
 {
