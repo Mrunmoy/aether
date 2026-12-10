@@ -22,8 +22,22 @@ No eight-hour run is authorized or started by adding these fixtures.
   separately and their sum must match completed cycles.
   Descriptor counts must return to the listener baseline every cycle. The next
   unique generation rejects the previous generation's borrowed sender. All local
-  accesses are quiescent before close. This qualifies connection mapping/descriptor
-  reclamation; it does not test device buffer revocation or shared-buffer leases.
+  accesses are quiescent before close. A persistent ownership ledger and publisher
+  also retain a resource in a fixed shared buffer pool across lease lifecycle tests.
+  Each cycle publishes two descriptors to a persistent shared queue; the child
+  consumes one, reads the mapped data and confirms consumption without disclosing
+  its held lease identity. Another borrower (the parent) retains a live lease.
+  After normal exit or kill plus wait4, the parent stops/drains the subscription,
+  releases the producer, verifies retirement is denied without explicit quiescence
+  authorization, then retries `retire_borrower` with that proof. The live borrower's
+  lease blocks reclaim and cannot be retired by the recovery policy. Its later
+  explicit release injects one reclaim failure, leaving a pending resource that
+  is successfully retried. Resource generations increase without rebuilding the
+  ledger. Every cycle creates three leases, drains one, retires one held lease,
+  and explicitly releases one live lease; all resource and lease totals balance.
+  The reclaim callback returns the fixed pool slot to reuse rather than unmapping
+  the persistent pool. There are no DMA devices in this fixture; wait4 proves CPU
+  quiescence only, and this makes no claim about device revocation.
 
 There is no periodic whole-runtime reconstruction. Replacing a terminated peer's
 connection is the intentional lifecycle operation. Shared and RPC modes create
@@ -98,3 +112,13 @@ short-run changes are reported, not called a leak-free proof.
 These are explicitly development snapshots, not commit-pinned or eight-hour
 acceptance results. Their manifests preserve the exact archived source and binary
 hashes; subsequent documentation/evidence additions do not change those samples.
+
+The subsequent `development-lease-recovery-*` sample extends lifecycle coverage
+to held leases. Native preflight remained 3/3. In 4.009 seconds it completed four
+cycles (two normal exits and two kills), registered/reclaimed four resources and
+created twelve leases: four queued releases, four held-lease retirements, four
+live-borrower releases. Eight retirement denials and four failed-reclaim retries
+were checked; integrity failures were zero. The same ledger, publisher, queue and
+shared data pool persisted throughout. FD count returned from 4 to 4; parent glibc
+occupancy stayed at 74,976 bytes, and sampled parent RSS ranged 2,916–3,124 KiB.
+This remains short development evidence, with no endurance/device-revocation claim.
