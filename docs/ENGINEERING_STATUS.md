@@ -36,8 +36,10 @@ or integration defects are reported to the owner rather than patched locally.
 If packages are unavailable after independent qualification, retain the qualified
 local candidate and defer integrated acceptance and publication.
 
-No feature freeze has been declared. No eight-hour campaign has started. No
-macOS, Windows, physical MCU or actual RTOS qualification is claimed by this work.
+No feature freeze has been declared. No eight-hour campaign has started. Native macOS/Windows and physical MCU execution remain unavailable. Actual
+FreeRTOS/Zephyr kernels have executed in Cortex-M3 QEMU fixtures, and ThreadX
+has executed through its Linux simulator; their recorded scope is distinct from
+physical-board qualification.
 
 ## Initial audit findings
 
@@ -327,3 +329,42 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
   deleting nonempty output; it no longer removes all qualification directories.
 - README now describes current APIs and evidence instead of unsupported latency
   comparisons with unrelated systems or obsolete default build instructions.
+
+
+### 2026-12-10 — transport and migration qualification
+
+- Added bounded byte-stream progress and bidirectional notifications; actual PTY
+  exchanges use the C99 service. The Linux serial-device adapter adds explicit
+  raw termios setup and no application buffer/thread. Integrated tests and untraced
+  ASan/UBSan/LSan passed without accessing physical hardware.
+- Added opt-in hosted platform implementations. MinGW/Wine and Linux POSIX
+  compatibility evidence passed; native macOS/Windows execution is still pending.
+- Added caller-owned multi-client Linux services with independent backpressure,
+  retained prepared responses, partial broadcasts and bounded stop/drain. Native
+  integrated suite passed 20/20 at c75a0c3's implementation boundary.
+- Generated float32/float64 and bounded UTF-8 codecs passed 361 generator tests,
+  GCC/Clang cross-language fixtures and actual Cortex-M0 QEMU firmware. Observed
+  overwritten stack was 1,312/8,192 bytes, not a worst-case or ISR stack bound.
+- Typed five-process DAQ at 999d405 passed an eight-second exact-commit extracted
+  SDK/tooling run. All 320 blocks were reclaimed; each process had one thread.
+  This remains short qualification, not an eight-hour campaign.
+- Four seeded reference models passed 800,000 total channel/RPC/ownership
+  transitions with allocation interception and ASan/UBSan/LSan. No 64-bit
+  generation exhaustion or exhaustive state-space proof is implied.
+- Host IPC and actual ThreadX simulator comparisons retain individual raw samples,
+  resource/copy accounting and exact source/package identities. Busy-host tail
+  variation prevents general performance ranking or MCU timing inference.
+- Six default Linux SDK components plus an opt-in hosted-development component
+  now have packaging paths. Separate recorded repeated builds demonstrated
+  byte-identical archives at 0cb53c8 (five earlier SDKs) and 41b66c7 (byte/hosted).
+  The final frozen package inventory must be rebuilt and qualified again.
+- Private recovery bundle/source checkpoints were verified by restoring and
+  running Git fsck. These are local recovery artifacts, not release assets.
+
+Native C/Python adoption surfaces, remaining example migration and legacy removal
+are still in progress. Feature freeze and all five continuous eight-hour runs
+remain outstanding. Aeolus's latest checked committed journal records endurance
+work launching; Ouroboros's checked committed tree remains its legacy baseline.
+Final integration requires completed qualified installed packages, without edits
+to either dependency repository. No push, tag, publication or repository settings
+change has occurred.

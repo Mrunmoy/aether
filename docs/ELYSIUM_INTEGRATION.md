@@ -24,8 +24,10 @@ entry until explicitly retried.
 Application termination alone does not prove a device or another domain has
 stopped using memory. First revoke access and synchronize outstanding device
 activity, then retire affected leases. The current core deliberately offers no
-force-reclaim operation. The platform must retain sufficient lease inventory
-to clean up terminated domains without disturbing live borrowers.
+force-reclaim operation. After proving quiescence, the platform can authorize `retire_borrower` to scan
+bounded ledger storage and retire the terminated domain's held leases without
+disturbing other borrowers. Stop publication and drain queued leases first;
+borrower identities must not be reused until recovery completes.
 
 ## Progress and native notification
 
@@ -53,7 +55,10 @@ notification and reclamation callbacks with caller-owned storage. They establish
 portable accounting behavior, not MMU/MPU enforcement, real kernel wakeup
 behavior or protection against a peer with arbitrary shared-region writes.
 
-The hosted runtime is still being migrated. No Elysium repository has been
+The [executable capability-boundary example](../core/examples/elysium/README.md)
+checks direct sender injection, bounded RPC, contract denial, revocation and stale
+generations against a host endpoint fixture. It performs no real syscall or
+privilege transition. The hosted runtime is still being migrated. No Elysium repository has been
 modified or linked by this work. Actual protected-process mapping, native
 notification-backed channels and termination recovery remain qualification
 obligations. Aeolus and Ouroboros integrations must use their independently
