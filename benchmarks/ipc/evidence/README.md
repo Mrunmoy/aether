@@ -1,3 +1,37 @@
+# Final candidate performance evidence
+
+`final-4837ebb.tar.gz` preserves the final finite run before endurance. It contains
+all 12 raw CSV/JSON/log sets (120,000 measured exchanges), original checksums,
+results/environment, configure/build and outer logs, exact executable, compile
+commands/CMake cache, SDK manifest and committed harness sources. No data were
+removed or regenerated. Readable results, environment and summary accompany it.
+
+Harness commit: `4837ebb22b55e2f71282a32a65f57d23179eef22`.
+Installed Linux SDK commit: `0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551`.
+The runtime is unchanged between these commits. Source/binary/SDK hashes and
+compiler configuration remain explicit in the environment record.
+
+Command (native, untraced, finite):
+
+```sh
+python3 benchmarks/ipc/run.py \
+  --sdk /tmp/aether-sdk-0e9a80a-all-run1/aether-linux-ipc-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz \
+  --out /tmp/aether-ipc-final-4837ebb --samples 10000 --warmup 1000 \
+  --repetitions 3 --rpc-window 8
+```
+
+Both processes independently enforce `TracerPid=0` after fork and inherit the
+successfully lowered nice10 priority; actual priority/affinity are recorded per
+process. The host was unpinned, powersave-governed and busy (initial load 7.69).
+The 64-byte single-outstanding transport cases and 32-byte window-eight RPC case
+have different scope. See `final-4837ebb-summary.md` and the embedded harness
+README for definitions, per-run quantiles and limits. No superiority is inferred.
+
+Verify outer `SHA256SUMS`, extract the archive to a fresh directory, then run
+`sha256sum -c EVIDENCE_SHA256SUMS` and `sha256sum -c SHA256SUMS` there. The SDK
+archive itself is not duplicated; its exact hash is retained. No endurance run,
+release freeze or publication is represented by this evidence.
+
 # Primary host IPC evidence
 
 `primary-cf0306f.tar.gz` preserves the original untraced finite measurement output

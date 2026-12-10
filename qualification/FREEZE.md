@@ -1,0 +1,44 @@
+# Local candidate freeze
+
+The frozen implementation revision is
+`4837ebb22b55e2f71282a32a65f57d23179eef22` (Aether 2.0.0 local candidate).
+Later evidence and documentation commits do not change this implementation.
+Any runtime, protocol, or build change requires renewed qualification and a new
+freeze before release acceptance.
+
+Native correctness, sanitizers, allocation checks, fuzzing, actual RTOS tests,
+AArch64 execution, and independently extracted native SDK consumers were
+qualified at `0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551`. The 156 runtime/build
+blob entries recorded in `evidence/0e9a80a-native/runtime-blob-inventory.txt`
+are identical through the frozen revision. The intervening packaging change
+sets deterministic GNU ARM archive metadata and records archiver versions.
+All five corrected ARM SDK profiles were independently rebuilt twice at the
+frozen revision; all archives matched, 20 consumer links passed, and four
+Cortex-M0 emulator executions passed. See the retained native, embedded, and
+package reproducibility evidence for exact scope and toolchains.
+
+Five continuous 28,800-second campaigns are required after this freeze:
+shared communication, asynchronous RPC, lifecycle recovery, incremental stream
+parsing, and the multi-process DAQ workload. Short preflights are not endurance
+acceptance. Each campaign must retain its exact source revision, raw output,
+elapsed duration, exit status, and integrity/ownership accounting. Concurrent
+campaigns are correctness endurance evidence, not isolated performance data.
+
+Linux native execution, RTOS simulators/emulators, and ARM cross-compilation
+are distinct qualification scopes. Native macOS and Windows execution and
+physical-device timing remain unqualified; compatibility execution and prepared
+CI do not establish those claims.
+
+Final integrated acceptance remains deferred until completed, qualified public
+Aeolus and Ouroboros packages are independently installed and consumed. It must
+demonstrate Aether alone, Aeolus-driven IPC without internal receiver threads,
+Ouroboros bounded buffers, and all three in a realistic multi-process DAQ with
+asynchronous RPC, subscriptions, timers, shared-buffer ownership, and
+backpressure. Queue, copy, thread, and context-switch accounting must accompany
+that evidence. Reference adapters do not satisfy this gate. Dependency
+repositories must not be modified; defects or missing capabilities are to be
+reported to their owner.
+
+This freeze authorizes neither publication nor a release claim. The candidate
+and its local recovery artifacts are retained while outstanding acceptance
+gates remain open.
