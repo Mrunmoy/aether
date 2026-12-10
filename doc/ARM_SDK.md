@@ -77,3 +77,13 @@ and consumer hashes, package hashes, linked-image sizes/hashes and the explicit
 execution scope per profile. `SHA256SUMS` covers the source archive, SDK archives
 and qualification report. Per-consumer symbols, ELF attributes, sizes and M0 run
 logs remain alongside the packages; `commands.log` records the full process.
+
+## Recorded local qualification
+
+Commit `f31475f0faeb52783037a0bbb69867b4bb0c64bc` passed all ten installed-package
+C99/C++ compile-and-link checks across the five profiles. Both M0 images executed
+successfully in QEMU. Their text sizes were 5,228 bytes (C99) and 8,078 bytes
+(C++); these basic consumers are not application memory budgets. Source, package
+and image hashes, tool versions, symbol/ELF audits and M0 execution logs are in
+[`tools/package_consumers/arm/evidence/f31475f`](../tools/package_consumers/arm/evidence/f31475f/RESULT.txt).
+The other four profiles have no execution qualification in this record.
