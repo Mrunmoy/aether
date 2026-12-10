@@ -1,0 +1,27 @@
+Execution: actual Zephyr kernel on QEMU qemu_cortex_m3/lm3s6965evb
+Not physical hardware execution
+Kernel: 4c6971ba90a3231092758d876d03f8d73b41554e (4.4.99 development revision)
+CMSIS: 512cc7e895e8491696b61f7ba8066b4a182569b8
+CMSIS_6: b2dfbe1a20bbd49c2d2c605073799671074bbb30
+Toolchain: ARM Embedded GCC 15.2.rel1 (GNU 15.2.1)
+CMake: 3.30.5
+Python: 3.12.8 with Zephyr dependencies
+DTC: 1.7.2
+QEMU: 8.2.7
+Firmware SHA-256: f01fba5ee5a65da622498949bfb5c0bba7fa5c8c8d140a3d4511e759e545e569
+Image text/data/BSS bytes: 24384 / 136 / 14943
+Reported flash/RAM region usage: 24520 / 15072 bytes
+Linked undefined symbols: none
+Terminal result: PASS, process exit 0
+Native one-shot timer completions: 1
+Native task notifications: 128
+Async RPC responses: 64
+Slow subscriber explicit rejections: 63
+Reclaimed resources: 64
+Remaining resources/producers/leases: 0 / 0 / 0
+Completed server task join: passed
+Initial toolchain attempt: GCC12 rejected upstream __rbit intrinsic;
+resolved with existing GCC15, without changing dependency code.
+Unsuppressed upstream warnings: RWX LOAD segment; QEMU zero-period timer startup message.
+This development run used tools/build.sh zephyr and its isolated-source runner.
+Final qualification still requires a rerun from a frozen commit.
