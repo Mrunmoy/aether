@@ -1,0 +1,2150 @@
+{
+  "aether-byte-stream-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 896
+      },
+      {
+        "link": "",
+        "name": "include",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters/blocking_rpc.hpp",
+        "size": 5673
+      },
+      {
+        "link": "",
+        "name": "include/aether/core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/channel.hpp",
+        "size": 2983
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/endpoints.hpp",
+        "size": 4814
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/ownership.hpp",
+        "size": 6993
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/pubsub.hpp",
+        "size": 6541
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/rpc.hpp",
+        "size": 6916
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/sender.hpp",
+        "size": 1786
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream.hpp",
+        "size": 1928
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream_rpc.hpp",
+        "size": 5238
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/wire.hpp",
+        "size": 2082
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.h",
+        "size": 3531
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.hpp",
+        "size": 1636
+      },
+      {
+        "link": "",
+        "name": "include/aether/stream.h",
+        "size": 2125
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/byte_stream.hpp",
+        "size": 2828
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/serial_device.hpp",
+        "size": 1423
+      },
+      {
+        "link": "",
+        "name": "include/aether/wire.h",
+        "size": 2506
+      },
+      {
+        "link": "",
+        "name": "lib",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_byte_stream",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_byte_stream/aetherByteStreamTargets-release.cmake",
+        "size": 880
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_byte_stream/aetherByteStreamTargets.cmake",
+        "size": 3505
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_byte_stream/aether_byte_streamConfig.cmake",
+        "size": 1030
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_byte_stream/aether_byte_streamConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets-release.cmake",
+        "size": 831
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets.cmake",
+        "size": 4255
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfig.cmake",
+        "size": 1056
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets-release.cmake",
+        "size": 829
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets.cmake",
+        "size": 3254
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfig.cmake",
+        "size": 984
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_byte_stream.a",
+        "size": 10124
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_core.a",
+        "size": 62712
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_wire.a",
+        "size": 10358
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_byte_stream",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_byte_stream/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_core/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_byte_stream",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_byte_stream/README.md",
+        "size": 5511
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/BLOCKING.md",
+        "size": 2573
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/ENDPOINTS.md",
+        "size": 4767
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/OWNERSHIP.md",
+        "size": 10643
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/PUBSUB.md",
+        "size": 7914
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/README.md",
+        "size": 3772
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/RPC.md",
+        "size": 8115
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM.md",
+        "size": 4957
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM_RPC.md",
+        "size": 8053
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/WIRE.md",
+        "size": 3431
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/README.md",
+        "size": 10587
+      }
+    ],
+    "manifest": {
+      "architecture": "x86_64",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {
+        "C": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        },
+        "CXX": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        }
+      },
+      "configuration": "Release",
+      "platform": "linux",
+      "qualification": {
+        "bounded_pump_tests": true,
+        "embedded_dependencies": [
+          "core",
+          "wire"
+        ],
+        "lite_is_test_only": true,
+        "native_test_os": "Linux",
+        "physical_uart_usb_qualified": false,
+        "posix_pty_tests": true
+      },
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "byte-stream",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "3441261cc95fdc362b5532fde62791963e438b41ca9031d82691c2a827d2121d"
+  },
+  "aether-core-wire-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 639
+      },
+      {
+        "link": "",
+        "name": "include",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters/blocking_rpc.hpp",
+        "size": 5673
+      },
+      {
+        "link": "",
+        "name": "include/aether/core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/channel.hpp",
+        "size": 2983
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/endpoints.hpp",
+        "size": 4814
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/ownership.hpp",
+        "size": 6993
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/pubsub.hpp",
+        "size": 6541
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/rpc.hpp",
+        "size": 6916
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/sender.hpp",
+        "size": 1786
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream.hpp",
+        "size": 1928
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream_rpc.hpp",
+        "size": 5238
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/wire.hpp",
+        "size": 2082
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.h",
+        "size": 3531
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.hpp",
+        "size": 1636
+      },
+      {
+        "link": "",
+        "name": "include/aether/stream.h",
+        "size": 2125
+      },
+      {
+        "link": "",
+        "name": "include/aether/wire.h",
+        "size": 2506
+      },
+      {
+        "link": "",
+        "name": "lib",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets-release.cmake",
+        "size": 831
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets.cmake",
+        "size": 4255
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfig.cmake",
+        "size": 1056
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets-release.cmake",
+        "size": 829
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets.cmake",
+        "size": 3254
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfig.cmake",
+        "size": 984
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_core.a",
+        "size": 62712
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_wire.a",
+        "size": 10358
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_core/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/BLOCKING.md",
+        "size": 2573
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/ENDPOINTS.md",
+        "size": 4767
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/OWNERSHIP.md",
+        "size": 10643
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/PUBSUB.md",
+        "size": 7914
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/README.md",
+        "size": 3772
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/RPC.md",
+        "size": 8115
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM.md",
+        "size": 4957
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM_RPC.md",
+        "size": 8053
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/WIRE.md",
+        "size": 3431
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/README.md",
+        "size": 10587
+      }
+    ],
+    "manifest": {
+      "architecture": "x86_64",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {
+        "C": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        },
+        "CXX": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        }
+      },
+      "configuration": "Release",
+      "platform": "linux",
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "core-wire",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "3a5a970c27e8617b483f278b602783bef317ad9d479693e91212d32e5328e24c"
+  },
+  "aether-hosted-development-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 916
+      },
+      {
+        "link": "",
+        "name": "include",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters/blocking_rpc.hpp",
+        "size": 5673
+      },
+      {
+        "link": "",
+        "name": "include/aether/core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/channel.hpp",
+        "size": 2983
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/endpoints.hpp",
+        "size": 4814
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/ownership.hpp",
+        "size": 6993
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/pubsub.hpp",
+        "size": 6541
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/rpc.hpp",
+        "size": 6916
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/sender.hpp",
+        "size": 1786
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream.hpp",
+        "size": 1928
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream_rpc.hpp",
+        "size": 5238
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/wire.hpp",
+        "size": 2082
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.h",
+        "size": 3531
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.hpp",
+        "size": 1636
+      },
+      {
+        "link": "",
+        "name": "include/aether/stream.h",
+        "size": 2125
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/hosted_ipc.hpp",
+        "size": 6315
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_memory.hpp",
+        "size": 3300
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_publication.hpp",
+        "size": 2362
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_sender.hpp",
+        "size": 1571
+      },
+      {
+        "link": "",
+        "name": "include/aether/wire.h",
+        "size": 2506
+      },
+      {
+        "link": "",
+        "name": "lib",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets-release.cmake",
+        "size": 831
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets.cmake",
+        "size": 4255
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfig.cmake",
+        "size": 1056
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_ipc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_ipc/aetherHostedIpcTargets-release.cmake",
+        "size": 873
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_ipc/aetherHostedIpcTargets.cmake",
+        "size": 3539
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_ipc/aether_hosted_ipcConfig.cmake",
+        "size": 1587
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_ipc/aether_hosted_ipcConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aetherSharedMemoryTargets-release.cmake",
+        "size": 894
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aetherSharedMemoryTargets.cmake",
+        "size": 3340
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aether_shared_memoryConfig.cmake",
+        "size": 1830
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aether_shared_memoryConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets-release.cmake",
+        "size": 829
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets.cmake",
+        "size": 3254
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfig.cmake",
+        "size": 984
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_core.a",
+        "size": 62712
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_hosted_ipc.a",
+        "size": 26148
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_shared_memory.a",
+        "size": 5440
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_wire.a",
+        "size": 10358
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_core/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_hosted_ipc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_hosted_ipc/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_shared_memory/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/BLOCKING.md",
+        "size": 2573
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/ENDPOINTS.md",
+        "size": 4767
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/OWNERSHIP.md",
+        "size": 10643
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/PUBSUB.md",
+        "size": 7914
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/README.md",
+        "size": 3772
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/RPC.md",
+        "size": 8115
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM.md",
+        "size": 4957
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM_RPC.md",
+        "size": 8053
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/WIRE.md",
+        "size": 3431
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_hosted_ipc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_hosted_ipc/README.md",
+        "size": 13431
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_shared_memory/README.md",
+        "size": 9570
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/README.md",
+        "size": 10587
+      }
+    ],
+    "manifest": {
+      "architecture": "x86_64",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {
+        "CXX": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        }
+      },
+      "configuration": "Release",
+      "platform": "linux",
+      "qualification": {
+        "backend": "POSIX",
+        "development_only": true,
+        "embedded_dependencies": [
+          "core",
+          "wire",
+          "shared_memory"
+        ],
+        "macos_native_qualified": false,
+        "native_test_os": "Linux",
+        "scope": "Linux POSIX development tests; not Darwin/Windows native qualification",
+        "windows_native_qualified": false
+      },
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "hosted-development",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "359f279bc4f49ce3f8f122746110d0eaf42149aa3cfa6dbe4f620fd2800a68bc"
+  },
+  "aether-idl-sdk-v2.0.0-0e9a80afe4c8-any.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 446
+      },
+      {
+        "link": "",
+        "name": "bin",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "bin/aether-ipcgen.py",
+        "size": 291
+      },
+      {
+        "link": "",
+        "name": "lib",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_ipcgen",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_ipcgen/aether_ipcgenConfig.cmake",
+        "size": 1167
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_ipcgen/aether_ipcgenConfigVersion.cmake",
+        "size": 2874
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/__init__.py",
+        "size": 948
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/__main__.py",
+        "size": 2657
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/core_c_emitter.py",
+        "size": 17485
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/core_emitter.py",
+        "size": 28075
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/core_parser.py",
+        "size": 5983
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/core_python_emitter.py",
+        "size": 2143
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/core_python_runtime.py",
+        "size": 13885
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/core_schema.py",
+        "size": 13168
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/evidence",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/evidence/retirement-2.0",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/lexer.py",
+        "size": 2809
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/parser.py",
+        "size": 14475
+      },
+      {
+        "link": "",
+        "name": "share/aether_ipcgen/ipcgen/types.py",
+        "size": 541
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_ipcgen",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_ipcgen/MIGRATION_IDL_2.md",
+        "size": 7463
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_ipcgen/core-idl.md",
+        "size": 26625
+      }
+    ],
+    "manifest": {
+      "architecture": "any",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {},
+      "configuration": "Release",
+      "platform": "any-python3",
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "idl",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "5634f80479899a361f41366dac1a4fc016f261ed34e5e7d0a06bbfd020518e43"
+  },
+  "aether-linux-ipc-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 889
+      },
+      {
+        "link": "",
+        "name": "include",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/adapters/blocking_rpc.hpp",
+        "size": 5673
+      },
+      {
+        "link": "",
+        "name": "include/aether/core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/channel.hpp",
+        "size": 2983
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/endpoints.hpp",
+        "size": 4814
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/ownership.hpp",
+        "size": 6993
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/pubsub.hpp",
+        "size": 6541
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/rpc.hpp",
+        "size": 6916
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/sender.hpp",
+        "size": 1786
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream.hpp",
+        "size": 1928
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/stream_rpc.hpp",
+        "size": 5238
+      },
+      {
+        "link": "",
+        "name": "include/aether/core/wire.hpp",
+        "size": 2082
+      },
+      {
+        "link": "",
+        "name": "include/aether/hosted.h",
+        "size": 10234
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.h",
+        "size": 3531
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.hpp",
+        "size": 1636
+      },
+      {
+        "link": "",
+        "name": "include/aether/stream.h",
+        "size": 2125
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/linux_ipc.hpp",
+        "size": 6876
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/linux_service.hpp",
+        "size": 5442
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_memory.hpp",
+        "size": 3300
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_publication.hpp",
+        "size": 2362
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_sender.hpp",
+        "size": 1571
+      },
+      {
+        "link": "",
+        "name": "include/aether/wire.h",
+        "size": 2506
+      },
+      {
+        "link": "",
+        "name": "lib",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets-release.cmake",
+        "size": 831
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aetherCoreTargets.cmake",
+        "size": 4288
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfig.cmake",
+        "size": 1056
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_core/aether_coreConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_c",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_c/aetherHostedCTargets-release.cmake",
+        "size": 1391
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_c/aetherHostedCTargets.cmake",
+        "size": 4503
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_c/aether_hosted_cConfig.cmake",
+        "size": 1029
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_hosted_c/aether_hosted_cConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_ipc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_ipc/aetherLinuxIpcTargets-release.cmake",
+        "size": 866
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_ipc/aetherLinuxIpcTargets.cmake",
+        "size": 4358
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_ipc/aether_linux_ipcConfig.cmake",
+        "size": 1117
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_ipc/aether_linux_ipcConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_service",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_service/aetherLinuxServiceTargets-release.cmake",
+        "size": 894
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_service/aetherLinuxServiceTargets.cmake",
+        "size": 4309
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_service/aether_linux_serviceConfig.cmake",
+        "size": 1039
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_linux_service/aether_linux_serviceConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aetherSharedMemoryTargets-release.cmake",
+        "size": 894
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aetherSharedMemoryTargets.cmake",
+        "size": 3373
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aether_shared_memoryConfig.cmake",
+        "size": 1830
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aether_shared_memoryConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets-release.cmake",
+        "size": 829
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets.cmake",
+        "size": 3287
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfig.cmake",
+        "size": 984
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_core.a",
+        "size": 58704
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_hosted_c.a",
+        "size": 16176
+      },
+      {
+        "link": "libaether_hosted_c.so.2",
+        "name": "lib/libaether_hosted_c.so",
+        "size": 0
+      },
+      {
+        "link": "libaether_hosted_c.so.2.0.0",
+        "name": "lib/libaether_hosted_c.so.2",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_hosted_c.so.2.0.0",
+        "size": 51280
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_linux_ipc.a",
+        "size": 19904
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_linux_service.a",
+        "size": 13734
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_shared_memory.a",
+        "size": 5608
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_wire.a",
+        "size": 10358
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_core/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_hosted_c",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_hosted_c/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_linux_ipc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_linux_ipc/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_linux_service",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_linux_service/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_shared_memory/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/BLOCKING.md",
+        "size": 2573
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/ENDPOINTS.md",
+        "size": 4767
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/OWNERSHIP.md",
+        "size": 10643
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/PUBSUB.md",
+        "size": 7914
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/README.md",
+        "size": 3772
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/RPC.md",
+        "size": 8115
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM.md",
+        "size": 4957
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/STREAM_RPC.md",
+        "size": 8053
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_core/WIRE.md",
+        "size": 3431
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_hosted_c",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_hosted_c/README.md",
+        "size": 11495
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_linux_ipc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_linux_ipc/README.md",
+        "size": 12065
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_linux_service",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_linux_service/README.md",
+        "size": 8531
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_shared_memory/README.md",
+        "size": 9570
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/README.md",
+        "size": 10587
+      }
+    ],
+    "manifest": {
+      "architecture": "x86_64",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {
+        "C": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        },
+        "CXX": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        }
+      },
+      "configuration": "Release",
+      "platform": "linux",
+      "qualification": {
+        "installed_components": [
+          "core",
+          "wire",
+          "shared_memory",
+          "linux_ipc",
+          "linux_service",
+          "hosted_c"
+        ],
+        "native_test_os": "Linux",
+        "service_and_c99_process_consumers": true
+      },
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "linux-ipc",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "96f8ac43fc0c2ac289bd3a9418767c530113ec1aa81a96eb9c22cbcd9f25ebf6"
+  },
+  "aether-lite-c99-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 543
+      },
+      {
+        "link": "",
+        "name": "include",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/lite.h",
+        "size": 6158
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.h",
+        "size": 3531
+      },
+      {
+        "link": "",
+        "name": "include/aether/negotiation.hpp",
+        "size": 1636
+      },
+      {
+        "link": "",
+        "name": "include/aether/stream.h",
+        "size": 2125
+      },
+      {
+        "link": "",
+        "name": "include/aether/wire.h",
+        "size": 2506
+      },
+      {
+        "link": "",
+        "name": "lib",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_lite_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_lite_core/aetherLiteCoreTargets-release.cmake",
+        "size": 864
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_lite_core/aetherLiteCoreTargets.cmake",
+        "size": 4237
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_lite_core/aether_lite_coreConfig.cmake",
+        "size": 1070
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_lite_core/aether_lite_coreConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets-release.cmake",
+        "size": 829
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aetherWireTargets.cmake",
+        "size": 3254
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfig.cmake",
+        "size": 984
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_wire/aether_wireConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_lite_core.a",
+        "size": 9390
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_wire.a",
+        "size": 10358
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_lite_core",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_lite_core/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_lite_core/README.md",
+        "size": 13310
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_wire/README.md",
+        "size": 10587
+      }
+    ],
+    "manifest": {
+      "architecture": "x86_64",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {
+        "C": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        }
+      },
+      "configuration": "Release",
+      "platform": "linux",
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "lite-c99",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "00900e859f367c3d8be74596657ac7a63ed7b14d8e9fcaa451cd39dee093f48d"
+  },
+  "aether-python-stream-sdk-v2.0.0-0e9a80afe4c8-any.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 805
+      },
+      {
+        "link": "",
+        "name": "bin",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "bin/aether-stream.py",
+        "size": 292
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether-stream",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether-stream/python",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether-stream/python/aether_stream",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether-stream/python/aether_stream/__init__.py",
+        "size": 237
+      },
+      {
+        "link": "",
+        "name": "share/aether-stream/python/aether_stream/__main__.py",
+        "size": 3912
+      },
+      {
+        "link": "",
+        "name": "share/aether-stream/python/aether_stream/stream.py",
+        "size": 13047
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether-stream",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether-stream/README.md",
+        "size": 7345
+      }
+    ],
+    "manifest": {
+      "architecture": "any",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {},
+      "configuration": "Release",
+      "platform": "any-python3",
+      "qualification": {
+        "architecture_independent_source": true,
+        "idl_core_lite_are_test_only": true,
+        "macos_native_qualified": false,
+        "native_test_os": "Linux",
+        "physical_uart_qualified": false,
+        "runtime_dependencies": [
+          "Python >= 3.9"
+        ],
+        "socketpair_pty_tests": true,
+        "windows_native_qualified": false
+      },
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "python-stream",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "10387a222e5634cbe878df3c309590ba32f30459ac74ea1bf4f88c0e2af287bf"
+  },
+  "aether-shared-memory-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz": {
+    "entries": [
+      {
+        "link": "",
+        "name": "AETHER_SDK.json",
+        "size": 550
+      },
+      {
+        "link": "",
+        "name": "include",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_memory.hpp",
+        "size": 3300
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_publication.hpp",
+        "size": 2362
+      },
+      {
+        "link": "",
+        "name": "include/aether/transports/shared_sender.hpp",
+        "size": 1571
+      },
+      {
+        "link": "",
+        "name": "lib",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aetherSharedMemoryTargets-release.cmake",
+        "size": 894
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aetherSharedMemoryTargets.cmake",
+        "size": 3340
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aether_shared_memoryConfig.cmake",
+        "size": 1830
+      },
+      {
+        "link": "",
+        "name": "lib/cmake/aether_shared_memory/aether_shared_memoryConfigVersion.cmake",
+        "size": 2878
+      },
+      {
+        "link": "",
+        "name": "lib/libaether_shared_memory.a",
+        "size": 5440
+      },
+      {
+        "link": "",
+        "name": "share",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/aether_shared_memory/LICENSE",
+        "size": 1076
+      },
+      {
+        "link": "",
+        "name": "share/doc",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_shared_memory",
+        "size": 0
+      },
+      {
+        "link": "",
+        "name": "share/doc/aether_shared_memory/README.md",
+        "size": 9570
+      }
+    ],
+    "manifest": {
+      "architecture": "x86_64",
+      "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "compilers": {
+        "CXX": {
+          "frontend_variant": "",
+          "id": "GNU",
+          "version": "11.4.0"
+        }
+      },
+      "configuration": "Release",
+      "platform": "linux",
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "shared-memory",
+      "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "source_epoch": 1796873525,
+      "version": "v2.0.0"
+    },
+    "sha256": "ee4e37b29eb60dc0d8a78fa438c5fa23f8b649596d914e51e9c25e5f68762945"
+  }
+}
