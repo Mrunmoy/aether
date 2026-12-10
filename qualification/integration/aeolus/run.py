@@ -117,6 +117,12 @@ def main():
                     assert record['aeolus_timers'] > 0 and record['aeolus_notifications'] > 0
                     if record['role'] == 'client':
                         assert record['modified_watches'] > 0
+                record['logical_shared_frame_copy_bytes'] = (record['request_transport_bytes'] +
+                                                              record['response_transport_bytes'])
+                record['logical_rpc_payload_copy_bytes'] = (
+                    (record['server_sent'] + record['response_full']) * 32
+                    if record['role'] == 'server' else
+                    (record['submitted'] + record['send_full']) * 32 + record['responded'] * 64)
                 record['repetition'] = repeat + 1
                 rows.append(record)
     manifest = {'fixture_revision': args.revision,
@@ -142,8 +148,8 @@ def main():
                               'normal_submissions_per_callback': 2,
                               'max_dispatch_operations_per_run_once': 4,
                               'shared_payload_copy_bytes_total': 2 * (128 * 48 + 120 * 52),
-                              'rpc_payload_copy_bytes_total': 128 * 32 + 120 * 32 + 112 * 32 * 2,
-                              'copy_basis': 'Source-derived logical payload copies, not measured memory bus traffic; excludes metadata, initialization, validation and OS control messages.'},
+                              'rpc_payload_copy_bytes_accepted_path': 128 * 32 + 120 * 32 + 112 * 32 * 2,
+                              'copy_basis': 'Source-derived logical payload copies, not measured memory bus traffic. Per-process result rows include frame re-encoding on full-lane rejection. Excludes metadata, initialization, validation and OS control messages.'},
                 'limits': ['No injected EINTR timeout retry or wake-write failure qualification',
                            'No Ouroboros integration or final all-three acceptance',
                            'Finite host qualification, no new eight-hour campaign',

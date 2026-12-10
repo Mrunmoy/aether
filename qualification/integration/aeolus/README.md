@@ -81,8 +81,8 @@ jobs, checks CMake package resolution, and bounds every invocation. Processes
 lower priority to at least nice10; a fail-stop alarm bounds hangs. It preserves
 source/package/binary hashes, compiler commands, complete logs, exact terminal
 counts and per-process context switches/RSS. Source-derived copy inventory counts
-shared frame movement and RPC framing/collection; it is not hardware memory
-traffic. Explicit Aether notification/read attempts are counted; they are not
+shared frame movement and RPC framing/collection, including repeated local frame
+encoding on rejected full-lane attempts; it is not hardware memory traffic. Explicit Aether notification/read attempts are counted; they are not
 scheduler wakeup counts. Aeolus dispatched readiness/timer counts are separate.
 
 An initial development check is not exact-commit evidence. Only a successful
