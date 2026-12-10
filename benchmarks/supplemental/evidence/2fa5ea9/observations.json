@@ -1,0 +1,450 @@
+{
+  "harness_revision": "2fa5ea9ac3389aa9163023a3cda503f08e3abe9e",
+  "runtime_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+  "kernel_revision": "4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae",
+  "result": "PASS",
+  "threadx_raw_rows": 4608,
+  "fanout_measured_rounds": 3072,
+  "fanout_clock_pair_rows": 1536,
+  "concurrency_disclosure": "Five frozen 4837ebb endurance campaigns have been running concurrently since 03:45 UTC; no intervention or affinity changes; these are contended-host observations, not rankings.",
+  "footprint": {
+    "passed": true,
+    "mode": "aether",
+    "consumers": 4,
+    "samples": 256,
+    "warmups": 32,
+    "payload_bytes": 4096,
+    "nice": 19,
+    "mapping_bytes": 6720,
+    "aether_queue_region_bytes": 1312,
+    "native_slot_bytes": 44,
+    "descriptor_wire_bytes": 40,
+    "payload_copies_in_transport": 0,
+    "reclaims": 289,
+    "backpressure_probe": {
+      "ns": 504,
+      "delivered": 3,
+      "rejected": 1
+    },
+    "sizeof": {
+      "channel": 56,
+      "slot": 80,
+      "endpoint_registry": 40,
+      "endpoint_entry": 24,
+      "publisher": 32,
+      "subscription_entry": 104,
+      "ownership_ledger": 56,
+      "resource_entry": 40,
+      "lease_entry": 56,
+      "shared_channel": 24,
+      "rpc_tracker": 72,
+      "pending_request": 104,
+      "lane": 640,
+      "observation": 64
+    },
+    "verified_measured_eventfd_successes": {
+      "writes": 2048,
+      "reads": 2048
+    },
+    "tracer_pid": {
+      "parent_before": 0,
+      "parent_after": 0,
+      "consumers_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consumers_after": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "fanout_distributions": {
+    "fanout-0-aether-1": {
+      "publish_ns": {
+        "p50_ns": 409,
+        "p95_ns": 811,
+        "p99_ns": 1094,
+        "max_ns": 2650
+      },
+      "completion_ns": {
+        "p50_ns": 17699,
+        "p95_ns": 760685,
+        "p99_ns": 1648955,
+        "max_ns": 2387222
+      },
+      "clock_pair": {
+        "p50_ns": 40,
+        "p95_ns": 47,
+        "p99_ns": 122,
+        "max_ns": 157
+      }
+    },
+    "fanout-0-native-1": {
+      "publish_ns": {
+        "p50_ns": 87,
+        "p95_ns": 139,
+        "p99_ns": 201,
+        "max_ns": 341
+      },
+      "completion_ns": {
+        "p50_ns": 16767,
+        "p95_ns": 473692,
+        "p99_ns": 1943195,
+        "max_ns": 2793653
+      },
+      "clock_pair": {
+        "p50_ns": 34,
+        "p95_ns": 42,
+        "p99_ns": 196,
+        "max_ns": 198
+      }
+    },
+    "fanout-0-aether-4": {
+      "publish_ns": {
+        "p50_ns": 722,
+        "p95_ns": 1165,
+        "p99_ns": 1460,
+        "max_ns": 1582
+      },
+      "completion_ns": {
+        "p50_ns": 32597,
+        "p95_ns": 864505,
+        "p99_ns": 1919671,
+        "max_ns": 3297077
+      },
+      "clock_pair": {
+        "p50_ns": 32,
+        "p95_ns": 43,
+        "p99_ns": 133,
+        "max_ns": 210
+      }
+    },
+    "fanout-0-native-4": {
+      "publish_ns": {
+        "p50_ns": 89,
+        "p95_ns": 170,
+        "p99_ns": 278,
+        "max_ns": 491
+      },
+      "completion_ns": {
+        "p50_ns": 27328,
+        "p95_ns": 876116,
+        "p99_ns": 1721501,
+        "max_ns": 2838077
+      },
+      "clock_pair": {
+        "p50_ns": 16,
+        "p95_ns": 17,
+        "p99_ns": 27,
+        "max_ns": 67
+      }
+    },
+    "fanout-1-native-1": {
+      "publish_ns": {
+        "p50_ns": 84,
+        "p95_ns": 148,
+        "p99_ns": 193,
+        "max_ns": 392
+      },
+      "completion_ns": {
+        "p50_ns": 16257,
+        "p95_ns": 629242,
+        "p99_ns": 1188647,
+        "max_ns": 1860741
+      },
+      "clock_pair": {
+        "p50_ns": 35,
+        "p95_ns": 45,
+        "p99_ns": 106,
+        "max_ns": 108
+      }
+    },
+    "fanout-1-aether-4": {
+      "publish_ns": {
+        "p50_ns": 769,
+        "p95_ns": 1217,
+        "p99_ns": 1540,
+        "max_ns": 1952
+      },
+      "completion_ns": {
+        "p50_ns": 28680,
+        "p95_ns": 882784,
+        "p99_ns": 1733793,
+        "max_ns": 1868111
+      },
+      "clock_pair": {
+        "p50_ns": 33,
+        "p95_ns": 85,
+        "p99_ns": 101,
+        "max_ns": 198
+      }
+    },
+    "fanout-1-native-4": {
+      "publish_ns": {
+        "p50_ns": 87,
+        "p95_ns": 160,
+        "p99_ns": 356,
+        "max_ns": 456
+      },
+      "completion_ns": {
+        "p50_ns": 26975,
+        "p95_ns": 856748,
+        "p99_ns": 1574110,
+        "max_ns": 1890329
+      },
+      "clock_pair": {
+        "p50_ns": 32,
+        "p95_ns": 37,
+        "p99_ns": 44,
+        "max_ns": 95
+      }
+    },
+    "fanout-1-aether-1": {
+      "publish_ns": {
+        "p50_ns": 391,
+        "p95_ns": 664,
+        "p99_ns": 966,
+        "max_ns": 1234
+      },
+      "completion_ns": {
+        "p50_ns": 17656,
+        "p95_ns": 625566,
+        "p99_ns": 1147018,
+        "max_ns": 1689305
+      },
+      "clock_pair": {
+        "p50_ns": 29,
+        "p95_ns": 30,
+        "p99_ns": 30,
+        "max_ns": 58
+      }
+    },
+    "fanout-2-aether-4": {
+      "publish_ns": {
+        "p50_ns": 807,
+        "p95_ns": 1467,
+        "p99_ns": 1864,
+        "max_ns": 8786
+      },
+      "completion_ns": {
+        "p50_ns": 36725,
+        "p95_ns": 1049868,
+        "p99_ns": 1762935,
+        "max_ns": 3664270
+      },
+      "clock_pair": {
+        "p50_ns": 17,
+        "p95_ns": 23,
+        "p99_ns": 37,
+        "max_ns": 88
+      }
+    },
+    "fanout-2-native-4": {
+      "publish_ns": {
+        "p50_ns": 100,
+        "p95_ns": 190,
+        "p99_ns": 276,
+        "max_ns": 310
+      },
+      "completion_ns": {
+        "p50_ns": 35763,
+        "p95_ns": 936422,
+        "p99_ns": 1935721,
+        "max_ns": 3035993
+      },
+      "clock_pair": {
+        "p50_ns": 30,
+        "p95_ns": 30,
+        "p99_ns": 30,
+        "max_ns": 78
+      }
+    },
+    "fanout-2-aether-1": {
+      "publish_ns": {
+        "p50_ns": 428,
+        "p95_ns": 757,
+        "p99_ns": 1119,
+        "max_ns": 1430
+      },
+      "completion_ns": {
+        "p50_ns": 18317,
+        "p95_ns": 618877,
+        "p99_ns": 1944682,
+        "max_ns": 2464946
+      },
+      "clock_pair": {
+        "p50_ns": 32,
+        "p95_ns": 32,
+        "p99_ns": 33,
+        "max_ns": 59
+      }
+    },
+    "fanout-2-native-1": {
+      "publish_ns": {
+        "p50_ns": 81,
+        "p95_ns": 154,
+        "p99_ns": 232,
+        "max_ns": 257
+      },
+      "completion_ns": {
+        "p50_ns": 17588,
+        "p95_ns": 632499,
+        "p99_ns": 1270024,
+        "max_ns": 3046115
+      },
+      "clock_pair": {
+        "p50_ns": 22,
+        "p95_ns": 24,
+        "p99_ns": 42,
+        "max_ns": 89
+      }
+    }
+  },
+  "threadx_one_way": {
+    "0": {
+      "native_semaphore": {
+        "forward": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 28860,
+            "p95_ns": 39545,
+            "p99_ns": 43888,
+            "max_ns": 58563
+          }
+        },
+        "reply": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 27665,
+            "p95_ns": 39102,
+            "p99_ns": 46553,
+            "max_ns": 80382
+          }
+        }
+      },
+      "aether_endpoint": {
+        "forward": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 29696,
+            "p95_ns": 40984,
+            "p99_ns": 55512,
+            "max_ns": 61749
+          }
+        },
+        "reply": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 27241,
+            "p95_ns": 38246,
+            "p99_ns": 43462,
+            "max_ns": 46856
+          }
+        }
+      }
+    },
+    "1": {
+      "native_semaphore": {
+        "forward": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 29114,
+            "p95_ns": 42398,
+            "p99_ns": 47025,
+            "max_ns": 72511
+          }
+        },
+        "reply": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 26572,
+            "p95_ns": 35625,
+            "p99_ns": 41002,
+            "max_ns": 47758
+          }
+        }
+      },
+      "aether_endpoint": {
+        "forward": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 30100,
+            "p95_ns": 40317,
+            "p99_ns": 50901,
+            "max_ns": 54122
+          }
+        },
+        "reply": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 27151,
+            "p95_ns": 40192,
+            "p99_ns": 52891,
+            "max_ns": 67379
+          }
+        }
+      }
+    },
+    "2": {
+      "native_semaphore": {
+        "forward": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 30397,
+            "p95_ns": 43797,
+            "p99_ns": 89098,
+            "max_ns": 3015231
+          }
+        },
+        "reply": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 27586,
+            "p95_ns": 41192,
+            "p99_ns": 60359,
+            "max_ns": 2985479
+          }
+        }
+      },
+      "aether_endpoint": {
+        "forward": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 31498,
+            "p95_ns": 45761,
+            "p99_ns": 78768,
+            "max_ns": 2908979
+          }
+        },
+        "reply": {
+          "wait_return": {
+            "samples": 256,
+            "p50_ns": 27206,
+            "p95_ns": 40708,
+            "p99_ns": 146820,
+            "max_ns": 2984559
+          }
+        }
+      }
+    }
+  },
+  "threadx_footprint": {
+    "aether_two_channels_and_slots_bytes": 272,
+    "native_two_queues_and_storage_bytes": 272,
+    "aether_registry_and_two_entries_bytes": 88,
+    "shared_native_semaphores_mutex_bytes": 224,
+    "threadx_two_thread_objects_bytes": 720,
+    "provided_fake_stack_bytes": 32768,
+    "host_client_stack_reserved_bytes": 8388608,
+    "host_server_stack_reserved_bytes": 8388608,
+    "sample_storage_bytes": 1085440,
+    "peak_process_rss_kib": 19456,
+    "stack_high_water_supported": false
+  },
+  "hash_verification": "All recorded sources, SDK archive, installed runtime archives, binaries and result files checked. Every archived raw file rehashed after lossless archive creation."
+}

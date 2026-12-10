@@ -450,3 +450,16 @@ Fresh full-duration runs use transient user services
 new `retry-stream`/`retry-daq` directories under the original evidence root.
 The other three original campaign processes remained live and were not restarted.
 All five still require complete terminal duration/accounting evidence.
+
+
+### 2026-12-10 — supplemental measurement closure
+
+The audit's one-way notification, shared-buffer fan-out and current footprint
+measurement gaps now have exact-harness evidence at `2fa5ea9`, using the unchanged
+installed `0e9a80a` runtime. Three ThreadX repetitions and twelve one/four-consumer
+fan-out runs passed raw timestamp, reference, full-lane rejection, child cleanup
+and tracer-status checks. The first `03749ee` setup attempt safely rejected an
+unrelated ThreadX test-tree symlink before building; its failure remains recorded.
+The corrected runner archives the already-qualified simulator source closure and
+retains safe extraction. Five concurrent endurance campaigns and nice 19 execution
+are disclosed; these finite observations establish no performance ranking.

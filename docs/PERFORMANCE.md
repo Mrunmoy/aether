@@ -111,3 +111,37 @@ claimed. See the retained [candidate embedded evidence](../qualification/evidenc
 for the actual `0e9a80a` run and its source/tool identity. Five separate eight-hour
 campaigns are still awaiting terminal acceptance; the finite measurements above
 do not substitute for them.
+
+
+## Supplemental one-way notification and fan-out measurements
+
+[Supplemental evidence](../benchmarks/supplemental/evidence/2fa5ea9/README.md)
+uses exact harness `2fa5ea9ac3389aa9163023a3cda503f08e3abe9e` and the independently
+installed `0e9a80a` Linux SDK. It adds direct send-to-wait-return timestamps for
+payload-free ThreadX notification, rather than estimating one-way latency from
+round trips. Three repetitions each contain 256 samples per mode after 32 warmups.
+The Aether forward medians range 29.696–31.498 microseconds; the matched native
+semaphore medians range 28.860–30.397 microseconds. Both include simulator scheduling.
+
+Twelve separate fan-out runs contain 3,072 measured blocks, each with a shared
+4 KiB payload and one or four persistent consumer processes. Aether publication
+medians range 0.391–0.428 microseconds for one consumer and 0.722–0.807 for four.
+Full completion/reclamation medians range 17.656–18.317 and 28.680–36.725
+microseconds respectively. Publication excludes notifications, payload validation
+and retirement; completion includes them. The native control baseline omits
+Aether's ownership/lifecycle semantics, so numeric differences do not establish
+relative superiority. Raw individual observations, p95/p99/max, clock overhead,
+source-derived copy counts, reference accounting and separate full-lane rejection
+probes are preserved. All observed tracer IDs were zero.
+
+These measurements ran at nice 19 while five endurance campaigns ran concurrently.
+Scheduling tails reached milliseconds; they are contended-host observations. No
+physical MCU timing or completed endurance is implied. Runtime inputs were unchanged.
+
+Current installed x86_64 object sizes supersede the historical footprint table
+above for this ABI: channel/slot 56/80 bytes, endpoint registry/entry 40/24, RPC
+tracker/pending entry 72/104, publisher/subscription entry 32/104, ownership
+ledger/resource/lease 56/40/56, and shared-channel view/capacity-one region 24/328.
+Backing payload, alignment, fixed fixture metadata, measurement storage and host
+thread stack reservations are itemized separately in the evidence; these values
+are not portable ABI constants or minimum process-memory requirements.
