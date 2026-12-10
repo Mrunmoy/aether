@@ -43,9 +43,23 @@ case "$operation" in
     examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
     ipc) run_host ipc -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_SHARED_MEMORY=ON ;;
     tsan)
+        tsan_compiler="${AETHER_TSAN_CXX:-}"
+        if [[ -z "$tsan_compiler" ]]; then
+            if command -v clang++-20 >/dev/null; then tsan_compiler=clang++-20; else tsan_compiler=clang++; fi
+        fi
+        tsan_flags='-fsanitize=thread -fno-omit-frame-pointer'
+        if [[ "$(uname -s)" == Linux ]] && command -v g++ >/dev/null; then
+            tsan_help="$("$tsan_compiler" --help)"
+            if [[ "$tsan_help" == *--gcc-install-dir* ]]; then
+                tsan_flags+=" --gcc-install-dir=$(dirname "$(g++ -print-libgcc-file-name)")"
+            fi
+        fi
         run_host tsan -DCMAKE_BUILD_TYPE=Debug \
+            -DAETHER_BUILD_SHARED_MEMORY=ON \
+            -DCMAKE_CXX_COMPILER="$tsan_compiler" \
+            -DCMAKE_C_COMPILER="${AETHER_TSAN_CC:-${tsan_compiler/clang++/clang}}" \
             '-DCMAKE_C_FLAGS=-fsanitize=thread -fno-omit-frame-pointer' \
-            '-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer' \
+            "-DCMAKE_CXX_FLAGS=$tsan_flags" \
             '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=thread' ;;
     clang)
         clang_compiler="${AETHER_CLANG_CXX:-}"

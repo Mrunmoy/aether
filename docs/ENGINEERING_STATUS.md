@@ -251,3 +251,25 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
 - Release publication remains deferred until real installed Aeolus/Ouroboros
   integration and all independent final qualification complete. Reference
   adapters cannot satisfy that gate; no dependency implementation was modified.
+
+### 2026-12-10 — dependency readiness boundary
+
+- Read only committed Aeolus metadata at `826dd875c3b1ccf8665446ee470c5fbd890405a9`
+  and Ouroboros metadata at `4fed4da8cacadd37b8ab2eb37b88fe761ca4a2dd`.
+  Aeolus exposes a candidate public executor/package interface, but its committed
+  journal does not establish completed final qualification. The checked Ouroboros
+  main checkout remains the legacy revision. No uncommitted implementation was read.
+- No qualified independently installed package pair has been established for
+  final acceptance. Development continues independently. A future adapter build
+  against candidate commits would remain development evidence until the owners
+  supply completed qualified APIs/packages. No dependency repository was modified.
+
+### 2026-12-10 — threaded publication race qualification
+
+- Added a concurrent SPSC producer/consumer test at capacities 1 and 16, checking
+  all 64 payload bytes and sequence identity for 200,000 messages, then concurrent
+  close/drain. The standalone test passed under Clang20 TSan.
+- `tools/build.sh tsan` now selects Clang and includes the Linux shared-memory
+  tests. All 13 tests passed. TSan only instruments within a process; passing
+  forked tests does not establish cross-process race detection. Binary/source
+  hashes are in `docs/evidence/shared-thread-tsan-2026-12-10.txt`.
