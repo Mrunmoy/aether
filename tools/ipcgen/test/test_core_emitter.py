@@ -21,10 +21,9 @@ def run_cli(source, output, *arguments):
         cwd=ROOT / "tools", text=True, capture_output=True, timeout=30)
 
 
-def test_cli_additive_backend_and_validation(tmp_path):
+def test_cli_default_portable_backend_and_validation(tmp_path):
     output = tmp_path / "portable"
-    result = run_cli(FIXTURES / "sensor.idl", output, "--backend", "core_cpp",
-                     "--service-id", "0x2a", "--schema-version", "3")
+    result = run_cli(FIXTURES / "sensor.idl", output, "--service-id", "0x2a", "--schema-version", "3")
     assert result.returncode == 0, result.stderr
     assert sorted(p.name for p in output.iterdir()) == ["sensor_core.hpp", "sensor_schema.json"]
     assert json.loads((output / "sensor_schema.json").read_text())["service_id"] == 42
@@ -38,7 +37,7 @@ def test_cli_additive_backend_and_validation(tmp_path):
     assert result.returncode != 0 and "requires --service-id" in result.stderr
     assert not missing.exists()
     result = run_cli(FIXTURES / "sensor.idl", missing, "--backend", "cpp", "--service-id", "42")
-    assert result.returncode != 0 and "require --backend core_cpp" in result.stderr
+    assert result.returncode != 0 and "invalid choice" in result.stderr
     assert not missing.exists()
     unsupported = tmp_path / "unsupported.idl"
     unsupported.write_text("service Foo {[method=1] int Read([in] string[max=4] value);};")
@@ -61,3 +60,22 @@ def test_generated_code_executes_with_allocation_interception(tmp_path):
     executable = build_generated(tmp_path, "sensor")("generated-core-test")
     executed = command([executable], timeout=30)
     assert "generated core_cpp codecs and async bindings passed" in executed.stdout
+
+
+def test_removed_backends_fail_before_output(tmp_path):
+    for backend in ("cpp", "c_api", "python", "aether_lite"):
+        result = run_cli(FIXTURES / "sensor.idl", tmp_path / backend, "--backend", backend,
+                         "--service-id", "42", "--schema-version", "3")
+        assert result.returncode != 0 and "invalid choice" in result.stderr
+        assert not (tmp_path / backend).exists()
+
+
+def test_all_backends_require_explicit_nonzero_identities(tmp_path):
+    for backend in ("core_cpp", "core_c", "core_python"):
+        for flags in ((), ("--service-id", "42"), ("--schema-version", "3"),
+                      ("--service-id", "0", "--schema-version", "3"),
+                      ("--service-id", "42", "--schema-version", "0")):
+            result = run_cli(FIXTURES / "sensor.idl", tmp_path / backend,
+                             "--backend", backend, *flags)
+            assert result.returncode != 0
+            assert not (tmp_path / backend).exists()

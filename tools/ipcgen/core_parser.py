@@ -1,4 +1,4 @@
-"""Portable-only syntax extensions, preserving the legacy IDL parser unchanged."""
+"""Bounded sequences and topic syntax layered over the shared IDL parser."""
 
 import re
 from dataclasses import dataclass, field
@@ -33,7 +33,7 @@ class CoreIdlFile(IdlFile):
 
 
 class CoreParser(Parser):
-    """Reuse legacy blocks and tokens, adding bounded sequences and topic blocks."""
+    """Reuse shared blocks and tokens, adding bounded sequences and topic blocks."""
 
     def parse(self):
         idl = CoreIdlFile(service_name="")

@@ -1,5 +1,8 @@
 """
-Type system: IDL-to-C++ type mapping and FNV-1a hash for service IDs.
+Shared scalar vocabulary for the IDL parsers.
+
+Portable emitters own their explicit wire representations; service IDs are
+assigned by the application, never derived from names.
 """
 
 # IDL type name → C++ type name.
@@ -17,17 +20,3 @@ TYPE_MAP = {
     "bool":    "bool",
     "string":  "char",
 }
-
-
-def cpp_type(idl_type: str) -> str:
-    """Map an IDL type name to its C++ equivalent."""
-    return TYPE_MAP[idl_type]
-
-
-def fnv1a_32(s: str) -> int:
-    """FNV-1a 32-bit hash. Used to derive serviceId from the service name."""
-    h = 0x811c9dc5
-    for b in s.encode("utf-8"):
-        h ^= b
-        h = (h * 0x01000193) & 0xFFFFFFFF
-    return h

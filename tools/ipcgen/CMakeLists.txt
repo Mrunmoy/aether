@@ -8,7 +8,7 @@ install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/" DESTINATION share/aether_ipcgen
     PATTERN cmake EXCLUDE PATTERN aether-ipcgen.py EXCLUDE)
 install(FILES aether-ipcgen.py DESTINATION bin)
 install(FILES ../../LICENSE DESTINATION share/aether_ipcgen)
-install(FILES ../../doc/core-idl.md DESTINATION share/doc/aether_ipcgen)
+install(FILES ../../doc/core-idl.md ../../doc/MIGRATION_IDL_2.md DESTINATION share/doc/aether_ipcgen)
 configure_package_config_file(cmake/aether_ipcgenConfig.cmake.in
     "${CMAKE_CURRENT_BINARY_DIR}/aether_ipcgenConfig.cmake"
     INSTALL_DESTINATION lib/cmake/aether_ipcgen)

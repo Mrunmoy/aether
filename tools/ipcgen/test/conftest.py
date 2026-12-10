@@ -10,15 +10,6 @@ def parse(text: str) -> IdlFile:
     return Parser(tokens).parse()
 
 
-def make_idl(methods=None, notifications=None, name="Foo") -> IdlFile:
-    """Build an IdlFile AST directly for emitter tests."""
-    return IdlFile(
-        service_name=name,
-        methods=methods or [],
-        notifications=notifications or [],
-    )
-
-
 DEVICE_MONITOR_IDL = """\
 service DeviceMonitor
 {

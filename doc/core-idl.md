@@ -1,8 +1,10 @@
-# Portable C++20 IDL bindings
+# Aether 2.0 portable IDL bindings
 
-The `core_cpp` backend adds caller-storage codecs and typed asynchronous RPC
-bindings to Aether's existing IDL compiler. It reuses the existing lexer and AST with a portable-only parser subclass. The `cpp`, `c_api`, `python`, and `aether_lite` backends retain their
-existing behavior and output formats.
+The generator emits bounded C++20 (`core_cpp`, the default), C99 (`core_c`),
+and hosted Python (`core_python`) codecs and bindings from the shared IDL lexer
+and AST. The former `cpp`, `c_api`, `python`, and `aether_lite` backends and
+receiver-thread `tools/aether_ipc` runtime were removed in 2.0. This is an
+intentional API and wire break; see [the migration guide](MIGRATION_IDL_2.md).
 
 ```sh
 python3 -m tools.ipcgen tools/ipcgen/test/fixtures/core/sensor.idl \
@@ -12,8 +14,8 @@ python3 -m tools.ipcgen tools/ipcgen/test/fixtures/core/sensor.idl \
 This creates `sensor_core.hpp` and `sensor_schema.json`. Include the generated
 header and link `aether::core`. The header requires C++20, but no exceptions,
 RTTI, allocator, hosted client base, executor, or background thread. IDs and
-versions accept decimal or `0x` CLI notation. Both flags are mandatory for this
-backend and rejected for legacy backends so they cannot be silently ignored.
+versions accept decimal or `0x` CLI notation. Both flags are mandatory for every backend, including the default.
+Service IDs and schema versions must be nonzero; identities are never hashed from names.
 
 ## Supported schema subset
 
@@ -25,11 +27,9 @@ each standalone type must encode to at most 64 bytes. Structure nesting is
 limited to 16 levels. Generated types and members use snake_case names in
 `aether::generated::<service_name>`.
 
-The backend rejects unsupported types rather than silently omitting them. Portable notifications and topic contracts are
-described below. Legacy backends continue to
-support their existing strings, floats, and notifications. In particular, no
-new semantics are assigned to the legacy backends’ `string[N]` representation.
-The portable backends define their own strict bounded UTF-8 representation below.
+Unsupported types fail generation rather than being silently omitted. Notifications
+and topic contracts are described below. Bounded `string[N]` uses the strict UTF-8
+representation documented below, not the removed native-layout string format.
 
 The semantic pass checks service/method/version ranges, enum values, fixed bounds,
 encoded sizes, C++ keywords, ASCII identifier syntax, and collisions introduced
@@ -78,7 +78,7 @@ or prove compatibility with an older manifest.
 
 These application codecs are separate from transport framing. They are not
 wire-compatible replacements for legacy native-layout C++ output, legacy
-Aether-lite framing, or the existing Python client protocol. The `core_c` and `core_python` backends below share these portable application
+Aether-lite framing, or the removed Python client protocol. The `core_c` and `core_python` backends below share these portable application
 encodings and the versioned transport envelope.
 
 ## Codecs and asynchronous client
@@ -144,7 +144,7 @@ reports them and does not silently fabricate success.
 
 ## Bounded sequences and typed events
 
-Only `core_cpp` adds `T[max=N]` syntax. Its generated
+All three backends support `T[max=N]` syntax. The C++ generated
 `bounded_sequence<T, N>` owns a fixed `std::array` named `values` and a `uint16_t`
 active count named `size`. The wire encoding is a two-byte little-endian count
 followed by exactly that many elements, including their own encodings for nested
@@ -225,8 +225,7 @@ standalone core and generated-host tests.
 ## Portable C99 and Python backends
 
 Use the same schema, `--service-id`, and `--schema-version` with `--backend core_c`
-or `--backend core_python`. Existing `c_api`, `python` and `aether_lite` outputs
-are unchanged. The portable manifests describe identical bytes across all three
+or `--backend core_python`. The former `c_api`, `python` and `aether_lite` outputs are removed. The portable manifests describe identical bytes across all three
 backends. The new targets support the same integer/bool/enum/struct/fixed-array/
 bounded-sequence fields and six-byte schema prefixes. C-specific generated-name
 collisions and C99 reserved field names reject before writing outputs.
