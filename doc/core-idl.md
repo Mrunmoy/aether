@@ -78,8 +78,8 @@ or prove compatibility with an older manifest.
 
 These application codecs are separate from transport framing. They are not
 wire-compatible replacements for legacy native-layout C++ output, legacy
-Aether-lite framing, or the existing Python client protocol. Cross-language
-portable bindings remain a later migration step.
+Aether-lite framing, or the existing Python client protocol. The `core_c` and `core_python` backends below share these portable application
+encodings and the versioned transport envelope.
 
 ## Codecs and asynchronous client
 
@@ -106,8 +106,9 @@ returns separate codec and RPC completion results. Pending, cancelled, timed-out
 shutdown, and transport-failure results leave the typed response unchanged.
 Malformed terminal response payloads are consumed, reported through the codec
 status, and leave typed output unchanged. The pending entry is then reusable.
-Completed responses expose the core's `remote_status`; interpret its bits as
-`int32_t` for the IDL method's service status. Codec errors, local lifecycle
+Completed responses expose the core's `remote_status`; application service statuses are in `0..0x7fffffff`. A high-bit status is a
+framework failure, reported as `codec_status::remote_failure` with the original
+`remote_status` and unchanged typed output. Codec errors, local lifecycle
 outcomes, and remote service status are distinct results and must all be checked.
 
 Tickets are method-specific C++ types carrying a correlation key. Use the ticket
@@ -127,7 +128,9 @@ typed ticket, updating neither output on rejection.
 
 The application executes its handler once, immediately or later using its own
 bounded storage. It then calls `respond_<method>(sender, sender_generation,
-ticket, int32_service_status, response)`. This encodes the response and uses the
+ticket, int32_service_status, response)`. Negative service statuses reject before
+publication; despite the legacy IDL `int` spelling, the portable application
+status domain is nonnegative `0..0x7fffffff` in every portable backend. This encodes the response and uses the
 same core message sender as ordinary RPC. The sender and caller-owned data must
 remain valid for the call; no data references are retained afterward.
 
@@ -215,7 +218,96 @@ autoloaded pytest plugins are not required; an isolated run is:
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/ -q
 ```
 
-This backend does not yet qualify generated C99/Python interoperability, native
-process service discovery, protected-domain authorization, or embedded execution
-of the generated services. Those capabilities must not be inferred from the
+These tests do not qualify native process service discovery, protected-domain
+authorization, or embedded execution of the generated services. Those capabilities must not be inferred from the
 standalone core and generated-host tests.
+
+## Portable C99 and Python backends
+
+Use the same schema, `--service-id`, and `--schema-version` with `--backend core_c`
+or `--backend core_python`. Existing `c_api`, `python` and `aether_lite` outputs
+are unchanged. The portable manifests describe identical bytes across all three
+backends. The new targets support the same integer/bool/enum/struct/fixed-array/
+bounded-sequence fields and six-byte schema prefixes. C-specific generated-name
+collisions and C99 reserved field names reject before writing outputs.
+
+`core_c` emits `<service>_core.h` and `.c`. Link these with `aether_lite_core`
+and its protocol dependency. Records are caller-owned C structs, fixed arrays,
+and bounded `{values[N], size}` fields. Enums are uint32 typedefs with prefixed
+constants so values above C's signed enum range remain representable. Booleans
+are validated uint8 values. Record codec functions return a prefixed codec status;
+encoders report actual byte count through an output size pointer. Input values,
+output buffers and size pointers must be valid live storage; size pointers must
+not alias the value or byte buffer. Encoding failure preserves both output bytes
+and output size; decoding failure preserves the destination. Stack scratch is
+bounded at 64 bytes plus decoded record storage. There is no allocator or I/O.
+
+Fill a caller-owned `<service>_handlers` table with a context and typed callbacks.
+`<service>_register_service(runtime, &handlers)` registers the service contract;
+`<service>_register_<event>(runtime, &handlers)` registers each notification
+explicitly. Check every registration result; there is no hidden multi-registration
+transaction. Tables/context must outlive their registrations, stay stable during
+calls, and follow the portable runtime's serialized/no-reentrancy contract.
+Use the runtime's explicit unregister operation before reclaiming callback state.
+Missing handlers, wrong message kind, malformed schema, or insufficient response
+capacity reject without executing the application handler. The dispatch wrapper
+requires room for the method's maximum response before execution, so a side effect
+cannot precede a predictable capacity rejection. Application callbacks must return
+`0..0x7fffffff`; out-of-domain statuses and invalid prepared response values become
+the runtime's framework handler-failure response. Accepted responses remain in the
+runtime TX buffer: partial writes/backpressure never rerun the application callback.
+`<service>_send_<event>` encodes a notification and uses the runtime's single TX slot.
+Topic event codecs are emitted, but C ledger/publication wrappers are not.
+
+`core_python` emits a standalone `<service>_core.py` using only Python's standard
+library. Record codecs accept exact-key dictionaries, with lists/tuples for
+arrays, integers for enum values and real `bool` values for booleans. Decode returns
+fresh dictionaries/lists; bounds, enum membership, integer ranges, exact lengths,
+and prefixes are checked with `CodecError`. This is hosted Python and allocates;
+it makes no embedded or real-time claim. Topic records have codecs, with no shared
+memory mapping or lease helper.
+
+The generated `Client(generation, capacity=8, max_payload=64)` is caller-driven:
+
+```python
+client = telemetry_core.Client(generation=77)
+offer_frame = client.negotiate()
+# Application transmits bytes and assembles one complete returned envelope.
+client.accept_frame(ack_frame)  # validates control contract/correlation/version/limit
+request, frame = client.submit_exchange({"value": {"samples": [10, 20]}}, deadline=100)
+# Application owns transmission, framing, deadlines and transport failure handling.
+client.accept_frame(response_frame)
+completion = client.collect(request)
+```
+
+Negotiation uses protocol version 1 control-contract offer/ack, with exact reserved
+fields and the selected payload limit checked against the offer. The generation
+must be nonzero and fresh for the transport session; no reconnect is implicit.
+`encode_frame`/`decode_frame` implement the shared 32-byte header, bounded payload
+and CRC32 trailer; CRC detects corruption and is not authentication. Client payload
+limits are 16–64 bytes. `accept_frame` accepts exactly one complete envelope, not
+an arbitrary stream chunk. Callers assemble bounded frames, handle short I/O and
+set handshake timeouts themselves. There is no socket, hidden reader, thread or
+blocking wait in the generated module.
+
+Submission reserves a pending slot and returns `(Ticket, frame_bytes)`; this is
+preparation, not a claim of successful transport delivery. On send failure the
+caller cancels locally or calls `shutdown("transport_failure")`. `poll` retains all
+entries; `collect` removes only terminal entries. Responses may arrive out of order;
+unknown, duplicate, late, wrong-contract and stale-generation frames reject.
+Malformed terminal application data is retained as a `malformed` completion;
+framework high-bit statuses are retained as `remote_failure` without attempting
+typed response decode. `expire(monotonic_tick)`, `cancel`, and `shutdown` are
+explicit local operations; they do not send remote cancellation. Identities never
+wrap. Notification methods prepare notification envelopes; accepted incoming
+notifications return `(event_name, decoded_value)` directly to caller routing.
+No automatic subscription or handler scheduling occurs.
+
+Cross-language tests compile generated C99 with strict warnings and generated
+C++20 with exceptions/RTTI disabled. The generated C++ client and stream bridge
+invoke actual generated C99 service callbacks through fragmented frames. The
+hosted Python client negotiates with and exchanges requests/notifications with
+that same generated C99 service in a test process. Literal byte vectors, signed
+boundaries, bounded sequences, framework errors, out-of-order completion and
+ownership of pending slots are checked. This is host interoperability evidence,
+not embedded board, protected-domain, or network security qualification.

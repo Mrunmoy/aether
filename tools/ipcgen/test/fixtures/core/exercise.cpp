@@ -139,7 +139,8 @@ void typed_async_exchange()
         prepared[i] = {decoded[i].samples[0], api::mode::on};
         prepared[i].result.value = static_cast<std::uint16_t>(prepared[i].result.value + 1);
     }
-    auto sent = api::server::respond_exchange(core::as_sender(responses), 1, tickets[1], -7, prepared[1]);
+    CHECK(api::server::respond_exchange(core::as_sender(responses), 1, tickets[1], -1, prepared[1]).codec == api::codec_status::invalid_value);
+    auto sent = api::server::respond_exchange(core::as_sender(responses), 1, tickets[1], 7, prepared[1]);
     CHECK(sent.codec == api::codec_status::ok && sent.transport == core::error::ok);
     sent = api::server::respond_exchange(core::as_sender(responses), 1, tickets[0], 0, prepared[0]);
     CHECK(sent.codec == api::codec_status::ok && sent.transport == core::error::full);
@@ -155,7 +156,7 @@ void typed_async_exchange()
     const auto collected_second = client.collect_exchange(second.ticket, second_output);
     CHECK(collected_second.codec == api::codec_status::ok);
     CHECK(collected_second.operation.status == core::rpc_status::ok);
-    CHECK(std::bit_cast<std::int32_t>(collected_second.operation.remote_status) == -7);
+    CHECK(std::bit_cast<std::int32_t>(collected_second.operation.remote_status) == 7);
     CHECK(second_output.result.value == 21 && second_output.state == api::mode::on);
     sent = api::server::respond_exchange(core::as_sender(responses), 1, tickets[0], 0, prepared[0]);
     CHECK(sent.transport == core::error::ok && handler_runs == 2);
