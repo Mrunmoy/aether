@@ -412,6 +412,7 @@ int main(int argc, char** argv)
     std::uint64_t next_tick = region.start, next_rpc = region.start, produced = 0;
     std::size_t peak_resources = 0, peak_leases = 0;
     bool closing = false;
+    std::uint64_t next_report = region.start + 60 * k_second;
     for (;;)
     {
         drain(parent_wake);
@@ -502,6 +503,18 @@ int main(int argc, char** argv)
             peak_resources = counts.resources;
         if (counts.leases > peak_leases)
             peak_leases = counts.leases;
+        if (current >= next_report)
+        {
+            rusage sample{};
+            CHECK(getrusage(RUSAGE_SELF, &sample) == 0);
+            std::printf("HEARTBEAT elapsed_ns=%llu produced=%llu live_resources=%zu "
+                        "live_leases=%zu maxrss_kib=%ld\n",
+                        static_cast<unsigned long long>(current - region.start),
+                        static_cast<unsigned long long>(produced), counts.resources, counts.leases,
+                        sample.ru_maxrss);
+            CHECK(std::fflush(stdout) == 0);
+            next_report += 60 * k_second;
+        }
         if (closing && !active && counts.resources == 0)
             break;
         // Recheck time on every return; absolute schedule avoids cumulative drift.
@@ -541,12 +554,13 @@ int main(int argc, char** argv)
     CHECK(thread_count() == 1);
     rusage usage{};
     CHECK(getrusage(RUSAGE_SELF, &usage) == 0);
-    std::printf("PASS seconds=%u produced=%llu reclaimed=%llu peak_resources=%zu peak_leases=%zu "
-                "configured_acquisition_bytes_per_second=163840 shared_bytes=%zu parent_maxrss_kib=%ld "
-                "parent_voluntary_switches=%ld parent_involuntary_switches=%ld\n",
-                seconds, static_cast<unsigned long long>(produced),
-                static_cast<unsigned long long>(storage.reclaimed), peak_resources, peak_leases,
-                sizeof(shared), usage.ru_maxrss, usage.ru_nvcsw, usage.ru_nivcsw);
+    std::printf(
+        "PASS seconds=%u produced=%llu reclaimed=%llu peak_resources=%zu peak_leases=%zu "
+        "configured_acquisition_bytes_per_second=163840 shared_bytes=%zu parent_maxrss_kib=%ld "
+        "parent_voluntary_switches=%ld parent_involuntary_switches=%ld\n",
+        seconds, static_cast<unsigned long long>(produced),
+        static_cast<unsigned long long>(storage.reclaimed), peak_resources, peak_leases,
+        sizeof(shared), usage.ru_maxrss, usage.ru_nvcsw, usage.ru_nivcsw);
     std::printf("elapsed_ns=%llu parent_threads=1 integrity_failures=0 remaining_resources=0 "
                 "remaining_leases=0\n",
                 static_cast<unsigned long long>(now() - region.start));

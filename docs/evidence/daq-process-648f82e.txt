@@ -1,0 +1,30 @@
+Commit-pinned standalone Aether DAQ development run, not endurance acceptance.
+revision=648f82e4fda5d0e79bf219ad18def0a7a0a031e3
+duration_seconds=8
+started_utc=2026-12-10T02:18:44Z
+Linux linux-gfx-dt 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
+c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+exit_status=0
+finished_utc=2026-12-10T02:18:57Z
+
+consumer=0 threads=1 maxrss_kib=768 voluntary_switches=321 involuntary_switches=2
+consumer=0 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+consumer=1 threads=1 maxrss_kib=1024 voluntary_switches=251 involuntary_switches=1
+consumer=1 accepted=246 rejected=74 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=2 wake_batches=126
+consumer=2 threads=1 maxrss_kib=640 voluntary_switches=321 involuntary_switches=0
+consumer=2 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+consumer=3 threads=1 maxrss_kib=896 voluntary_switches=321 involuntary_switches=0
+consumer=3 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+PASS seconds=8 produced=320 reclaimed=320 peak_resources=65 peak_leases=67 configured_acquisition_bytes_per_second=163840 shared_bytes=674368 parent_maxrss_kib=3456 parent_voluntary_switches=798 parent_involuntary_switches=35
+elapsed_ns=8000657622 parent_threads=1 integrity_failures=0 remaining_resources=0 remaining_leases=0
+
+207038d6a2688e43086a3cc74cb5ce68c6e2ce4acacf2023c34de97510acfb06  source.tar.gz
+260e248e9f5fe36d91f36bc43a83da2af5194fa4b9de2f43e0d2d7028f8a6a8d  sdk.tar.gz
+d896fff5004bd8d9a22839b8d652f0a220d14be821f982c900ce33ebefaf0608  campaign-build/aether_daq_campaign
+
+Only installed/extracted SDKs were used for the workload build.
+No actual Aeolus/Ouroboros integration is implied.

@@ -1,7 +1,12 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_shared_memory VERSION 2.0.0 LANGUAGES CXX)
+option(AETHER_SHARED_MEMORY_UNQUALIFIED_PLATFORM "Enable unqualified Darwin/Windows development builds" OFF)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    message(FATAL_ERROR "This shared-memory ABI is currently qualified only on Linux")
+    if(NOT AETHER_SHARED_MEMORY_UNQUALIFIED_PLATFORM OR
+       NOT CMAKE_SYSTEM_NAME MATCHES "^(Darwin|Windows)$")
+        message(FATAL_ERROR "This shared-memory ABI is currently qualified only on Linux; Darwin/Windows development requires explicit AETHER_SHARED_MEMORY_UNQUALIFIED_PLATFORM")
+    endif()
+    message(WARNING "Building an unqualified shared-memory platform ABI; native execution evidence is required before acceptance")
 endif()
 add_library(aether_shared_memory STATIC src/shared_memory.cpp)
 add_library(aether::shared_memory ALIAS aether_shared_memory)
@@ -9,11 +14,18 @@ target_include_directories(aether_shared_memory PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>)
 target_compile_features(aether_shared_memory PUBLIC cxx_std_20)
-target_compile_options(aether_shared_memory PRIVATE
-    -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror
-    -fno-exceptions -fno-rtti)
+if(MSVC)
+    target_compile_options(aether_shared_memory PRIVATE /W4 /WX /GR-)
+else()
+    target_compile_options(aether_shared_memory PRIVATE
+        -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror
+        -fno-exceptions -fno-rtti)
+endif()
 option(AETHER_SHARED_MEMORY_TESTS "Build Linux independent-process tests" ON)
 if(AETHER_SHARED_MEMORY_TESTS)
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        message(FATAL_ERROR "These process fixtures require Linux; use platform-native adapter tests for development, not a claimed pass")
+    endif()
     enable_testing()
     find_package(Threads REQUIRED)
     add_executable(aether_shared_thread_tests tests/shared_thread_test.cpp)

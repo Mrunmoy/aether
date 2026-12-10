@@ -299,3 +299,18 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
 - This is actual AArch64 executable emulation, not physical execution or native
   performance evidence. Binary hashes and limits are recorded in
   `docs/evidence/aarch64-2026-12-10.txt`.
+
+### 2026-12-10 — native IPC and real-time DAQ process workload
+
+- Integrated caller-driven Linux IPC passed 16/16 via `tools/build.sh native`,
+  including 2000 asynchronous RPCs with eight requests per native wake batch,
+  process termination/reconnect, exact descriptor cleanup and one thread per
+  participant. An initial approval-review timeout was retried once successfully;
+  actual Unix socket execution required leaving the socket-restricting sandbox.
+- `tools/build.sh daq 8 648f82e` built an exact committed archive, installed and
+  extracted its SDK, and executed five independent processes for at least eight
+  seconds. It produced/reclaimed 320 blocks at configured 160 KiB/s. The three
+  fast consumers accepted every block; storage stalled twice with explicit
+  rejection. All 128 RPCs reached accounted terminal states. Every process had
+  one thread. Raw results, binary/source/SDK hashes are retained in
+  `docs/evidence/daq-process-648f82e.txt`. This is not eight-hour endurance.
