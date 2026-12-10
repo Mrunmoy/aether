@@ -42,6 +42,8 @@ case "$operation" in
     noalloc) run_host noalloc -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_DETECT_ALLOCATIONS=ON ;;
     examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
     ipc) run_host ipc -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_SHARED_MEMORY=ON ;;
+    native) run_host native -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_LINUX_IPC=ON ;;
+    daq) "$root_dir/qualification/daq/run.sh" "${2:-8}" "${3:-HEAD}" ;;
     tsan)
         tsan_compiler="${AETHER_TSAN_CXX:-}"
         if [[ -z "$tsan_compiler" ]]; then
@@ -146,7 +148,7 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc noalloc benchmark codegen format format-fix clean
+  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native daq noalloc benchmark codegen format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t
