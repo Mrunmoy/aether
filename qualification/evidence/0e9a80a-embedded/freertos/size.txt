@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  14136	      8	  15152	  29296	   7270	/tmp/aether-final-0e9-qualification/freertos/firmware/aether_freertos

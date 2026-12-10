@@ -1,0 +1,56 @@
+{
+  "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+  "inputs": {
+    "/tmp/aether-final-0e9-qualification/source.tar.gz": {
+      "sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "bytes": 9668514
+    },
+    "/tmp/aether-final-0e9-qualification/freertos/kernel.tar": {
+      "sha256": "606a40a437b372a2269a95b549b36e9172bec85712d7de30299bd2088727c1a4",
+      "bytes": 18339840
+    },
+    "/tmp/aether-final-0e9-qualification/threadx/kernel.tar": {
+      "sha256": "f1605e683ec4ff00d3b3858fa21968d97bf28dc33948f8db5be36412ff935d76",
+      "bytes": 2396160
+    },
+    "/tmp/aether-final-0e9-qualification/zephyr/zephyr.tar": {
+      "sha256": "c4a2487e5c08606bb639f5311df1cf96b63b7a2ef4ac2386506439b82e03e1b1",
+      "bytes": 258744320
+    },
+    "/tmp/aether-final-0e9-qualification/zephyr/cmsis.tar": {
+      "sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546",
+      "bytes": 3276800
+    },
+    "/tmp/aether-final-0e9-qualification/zephyr/cmsis_6.tar": {
+      "sha256": "fb97ba322ad405ac9fa2d41ec805fc1af62b7074f34a9822c11125178785d8a3",
+      "bytes": 19681280
+    }
+  },
+  "binaries": {
+    "/tmp/aether-final-0e9-qualification/generated-m0/firmware/generated_firmware": {
+      "sha256": "416fa75c636e087eecd4aeff6e8dc78db05e7e2d5c5122ea88effcad91d02872",
+      "bytes": 27568
+    },
+    "/tmp/aether-final-0e9-qualification/freertos/firmware/aether_freertos": {
+      "sha256": "415d304477a84aded532d7008ee3aec889bdba43ec787f1a06dc2b08b01b07bd",
+      "bytes": 36132
+    },
+    "/tmp/aether-final-0e9-qualification/threadx/runtime/aether_threadx": {
+      "sha256": "b9724a6fff5b90c2c90a554d9f7b6efb347ff71ae9652ab5ff8585418740bf3c",
+      "bytes": 100200
+    },
+    "/tmp/aether-final-0e9-qualification/zephyr/firmware/zephyr/zephyr.elf": {
+      "sha256": "7350a773c736ce8a341c6df81c280940851a5012a1e2adf7892da94a96674d04",
+      "bytes": 584088
+    }
+  },
+  "kernel_revisions": {
+    "freertos": "6cd736cfeb90ad31223c3c74eb17be6c454863f8",
+    "threadx": "4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae",
+    "zephyr_cmsis": [
+      "zephyr 4c6971ba90a3231092758d876d03f8d73b41554e",
+      "cmsis 512cc7e895e8491696b61f7ba8066b4a182569b8",
+      "cmsis_6 b2dfbe1a20bbd49c2d2c605073799671074bbb30"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  25092	    136	  14975	  40203	   9d0b	/tmp/aether-final-0e9-qualification/zephyr/firmware/zephyr/zephyr.elf

@@ -104,3 +104,9 @@ does not rewrite completed libraries to hide the original failed evidence.
 A new exact-commit, two-build comparison is required before declaring the
 corrected packages reproducible. See the candidate qualification record for the
 actual comparison result; a successful single build is insufficient.
+
+The corrected exact commit `4837ebb22b55e2f71282a32a65f57d23179eef22` subsequently
+passed two independent full five-profile builds. All five SDK archives compared
+byte-for-byte identical; all twenty installed C99/C++ consumer checks and four
+M0 QEMU executions passed. Raw logs, manifests and comparisons are retained in
+[the corrected reproducibility record](../tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md).

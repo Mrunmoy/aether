@@ -1,0 +1,146 @@
+{
+  "source_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+  "source_archives_identical": true,
+  "profiles": {
+    "m0": {
+      "sdk_bytes_identical": true,
+      "archive_sha256": "e594c615f29e77b75bb76be420874125fdf62fdef036df332df571d3b5e5c794",
+      "first_tested_archive": "/tmp/aether-final-4837-arm/first/m0/aether-arm-m0.tar.gz",
+      "repeat_tested_archive": "/tmp/aether-final-4837-arm/repeat/m0/aether-arm-m0.tar.gz",
+      "consumers": {
+        "c": {
+          "first_sha256": "46ea055bc6322ccdeb46d708f391199a25ae473dc7e296957243c3f231a81a15",
+          "repeat_sha256": "46ea055bc6322ccdeb46d708f391199a25ae473dc7e296957243c3f231a81a15",
+          "identical": true,
+          "qualification": "QEMU microbit Cortex-M0 executed",
+          "first_execution": "AETHER INSTALLED ARM C99 SDK PASS\n",
+          "repeat_execution": "AETHER INSTALLED ARM C99 SDK PASS\n"
+        },
+        "cpp": {
+          "first_sha256": "dec77c76cac9e2244f3018f78a2a5d1ab4dce3877997e2ec20504fb38d6aaf05",
+          "repeat_sha256": "dec77c76cac9e2244f3018f78a2a5d1ab4dce3877997e2ec20504fb38d6aaf05",
+          "identical": true,
+          "qualification": "QEMU microbit Cortex-M0 executed",
+          "first_execution": "AETHER INSTALLED ARM CPP SDK PASS\n",
+          "repeat_execution": "AETHER INSTALLED ARM CPP SDK PASS\n"
+        }
+      }
+    },
+    "m0plus": {
+      "sdk_bytes_identical": true,
+      "archive_sha256": "9e693550dda6615605bc947039fc16e4ca30b75df106aa3ff4f5793c7e7085be",
+      "first_tested_archive": "/tmp/aether-final-4837-arm/first/m0plus/aether-arm-m0plus.tar.gz",
+      "repeat_tested_archive": "/tmp/aether-final-4837-arm/repeat/m0plus/aether-arm-m0plus.tar.gz",
+      "consumers": {
+        "c": {
+          "first_sha256": "46ea055bc6322ccdeb46d708f391199a25ae473dc7e296957243c3f231a81a15",
+          "repeat_sha256": "46ea055bc6322ccdeb46d708f391199a25ae473dc7e296957243c3f231a81a15",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        },
+        "cpp": {
+          "first_sha256": "dec77c76cac9e2244f3018f78a2a5d1ab4dce3877997e2ec20504fb38d6aaf05",
+          "repeat_sha256": "dec77c76cac9e2244f3018f78a2a5d1ab4dce3877997e2ec20504fb38d6aaf05",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        }
+      }
+    },
+    "m4": {
+      "sdk_bytes_identical": true,
+      "archive_sha256": "ea7db93905e60b126d4d7a8a67be3bb329d9dbe4d4ab460030d7a3f120f4128f",
+      "first_tested_archive": "/tmp/aether-final-4837-arm/first/m4/aether-arm-m4.tar.gz",
+      "repeat_tested_archive": "/tmp/aether-final-4837-arm/repeat/m4/aether-arm-m4.tar.gz",
+      "consumers": {
+        "c": {
+          "first_sha256": "622686fdc6a48178f155bcf440b3d83d628641f2ebc74b9e73afceee12b89f57",
+          "repeat_sha256": "622686fdc6a48178f155bcf440b3d83d628641f2ebc74b9e73afceee12b89f57",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        },
+        "cpp": {
+          "first_sha256": "7ccf59ba4c98a5a6e4d6c402fbd85a4578eca198ee1207847242c55445626132",
+          "repeat_sha256": "7ccf59ba4c98a5a6e4d6c402fbd85a4578eca198ee1207847242c55445626132",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        }
+      }
+    },
+    "m7": {
+      "sdk_bytes_identical": true,
+      "archive_sha256": "db2397747c81667692fe34205c9315775cd80bb0eaeff7d2758a6c7424ac0ef7",
+      "first_tested_archive": "/tmp/aether-final-4837-arm/first/m7/aether-arm-m7.tar.gz",
+      "repeat_tested_archive": "/tmp/aether-final-4837-arm/repeat/m7/aether-arm-m7.tar.gz",
+      "consumers": {
+        "c": {
+          "first_sha256": "61218f26339fba5bbd3f1eecb15d80844a5aa92898d6c792810a0bbc5b9957c5",
+          "repeat_sha256": "61218f26339fba5bbd3f1eecb15d80844a5aa92898d6c792810a0bbc5b9957c5",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        },
+        "cpp": {
+          "first_sha256": "2d9ec315467857865656cec4271169b9eecf848b93519e8812aaf9b9940637d3",
+          "repeat_sha256": "2d9ec315467857865656cec4271169b9eecf848b93519e8812aaf9b9940637d3",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        }
+      }
+    },
+    "a9": {
+      "sdk_bytes_identical": true,
+      "archive_sha256": "1c7aaa6b7184da5a1e813a6e895a7d5a07eea256f2eb9dd5ba91d950306e9546",
+      "first_tested_archive": "/tmp/aether-final-4837-arm/first/a9/aether-arm-a9.tar.gz",
+      "repeat_tested_archive": "/tmp/aether-final-4837-arm/repeat/a9/aether-arm-a9.tar.gz",
+      "consumers": {
+        "c": {
+          "first_sha256": "704cbaf0e8bfe024cedb3742761248434dbbf19a9d9c57c01832aa64a1c0c5ff",
+          "repeat_sha256": "704cbaf0e8bfe024cedb3742761248434dbbf19a9d9c57c01832aa64a1c0c5ff",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        },
+        "cpp": {
+          "first_sha256": "cb00a0bf5012d1cb97c5561acc82a43e4860a9db3ba7f2c5981c6102c590a884",
+          "repeat_sha256": "cb00a0bf5012d1cb97c5561acc82a43e4860a9db3ba7f2c5981c6102c590a884",
+          "identical": true,
+          "qualification": "cross-compiled and linked only",
+          "first_execution": null,
+          "repeat_execution": null
+        }
+      }
+    }
+  },
+  "raw_logs": {
+    "/tmp/aether-final-4837-arm/first.log": {
+      "sha256": "f1dfea76d14a61f71ed562b61cb4f67b2b15ecf623782545432e5c20a2eed9f4",
+      "gzip_sha256": "c97b122f2dc9c619ce012d965a9dcad3ea15c681ffb9fcd3aad41f28e6135cc6"
+    },
+    "/tmp/aether-final-4837-arm/first/commands.log": {
+      "sha256": "ee5c14265e49a7ba719600f111386f21af093215e83754f1ac31b1ef07db2b55",
+      "gzip_sha256": "516af05aa93b396a0b2bbb1d970315c31f2ce15a7ef5b553374a15299159986c"
+    },
+    "/tmp/aether-final-4837-arm/repeat.log": {
+      "sha256": "5f862c63e2cafad31a6b574c0987157ae584058fd66dcc8f3b63850f0e0a2a11",
+      "gzip_sha256": "f77b33e07c92f68a46a26bc48bf4925abae60242decae0281ed83e901299f61b"
+    },
+    "/tmp/aether-final-4837-arm/repeat/commands.log": {
+      "sha256": "c30044661003c08fd96c09114f9b07abb26d0fc76c61b81c4449f9ec0ad37914",
+      "gzip_sha256": "08536fdb0a543e8e950257631c1f69d06cfe191c58e63d30b6c247dd5f9cc2c0"
+    }
+  },
+  "source_checkout": "/tmp/aether-final-4837-source",
+  "source_checkout_clean": true
+}
