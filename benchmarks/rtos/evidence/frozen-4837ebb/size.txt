@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  51438	   1368	 380760	 433566	  69d9e	/tmp/aether-threadx-final-4837ebb/build/aether_threadx_benchmark

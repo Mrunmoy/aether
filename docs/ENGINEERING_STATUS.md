@@ -392,3 +392,40 @@ Independent review identified a Linux service dispatch fairness issue under a
 one-request budget with multiple continuously ready clients. A bounded rotating
 start and focused regression are being implemented before feature freeze. The
 five endurance campaigns have not begun, and integration/publication remain pending.
+
+
+### 2026-12-10 — frozen candidate and endurance launch
+
+Frozen implementation: `4837ebb22b55e2f71282a32a65f57d23179eef22`.
+The service fairness correction, shared C ABI, migrated examples, legacy
+retirement and formatting are complete. Final native qualification at `0e9a80a`
+passed 30 CTests, 139 generator tests and 16 Python stream tests, including the
+full sanitizer configuration. Allocation checks, TSan, 100,000 codec fuzz inputs,
+actual RTOS execution, generated Cortex-M0 firmware and 16 AArch64 tests passed.
+The retained runtime/build blob inventory establishes equivalence through the
+frozen revision. See `qualification/evidence/0e9a80a-native` and
+`qualification/evidence/0e9a80a-embedded` for exact commands, hashes and limits.
+
+All eight native/language SDK selections reproduced byte-for-byte in two exact
+`0e9a80a` builds. ARM archive timestamp nondeterminism was diagnosed and fixed
+with explicit deterministic archiver flags; all five profiles reproduced at the
+frozen revision, with 20 extracted consumer links and four M0 executions passing.
+Final IPC evidence contains 120,000 measured samples across 12 runs; final
+ThreadX evidence contains 2,512 verified samples. Neither establishes general
+performance superiority or physical MCU timing.
+
+Five independent 28,800-second runners launched at 03:45:03 UTC on 2026-12-10
+against the frozen revision, under `/tmp/aether-endurance-4837ebb`. Shared, RPC,
+and lifecycle use `qualification/processes/run.sh --mode MODE --seconds 28800
+--seed 20261210 --revision FULL_SHA --output NEW_DIRECTORY`; stream uses the
+equivalent stream runner at nice 10; DAQ uses `AETHER_DAQ_OUTPUT=NEW_DIRECTORY
+qualification/daq/run.sh 28800 FULL_SHA`. Startup tests passed and native process
+inspection confirmed reduced scheduling priority. Build/startup time does not
+count toward each binary's required duration. These campaigns are running, not
+accepted; final terminal evidence must establish duration and accounting.
+
+See `qualification/FREEZE.md` for freeze and acceptance rules. Native macOS and
+Windows execution remains unavailable. Final Aeolus/Ouroboros integration is
+deferred until their qualified installed packages are available; reference
+adapters do not count. No dependency repository, publication setting, tag or
+remote branch was modified.
