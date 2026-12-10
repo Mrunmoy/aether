@@ -429,3 +429,24 @@ Windows execution remains unavailable. Final Aeolus/Ouroboros integration is
 deferred until their qualified installed packages are available; reference
 adapters do not count. No dependency repository, publication setting, tag or
 remote branch was modified.
+
+
+### 2026-12-10 — delivery audit and interrupted runners
+
+The requirement audit added an explicit example execution matrix and a map of
+existing native reference integration boundaries. It found a missing Python SDK
+licence and an unstated pytest dependency in the prepared release packaging job.
+Both were corrected at `e1a86cf`; two exact-source Python-only package runs passed
+and reproduced their outputs, including byte-identical installed/source licences.
+The old Python archive is superseded. All 156 recorded runtime/build blobs remain
+unchanged; ongoing campaign binaries are not rebuilt for packaging-only changes.
+
+At 03:55:56 UTC, the stream and DAQ runner tool handles reported exit 143; their
+processes were absent and neither had a terminal result. The cause of signal
+termination is not established. Raw interrupted evidence remains untouched.
+These attempts do not qualify any part of the required continuous duration.
+Fresh full-duration runs use transient user services
+`aether-qualification-stream-4837ebb` and `aether-qualification-daq-4837ebb`, with
+new `retry-stream`/`retry-daq` directories under the original evidence root.
+The other three original campaign processes remained live and were not restarted.
+All five still require complete terminal duration/accounting evidence.

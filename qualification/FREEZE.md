@@ -3,8 +3,9 @@
 The frozen implementation revision is
 `4837ebb22b55e2f71282a32a65f57d23179eef22` (Aether 2.0.0 local candidate).
 Later evidence and documentation commits do not change this implementation.
-Any runtime, protocol, or build change requires renewed qualification and a new
-freeze before release acceptance.
+Any runtime, protocol, or compilation-input change requires renewed qualification
+and a new freeze before release acceptance. Packaging-only corrections require
+separate exact-source package qualification and recorded runtime equivalence.
 
 Native correctness, sanitizers, allocation checks, fuzzing, actual RTOS tests,
 AArch64 execution, and independently extracted native SDK consumers were
@@ -42,3 +43,16 @@ reported to their owner.
 This freeze authorizes neither publication nor a release claim. The candidate
 and its local recovery artifacts are retained while outstanding acceptance
 gates remain open.
+
+## Packaging correction after runtime freeze
+
+Revision `e1a86cf4d0aaff8bfa9a80cfff84bb14b4ba7773` adds the missing project licence
+to the Python SDK and explicitly installs pytest in the prepared release job.
+It changes neither compiled runtime inputs nor campaign sources. The recorded
+156-entry runtime/build inventory remains identical to the frozen revision.
+Two exact-source Python package runs passed extracted tests and licence byte
+comparison and reproduced every output. See
+[corrected Python SDK evidence](../tools/package_evidence/e1a86cf-python/README.md).
+The older `0e9a80a` Python SDK is superseded for delivery; the other independently
+qualified SDKs retain their actual provenance. This packaging correction does
+not relabel or restart the unchanged-runtime endurance evidence.
