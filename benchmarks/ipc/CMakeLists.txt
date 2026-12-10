@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.20)
+project(aether_ipc_benchmark LANGUAGES CXX)
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    message(FATAL_ERROR "This two-process benchmark requires native Linux")
+endif()
+find_package(aether_core 2 CONFIG REQUIRED)
+find_package(aether_shared_memory 2 CONFIG REQUIRED COMPONENTS sender)
+add_executable(ipc_benchmark main.cpp)
+target_link_libraries(ipc_benchmark PRIVATE aether::shared_sender)
+target_compile_features(ipc_benchmark PRIVATE cxx_std_20)
+set_target_properties(ipc_benchmark PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_options(ipc_benchmark PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror -fno-exceptions -fno-rtti)
