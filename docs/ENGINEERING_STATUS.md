@@ -141,3 +141,30 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
 - GCC11 Release, Clang20 Release and ASan/UBSan with default leak detection passed
   five test executables through the canonical scripts. This remains serialized
   model qualification, not protected-process or real ecosystem integration.
+
+### 2026-12-10 — bounded stream decoding and fuzz sample
+
+- Added caller-driven stream buffering with explicit per-call byte budget,
+  stable ready-frame views, backpressure and suffix resynchronization. Timeouts
+  use explicit caller reset; no UART/USB driver execution is claimed.
+- Wire-codec libFuzzer sample at `baca9764e6dd9d01fbd67631cc2db11375528a1b`:
+  seed 20261210, maximum input 292 bytes, requested 30 seconds, completed
+  3,428,206 runs in 31 seconds with ASan/UBSan and default leak checks, no failure.
+  Binary SHA-256:
+  `bd42bc4bb2d8d46b15218b9ca0c00ff92c00cb02ca29ef25c781231b681649eb`.
+  Raw output: [fuzz log](evidence/wire-fuzz-2026-12-10.log). This short sample
+  is neither exhaustive proof nor one of the required eight-hour campaigns.
+
+### 2026-12-10 — independent subscription progress
+
+- Added brokerless descriptor publication over one exclusive ordinary channel
+  per subscriber. Publication prevalidates its per-subscriber result capacity;
+  queue or lease exhaustion rejects that delivery without consuming another
+  subscriber's progress. No acquisition payload is copied into these queues.
+- Failed rollback release retains its lease for retry. Unsubscribe drains queued
+  leases and preserves already collected consumer leases. Reclamation failures
+  and retired leases are accounted separately.
+- Seven integrated test executables passed GCC11 Release, Clang20 Release and
+  ASan/UBSan with default leak detection. The expanded archive cross-compiled
+  for M0/M0+/M4/M7/A9; the existing channel/wire firmware smoke still passed.
+  This does not mean every new module has executed on an MCU or RTOS.

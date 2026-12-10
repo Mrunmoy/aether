@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_core VERSION 2.0.0 LANGUAGES CXX)
 
-add_library(aether_core STATIC src/channel.cpp src/wire.cpp src/endpoints.cpp src/rpc.cpp src/ownership.cpp)
+add_library(aether_core STATIC src/channel.cpp src/wire.cpp src/endpoints.cpp src/rpc.cpp src/ownership.cpp src/stream.cpp src/pubsub.cpp)
 add_library(aether::core ALIAS aether_core)
 target_include_directories(aether_core PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -46,6 +46,12 @@ if(AETHER_CORE_BUILD_TESTS)
     add_executable(aether_ownership_tests tests/ownership_test.cpp)
     target_link_libraries(aether_ownership_tests PRIVATE aether::core)
     add_test(NAME aether_ownership_tests COMMAND aether_ownership_tests)
+    add_executable(aether_stream_tests tests/stream_test.cpp)
+    target_link_libraries(aether_stream_tests PRIVATE aether::core)
+    add_test(NAME aether_stream_tests COMMAND aether_stream_tests)
+    add_executable(aether_pubsub_tests tests/pubsub_test.cpp)
+    target_link_libraries(aether_pubsub_tests PRIVATE aether::core)
+    add_test(NAME aether_pubsub_tests COMMAND aether_pubsub_tests)
 endif()
 
 include(GNUInstallDirs)

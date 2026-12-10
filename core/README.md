@@ -55,6 +55,8 @@ Additional portable modules are documented separately:
 - [Versioned bounded wire envelopes](WIRE.md).
 - [Caller-driven asynchronous RPC](RPC.md).
 - [Shared-buffer ownership ledger](OWNERSHIP.md).
+- [Independent subscription progress](PUBSUB.md).
+- [Incremental stream framing](STREAM.md).
 
 These modules remain opt-in building blocks with explicit caller serialization.
 The hosted runtime has not yet been migrated to them. Build the root with

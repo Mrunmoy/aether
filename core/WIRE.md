@@ -37,8 +37,8 @@ unknown kinds, nonzero reserved fields and zero generations are rejected.
 Incomplete data is distinguished from malformed data. Length limits bound both
 accepted size and CRC work; callers should choose small, practical limits. Every
 CRC operation takes eight iterations per covered byte. This codec does not scan
-for magic or recover a stream after an error. A future stream adapter must define
-bounded buffering, deadlines, resynchronization and peer rejection policy.
+for magic or recover a stream after an error. The [stream decoder](STREAM.md) adds bounded buffering and resynchronization;
+its caller must supply timeout and peer rejection policy.
 
 ## Independent golden vector
 
