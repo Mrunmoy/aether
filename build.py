@@ -54,6 +54,8 @@ def main():
         run(["ctest", "--test-dir", directory, "-C", "Release", "--output-on-failure",
              "--no-tests=error", "--timeout", "60"], env=env)
         run([sys.executable, "-m", "pytest", "tools/ipcgen/test/", "-q"], env=env)
+        if platform.system() == "Linux":
+            run([sys.executable, "-m", "pytest", "tools/aether_stream/tests/", "-q"], env=env)
     if args.package:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         destination = tempfile.mkdtemp(prefix="aether-sdk-")

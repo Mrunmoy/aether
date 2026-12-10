@@ -118,6 +118,12 @@ case "$operation" in
         run_host clang -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$clang_compiler" \
             -DCMAKE_C_COMPILER="${AETHER_CLANG_CC:-${clang_compiler/clang++/clang}}" "${clang_options[@]}" ;;
     codegen) PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/ -q ;;
+    python)
+        if [[ "$(uname -s)" != Linux ]]; then
+            printf 'Python stream native qualification currently requires Linux PTY/socketpair support.\n' >&2
+            exit 2
+        fi
+        PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/aether_stream/tests/ -q ;;
     arm64)
         cmake -S . -B build/core-arm64 -DAETHER_CORE_ONLY=ON \
             -DAETHER_BUILD_LITE_CORE=ON -DAETHER_CORE_BUILD_EXAMPLES=ON \
@@ -185,7 +191,7 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native byte-stream hosted daq noalloc benchmark codegen format format-fix clean
+  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc native byte-stream hosted daq noalloc benchmark codegen python format format-fix clean
   benchmark [inline|ipc|threadx]  Finite measurements; see benchmark READMEs for arguments
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message

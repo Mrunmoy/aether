@@ -72,6 +72,8 @@ jobs:
           tools/build.sh hosted
           tools/build.sh byte-stream
           tools/build.sh tsan
+          python3 -m pip install 'pytest>=7,<9'
+          tools/build.sh python
       - name: Independently configured C99 library
         run: |
           cmake -S protocol -B build/c99-only -DCMAKE_BUILD_TYPE=Release
