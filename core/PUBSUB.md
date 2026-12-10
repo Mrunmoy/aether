@@ -97,3 +97,35 @@ subscription handles, retained rollback leases, cleanup denial/retry, reclaim
 failure accounting, and preserving in-flight consumer leases on unsubscribe.
 Checks remain enabled in Release builds. Platform mapping, real process
 termination, concurrent access, and device quiescence are not qualified here.
+
+## Injected descriptor queues and remote consumers
+
+The `publication_queue` overload targets a transport directly. It contains only
+non-owning sender, producer-side inspection and consumer-side receive callbacks;
+no additional message storage is allocated. `as_publication_queue(channel&)`
+preserves the local channel path. The Linux shared-memory adapter sends the same
+40-byte descriptor directly into its actual bounded shared queue. Duplicate
+context registrations are rejected; callers must not register aliases of one
+underlying queue through different contexts.
+
+A remote consumer reads its attached transport view and uses
+`decode_publication` to check descriptor syntax. This decoder is not an
+authorization or mapping operation: the platform must authenticate the sender,
+validate the resource identity/generation/range against its mapping, and retain
+the lease while any CPU or device access remains possible. Acknowledgements
+carry the lease identity back to the ledger owner and must be authenticated as
+the correct borrower before release. Timeout alone never proves quiescence.
+
+`publisher::receive` and `unsubscribe` consume the subscription queue. With a
+remote consumer these calls require an explicit platform-controlled transfer
+of the consumer role after it and its devices are quiescent. They must never
+race that consumer. Unsubscribe releases only descriptors still in the queue;
+leases already held by a consumer remain live. Invalid transport metadata or
+cleanup failure leaves the subscription stopped and retryable.
+
+The development process test publishes one shared 4096-byte resource 32 times
+to an independently executing consumer while a capacity-one slow subscription
+retains its first delivery. It verifies fast=32, slow=1, rejected=31 and one final
+reclamation after all 33 leases retire. Acquisition bytes are initialized once
+and read in shared memory; only descriptors and 12-byte acknowledgements move
+through queues. This finite fixture is not the continuous DAQ acceptance run.

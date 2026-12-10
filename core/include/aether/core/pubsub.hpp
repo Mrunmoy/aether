@@ -3,10 +3,35 @@
 
 #include "aether/core/channel.hpp"
 #include "aether/core/ownership.hpp"
+#include "aether/core/sender.hpp"
 
 namespace aether::core
 {
 inline constexpr std::size_t k_publication_descriptor_size = 40;
+
+struct publication_queue_state
+{
+    error status{error::invalid_argument};
+    std::size_t pending{};
+    std::size_t capacity{};
+};
+
+/** Non-owning exclusive subscription transport. Callbacks must be bounded,
+ * non-reentrant and preserve sender's complete-publication contract. Context
+ * identifies one queue and outlives the subscription. No aliased registrations.
+ * Inspect runs on the producer side; receive requires exclusive consumer access.
+ * Before publisher receive/unsubscribe takes over a remote consumer, the platform
+ * must quiesce that consumer and its devices. This does not retire held leases.
+ */
+struct publication_queue
+{
+    message_sender sender{};
+    void* context{};
+    publication_queue_state (*inspect)(void*) noexcept {};
+    receive_result (*receive)(void*, std::uint64_t, std::span<std::uint8_t>) noexcept {};
+};
+
+[[nodiscard]] publication_queue as_publication_queue(channel& queue) noexcept;
 
 enum class publication_status
 {
@@ -42,7 +67,7 @@ public:
 
 private:
     friend class publisher;
-    channel* m_channel{};
+    publication_queue m_queue{};
     std::uint64_t m_channel_generation{};
     std::uint64_t m_generation{};
     std::uint64_t m_borrower{};
@@ -88,6 +113,10 @@ struct received_publication
     error queue_status{error::ok};
 };
 
+/// Decode syntax only. Mapping authorization, lease authenticity and bounds
+/// against the actual shared resource remain the platform/ledger's responsibility.
+[[nodiscard]] received_publication decode_publication(std::span<const std::uint8_t> bytes) noexcept;
+
 /// Counts describe this call only; reclaim_failed means the lease was retired.
 struct subscription_cleanup
 {
@@ -101,7 +130,7 @@ struct subscription_cleanup
 };
 
 /** Brokerless reliable descriptor fan-out, serialized by its caller.
- * Each subscription uses an exclusive ordinary channel. There is no shared
+ * Each subscription uses an exclusive bounded publication queue. There is no shared
  * work-distribution queue and no payload data copy. Ledger authorization and
  * reclamation callbacks remain the platform boundary. Handles are local IDs,
  * not credentials. All operations and consumer access require lifetime control.
@@ -118,6 +147,8 @@ public:
     /// Queue must be empty, usable, and exclusive until successful unsubscribe.
     [[nodiscard]] subscription_result subscribe(std::uint32_t topic, std::uint64_t borrower,
                                                 channel& queue) noexcept;
+    [[nodiscard]] subscription_result subscribe(std::uint32_t topic, std::uint64_t borrower,
+                                                publication_queue queue) noexcept;
     /// Prevalidate output capacity before any borrow, send, or result write.
     [[nodiscard]] publication_result publish(std::uint64_t caller, std::uint32_t topic,
                                              buffer_descriptor descriptor,

@@ -268,6 +268,42 @@ void multiple_reclaim_failures()
     CHECK(ledger.retry_reclaim(1, second.descriptor) == ownership_status::ok);
     CHECK(ledger.counts().resources == 0);
 }
+
+void injected_queue_validation()
+{
+    platform_state state;
+    resource_entry resources[1];
+    lease_entry leases[1];
+    ownership_ledger ledger(resources, leases, {&state, authorize, reclaim});
+    subscription_entry entries[1];
+    publisher producer(ledger, entries);
+    message_slot slots[1];
+    channel queue(slots);
+    auto adapter = as_publication_queue(queue);
+    auto invalid = adapter;
+    invalid.receive = nullptr;
+    CHECK(producer.subscribe(1, 2, invalid).status == publication_status::invalid_argument);
+    invalid = adapter;
+    invalid.inspect = [](void*) noexcept
+    { return publication_queue_state{error::transport_failure}; };
+    CHECK(producer.subscribe(1, 2, invalid).status == publication_status::invalid_argument);
+    const auto subscription = producer.subscribe(1, 2, adapter);
+    CHECK(subscription.status == publication_status::ok);
+    CHECK(producer.subscribe(2, 3, adapter).status == publication_status::queue_in_use);
+    CHECK(producer.unsubscribe(1, subscription.subscription).removed);
+    CHECK(decode_publication({}).status == publication_status::malformed_descriptor);
+    std::uint8_t bytes[k_publication_descriptor_size]{};
+    CHECK(decode_publication(bytes).status == publication_status::malformed_descriptor);
+    bytes[4] = 1;
+    bytes[32] = 1;
+    CHECK(decode_publication(bytes).status == publication_status::ok);
+    for (unsigned i = 12; i < 20; ++i)
+    {
+        bytes[i] = 255;
+    }
+    bytes[20] = 1;
+    CHECK(decode_publication(bytes).status == publication_status::malformed_descriptor);
+}
 } // namespace
 
 int main()
@@ -277,6 +313,7 @@ int main()
     retained_rollback_and_reclaim();
     interrupted_unsubscribe();
     multiple_reclaim_failures();
+    injected_queue_validation();
     std::printf("publication tests passed; subscription=%zu bytes, publisher=%zu bytes\n",
                 sizeof(subscription_entry), sizeof(publisher));
 }

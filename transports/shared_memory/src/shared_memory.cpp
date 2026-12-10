@@ -236,6 +236,19 @@ std::uint32_t shared_channel::capacity() const noexcept
 {
     return m_capacity;
 }
+shared_pending_result shared_channel::pending() const noexcept
+{
+    if (m_region == nullptr)
+    {
+        return {shared_status::invalid_argument};
+    }
+    const auto& shared = header(m_region);
+    const auto head = shared.head.load(std::memory_order_relaxed);
+    const auto tail = shared.tail.load(std::memory_order_acquire);
+    const auto count = static_cast<std::uint32_t>(head - tail);
+    return count <= m_capacity ? shared_pending_result{shared_status::ok, count}
+                               : shared_pending_result{shared_status::invalid_layout};
+}
 std::uint64_t shared_channel::generation() const noexcept
 {
     return m_generation;

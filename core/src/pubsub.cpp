@@ -42,6 +42,18 @@ bool retired(ownership_status status) noexcept
 }
 } // namespace
 
+publication_queue as_publication_queue(channel& queue) noexcept
+{
+    return {as_sender(queue), &queue,
+            [](void* context) noexcept
+            {
+                const auto& value = *static_cast<channel*>(context);
+                return publication_queue_state{error::ok, value.pending(), value.capacity()};
+            },
+            [](void* context, std::uint64_t generation, std::span<std::uint8_t> bytes) noexcept
+            { return static_cast<channel*>(context)->receive(generation, bytes); }};
+}
+
 publisher::publisher(ownership_ledger& ledger, std::span<subscription_entry> entries) noexcept
     : m_ledger(ledger)
     , m_entries(entries)
@@ -66,7 +78,19 @@ subscription_entry* publisher::find(subscription_handle subscription) noexcept
 subscription_result publisher::subscribe(std::uint32_t topic, std::uint64_t borrower,
                                          channel& queue) noexcept
 {
-    if (!valid() || queue.capacity() == 0 || queue.pending() != 0)
+    return subscribe(topic, borrower, as_publication_queue(queue));
+}
+
+subscription_result publisher::subscribe(std::uint32_t topic, std::uint64_t borrower,
+                                         publication_queue queue) noexcept
+{
+    if (!valid() || !queue.sender.valid() || queue.context == nullptr || queue.inspect == nullptr ||
+        queue.receive == nullptr || queue.sender.generation() == 0)
+    {
+        return {publication_status::invalid_argument};
+    }
+    const auto state = queue.inspect(queue.context);
+    if (state.status != error::ok || state.capacity == 0 || state.pending != 0)
     {
         return {publication_status::invalid_argument};
     }
@@ -76,7 +100,7 @@ subscription_result publisher::subscribe(std::uint32_t topic, std::uint64_t borr
     }
     for (const subscription_entry& entry : m_entries)
     {
-        if (entry.m_active && entry.m_channel == &queue)
+        if (entry.m_active && entry.m_queue.context == queue.context)
         {
             return {publication_status::queue_in_use};
         }
@@ -95,8 +119,8 @@ subscription_result publisher::subscribe(std::uint32_t topic, std::uint64_t borr
             continue;
         }
         ++entry.m_generation;
-        entry.m_channel = &queue;
-        entry.m_channel_generation = queue.generation();
+        entry.m_queue = queue;
+        entry.m_channel_generation = queue.sender.generation();
         entry.m_borrower = borrower;
         entry.m_topic = topic;
         entry.m_active = true;
@@ -157,17 +181,24 @@ publication_result publisher::publish(std::uint64_t caller, std::uint32_t topic,
         }
         subscriber_delivery& result = results[result_index++];
         result = {{i, entry.m_generation}};
+        const auto queue_state = entry.m_queue.inspect(entry.m_queue.context);
         if (entry.m_cleanup_pending)
         {
             result.status = publication_status::cleanup_pending;
             ++summary.cleanup_pending;
         }
-        else if (entry.m_channel->generation() != entry.m_channel_generation)
+        else if (entry.m_queue.sender.generation() != entry.m_channel_generation)
         {
             result.status = publication_status::queue_rejected;
             result.queue_status = error::stale_generation;
         }
-        else if (entry.m_channel->pending() == entry.m_channel->capacity())
+        else if (queue_state.status != error::ok || queue_state.pending > queue_state.capacity)
+        {
+            result.status = publication_status::queue_rejected;
+            result.queue_status =
+                queue_state.status == error::ok ? error::transport_failure : queue_state.status;
+        }
+        else if (queue_state.pending == queue_state.capacity)
         {
             result.status = publication_status::queue_rejected;
             result.queue_status = error::full;
@@ -185,7 +216,7 @@ publication_result publisher::publish(std::uint64_t caller, std::uint32_t topic,
                 std::uint8_t frame[k_publication_descriptor_size];
                 encode_delivery(frame, descriptor, borrowed.lease);
                 result.queue_status =
-                    entry.m_channel->send(entry.m_channel_generation, topic, frame);
+                    entry.m_queue.sender.send(entry.m_channel_generation, topic, frame);
                 if (result.queue_status != error::ok)
                 {
                     entry.m_cleanup_lease = borrowed.lease;
@@ -214,7 +245,8 @@ publication_result publisher::publish(std::uint64_t caller, std::uint32_t topic,
 received_publication publisher::dequeue(subscription_entry& entry) noexcept
 {
     std::uint8_t frame[k_inline_capacity];
-    const receive_result received = entry.m_channel->receive(entry.m_channel_generation, frame);
+    const receive_result received =
+        entry.m_queue.receive(entry.m_queue.context, entry.m_channel_generation, std::span(frame));
     if (received.status != error::ok)
     {
         return {publication_status::queue_rejected, {}, {}, received.status};
@@ -223,6 +255,16 @@ received_publication publisher::dequeue(subscription_entry& entry) noexcept
     {
         return {publication_status::malformed_descriptor};
     }
+    return decode_publication({frame, received.size});
+}
+
+received_publication decode_publication(std::span<const std::uint8_t> bytes) noexcept
+{
+    if (bytes.size() != k_publication_descriptor_size || bytes.data() == nullptr)
+    {
+        return {publication_status::malformed_descriptor};
+    }
+    const auto* frame = bytes.data();
     const buffer_descriptor descriptor{static_cast<std::uint32_t>(decode(frame, 4)),
                                        decode(frame + 4, 8), decode(frame + 12, 8),
                                        decode(frame + 20, 8)};
@@ -294,7 +336,14 @@ subscription_cleanup publisher::unsubscribe(std::uint64_t caller,
     {
         return result;
     }
-    const std::size_t queued = entry->m_channel->pending();
+    const auto state = entry->m_queue.inspect(entry->m_queue.context);
+    if (state.status != error::ok || state.pending > state.capacity)
+    {
+        result.status = publication_status::queue_rejected;
+        result.queue_status = state.status == error::ok ? error::transport_failure : state.status;
+        return result;
+    }
+    const std::size_t queued = state.pending;
     for (std::size_t i = 0; i < queued; ++i)
     {
         const received_publication received = dequeue(*entry);

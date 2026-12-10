@@ -273,3 +273,19 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
   tests. All 13 tests passed. TSan only instruments within a process; passing
   forked tests does not establish cross-process race detection. Binary/source
   hashes are in `docs/evidence/shared-thread-tsan-2026-12-10.txt`.
+
+### 2026-12-10 — direct transport subscription delivery
+
+- Added a non-owning publication queue interface while retaining the channel
+  overload. Shared-memory subscriptions now publish descriptors straight into
+  their transport queue; no staging message channel is constructed. The public
+  decoder checks syntax only; mapping/lease authentication stays platform-owned.
+- An actual child process read one shared 4096-byte buffer through 32 deliveries
+  and returned 12-byte lease acknowledgements. A capacity-one slow subscriber
+  accepted one delivery and rejected 31 while the fast consumer continued. All
+  33 leases retired and the resource was reclaimed exactly once. Cleanup took
+  over the fast consumer role only after waitpid confirmed child exit.
+- Integrated CTest passed 17/17; ASan/UBSan passed 15/15 with the portable C99
+  runtime excluded from that separate configuration. Updated subscription entry
+  footprint is 104 bytes on x86_64; publisher remains 32 bytes. This is finite
+  development evidence, not the required multi-process DAQ endurance campaign.

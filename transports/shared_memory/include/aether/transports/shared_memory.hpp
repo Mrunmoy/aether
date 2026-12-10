@@ -33,6 +33,12 @@ struct shared_receive_result
     std::size_t size{};
 };
 
+struct shared_pending_result
+{
+    shared_status status;
+    std::uint32_t count{};
+};
+
 /// Capacity must be a power of two in [1, 2^30]. Includes metadata and slot storage.
 [[nodiscard]] shared_size_result shared_region_size(std::uint32_t capacity) noexcept;
 
@@ -69,6 +75,8 @@ public:
     [[nodiscard]] shared_receive_result receive(std::span<std::uint8_t> output) noexcept;
     /// Producer only, serialized after its final send. Existing messages may drain.
     [[nodiscard]] shared_status shutdown() noexcept;
+    /// Producer-side bounded snapshot. Serialize with sends; consumer may progress.
+    [[nodiscard]] shared_pending_result pending() const noexcept;
     [[nodiscard]] std::uint32_t capacity() const noexcept;
     [[nodiscard]] std::uint64_t generation() const noexcept;
 
