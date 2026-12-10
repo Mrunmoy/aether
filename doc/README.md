@@ -17,6 +17,7 @@ Current reference documentation:
   [multi-client services](../transports/linux_service/README.md),
   [byte streams/serial](../transports/byte_stream/README.md),
   [hosted platform adapters](../transports/hosted_ipc/README.md).
+- [Existing ecosystem boundaries](../docs/ECOSYSTEM_BOUNDARIES.md).
 - [Capability/evidence matrix](../docs/CAPABILITIES.md),
   [performance](../docs/PERFORMANCE.md), [endurance campaigns](../qualification/README.md),
   [integration acceptance](../docs/INTEGRATED_ACCEPTANCE.md),

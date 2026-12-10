@@ -1,5 +1,8 @@
 # Aether examples
 
+The [execution coverage matrix](COVERAGE.md) maps each example category to its
+entry point, tested revision, retained evidence and qualification limits.
+
 [Portable installed-package examples](portable/README.md) demonstrate bounded
 messages/readiness, asynchronous and optional blocking RPC, cancellation/timeouts,
 shared ownership, independent consumer backpressure and generated C++/C99 exchange.

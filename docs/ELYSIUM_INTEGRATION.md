@@ -58,8 +58,11 @@ behavior or protection against a peer with arbitrary shared-region writes.
 The [executable capability-boundary example](../core/examples/elysium/README.md)
 checks direct sender injection, bounded RPC, contract denial, revocation and stale
 generations against a host endpoint fixture. It performs no real syscall or
-privilege transition. The hosted runtime is still being migrated. No Elysium repository has been
-modified or linked by this work. Actual protected-process mapping, native
-notification-backed channels and termination recovery remain qualification
-obligations. Aeolus and Ouroboros integrations must use their independently
-installed qualified packages before final integrated acceptance.
+privilege transition. The independent Linux runtime implements native
+notification-backed channels and process termination recovery; see the [capability/evidence matrix](CAPABILITIES.md)
+for executed scope. No Elysium repository has been modified or linked by this work.
+Elysium privileged mapping, notification and termination mechanisms remain
+integration obligations. Existing independently tested callback and execution
+boundaries are mapped in [ecosystem boundaries](ECOSYSTEM_BOUNDARIES.md). Aeolus
+and Ouroboros integrations must use their independently installed qualified
+packages before final integrated acceptance.
