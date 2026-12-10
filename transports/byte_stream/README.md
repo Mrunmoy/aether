@@ -1,6 +1,6 @@
 # Bounded caller-driven byte transport
 
-`aether::byte_stream` pumps bytes between a serialized endpoint and injected
+`aether::byte_stream` provides a pump that moves bytes between a serialized endpoint and injected
 nonblocking read/write callbacks. It owns no file descriptor, driver, allocator,
 message queue, clock, thread or scheduler. `rpc_byte_endpoint` adapts the core
 stream RPC/notification bridge; a C99 runtime adapter appears in the PTY fixture.
@@ -60,3 +60,28 @@ both standalone pump/PTY tests with GCC 11.4, both with Clang 20.1 ASan/UBSan,
 and an installed-package consumer test. `evidence/development-*` preserves logs
 and tested binary hashes; these are unpinned development observations. The PTY
 fixture completed in about eleven seconds and is not an endurance result.
+
+## Linux serial device adapter
+
+`serial_device.hpp` is installed on Linux only. `serial_device::open(path, baud)`
+opens the explicitly selected device nonblocking and close-on-exec, configures raw
+8N1 without software/hardware flow control, and returns zero or an errno value.
+Supported baud rates are 9600, 19200, 38400, 57600, 115200 and 230400. Other rates
+fail before opening the path. The object owns one descriptor; `io()` supplies
+nonowning callbacks to the existing pump. `native_handle()` lets the caller use
+poll/epoll and explicit deadlines without a receiver thread or timer queue.
+
+Each callback makes at most one syscall. Interrupted/would-block operations return
+to the caller. No data is flushed, DTR/RTS explicitly toggled, prior termios state
+restored, or reconnect attempted. Linux driver errors and EOF are reported; the
+application decides whether a session is permanently lost and coordinates parser,
+RPC and ownership shutdown before closing. Stop all pumps and native-handle users
+before close/destruction. USB CDC devices using a tty interface can use this
+adapter; enumeration, permission management and physical USB behavior are outside
+its contract. No physical device was opened in qualification.
+
+The Linux PTY test verifies raw binary control bytes in both directions, baud and
+termios settings, nonblocking/close-on-exec flags, empty reads, bounded return on
+saturation, repeated close, reopen, disconnect and non-tty rejection. It adds no
+application queue or copy: reads and writes use the caller's spans directly.
+Kernel tty buffering remains part of the device path and is not claimed absent.

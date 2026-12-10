@@ -118,13 +118,17 @@ private temporary snapshot, runs that snapshot's canonical release and installed
 consumer checks, installs selected SDKs and creates their archives. Dirty/untracked
 working-tree source never enters the package. Source archives exclude submodule
 contents; dependency packages are not bundled. The Linux default inventory contains core/wire, pure-C99 lite, standalone shared
-memory, Linux IPC and architecture-independent IDL tooling SDKs. Each archive
+memory, Linux IPC, byte-stream (including core/wire), and architecture-independent
+IDL tooling SDKs. Each archive
 records its exact source revision and is extracted before consumer validation.
-The new byte-stream and hosted adapters still need package-inventory integration.
+An explicit `AETHER_PACKAGE_SDKS=hosted-dev` selection builds a Linux POSIX
+development SDK containing core/shared memory and hosted IPC. Its manifest marks
+it development-only and native macOS/Windows qualification false; it is not a
+production native-platform SDK.
 These are not cross-platform binaries or a final release candidate declaration.
 Checksums provide integrity, not signed provenance. Two complete package runs at
 `0cb53c81b1674982998cc693d07759826958f97e` produced byte-identical source and
-all five SDK archives; this observation does not guarantee reproducibility on
+all five SDK archives available at that revision; this observation does not guarantee reproducibility on
 other hosts/toolchains.
 There is no publication command in the local helper; `trigger` performs a
 workflow dispatch only and refuses without its explicit flag. `check` and
