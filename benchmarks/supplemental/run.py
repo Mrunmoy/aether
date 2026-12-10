@@ -66,7 +66,8 @@ def main():
     out = args.out.resolve(); out.mkdir(parents=True)
     sdk_archive = args.sdk.resolve()
     archive(ROOT, args.revision, out/'harness.tar', 'benchmarks/supplemental', 'benchmarks/rtos', 'LICENSE')
-    archive(args.threadx_repo, KERNEL, out/'threadx.tar')
+    archive(args.threadx_repo, KERNEL, out/'threadx.tar', 'CMakeLists.txt', 'common',
+            'ports/linux/gnu', 'utility/rtos_compatibility_layers/FreeRTOS', 'LICENSE.txt')
     extract(out/'harness.tar', out/'harness')
     extract(out/'threadx.tar', out/'threadx')
     extract(sdk_archive, out/'sdk')

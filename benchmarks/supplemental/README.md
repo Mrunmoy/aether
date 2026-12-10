@@ -19,7 +19,10 @@ Use an accurate concurrency disclosure for the actual run. The runner sets nice
 19 for itself and children, uses one compilation job, retains the existing Release
 configuration, and bounds every subprocess. It archives only the selected committed
 harness and committed ThreadX `4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae`; dependency
-working trees are never consumed or changed. CMake requires installed core/shared
+working trees are never consumed or changed. The kernel archive uses the same
+source closure as `benchmarks/rtos/run.sh` (root CMake, common, Linux GNU port,
+FreeRTOS compatibility CMake support and license); unrelated test-tree symlinks
+are not extracted. The tar extraction data-safety filter remains enabled. CMake requires installed core/shared
 packages. No Aether runtime sources are present in the extracted harness.
 
 Three repetitions each use 32 warmups and 256 measured samples per mode. ThreadX
