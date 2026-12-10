@@ -2,6 +2,10 @@
 #include "aether/core/pubsub.hpp"
 #include "aether/core/rpc.hpp"
 #include "aether/transports/shared_publication.hpp"
+#include "diagnostics_core.hpp"
+#include "networking_core.hpp"
+#include "sensor_configuration_core.hpp"
+#include "storage_core.hpp"
 
 #include <poll.h>
 #include <sys/eventfd.h>
@@ -20,6 +24,7 @@
 #include <dirent.h>
 #include <new>
 #include <signal.h>
+#include <variant>
 
 namespace
 {
@@ -27,7 +32,16 @@ using namespace aether::core;
 using namespace aether::transports;
 constexpr std::size_t k_consumers = 4, k_resources = 128, k_bytes = 4096;
 constexpr std::uint64_t k_tick = 25000000, k_second = 1000000000;
-constexpr std::uint32_t k_topic = 7, k_rpc = 8;
+constexpr std::uint32_t k_topic = 7;
+constexpr std::uint64_t k_block_checksum = (k_bytes / 256) * (255 * 256 / 2);
+namespace sensor = aether::generated::sensor_configuration;
+namespace storage_service = aether::generated::storage;
+namespace networking = aether::generated::networking;
+namespace diagnostics = aether::generated::diagnostics;
+static_assert(sensor::k_service_id == 1001 && storage_service::k_service_id == 1002 &&
+              networking::k_service_id == 1003 && diagnostics::k_service_id == 1004);
+static_assert(sensor::k_schema_version == 1 && storage_service::k_schema_version == 1 &&
+              networking::k_schema_version == 1 && diagnostics::k_schema_version == 1);
 void check(bool value, int line)
 {
     if (!value)
@@ -87,9 +101,152 @@ struct lane
     alignas(64) std::byte requests[2048];
     alignas(64) std::byte responses[2048];
     std::uint64_t consumed{}, rpc_responses{}, stalls{}, wake_batches{}, checksum{};
+    std::uint64_t typed_decoded{};
+    std::uint16_t applied_gain{1};
     long maxrss{}, voluntary{}, involuntary{};
     unsigned threads{};
 };
+// These traits select generated APIs; no handwritten application byte codec is used.
+struct sensor_role
+{
+    using client = sensor::client;
+    using request = sensor::configure_gain_request;
+    using response = sensor::configure_gain_response;
+    using ticket = sensor::configure_gain_ticket;
+    static constexpr auto service_id = sensor::k_service_id;
+    static constexpr auto ok = sensor::codec_status::ok;
+    static constexpr auto decode = &sensor::server::decode_configure_gain;
+    static constexpr auto respond = &sensor::server::respond_configure_gain;
+    static constexpr auto submit = &client::submit_configure_gain;
+    static constexpr auto collect = &client::collect_configure_gain;
+    static request make_request(std::uint64_t token, std::uint16_t gain)
+    {
+        return {gain, token};
+    }
+    static response execute(lane& record, const request& value)
+    {
+        CHECK(value.gain >= 1 && value.gain <= 1024);
+        record.applied_gain = value.gain; // Configuration model, not hardware gain control.
+        return {record.applied_gain, value.token};
+    }
+    static response sentinel()
+    {
+        return {UINT16_MAX, UINT64_MAX};
+    }
+    static void verify(const response& value, std::uint64_t token, std::uint16_t gain,
+                       std::uint64_t, bool responded)
+    {
+        CHECK(value.applied_gain == (responded ? gain : UINT16_MAX));
+        CHECK(value.echoed_token == (responded ? token : UINT64_MAX));
+    }
+};
+struct storage_role
+{
+    using client = storage_service::client;
+    using request = storage_service::get_status_request;
+    using response = storage_service::get_status_response;
+    using ticket = storage_service::get_status_ticket;
+    static constexpr auto service_id = storage_service::k_service_id;
+    static constexpr auto ok = storage_service::codec_status::ok;
+    static constexpr auto decode = &storage_service::server::decode_get_status;
+    static constexpr auto respond = &storage_service::server::respond_get_status;
+    static constexpr auto submit = &client::submit_get_status;
+    static constexpr auto collect = &client::collect_get_status;
+    static request make_request(std::uint64_t token, std::uint16_t)
+    {
+        return {token};
+    }
+    static response execute(lane& record, const request& value)
+    {
+        return {record.consumed, value.token};
+    }
+    static response sentinel()
+    {
+        return {UINT64_MAX, UINT64_MAX};
+    }
+    static void verify(const response& value, std::uint64_t token, std::uint16_t,
+                       std::uint64_t accepted, bool responded)
+    {
+        CHECK(value.echoed_token == (responded ? token : UINT64_MAX));
+        CHECK(responded ? value.stored_blocks <= accepted : value.stored_blocks == UINT64_MAX);
+    }
+};
+struct networking_role
+{
+    using client = networking::client;
+    using request = networking::get_status_request;
+    using response = networking::get_status_response;
+    using ticket = networking::get_status_ticket;
+    static constexpr auto service_id = networking::k_service_id;
+    static constexpr auto ok = networking::codec_status::ok;
+    static constexpr auto decode = &networking::server::decode_get_status;
+    static constexpr auto respond = &networking::server::respond_get_status;
+    static constexpr auto submit = &client::submit_get_status;
+    static constexpr auto collect = &client::collect_get_status;
+    static request make_request(std::uint64_t token, std::uint16_t)
+    {
+        return {token};
+    }
+    static response execute(lane& record, const request& value)
+    {
+        return {record.consumed, value.token};
+    }
+    static response sentinel()
+    {
+        return {UINT64_MAX, UINT64_MAX};
+    }
+    static void verify(const response& value, std::uint64_t token, std::uint16_t,
+                       std::uint64_t accepted, bool responded)
+    {
+        CHECK(value.echoed_token == (responded ? token : UINT64_MAX));
+        CHECK(responded ? value.packets <= accepted : value.packets == UINT64_MAX);
+    }
+};
+struct diagnostics_role
+{
+    using client = diagnostics::client;
+    using request = diagnostics::snapshot_request;
+    using response = diagnostics::snapshot_response;
+    using ticket = diagnostics::snapshot_ticket;
+    static constexpr auto service_id = diagnostics::k_service_id;
+    static constexpr auto ok = diagnostics::codec_status::ok;
+    static constexpr auto decode = &diagnostics::server::decode_snapshot;
+    static constexpr auto respond = &diagnostics::server::respond_snapshot;
+    static constexpr auto submit = &client::submit_snapshot;
+    static constexpr auto collect = &client::collect_snapshot;
+    static request make_request(std::uint64_t token, std::uint16_t)
+    {
+        return {token};
+    }
+    static response execute(lane& record, const request& value)
+    {
+        return {record.checksum, value.token};
+    }
+    static response sentinel()
+    {
+        return {UINT64_MAX, UINT64_MAX};
+    }
+    static void verify(const response& value, std::uint64_t token, std::uint16_t,
+                       std::uint64_t accepted, bool responded)
+    {
+        CHECK(value.echoed_token == (responded ? token : UINT64_MAX));
+        CHECK(responded ? value.checksum <= accepted * k_block_checksum &&
+                              value.checksum % k_block_checksum == 0
+                        : value.checksum == UINT64_MAX);
+    }
+};
+template <typename Operation>
+auto for_role(std::size_t index, Operation operation)
+{
+    switch (index)
+    {
+        case 0: return operation.template operator()<sensor_role>();
+        case 1: return operation.template operator()<storage_role>();
+        case 2: return operation.template operator()<networking_role>();
+        case 3: return operation.template operator()<diagnostics_role>();
+        default: std::abort();
+    }
+}
 struct shared
 {
     lane lanes[k_consumers];
@@ -140,6 +297,7 @@ ownership_status reclaim(void* pointer, buffer_descriptor descriptor) noexcept
     ++value.reclaimed;
     return ownership_status::ok;
 }
+template <typename Role>
 void consume(shared& region, std::size_t index, int own_wake, int parent_wake)
 {
     auto& record = region.lanes[index];
@@ -154,7 +312,8 @@ void consume(shared& region, std::size_t index, int own_wake, int parent_wake)
     {
         drain(own_wake); // Acknowledge native readiness BEFORE checking queues.
         bool changed = false;
-        std::array<request_key, 8> requests{};
+        std::array<typename Role::ticket, 8> requests{};
+        std::array<typename Role::response, 8> responses{};
         std::size_t count = 0;
         for (; count < requests.size(); ++count)
         {
@@ -162,17 +321,22 @@ void consume(shared& region, std::size_t index, int own_wake, int parent_wake)
             const auto received = queue.requests.receive(frame);
             if (received.status == shared_status::empty || received.status == shared_status::closed)
                 break;
-            CHECK(received.status == shared_status::ok && received.contract_id == k_rpc);
-            const auto request = decode_request({frame, received.size});
-            CHECK(request.status == rpc_status::ok);
-            requests[count] = request.key;
+            CHECK(received.status == shared_status::ok && received.contract_id == Role::service_id);
+            typename Role::request request{};
+            CHECK(Role::decode(received.contract_id, {frame, received.size}, request,
+                               requests[count]) == Role::ok);
+            CHECK((request.token >> 48) == index + 1 &&
+                  (request.token & 0x0000ffffffffffffULL) != 0);
+            responses[count] = Role::execute(record, request);
+            ++record.typed_decoded;
         }
         // Bounded batch responds out of order, independently of storage stalls.
         while (count != 0)
         {
             --count;
-            CHECK(send_response(as_sender(queue.responses), 1, k_rpc, requests[count], 0, {}) ==
-                  error::ok);
+            const auto response =
+                Role::respond(as_sender(queue.responses), 1, requests[count], 0, responses[count]);
+            CHECK(response.codec == Role::ok && response.transport == error::ok);
             ++record.rpc_responses;
             changed = true;
         }
@@ -258,6 +422,11 @@ namespace
 struct outstanding
 {
     request_key key{};
+    std::variant<sensor_role::ticket, storage_role::ticket, networking_role::ticket,
+                 diagnostics_role::ticket>
+        typed_ticket{};
+    std::uint64_t token{};
+    std::uint16_t gain{};
     bool seen{};
 };
 struct peer
@@ -268,7 +437,7 @@ struct peer
     outstanding requests[8];
     subscription_handle subscription{};
     std::uint64_t accepted{}, rejected{}, rpc_accepted{}, responded{}, cancelled{}, timed_out{},
-        late{};
+        late{}, typed_verified{}, nonresponse_preserved{};
     int wake{-1};
     pid_t process{-1};
 };
@@ -279,6 +448,7 @@ std::uint64_t decode(const std::uint8_t* data, unsigned bytes)
         value |= static_cast<std::uint64_t>(data[i]) << (i * 8U);
     return value;
 }
+template <typename Role>
 bool progress(peer& value, std::size_t index, ownership_ledger& ledger)
 {
     for (unsigned n = 0; n < 128; ++n)
@@ -293,6 +463,7 @@ bool progress(peer& value, std::size_t index, ownership_ledger& ledger)
                                  decode(frame + 4, 8)};
         CHECK(ledger.release_lease(index + 2, lease) == ownership_status::ok);
     }
+    typename Role::client client(*value.rpc);
     for (unsigned n = 0; n < 8; ++n)
     {
         std::uint8_t frame[64];
@@ -300,8 +471,8 @@ bool progress(peer& value, std::size_t index, ownership_ledger& ledger)
         if (received.status == shared_status::empty || received.status == shared_status::closed)
             break;
         CHECK(received.status == shared_status::ok && received.size >= k_rpc_response_prefix &&
-              received.contract_id == k_rpc);
-        const auto status = value.rpc->accept_response(k_rpc, {frame, received.size});
+              received.contract_id == Role::service_id);
+        const auto status = client.accept_response(received.contract_id, {frame, received.size});
         CHECK(status == rpc_status::ok || status == rpc_status::late_response);
         if (status == rpc_status::late_response)
             ++value.late;
@@ -329,8 +500,22 @@ bool progress(peer& value, std::size_t index, ownership_ledger& ledger)
         CHECK(completion.status == rpc_status::ok || completion.status == rpc_status::pending);
         if (request.seen && completion.state != rpc_state::pending)
         {
-            const auto result = value.rpc->take(request.key, {});
+            const auto* ticket = std::get_if<typename Role::ticket>(&request.typed_ticket);
+            CHECK(ticket != nullptr); // Retain the actual generated ticket; never relabel raw keys.
+            auto response = Role::sentinel();
+            const auto collected = (client.*Role::collect)(*ticket, response);
+            CHECK(collected.codec == Role::ok);
+            const auto result = collected.operation;
             CHECK(result.status == rpc_status::ok);
+            Role::verify(response, request.token, request.gain, value.accepted,
+                         result.state == rpc_state::responded);
+            if (result.state == rpc_state::responded)
+            {
+                CHECK(result.remote_status == 0);
+                ++value.typed_verified;
+            }
+            else
+                ++value.nonresponse_preserved;
             if (result.state == rpc_state::responded)
                 ++value.responded;
             else if (result.state == rpc_state::cancelled)
@@ -406,7 +591,8 @@ int main(int argc, char** argv)
             for (std::size_t j = 0; j < k_consumers; ++j)
                 if (j != i)
                     CHECK(close(peers[j].wake) == 0);
-            consume(region, i, peers[i].wake, parent_wake);
+            for_role(i,
+                     [&]<typename Role> { consume<Role>(region, i, peers[i].wake, parent_wake); });
         }
     }
     std::uint64_t next_tick = region.start, next_rpc = region.start, produced = 0;
@@ -418,7 +604,8 @@ int main(int argc, char** argv)
         drain(parent_wake);
         bool active = false;
         for (std::size_t i = 0; i < k_consumers; ++i)
-            active |= progress(peers[i], i, ledger);
+            active |=
+                for_role(i, [&]<typename Role> { return progress<Role>(peers[i], i, ledger); });
         const auto current = now();
         CHECK(current < region.start + (seconds + 15ULL) * k_second);
         bool wake[k_consumers]{};
@@ -456,27 +643,43 @@ int main(int argc, char** argv)
         }
         if (current >= next_rpc && next_rpc < region.start + seconds * k_second)
         {
-            for (auto& value : peers)
+            for (std::size_t index = 0; index < k_consumers; ++index)
             {
-                for (unsigned n = 0; n < 4; ++n)
-                {
-                    outstanding* slot = nullptr;
-                    for (auto& item : value.requests)
-                        if (item.key.id == 0)
-                        {
-                            slot = &item;
-                            break;
-                        }
-                    CHECK(slot != nullptr);
-                    const auto submission =
-                        value.rpc->submit(k_rpc, {}, {true, n == 2 ? current : current + k_second});
-                    CHECK(submission.status == rpc_status::ok);
-                    slot->key = submission.key;
-                    ++value.rpc_accepted;
-                    if (n == 1)
-                        CHECK(value.rpc->cancel(submission.key) == rpc_status::ok);
-                }
-                CHECK(value.rpc->expire(current) == rpc_status::ok);
+                auto& value = peers[index];
+                for_role(index,
+                         [&]<typename Role>
+                         {
+                             typename Role::client client(*value.rpc);
+                             for (unsigned n = 0; n < 4; ++n)
+                             {
+                                 outstanding* slot = nullptr;
+                                 for (auto& item : value.requests)
+                                     if (item.key.id == 0)
+                                     {
+                                         slot = &item;
+                                         break;
+                                     }
+                                 CHECK(slot != nullptr);
+                                 const auto token = (static_cast<std::uint64_t>(index + 1) << 48) |
+                                                    (value.rpc_accepted + 1);
+                                 const auto gain =
+                                     static_cast<std::uint16_t>(1 + value.rpc_accepted % 1024);
+                                 const auto submitted = (client.*Role::submit)(
+                                     Role::make_request(token, gain),
+                                     {true, n == 2 ? current : current + k_second});
+                                 CHECK(submitted.codec == Role::ok &&
+                                       submitted.operation.status == rpc_status::ok);
+                                 slot->key = submitted.operation.key;
+                                 slot->typed_ticket = submitted.ticket;
+                                 slot->token = token;
+                                 slot->gain = gain;
+                                 ++value.rpc_accepted;
+                                 if (n == 1)
+                                     CHECK(value.rpc->cancel(submitted.operation.key) ==
+                                           rpc_status::ok);
+                             }
+                             CHECK(value.rpc->expire(current) == rpc_status::ok);
+                         });
             }
             for (auto& flag : wake)
                 flag = true;
@@ -531,7 +734,16 @@ int main(int argc, char** argv)
         CHECK(value.accepted + value.rejected == produced &&
               value.accepted == region.lanes[i].consumed);
         CHECK(value.rpc_accepted == value.responded + value.cancelled + value.timed_out);
-        CHECK(value.rpc_accepted == region.lanes[i].rpc_responses);
+        CHECK(value.rpc_accepted == region.lanes[i].rpc_responses &&
+              value.rpc_accepted == region.lanes[i].typed_decoded);
+        CHECK(value.typed_verified == value.responded &&
+              value.nonresponse_preserved == value.cancelled + value.timed_out);
+        const auto service_id = for_role(i, []<typename Role> { return Role::service_id; });
+        std::printf("consumer=%zu typed_service=%u schema=1 method=1 typed_decoded=%llu "
+                    "typed_verified=%llu nonresponse_preserved=%llu\n",
+                    i, service_id, static_cast<unsigned long long>(region.lanes[i].typed_decoded),
+                    static_cast<unsigned long long>(value.typed_verified),
+                    static_cast<unsigned long long>(value.nonresponse_preserved));
         CHECK(producer.unsubscribe(1, value.subscription).removed);
         CHECK(close(value.wake) == 0);
         std::printf("consumer=%zu threads=%u maxrss_kib=%ld voluntary_switches=%ld "

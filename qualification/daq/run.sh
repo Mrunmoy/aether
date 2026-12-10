@@ -23,13 +23,20 @@ cmake -S "$output/source" -B "$output/sdk-build" -DAETHER_CORE_ONLY=ON \
     -DAETHER_SHARED_MEMORY_TESTS=OFF -DCMAKE_BUILD_TYPE=Release > "$output/build.log" 2>&1
 cmake --build "$output/sdk-build" -j "${AETHER_JOBS:-2}" >> "$output/build.log" 2>&1
 cmake --install "$output/sdk-build" --prefix "$output/sdk" >> "$output/build.log" 2>&1
+# Install the generator from the SAME committed archive beside the runtimes.
+# The campaign resolves only this extracted installed package, never source tools.
+cmake -S "$output/source/tools/ipcgen" -B "$output/tooling-build" \
+    -DCMAKE_BUILD_TYPE=Release >> "$output/build.log" 2>&1
+cmake --install "$output/tooling-build" --prefix "$output/sdk" >> "$output/build.log" 2>&1
 tar -czf "$output/sdk.tar.gz" -C "$output/sdk" .
 tar -xzf "$output/sdk.tar.gz" -C "$output/extracted"
 cmake -S "$output/source/qualification/daq" -B "$output/campaign-build" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$output/extracted" >> "$output/build.log" 2>&1
 cmake --build "$output/campaign-build" -j "${AETHER_JOBS:-2}" >> "$output/build.log" 2>&1
 sha256sum "$output/source.tar.gz" "$output/sdk.tar.gz" \
-    "$output/campaign-build/aether_daq_campaign" > "$output/SHA256SUMS"
+    "$output/campaign-build/aether_daq_campaign" \
+    "$output/campaign-build/generated/"*_core.hpp \
+    "$output/campaign-build/generated/"*_schema.json > "$output/SHA256SUMS"
 set +e
 nice -n 10 "$output/campaign-build/aether_daq_campaign" "$seconds" > "$output/run.log" 2>&1
 result=$?
