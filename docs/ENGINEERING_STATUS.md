@@ -348,7 +348,7 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
 - Typed five-process DAQ at 999d405 passed an eight-second exact-commit extracted
   SDK/tooling run. All 320 blocks were reclaimed; each process had one thread.
   This remains short qualification, not an eight-hour campaign.
-- Four seeded reference models passed 800,000 total channel/RPC/ownership
+- Stateful reference models across four seeds passed 800,000 total channel/RPC/ownership
   transitions with allocation interception and ASan/UBSan/LSan. No 64-bit
   generation exhaustion or exhaustive state-space proof is implied.
 - Host IPC and actual ThreadX simulator comparisons retain individual raw samples,
@@ -368,3 +368,27 @@ work launching; Ouroboros's checked committed tree remains its legacy baseline.
 Final integration requires completed qualified installed packages, without edits
 to either dependency repository. No push, tag, publication or repository settings
 change has occurred.
+
+
+### 2026-12-10 — obsolete runtime retirement
+
+Replacement native C99 callers, Python stream clients, typed service composition,
+serial support and installed examples passed before retiring the old runtime.
+Removed old C++ classes/C API, global C99 dispatcher, application-specific legacy
+examples/tests/benchmarks and mandatory dependency gitlinks. Published Git history,
+licenses and independent module attribution remain intact; external ecosystem
+repositories were not modified. Local dependency folders removed here were plain
+read-only-archive copies created during baseline audit, not owner checkouts.
+
+The rebuilt standard helper passed 28 CTests, 139 current generator tests and 16
+Python stream tests. These counts are not comparable coverage percentages against
+the retired suites. The IDL migration guide records exact removed/retained test
+inventory. Prepared benchmark CI now uploads finite evidence only; the old
+automatic dashboard publication workflow was retired without invoking any workflow.
+Nix shell syntax parsed using an isolated temporary store, without downloads or
+system-store modification; no new Nix development shell execution is claimed.
+
+Independent review identified a Linux service dispatch fairness issue under a
+one-request budget with multiple continuously ready clients. A bounded rotating
+start and focused regression are being implemented before feature freeze. The
+five endurance campaigns have not begun, and integration/publication remain pending.

@@ -2,7 +2,7 @@
 
 Read [the coding standard](docs/CODING_STANDARD.md) and the applicable public API
 contracts before changing ownership or lifecycle behavior. Portable development
-uses the independently selectable core while hosted APIs are migrated.
+uses the independent core and explicitly selected native/stream components.
 
 Run `tools/build.sh debug`, `tools/build.sh release`, and the applicable sanitizer
 and compiler checks. `tools/build.sh consume` installs, archives and extracts the

@@ -1,60 +1,41 @@
-name: Benchmarks
-
+name: Finite IPC measurements
 on:
-  push:
-    branches: [main]
-
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: Checked exchanges per run (1..100000)
+        default: '10000'
+        required: true
+        type: string
 permissions:
-  contents: write
-  deployments: write
-
+  contents: read
 jobs:
-  benchmark:
-    runs-on: ubuntu-latest
+  ipc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
-
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
-
-      - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DAETHER_BUILD_BENCHMARKS=ON
-
-      - name: Build
-        run: cmake --build build -j$(nproc)
-
-      - name: Run benchmarks
-        run: ./build/bench/aether_benchmarks --benchmark_format=json --benchmark_out=benchmark_result.json
-
-      - name: Store benchmark result (trend charts)
-        uses: benchmark-action/github-action-benchmark@v1
-        with:
-          tool: 'googlecpp'
-          output-file-path: benchmark_result.json
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          gh-pages-branch: gh-pages
-          benchmark-data-dir-path: dev/bench
-          auto-push: true
-          alert-threshold: '150%'
-          comment-on-alert: true
-          fail-on-alert: false
-
-      - name: Generate dashboard page
-        run: python3 tools/gen_bench_page.py benchmark_result.json > dashboard.html
-
-      - name: Deploy dashboard to gh-pages
+          python-version: '3.12'
+      - name: Build exact installed native SDK
+        env:
+          AETHER_PACKAGE_SDKS: linux
+        run: tools/release.sh package --sha "$GITHUB_SHA" --out "$RUNNER_TEMP/package"
+      - name: Measure finite matched workloads
+        env:
+          REQUESTED_SAMPLES: ${{ inputs.samples }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git fetch origin gh-pages
-          git checkout gh-pages
-          cp dashboard.html index.html
-          mkdir -p bench
-          cp benchmark_result.json bench/benchmark_result.json
-          git add index.html bench/benchmark_result.json
-          git diff --cached --quiet || git commit -m "Update benchmark dashboard"
-          git push origin gh-pages
-
+          archives=("$RUNNER_TEMP/package"/aether-linux-ipc-sdk-*.tar.gz)
+          test "${#archives[@]}" = 1
+          tools/build.sh benchmark ipc --sdk "${archives[0]}" \
+            --out "$RUNNER_TEMP/measurements" --samples "$REQUESTED_SAMPLES" \
+            --warmup 1000 --repetitions 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finite-ipc-measurements
+          path: ${{ runner.temp }}/measurements/
+          if-no-files-found: error
+          retention-days: 14

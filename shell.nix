@@ -21,15 +21,11 @@ pkgs.mkShell {
     python3
     python3Packages.pytest
     pkg-config
-    qt5.wrapQtAppsHook
   ];
 
   buildInputs = with pkgs; [
-    qt5.qtbase
-    gbenchmark
   ];
 
   shellHook = ''
-    export QT_PLUGIN_PATH="${pkgs.qt5.qtbase.bin}/lib/qt-${pkgs.qt5.qtbase.version}/plugins"
   '';
 }

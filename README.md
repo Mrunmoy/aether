@@ -143,14 +143,15 @@ test, not endurance acceptance. [Campaign details](qualification/daq/README.md)
 and [measured costs](docs/PERFORMANCE.md) state the conditions and limits.
 
 [SDK packaging](doc/SDK_PACKAGES.md) separates core/wire, C99 firmware,
-standalone shared memory, native Linux IPC and IDL tooling. Exact-commit package
+standalone shared memory, native Linux IPC/C, byte streams, Python integration
+and IDL tooling. [ARM SDKs](doc/ARM_SDK.md) have separate architecture profiles. Exact-commit package
 consumers run from extracted archives. [Release gates](docs/RELEASE_READINESS.md)
 and [integrated acceptance](docs/INTEGRATED_ACCEPTANCE.md) keep local qualification,
 qualified dependency integration and publication authorization distinct.
 
-The old hosted implementation and emitters remain a migration baseline in this
-checkout; they are not part of the default SDK or proof of new-platform behavior.
-The default runtime has no mandatory Vortex or Ouroboros dependency.
+The obsolete runtime and emitters are retained in Git history only. The
+[2.0 migration guide](doc/MIGRATION_RUNTIME_2.md) describes the API/wire transition.
+The runtime has no mandatory ecosystem dependency.
 Historical conceptual illustrations remain available in [doc/diagrams](doc/diagrams);
 the current module contracts above define the supported APIs and lifetimes.
 
