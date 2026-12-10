@@ -289,3 +289,13 @@ explicit serialized-access contract; no concurrency guarantee is inferred.
   runtime excluded from that separate configuration. Updated subscription entry
   footprint is 104 bytes on x86_64; publisher remains 32 bytes. This is finite
   development evidence, not the required multi-process DAQ endurance campaign.
+
+### 2026-12-10 — AArch64 user-mode execution
+
+- Located the existing Nix AArch64 GCC13.3 toolchain and QEMU8.2.7 without
+  changing any ecosystem project. Added an explicit Linux cross toolchain and
+  executable `tools/build.sh arm64` operation; missing compiler/emulator/runtime
+  fails configuration. Core/C99/interop/DAQ tests passed 13/13 under QEMU.
+- This is actual AArch64 executable emulation, not physical execution or native
+  performance evidence. Binary hashes and limits are recorded in
+  `docs/evidence/aarch64-2026-12-10.txt`.

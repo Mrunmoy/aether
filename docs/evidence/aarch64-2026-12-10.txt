@@ -1,0 +1,20 @@
+Development AArch64 Linux user-mode emulation; not physical ARM execution.
+Compiler: aarch64-unknown-linux-gnu GCC 13.3.0 (existing Nix wrapper)
+Runtime: glibc 2.40-66; QEMU 8.2.7
+Command: tools/build.sh arm64 (toolchain and QEMU supplied through PATH)
+Result: 13/13 core, C99 protocol/service/interoperability and DAQ model tests passed.
+Not an AArch64 process/shared-memory/RTOS or freestanding ABI qualification.
+Executable SHA-256:
+60b9f260fb0ee63797d3afffee61cc9468bdcfdb6211b961c1be7b0b75c70b49  aether-lite/portable/aether_lite_core_tests
+496aed13676152dd3ae5aea08890e72eefc679d8bd67791d6e28188f2a5756ca  aether-lite/portable/aether_lite_cpp_interop_tests
+a3c5e1db34fd7f86e0faa8e85cdb152e6aee0fc1c2d59dd2829d1bf76c4b8026  core/aether_core_tests
+080f1751c037038cf84e14a9702e378330acebdcb90de24519a7144a44c20c0c  core/aether_daq_model
+197e22529f55d19330bcc638f695c2ce62747c7c440aeb6f56ea59e06250c950  core/aether_endpoint_tests
+40d922791ecababfba647b00c610936014e7dde29ecb561c6712fa51bb52b033  core/aether_ownership_tests
+7c1d7265e1d93159f0dbc77e474974fc29dc054afd820ce83a56ed6027e72f10  core/aether_pubsub_tests
+a48d58e7f00724cf0f02aeea4bcd681788b529f6f0b214b69f7781b3e3a4924c  core/aether_rpc_tests
+f8a6c3c57c9093bc5ecb73dc4b9464393a1c73d66d0d09fb28be7875df316248  core/aether_stream_rpc_tests
+b9a5a6684b20f270c687a26e01a28d2e47c61621b293b3a4fa006d92234032ce  core/aether_stream_tests
+1d8a171f392b03a7c6478a7c981cf67061e210e3e23a0029b97577d2ba02d3e9  core/aether_wire_tests
+48c504aae1de4163b98be1c6e23743f3151583b09e67c5d71bcaab4eaaeeb45c  core/protocol/aether_negotiation_c_tests
+6ece2a28a7bf8557b6758929470d1bcfc2fefaa0da35b7e466616a6e68a5e448  core/protocol/aether_wire_c_tests

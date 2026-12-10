@@ -79,6 +79,13 @@ case "$operation" in
         run_host clang -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$clang_compiler" \
             -DCMAKE_C_COMPILER="${AETHER_CLANG_CC:-${clang_compiler/clang++/clang}}" "${clang_options[@]}" ;;
     codegen) PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest tools/ipcgen/test/ -q ;;
+    arm64)
+        cmake -S . -B build/core-arm64 -DAETHER_CORE_ONLY=ON \
+            -DAETHER_BUILD_LITE_CORE=ON -DAETHER_CORE_BUILD_EXAMPLES=ON \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$root_dir/cmake/toolchains/aarch64-linux-gnu.cmake"
+        cmake --build build/core-arm64 -j "${AETHER_JOBS:-2}"
+        ctest --test-dir build/core-arm64 --output-on-failure --timeout 60 ;;
     arm)
         command -v arm-none-eabi-g++ >/dev/null
         for cpu in cortex-m0 cortex-m0plus cortex-m4 cortex-m7 cortex-a9; do
@@ -139,15 +146,16 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm emulate freertos threadx zephyr consume examples ipc noalloc benchmark codegen format format-fix clean
+  debug release sanitizers tsan clang arm arm64 emulate freertos threadx zephyr consume examples ipc noalloc benchmark codegen format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t
 ARM compiles the core for M0/M0+/M4/M7/A9 and prints footprint/dependencies.
 Supply a qualified arm-none-eabi toolchain through PATH; no firmware execution
 is claimed by arm. emulate runs the Cortex-M0 firmware smoke in QEMU microbit.
-ARM64 and soak qualification are not yet
-implemented by this script. Requesting them fails; no platform pass is implied.
+arm64 requires an AArch64 Linux C/C++ toolchain and qemu-aarch64 in PATH;
+it executes core/C99 tests and the DAQ model in user-mode emulation.
+Soak qualification is not yet implemented by this script; requesting it fails.
 HELP
         ;;
     *) printf 'Unsupported or not yet implemented operation: %s\n' "$operation" >&2; exit 2 ;;
