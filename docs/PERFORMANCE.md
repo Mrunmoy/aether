@@ -1,10 +1,12 @@
-# Development measurements
+# Candidate measurements and historical samples
 
-These are revision-specific development measurements, not frozen-candidate or
-integrated release benchmarks. Raw samples and limits are retained for each case.
+Finite host IPC and ThreadX measurements use the frozen `4837ebb` harness;
+older inline/object-size samples remain explicitly historical. None establishes
+integrated release acceptance, completed endurance or physical MCU timing.
+Raw samples and limits are retained for each case.
 Do not compare unlike payloads, queue depths or measurement boundaries.
 
-## Inline transfer sample
+## Historical inline transfer sample
 
 Revision `71e756b07f0b010fd58df6699e859ff4d5f8e136`, GCC 11.4 Release, Linux x86-64,
 Intel i7-8700K. Both workloads transfer 64 bytes through the same harness. The
@@ -62,13 +64,18 @@ Unix SEQPACKET exchanges. A separate 32-byte asynchronous RPC case has a window
 of eight. Twelve untraced runs each used 1,000 warmups and 10,000 checked exchanges;
 source and independently installed SDK commits are recorded separately.
 
-[Primary evidence](../benchmarks/ipc/evidence/README.md) preserves all raw forward
-and reply one-way samples, RTT/completion distributions, throughput, process CPU,
-RSS, affinity, call counts, context switches and source-derived copy accounting.
-RTT p50 ranges were 8.702–9.905 us (Aether), 8.124–9.411 us (direct slot) and
-12.938–13.135 us (SEQPACKET). The separately configured RPC completion p50 range
-was 22.528–22.954 us. These are observations on a busy, unpinned host with substantial
-tail variation, not a general performance ranking. Connection setup was excluded.
+The [final finite evidence](../benchmarks/ipc/evidence/final-4837ebb-summary.md)
+uses harness `4837ebb22b55e2f71282a32a65f57d23179eef22` and independently installed
+Linux SDK `0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551`. It retains 120,000 individual
+samples, forward/reply one-way and RTT/completion distributions, throughput,
+process CPU/RSS, affinity, syscall counts, context switches and source-derived
+copy accounting. Across three rotating repetitions, RTT p50 ranges were
+6.116–6.227 us (Aether), 6.057–6.476 us (direct slot) and 8.487–8.725 us (SEQPACKET).
+The separately configured RPC completion p50 range was 5.783–8.445 us. The host
+was busy and unpinned with uncontrolled frequency and substantial tail variation;
+these observations do not establish a general performance ranking. Setup and
+teardown were excluded. Earlier measurements remain in the
+[historical evidence index](../benchmarks/ipc/evidence/README.md).
 
 ```sh
 tools/build.sh benchmark ipc --sdk /path/to/linux-ipc-sdk.tar.gz --out /tmp/ipc-samples
@@ -79,11 +86,14 @@ tools/build.sh benchmark ipc --sdk /path/to/linux-ipc-sdk.tar.gz --out /tmp/ipc-
 The [ThreadX harness](../benchmarks/rtos/README.md) uses the actual pinned Linux
 simulator kernel with persistent tasks and matched waits. Native queue versus
 Aether channel uses a 32-byte payload; native semaphore versus Aether endpoint is
-payload-free. The pinned run verified 500 samples per mode plus 512 clock pairs.
-Matched medians were about 132–136 us while maximum delays reached 8.87–13.94 ms.
-This does not establish a winner or predict MCU timing. Scoped allocation wrappers
-observed no referenced allocator calls during sampling; pthread reserved stack
-sizes are not stack high-water measurements.
+payload-free. The [final frozen run](../benchmarks/rtos/evidence/frozen-4837ebb/README.md)
+at `4837ebb` verified all 2,512 samples: 500 per mode plus 512 clock pairs.
+Medians were approximately 101–102 us while maximum delays reached 2.96–5.97 ms.
+Queue-plus-storage footprint was 272 bytes for each implementation; endpoint
+state was 88 bytes. Both pthreads used SCHED_OTHER and reserved 8 MiB host stacks;
+actual stack high-water was unsupported. Peak RSS was 3,328 KiB. Scoped wrappers
+recorded zero allocator references during measured intervals only, not across the
+whole process. These results do not establish a winner or predict MCU timing.
 
 ```sh
 THREADX_REPO=/path/to/read-only/threadx tools/build.sh benchmark threadx --revision COMMIT --samples 500
@@ -97,4 +107,7 @@ the recorded QEMU image used 12,640 text bytes and overwrote 1,312 of 8,192 rese
 stack bytes. Data/BSS being zero does not mean zero RAM usage. The overwritten-byte
 measurement includes sampler overhead and is a lower bound, not a worst-case stack
 proof. Interrupts were disabled; no physical-device timing or ISR stack bound is
-claimed. See [firmware evidence](../tools/ipcgen/test/fixtures/core/baremetal/text-qualification.txt).
+claimed. See the retained [candidate embedded evidence](../qualification/evidence/0e9a80a-embedded/RESULT.md)
+for the actual `0e9a80a` run and its source/tool identity. Five separate eight-hour
+campaigns are still awaiting terminal acceptance; the finite measurements above
+do not substitute for them.

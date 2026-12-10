@@ -16,7 +16,7 @@ archive and emits separate SDK archives selected by `AETHER_PACKAGE_SDKS`:
 | `core` | `core-wire` | C++20 core plus C99 wire protocol; `aether::core`, `aether::wire` |
 | `lite` | `lite-c99` | C99 portable service runtime plus wire; `aether::lite_core`, `aether::wire` |
 | `shared` | `shared-memory` | Standalone Linux shared-memory transport, no core/wire dependency; `aether::shared_memory` |
-| `linux` | `linux-ipc` | Linux shared-memory/native IPC, bounded multi-client service and hosted C99 API plus core/wire dependencies; `aether::shared_memory`, `aether::linux_ipc`, `aether::linux_service`, `aether::hosted_c` |
+| `linux` | `linux-ipc` | Linux shared-memory/native IPC, bounded multi-client service and hosted C99 API plus core/wire dependencies; `aether::shared_memory`, `aether::linux_ipc`, `aether::linux_service`, `aether::hosted_c`, versioned `aether::hosted_c_shared` |
 | `byte` | `byte-stream` | Bounded byte pump and core/wire; Linux also includes serial-device support; `aether::byte_stream` |
 | `hosted-dev` | `hosted-development` | Explicit opt-in Linux POSIX development adapter plus core/shared closure; `aether::hosted_ipc`; native macOS/Windows unqualified |
 | `idl` | `idl` | Architecture-independent Python generator, launcher and `aether_ipcgen` CMake config |
@@ -41,7 +41,8 @@ CMake resolves matching dependencies through `CMAKE_PREFIX_PATH`. The Linux
 shared sender is opt-in through `find_package(aether_shared_memory 2 CONFIG
 REQUIRED COMPONENTS sender)` and its `aether::shared_sender` target. No external
 ecosystem, RTOS, USB or other optional dependency is fetched or bundled.
-Source archives retain submodule references without embedding submodule contents.
+The current tree has no mandatory ecosystem dependency gitlinks; external
+dependency contents are not embedded in these SDKs.
 
 ## Consuming extracted archives
 
@@ -102,7 +103,10 @@ Core and C99 smoke consumers execute; the standalone shared-memory consumer
 links and runs without core/wire in its extracted prefix. Linux additionally runs a shared-channel
 sender consumer, independent-process native IPC tests, bounded multi-client service
 consumer and pure-C99 hosted API process consumer. The static hosted C99 API
-requires a C++ final linker/runtime, documented by its imported target. Byte-stream packaging
+requires a C++ final linker/runtime, documented by its imported target. The
+versioned shared C API library (`.so.2.0.0` with `.so.2`/`.so` links on Linux)
+also passed an independently extracted process consumer configured with only C;
+its implementation still uses C++. Byte-stream packaging
 runs the pump, Linux serial/PTY fixtures and extracted consumer; C99 lite is only
 a build/test dependency for the PTY fixture and is omitted from the byte archive.
 Hosted-development manifests explicitly record development-only status and absent
@@ -132,3 +136,24 @@ it is not a claim that different compiler versions produce identical libraries.
 No wall-clock timestamp or temporary installation path is deliberately embedded
 in SDK provenance. Repeat-build checksum comparison is required for final frozen
 release packages. Native package tests are not physical-board or RTOS evidence.
+
+## Retained candidate results
+
+Two exact `0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551` runs selected all eight SDKs,
+including opt-in hosted-development, and reproduced every output byte-for-byte.
+Both runs passed the required package tests and extracted consumers; extra checks
+ran all four portable examples with blocking convenience ON and OFF and the
+C-only shared-library process consumer. Full inventories, shared-library symlink
+targets, manifests, checksums and raw logs are in the
+[all-eight SDK evidence](../tools/package_evidence/0e9a80a-all/README.md).
+
+The implementation is frozen at `4837ebb22b55e2f71282a32a65f57d23179eef22`.
+[Recorded blob comparison](../qualification/evidence/0e9a80a-native/README.md)
+establishes unchanged runtime/build inputs through that revision; the native
+package runs keep their actual `0e9a80a` provenance. Separately, the corrected
+[ARM SDK repeat](../tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md)
+built all five profiles twice at `4837ebb`, with byte-identical archives, 20
+installed C99/C++ consumers and four M0 QEMU executions. Other ARM profiles remain
+compile/link-only. Native macOS/Windows execution, physical timing, incomplete
+eight-hour campaigns and final installed Aeolus/Ouroboros integration are not
+qualified by these package results. Publication requires separate owner authorization.

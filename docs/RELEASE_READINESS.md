@@ -2,7 +2,8 @@
 
 The workflows and tooling are prepared locally. Nothing has been pushed, tagged,
 published or dispatched, and no repository settings have been changed. The
-independent candidate is **not** final integrated release acceptance. Actual
+implementation is frozen at `4837ebb22b55e2f71282a32a65f57d23179eef22`; its
+independent qualification is **not** final integrated release acceptance. Actual
 independently installed, qualified Aeolus and Ouroboros APIs must pass the
 required standalone, event-driven, bounded-buffer and realistic multi-process
 DAQ scenarios before an owner authorizes publication. Reference adapters do not
@@ -19,8 +20,8 @@ examples, shared-memory and native IPC tests, hosted POSIX development tests,
 byte-stream tests, TSan, a separately configured C-only C99 library, and
 commit-pinned package production. `ci-success` requires both job groups to pass.
 Core target contracts select C++20; protocol targets select C99. Windows/MSVC
-language support is qualified by actual CI compilation, not inferred from this
-configuration. CI does not claim RTOS, hardware, soak or external-library
+language support requires actual target compilation and execution; it is not
+established by this workflow configuration. CI does not claim RTOS, hardware, soak or external-library
 acceptance. Local RTOS/emulator evidence remains separate.
 
 These workflows have not run on GitHub. Native macOS and Windows have not been executed
@@ -127,14 +128,39 @@ it development-only and native macOS/Windows qualification false; it is not a
 production native-platform SDK.
 These are not cross-platform binaries or a final release candidate declaration.
 Checksums provide integrity, not signed provenance. Two complete package runs at
-`0cb53c81b1674982998cc693d07759826958f97e` produced byte-identical source and
-all five SDK archives available at that revision; this observation does not guarantee reproducibility on
-other hosts/toolchains.
+`0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551` produced byte-identical source and all
+eight native/language SDK archives, including opt-in hosted-development; see the
+[retained package evidence](../tools/package_evidence/0e9a80a-all/README.md).
+The corrected five-profile ARM SDK repeat passed at the frozen `4837ebb`
+revision. These observations do not guarantee reproducibility on other
+hosts/toolchains.
 There is no publication command in the local helper; `trigger` performs a
 workflow dispatch only and refuses without its explicit flag. `check` and
 `list` are read-only API operations; `check` does not grant authorization.
 
-## Local engineering evidence (2026-12-10)
+## Current retained independent qualification
+
+[Native qualification at `0e9a80a`](../qualification/evidence/0e9a80a-native/README.md)
+passed 30/30 GCC and ASan/UBSan CTests, 139 generator tests, 16 Python stream tests,
+allocation interception and 14/14 TSan tests. The retained runtime/build blob
+inventory establishes unchanged inputs through `4837ebb`; earlier results are
+not relabeled as executions of the later revision.
+[Embedded qualification](../qualification/evidence/0e9a80a-embedded/RESULT.md)
+records generated M0, actual RTOS fixtures and 16/16 AArch64 tests.
+[Eight SDK selections](../tools/package_evidence/0e9a80a-all/README.md) passed
+independent extracted consumers and repeat builds. The
+[corrected ARM record](../tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md)
+records five identical repeated archives, 20 consumer builds and four M0 runs,
+while preserving the original archive timestamp failure.
+
+Final finite [IPC](../benchmarks/ipc/evidence/final-4837ebb-summary.md) and
+[ThreadX simulator](../benchmarks/rtos/evidence/frozen-4837ebb/README.md) measurements
+are retained. Five eight-hour campaigns launched at 03:45 UTC on 2026-12-10 and
+have not yet established terminal acceptance. The [freeze rules](../qualification/FREEZE.md)
+remain in force. Native macOS/Windows, physical timing and independently installed
+Aeolus/Ouroboros integrated acceptance remain outside these completed checks.
+
+## Historical preparation evidence (2026-12-10)
 
 - `python3 -m unittest discover -s tools/test -p test_release_gate.py -v` passed
   10 focused tests with rejection subcases for wrong repository/event/state/SHA,
@@ -148,8 +174,9 @@ workflow dispatch only and refuses without its explicit flag. `check` and
   Output was `/tmp/aether-release-package-2.0.0`; all three checksum entries
   passed. The SDK contains both `libaether_core.a` and `libaether_wire.a` and
   their CMake packages. This qualifies local Linux package mechanics at this
-  revision, not final integration or the later CI/release-tool commit. Repeat
-  packaging and hosted CI on the final committed candidate.
+  revision, not final integration or the later CI/release-tool commit. The
+  current local package inventory is qualified by the later retained runs above;
+  hosted CI still has not executed.
 - No API eligibility query, workflow dispatch, release, tag, push, environment
   configuration or protection-rule change was performed.
 
