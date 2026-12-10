@@ -18,6 +18,12 @@ case "$operation" in
         run_host sanitizers -DCMAKE_BUILD_TYPE=Debug \
             '-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
             '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined' ;;
+    benchmark)
+        cmake -S . -B build/core-benchmark -DAETHER_CORE_ONLY=ON \
+            -DAETHER_CORE_BUILD_TESTS=OFF -DAETHER_CORE_BUILD_BENCHMARKS=ON \
+            -DCMAKE_BUILD_TYPE=Release >&2
+        cmake --build build/core-benchmark -j "${AETHER_JOBS:-2}" >&2
+        build/core-benchmark/core/aether_core_benchmark ;;
     freertos) "$root_dir/integrations/freertos/run.sh" ;;
     noalloc) run_host noalloc -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_DETECT_ALLOCATIONS=ON ;;
     examples) run_host examples -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_EXAMPLES=ON ;;
@@ -86,14 +92,14 @@ case "$operation" in
         cat <<'HELP'
 Usage: tools/build.sh OPERATION
 Current independent-core operations:
-  debug release sanitizers tsan clang arm emulate freertos consume examples ipc noalloc format format-fix clean
+  debug release sanitizers tsan clang arm emulate freertos consume examples ipc noalloc benchmark format format-fix clean
   all validate   Run available core qualification (not full release acceptance)
   help           Show this message
 Hosted migration baseline: python3 build.py -t
 ARM compiles the core for M0/M0+/M4/M7/A9 and prints footprint/dependencies.
 Supply a qualified arm-none-eabi toolchain through PATH; no firmware execution
 is claimed by arm. emulate runs the Cortex-M0 firmware smoke in QEMU microbit.
-ARM64, benchmark and soak qualification are not yet
+ARM64 and soak qualification are not yet
 implemented by this script. Requesting them fails; no platform pass is implied.
 HELP
         ;;

@@ -30,6 +30,7 @@ endif()
 
 option(AETHER_CORE_BUILD_TESTS "Build standalone core tests" ON)
 option(AETHER_CORE_BUILD_EXAMPLES "Build independent hosted core examples" OFF)
+option(AETHER_CORE_BUILD_BENCHMARKS "Build hosted inline communication microbenchmark" OFF)
 option(AETHER_CORE_DETECT_ALLOCATIONS "Abort core tests on intercepted allocations (Linux)" OFF)
 if(AETHER_CORE_BUILD_TESTS)
     enable_testing()
@@ -76,6 +77,10 @@ if(AETHER_CORE_BUILD_EXAMPLES)
 endif()
 
 include(GNUInstallDirs)
+if(AETHER_CORE_BUILD_BENCHMARKS)
+    add_executable(aether_core_benchmark examples/benchmark/main.cpp)
+    target_link_libraries(aether_core_benchmark PRIVATE aether::core)
+endif()
 include(CMakePackageConfigHelpers)
 set_target_properties(aether_core PROPERTIES EXPORT_NAME core)
 install(TARGETS aether_core EXPORT aetherCoreTargets
