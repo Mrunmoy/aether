@@ -56,6 +56,9 @@ if(AETHER_CORE_BUILD_TESTS)
     add_executable(aether_rpc_tests tests/rpc_test.cpp)
     target_link_libraries(aether_rpc_tests PRIVATE aether::core)
     add_test(NAME aether_rpc_tests COMMAND aether_rpc_tests)
+    add_executable(aether_blocking_tests tests/blocking_test.cpp)
+    target_link_libraries(aether_blocking_tests PRIVATE aether::core)
+    add_test(NAME aether_blocking_tests COMMAND aether_blocking_tests)
     add_executable(aether_ownership_tests tests/ownership_test.cpp)
     target_link_libraries(aether_ownership_tests PRIVATE aether::core)
     add_test(NAME aether_ownership_tests COMMAND aether_ownership_tests)
@@ -72,7 +75,7 @@ if(AETHER_CORE_BUILD_TESTS)
         if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
             message(FATAL_ERROR "Core allocation interception currently requires Linux")
         endif()
-        foreach(module core wire endpoint rpc ownership stream stream_rpc pubsub)
+        foreach(module core wire endpoint rpc blocking ownership stream stream_rpc pubsub)
             target_sources(aether_${module}_tests PRIVATE tests/allocation_guard.cpp)
             target_link_options(aether_${module}_tests PRIVATE
                 -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free
@@ -101,7 +104,7 @@ install(TARGETS aether_core EXPORT aetherCoreTargets
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE
     DESTINATION ${CMAKE_INSTALL_DATADIR}/aether_core)
-install(FILES README.md ENDPOINTS.md WIRE.md RPC.md OWNERSHIP.md PUBSUB.md STREAM.md STREAM_RPC.md
+install(FILES README.md ENDPOINTS.md WIRE.md RPC.md BLOCKING.md OWNERSHIP.md PUBSUB.md STREAM.md STREAM_RPC.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/aether_core)
 install(EXPORT aetherCoreTargets NAMESPACE aether::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/aether_core)
