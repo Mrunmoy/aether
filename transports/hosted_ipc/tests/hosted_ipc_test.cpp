@@ -8,6 +8,7 @@
 #include <cstring>
 #if defined(_WIN32)
 #include <cwchar>
+#include <winternl.h>
 #else
 #include <fcntl.h>
 #include <poll.h>
@@ -166,6 +167,49 @@ std::size_t resources()
     return count;
 #endif
 }
+#if defined(_WIN32)
+bool known_handles[16384]{};
+void capture_handles()
+{
+    for (std::size_t i = 1; i < 16384; ++i)
+    {
+        DWORD flags = 0;
+        known_handles[i] = ::GetHandleInformation(reinterpret_cast<HANDLE>(i * 4), &flags) != 0;
+    }
+}
+void diagnose_handles()
+{
+    using query_type = LONG(NTAPI*)(HANDLE, ULONG, PVOID, ULONG, PULONG);
+    const auto query = reinterpret_cast<query_type>(
+        ::GetProcAddress(::GetModuleHandleW(L"ntdll.dll"), "NtQueryObject"));
+    for (std::size_t i = 1; i < 16384; ++i)
+    {
+        DWORD flags = 0;
+        const auto handle = reinterpret_cast<HANDLE>(i * 4);
+        if (!known_handles[i] && ::GetHandleInformation(handle, &flags))
+        {
+            alignas(void*) std::byte buffer[2048]{};
+            ULONG size = 0;
+            if (query != nullptr && query(handle, 2, buffer, sizeof(buffer), &size) >= 0)
+            {
+                const auto& type = *reinterpret_cast<UNICODE_STRING*>(buffer);
+                std::fprintf(stderr, "added handle=%zu type=%.*ls\n", i * 4,
+                             static_cast<int>(type.Length / sizeof(wchar_t)), type.Buffer);
+            }
+            if (query != nullptr && query(handle, 1, buffer, sizeof(buffer), &size) >= 0)
+            {
+                const auto& name = *reinterpret_cast<UNICODE_STRING*>(buffer);
+                if (name.Buffer != nullptr)
+                {
+                    std::fprintf(stderr, "object=%.*ls\n",
+                                 static_cast<int>(name.Length / sizeof(wchar_t)), name.Buffer);
+                }
+            }
+        }
+    }
+}
+#endif
+
 void resources_restored(std::size_t baseline)
 {
     auto current = resources();
@@ -180,6 +224,12 @@ void resources_restored(std::size_t baseline)
     }
 #endif
     std::fprintf(stderr, "resource accounting baseline=%zu final=%zu\n", baseline, current);
+#if defined(_WIN32)
+    if (current != baseline)
+    {
+        diagnose_handles();
+    }
+#endif
     CHECK(current == baseline);
 }
 
@@ -239,6 +289,9 @@ bool deny(void* context, hosted_peer) noexcept
 }
 void failures(const char* name)
 {
+#if defined(_WIN32)
+    capture_handles();
+#endif
     const auto baseline = resources();
     hosted_connection server;
     hosted_connection client;
@@ -475,6 +528,9 @@ void server_crash_recovery(const char* name)
 }
 void processes(const char* name)
 {
+#if defined(_WIN32)
+    capture_handles();
+#endif
     const auto baseline = resources();
     hosted_connection server;
     CHECK(server.listen(name, {8, 101}, {}, now() + k_timeout) == hosted_status::pending);
