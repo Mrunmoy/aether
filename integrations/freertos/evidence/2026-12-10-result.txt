@@ -1,0 +1,21 @@
+Execution: actual FreeRTOS ARM_CM3 kernel in QEMU mps2-an385, not physical hardware
+Kernel commit: 6cd736cfeb90ad31223c3c74eb17be6c454863f8
+Kernel git-archive SHA-256: 606a40a437b372a2269a95b549b36e9172bec85712d7de30299bd2088727c1a4
+Compiler: ARM Embedded GCC 12.3.rel1 (GNU 12.3.1)
+Emulator: QEMU 8.2.7
+Build configuration: MinSizeRel, static kernel/task allocation, dynamic allocation disabled
+Firmware SHA-256: e1fd1c243ed68da84bf40fe47de9fc6944e9f23fc07006bd6ae2328f7a3c16c5
+Image text/data/BSS bytes: 13468 / 8 / 15120
+Terminal result: PASS, process exit 0
+Native notifications: 128
+Asynchronous RPC responses: 64
+Slow-subscriber explicit rejections: 63
+Reclaimed resources: 64
+Remaining resources/producers/leases: 0 / 0 / 0
+Linked undefined symbols: none
+Allocation entry points detected by runner symbol audit: none
+Formatting and shell syntax checks: passed
+This is a development-source qualification snapshot, with exact source-file hashes
+in the adjacent manifest. Rerun after final source commit for release qualification.
+Command: FREERTOS_KERNEL_REPO=/path/to/FreeRTOS-Kernel integrations/freertos/run.sh
+Required toolchain and QEMU executables are selected through PATH.

@@ -1,0 +1,21 @@
+Candidate 0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551: SDK reproducibility failure
+
+Two complete exact-source ARM packaging runs each passed all five architecture
+C99/C++ installed-consumer builds and both M0 emulated executions. All five SDK
+tar hashes differed between runs. All 15 static-library member payloads were
+identical; archive-header build timestamps differed. UID/GID fields were 1000
+in both runs. Headers, CMake configs, manifests and toolchain files matched;
+SDK checksum files changed because .a hashes changed. This is a packaging defect,
+not evidence of runtime correctness failure. The matrix retains failed comparisons.
+
+Raw first/repeat archives, exact source, commands, per-consumer audits/ELFs and
+all other independent qualification logs remain in:
+/tmp/aether-final-0e9-qualification
+No artifacts were rewritten. GNU ar/ranlib deterministic settings are corrected
+in a subsequent packager commit; its qualification must use that new commit.
+
+For context, this candidate's generated M0, FreeRTOS, ThreadX Linux simulator,
+Zephyr Cortex-M3 and all 16 AArch64 QEMU tests passed. RTOS stack observations are
+emulated observations, not physical-hardware or worst-case bounds. Detailed
+runtime qualification belongs to the final candidate evidence; this record
+preserves the original packaging failure and tool/source identity.

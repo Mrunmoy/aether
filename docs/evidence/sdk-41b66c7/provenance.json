@@ -1,0 +1,87 @@
+{
+  "cmake": "cmake version 3.22.1",
+  "commit": "41b66c7fcba33787249ea3571cdef17cb0121dd9",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "repository": "Mrunmoy/aether",
+  "scope": "local SDK build/tests and extracted consumers; not final release acceptance",
+  "sdks": [
+    {
+      "archive": "aether-byte-stream-sdk-v2.0.0-41b66c7fcba3-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "41b66c7fcba33787249ea3571cdef17cb0121dd9",
+        "compilers": {
+          "C": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          },
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "qualification": {
+          "bounded_pump_tests": true,
+          "embedded_dependencies": [
+            "core",
+            "wire"
+          ],
+          "lite_is_test_only": true,
+          "native_test_os": "Linux",
+          "physical_uart_usb_qualified": false,
+          "posix_pty_tests": true
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "byte-stream",
+        "source_archive_sha256": "4eea4fd37fcf96fb0643ab0543b0cf6cc05506fa215f8c4c81db188bbcea6262",
+        "source_epoch": 1796871467,
+        "version": "v2.0.0"
+      },
+      "sdk": "byte"
+    },
+    {
+      "archive": "aether-hosted-development-sdk-v2.0.0-41b66c7fcba3-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "41b66c7fcba33787249ea3571cdef17cb0121dd9",
+        "compilers": {
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "qualification": {
+          "backend": "POSIX",
+          "development_only": true,
+          "embedded_dependencies": [
+            "core",
+            "wire",
+            "shared_memory"
+          ],
+          "macos_native_qualified": false,
+          "native_test_os": "Linux",
+          "scope": "Linux POSIX development tests; not Darwin/Windows native qualification",
+          "windows_native_qualified": false
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "hosted-development",
+        "source_archive_sha256": "4eea4fd37fcf96fb0643ab0543b0cf6cc05506fa215f8c4c81db188bbcea6262",
+        "source_epoch": 1796871467,
+        "version": "v2.0.0"
+      },
+      "sdk": "hosted-dev"
+    }
+  ],
+  "source_archive": "git archive; submodule contents are not embedded",
+  "source_archive_sha256": "4eea4fd37fcf96fb0643ab0543b0cf6cc05506fa215f8c4c81db188bbcea6262",
+  "version": "v2.0.0"
+}

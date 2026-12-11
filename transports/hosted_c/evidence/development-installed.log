@@ -1,0 +1,19 @@
+Start testing: Dec 10 14:18 AEDT
+----------------------------------------------------------
+1/1 Testing: aether_hosted_c_consumer
+1/1 Test: aether_hosted_c_consumer
+Command: "/tmp/aether-hosted-c-consumer/aether_hosted_c_consumer"
+Directory: /tmp/aether-hosted-c-consumer
+"aether_hosted_c_consumer" start time: Dec 10 14:18 AEDT
+Output:
+----------------------------------------------------------
+Pure C99 hosted API: real fork/exec, caller storage, raw notifications/full lane, async reverse RPC, cancel/expire/late/collect/failure and lifecycle passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"aether_hosted_c_consumer" end time: Dec 10 14:18 AEDT
+"aether_hosted_c_consumer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 10 14:18 AEDT

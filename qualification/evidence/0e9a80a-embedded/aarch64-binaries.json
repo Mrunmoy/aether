@@ -1,0 +1,162 @@
+{
+  "aether_core_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_core_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_core_tests",
+    "sha256": "a3c5e1db34fd7f86e0faa8e85cdb152e6aee0fc1c2d59dd2829d1bf76c4b8026"
+  },
+  "aether_wire_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_wire_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_wire_tests",
+    "sha256": "1d8a171f392b03a7c6478a7c981cf67061e210e3e23a0029b97577d2ba02d3e9"
+  },
+  "aether_endpoint_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_endpoint_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_endpoint_tests",
+    "sha256": "197e22529f55d19330bcc638f695c2ce62747c7c440aeb6f56ea59e06250c950"
+  },
+  "aether_rpc_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_rpc_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_rpc_tests",
+    "sha256": "a48d58e7f00724cf0f02aeea4bcd681788b529f6f0b214b69f7781b3e3a4924c"
+  },
+  "aether_blocking_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_blocking_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_blocking_tests",
+    "sha256": "db57f961fdc90251b3ebb5cc3537d7d18909c727f6b170f07497ca96c453637e"
+  },
+  "aether_ownership_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_ownership_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_ownership_tests",
+    "sha256": "ef0104b7a56a6578fbd8a57706f1d820d20cc58dc8db49eb17a51577ef63eaa7"
+  },
+  "aether_stream_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_stream_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_stream_tests",
+    "sha256": "b9a5a6684b20f270c687a26e01a28d2e47c61621b293b3a4fa006d92234032ce"
+  },
+  "aether_stream_rpc_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_stream_rpc_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_stream_rpc_tests",
+    "sha256": "a3418d5cc0ddb581aa7b5c0381c10201c3242c5b2192c7b7f95047083c08b810"
+  },
+  "aether_pubsub_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_pubsub_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_pubsub_tests",
+    "sha256": "eec9c54eb73d213a70707f2cef347bbc81d272862b29190e064bcd159ac7247c"
+  },
+  "aether_model_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_model_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_model_tests",
+    "sha256": "7fa97d0482c226d7945894a3c4c25956eb6acbe1784c06a4ac28949c91054d98"
+  },
+  "aether_daq_model": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_daq_model"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_daq_model",
+    "sha256": "1d6017ef3ac422a101db2ffcae8c3b1bf2f29e76612bbdae42a49d6748c7c515"
+  },
+  "aether_elysium_boundary": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_elysium_boundary"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_elysium_boundary",
+    "sha256": "fda5d3611af8e4b1c93a97147455657e6f88e2a8048ca69a596373628eb4671c"
+  },
+  "aether_wire_c_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol/aether_wire_c_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol/aether_wire_c_tests",
+    "sha256": "6ece2a28a7bf8557b6758929470d1bcfc2fefaa0da35b7e466616a6e68a5e448"
+  },
+  "aether_negotiation_c_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol/aether_negotiation_c_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol/aether_negotiation_c_tests",
+    "sha256": "48c504aae1de4163b98be1c6e23743f3151583b09e67c5d71bcaab4eaaeeb45c"
+  },
+  "aether_lite_core_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable/aether_lite_core_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable/aether_lite_core_tests",
+    "sha256": "60b9f260fb0ee63797d3afffee61cc9468bdcfdb6211b961c1be7b0b75c70b49"
+  },
+  "aether_lite_cpp_interop_tests": {
+    "command": [
+      "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+      "-L",
+      "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+      "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable/aether_lite_cpp_interop_tests"
+    ],
+    "path": "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable/aether_lite_cpp_interop_tests",
+    "sha256": "b88cc0ea55364db6549ff38ed0e777b6654e3f7ce24d12f25a6ae9e525e902f8"
+  }
+}

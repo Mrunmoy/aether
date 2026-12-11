@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.20)
+project(aether_portable_examples LANGUAGES C CXX)
+find_package(aether_core 0.1 CONFIG REQUIRED)
+find_package(aether_lite_core 0.1 CONFIG REQUIRED)
+find_package(aether_ipcgen 0.1 CONFIG REQUIRED)
+option(AETHER_EXAMPLE_BLOCKING "Show the optional synchronous RPC convenience" ON)
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(MSVC)
+    set(CMAKE_C_STANDARD 11)
+    add_compile_options(/W4 /WX)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror)
+endif()
+enable_testing()
+foreach(example channel rpc publication)
+    add_executable(portable_${example} ${example}.cpp)
+    target_link_libraries(portable_${example} PRIVATE aether::core)
+    add_test(NAME portable_${example} COMMAND portable_${example})
+endforeach()
+if(AETHER_EXAMPLE_BLOCKING)
+    target_compile_definitions(portable_rpc PRIVATE AETHER_EXAMPLE_BLOCKING)
+endif()
+set(generated "${CMAKE_CURRENT_BINARY_DIR}/generated")
+add_custom_command(OUTPUT "${generated}/temperature_core.hpp" "${generated}/temperature_core.h"
+    "${generated}/temperature_core.c" "${generated}/temperature_schema.json"
+    COMMAND ${AETHER_IPCGEN_COMMAND} "${CMAKE_CURRENT_SOURCE_DIR}/temperature.idl"
+        --backend core_cpp --service-id 520 --schema-version 1 --outdir "${generated}"
+    COMMAND ${AETHER_IPCGEN_COMMAND} "${CMAKE_CURRENT_SOURCE_DIR}/temperature.idl"
+        --backend core_c --service-id 520 --schema-version 1 --outdir "${generated}"
+    DEPENDS temperature.idl "${AETHER_IPCGEN_EXECUTABLE}" VERBATIM)
+add_library(temperature_device STATIC temperature_device.c "${generated}/temperature_core.c")
+target_include_directories(temperature_device PUBLIC "${generated}" "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(temperature_device PUBLIC aether::lite_core)
+add_executable(portable_temperature temperature.cpp "${generated}/temperature_core.hpp")
+target_link_libraries(portable_temperature PRIVATE aether::core temperature_device)
+add_test(NAME portable_temperature COMMAND portable_temperature)
+set_tests_properties(portable_channel portable_rpc portable_publication portable_temperature PROPERTIES TIMEOUT 10)

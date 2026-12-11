@@ -1,0 +1,20 @@
+[
+  {
+    "run": 1,
+    "extracted_prefix": "/tmp/aether-sdk-e1a86cf-python-extracted-1",
+    "installed_path": "share/aether-stream/LICENSE",
+    "source_path": "LICENSE",
+    "bytes": 1076,
+    "sha256": "ae8142c0ea33b331fbe396392c804dd3630fcd2a195fa0949dd5b30c525febcb",
+    "byte_identical": true
+  },
+  {
+    "run": 2,
+    "extracted_prefix": "/tmp/aether-sdk-e1a86cf-python-extracted-2",
+    "installed_path": "share/aether-stream/LICENSE",
+    "source_path": "LICENSE",
+    "bytes": 1076,
+    "sha256": "ae8142c0ea33b331fbe396392c804dd3630fcd2a195fa0949dd5b30c525febcb",
+    "byte_identical": true
+  }
+]

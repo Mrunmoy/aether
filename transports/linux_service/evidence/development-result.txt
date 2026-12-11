@@ -1,0 +1,10 @@
+qualification=development_only
+commit_pinned=false
+gcc=11.4.0
+clang=20.1.8
+native_process_tests=passed
+asan_ubsan=passed
+installed_consumer=passed
+gcc_binary_sha256=2e61ba1391ba4420d953a972710294184d83bbfb793bcc37d88777644b6f7803
+asan-ubsan_binary_sha256=b53a7acc26aa0ee0319882e90b43c46b26bf4b5ef6cbfc6026ebc883d14a4bc4
+installed_binary_sha256=4d94543edf4f10c520eb4da57124fd6c1e462cd641c069665ab02e52a1378cf4

@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(aether_wire 0.1 CONFIG)
+include("${CMAKE_CURRENT_LIST_DIR}/aetherLiteCoreTargets.cmake")
+check_required_components(aether_lite_core)

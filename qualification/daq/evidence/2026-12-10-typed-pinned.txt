@@ -1,0 +1,43 @@
+Exact-commit installed SDK and tooling typed DAQ smoke
+Command: qualification/daq/run.sh 8 999d405
+Evidence directory: /tmp/aether-daq-qualified.Raf1JD
+No endurance, hardware or Aeolus/Ouroboros integrated acceptance implied.
+
+revision=999d405745bc464028ad1366be97be6544c9540f
+duration_seconds=8
+started_utc=2026-12-10T02:53:30Z
+Linux linux-gfx-dt 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
+c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+exit_status=0
+finished_utc=2026-12-10T02:53:46Z
+
+consumer=0 typed_service=1001 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=0 threads=1 maxrss_kib=648 voluntary_switches=319 involuntary_switches=2
+consumer=0 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=318
+consumer=1 typed_service=1002 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=1 threads=1 maxrss_kib=1032 voluntary_switches=250 involuntary_switches=2
+consumer=1 accepted=246 rejected=74 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=2 wake_batches=125
+consumer=2 typed_service=1003 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=2 threads=1 maxrss_kib=648 voluntary_switches=320 involuntary_switches=3
+consumer=2 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=319
+consumer=3 typed_service=1004 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=3 threads=1 maxrss_kib=904 voluntary_switches=321 involuntary_switches=2
+consumer=3 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+PASS seconds=8 produced=320 reclaimed=320 peak_resources=66 peak_leases=68 configured_acquisition_bytes_per_second=163840 shared_bytes=674368 parent_maxrss_kib=3584 parent_voluntary_switches=908 parent_involuntary_switches=7
+elapsed_ns=8001256676 parent_threads=1 integrity_failures=0 remaining_resources=0 remaining_leases=0
+
+56bdacdff07bb433a4b6b418399cf3e6428d3b797585fa6c5c602909f9d9bc35  /tmp/aether-daq-qualified.Raf1JD/source.tar.gz
+1d1b56feeb83cc32a33c739db647bd0259576daf74394f6b4f44b24386282ca7  /tmp/aether-daq-qualified.Raf1JD/sdk.tar.gz
+c50512818e8b25e5f727465d07bce560efb11d79335eaa578619d441e2cb9b45  /tmp/aether-daq-qualified.Raf1JD/campaign-build/aether_daq_campaign
+2c9b942b29dcfdc452f8fd66233411996f8649a05b0a5a228824f6edce289702  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/diagnostics_core.hpp
+6940532c0e983dcfd31ab44c8f498b46301f5b0bbd72bf0efdfd590f67e937ae  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/networking_core.hpp
+103737d69734eece8667c5f3f44540b98af82683590a608353189717a59baf1d  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/sensor_configuration_core.hpp
+e98938eaf988f91039300cc23f12df0a6dd39c27ad139bff3f511c02762f3d56  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/storage_core.hpp
+7e2327d3e55a42962c7b625085d12a387310808f83dc85f07bcbfccd223147e2  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/diagnostics_schema.json
+f422ebdd3a0cd084b31a88f39fc1991c2b1898182d3410a5a5336f953ce1c2ea  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/networking_schema.json
+e688df89ed02b7bb0beb6b65f6552d955fd7a582d91ad5f1e21f49c6fe1ba188  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/sensor_configuration_schema.json
+36778d15da19d0dcbb2f295cdf32f771142e1b58fa7154b702dd2135bf001cc6  /tmp/aether-daq-qualified.Raf1JD/campaign-build/generated/storage_schema.json

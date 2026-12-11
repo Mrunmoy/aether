@@ -1,0 +1,19 @@
+Start testing: Dec 10 13:39 AEDT
+----------------------------------------------------------
+1/1 Testing: aether_hosted_ipc_tests
+1/1 Test: aether_hosted_ipc_tests
+Command: "/tmp/aether-hosted-posix-san/hosted/aether_hosted_ipc_tests"
+Directory: /tmp/aether-hosted-posix-san/hosted
+"aether_hosted_ipc_tests" start time: Dec 10 13:39 AEDT
+Output:
+----------------------------------------------------------
+AETHER HOSTED IPC PASS: real Linux POSIX backend only, not macOS native evidence
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"aether_hosted_ipc_tests" end time: Dec 10 13:39 AEDT
+"aether_hosted_ipc_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 10 13:39 AEDT

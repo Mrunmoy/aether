@@ -1,0 +1,3 @@
+Verified 2512 raw samples and all reported distributions
+Original source archives and benchmark binary: sha256sum -c passed.
+Lossless copied evidence files verified against /tmp/aether-threadx-final-4837ebb.

@@ -1,0 +1,8 @@
+Native notifications=128
+RPC responses=64
+Slow subscriber rejected=63
+Buffers reclaimed=64
+Task stack reserved bytes each=6144
+Client task observed used bytes=780
+Server task observed used bytes=496
+AETHER FREERTOS RUNTIME PASS

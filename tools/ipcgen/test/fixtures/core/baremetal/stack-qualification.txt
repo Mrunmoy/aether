@@ -1,0 +1,82 @@
+Generated Cortex-M0 stack instrumentation — development qualification 2026-12-10
+
+Command (from repository root):
+PATH=/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin:/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin:$PATH python3 tools/ipcgen/test/run_core_baremetal.py --build-dir /tmp/aether-generated-stack
+
+Exit status: 0. Uncommitted fixture snapshot, hashes below.
+The fixture owns its linker script; shared startup/linker files are unchanged.
+Reset assembly disables interrupts and fills [0x20002000,0x20004000) using only
+registers before branching to C boot_entry. There is no active C frame to
+clobber. The linker reserves this 8 KiB region independently of data/bss.
+At the end of generated-service checks, a volatile scan reads the sentinel
+region from its bottom. It never writes to the active stack. The runner checks
+bounds and audits reset disassembly for stack access/calls before boot_entry.
+
+This measures lowest observed overwritten sentinel, including startup, workload
+and sampler overhead, excluding reporting/semihost exit after the snapshot.
+Unused reserved frame bytes and values coincidentally equal to the sentinel can
+underestimate allocated stack depth. No analytical worst-case bound, interrupt
+load, physical-board or dependency integration qualification is claimed.
+The existing golden Python/C99 interoperation, service registration, negotiation,
+fragmented input, backpressure and lifecycle checks still run. Symbol audit
+rejects heap/C++ runtime/undefined symbols. Disassembly retained in the output.
+
+STACK_CAPACITY_BYTES=8192
+STACK_HIGH_WATER_BYTES=1272
+STACK_SCOPE=boot_and_generated_checks_plus_sampler_excludes_reporting
+AETHER GENERATED C99 CORTEX-M0 PASS
+
+   text	   data	    bss	    dec	    hex	filename
+   9045	      0	      0	   9045	   2355	/tmp/aether-generated-stack/firmware/generated_firmware
+
+{
+  "target": "Cortex-M0",
+  "machine": "QEMU microbit",
+  "physical_hardware": false,
+  "stack": {
+    "capacity_bytes": 8192,
+    "observed_high_water_bytes": 1272,
+    "method": "reset-time sentinel before any C stack frame; scan at end",
+    "scope": "boot, generated checks and sampler; excludes subsequent reporting and exit",
+    "limitations": "includes sampler overhead; overwritten bytes only, not untouched reservations or worst-case bound; interrupts disabled; emulation"
+  },
+  "tools": {
+    "cmake": {
+      "path": "/usr/bin/cmake",
+      "version": "cmake version 3.22.1"
+    },
+    "arm-none-eabi-gcc": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+      "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+    },
+    "arm-none-eabi-size": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+      "version": "GNU size (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "arm-none-eabi-nm": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+      "version": "GNU nm (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "arm-none-eabi-objdump": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-objdump",
+      "version": "GNU objdump (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "qemu-system-arm": {
+      "path": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "version": "QEMU emulator version 8.2.7"
+    }
+  },
+  "source_sha256": {
+    "tools/ipcgen/test/run_core_baremetal.py": "9e5a3498f1bbb4f1b245e2780a6e0bae8dc9039f3cdaf6433b2888f4a7291f6f",
+    "tools/ipcgen/test/fixtures/core/baremetal/firmware.c": "65edfb8c97291a4edf3bda832acce552dba059fdbeec17ccbbe715d4dc4fe3b5",
+    "tools/ipcgen/test/fixtures/core/baremetal/microbit.ld": "c3e6217943aa3d4b105d7f1d6f32a0311d8bf2c8ad383d8ee73ee633cf62e6e3",
+    "tools/ipcgen/test/fixtures/core/baremetal/CMakeLists.txt": "8685b4ebb8c4ec2bb5e9dbca08774e827ac38905237ffc12bda2f3f1b3324d43"
+  },
+  "sha256": {
+    "firmware/generated_firmware": "171cbce739d3318f256aeba592ddfad856be4e6032d24b52870902439b0d47f7",
+    "generated/telemetry_core.c": "d7b32383b1e93070e401d4f6cb3bf5bd3133aa9dfb26b05d947d7e257f525f63",
+    "generated/telemetry_core.h": "7988fc057d8b334f615e01b44da5fb75ea62d3b440301fa55bf3cefe9619eb92",
+    "generated/telemetry_core.py": "43f57f4ca37181786fb8ce0a900c167b639e1067dddec0e51826f7115698b337",
+    "generated/golden_vectors.json": "12857bc7e4ead144034d14c93f1b2d6fab6ce37231915f90104d4a2d7d34ecc7"
+  }
+}

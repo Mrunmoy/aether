@@ -1,0 +1,12 @@
+Revision: 71e756b07f0b010fd58df6699e859ff4d5f8e136
+Compiler: c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Host: Linux-6.8.0-149-generic-x86_64-with-glibc2.35
+CPU: Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz
+Build: Release, default CMake GCC flags, no CPU affinity or frequency control
+Binary SHA256: 16dc76b36d26a0d8d22a56c224165d341fc35d05084b0fed7fa341df22e87a03
+Command: tools/build.sh benchmark
+Samples: 1000 batches of 64 operations after 1000 warmups for each workload
+These are batch-average costs, not individual-message tail latencies.
+ABI bytes: channel=56 slot=80 endpoint=24 registry=40 pending=104 tracker=72 subscription=64 resource=40 lease=56
+direct_copy_64 batch-average ns/op: p50=5.16 p95=5.17 p99=5.19 max=5.91
+channel_cycle_64_capacity_1 batch-average ns/op: p50=34.56 p95=35.12 p99=58.78 max=273.19

@@ -1,0 +1,21 @@
+mode=development_not_commit_pinned
+harness=shared_c99_stream
+compiler=Clang 20.1.8
+sanitizers=address,undefined,libFuzzer
+seed=20261210
+runs=100000
+max_len=512
+rss_limit_mb=512
+timeout_seconds_per_input=2
+exit_code=0
+elapsed_seconds_reported_by_fuzzer=5
+final_coverage_counters=218
+final_features=1020
+final_corpus_entries=121
+final_rss_mb=61
+sha256 469e75a8983826c449da351cb1832274b3783ac64d34ef8a938f9eaa53504d9c protocol/src/wire.c
+sha256 dc37d96277b2ef37ae8b2b35ef7e6fca76370c4b4d2e878c0bcecda6923943f1 protocol/src/stream.c
+sha256 6cc5e3a1f40ae9f6b2df9a90ccf7e7fd19bc5bf2b041f0796068147be1d4e2c4 protocol/src/negotiation.c
+sha256 bcb7856fec88a6d36fd34a8027f461a7185fd49977b6642c944880775d813d40 qualification/stream/fuzz.cpp
+binary_sha256 4b5343bccbc3e21b743415c5e46503639e5444855862d5c3633e6d7962c7bd4d aether_stream_fuzz
+binary_sha256 083d87ebc6400bdeb4f86df0e48d548e0cc1ef6b5b3b1167a8ea52e60efd396e libaether_wire.a

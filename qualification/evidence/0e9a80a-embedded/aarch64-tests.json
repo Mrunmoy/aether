@@ -1,0 +1,459 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test"
+    ],
+    "files" : 
+    [
+      "/tmp/aether-final-0e9-source/core/CMakeLists.txt",
+      "/tmp/aether-final-0e9-source/protocol/CMakeLists.txt",
+      "/tmp/aether-final-0e9-source/aether-lite/portable/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 50,
+        "parent" : 0
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 53,
+        "parent" : 2
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 56,
+        "parent" : 4
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 59,
+        "parent" : 6
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 62,
+        "parent" : 8
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 65,
+        "parent" : 10
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 68,
+        "parent" : 12
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 71,
+        "parent" : 14
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 74,
+        "parent" : 16
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 82,
+        "parent" : 18
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 102,
+        "parent" : 20
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 103,
+        "parent" : 22
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 29,
+        "parent" : 24
+      },
+      {
+        "file" : 1
+      },
+      {
+        "command" : 0,
+        "file" : 1,
+        "line" : 38,
+        "parent" : 26
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 0,
+        "file" : 2,
+        "line" : 31,
+        "parent" : 28
+      },
+      {
+        "file" : 2
+      },
+      {
+        "command" : 0,
+        "file" : 2,
+        "line" : 53,
+        "parent" : 30
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 1,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_core_tests"
+      ],
+      "name" : "aether_core_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 3,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_wire_tests"
+      ],
+      "name" : "aether_wire_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 5,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_endpoint_tests"
+      ],
+      "name" : "aether_endpoint_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 7,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_rpc_tests"
+      ],
+      "name" : "aether_rpc_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 9,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_blocking_tests"
+      ],
+      "name" : "aether_blocking_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 11,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_ownership_tests"
+      ],
+      "name" : "aether_ownership_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 13,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_stream_tests"
+      ],
+      "name" : "aether_stream_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 15,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_stream_rpc_tests"
+      ],
+      "name" : "aether_stream_rpc_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 17,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_pubsub_tests"
+      ],
+      "name" : "aether_pubsub_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 19,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_model_tests"
+      ],
+      "name" : "aether_model_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 21,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_daq_model"
+      ],
+      "name" : "aether_daq_model",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 23,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/aether_elysium_boundary"
+      ],
+      "name" : "aether_elysium_boundary",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core"
+        }
+      ]
+    },
+    {
+      "backtrace" : 25,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol/aether_wire_c_tests"
+      ],
+      "name" : "aether_wire_c_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol"
+        }
+      ]
+    },
+    {
+      "backtrace" : 27,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol/aether_negotiation_c_tests"
+      ],
+      "name" : "aether_negotiation_c_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/core/protocol"
+        }
+      ]
+    },
+    {
+      "backtrace" : 29,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable/aether_lite_core_tests"
+      ],
+      "name" : "aether_lite_core_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable"
+        }
+      ]
+    },
+    {
+      "backtrace" : 31,
+      "command" : 
+      [
+        "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+        "-L",
+        "/nix/store/vy8099ayhy75ryv71i66n97zskrbkksd-glibc-aarch64-unknown-linux-gnu-2.40-66",
+        "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable/aether_lite_cpp_interop_tests"
+      ],
+      "name" : "aether_lite_cpp_interop_tests",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/tmp/aether-final-0e9-source/build/core-arm64/aether-lite/portable"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

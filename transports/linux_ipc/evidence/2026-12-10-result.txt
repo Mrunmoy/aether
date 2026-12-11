@@ -1,0 +1,108 @@
+Aether caller-driven Linux IPC qualification, 2026-12-10
+
+Status: actual local Linux process execution passed. Development snapshot only;
+not final external-library integration, release acceptance, physical/RTOS/ARM
+execution or a performance benchmark. No dependencies or root build files edited.
+Parent checkout HEAD at recording: 0bc5a083010d093c89c616d8230ea5fdce17b2bd.
+The new adapter was uncommitted; source hashes identify its exact tested inputs.
+Parent agents were working concurrently on other modules. Installed archive/header
+hashes record the actual dependency packages consumed; do not infer that the
+entire checkout HEAD or later working-tree contents are represented by these runs.
+
+Platform: Linux x86_64, kernel 6.8.0-149-generic, glibc 2.35.
+GCC 11.4.0 Release strict warnings, -Werror, no exceptions/RTTI for adapter.
+Clang 20.1.8 Debug with ASan/UBSan/LSan; leak detection and halt-on-error enabled.
+CMake 3.22.1. C++20; actual shared-memory/core libraries and C99 protocol linked.
+
+Actual checks:
+- 2000 async core RPC round trips, 8 pending per batch, independently exec-created
+  clients; one wake per accepted request batch and response batch.
+- Default wake-per-send and explicit unnotified API/core sender both exercised.
+- Exactly eight accepted publications produce one eventfd counter increment in
+  a controlled batch; capacity-full rejection does not signal or mutate payload.
+- Capacity-one send rejection, insufficient receive capacity retains message,
+  consume-wake-before-drain ordering, saturation means already-readable.
+- Graceful final send/shutdown/drain; peer SIGKILL retains committed final message;
+  crashed empty queue distinguished from graceful producer-closed state.
+- Two fresh reconnects and stale old sender-generation rejection.
+- Server/client additional authorization denial; kernel same-UID credentials.
+- Invalid capacities, setup deadline, empty accept, listener rebind after close.
+- Listen backlog EAGAIN retry exposes no poll interest until caller retry timer.
+- Oversized offers, missing/wrong/truncated descriptor offers reject and close all
+  installed descriptors. Final /proc/self/fd count equals initial count.
+- /proc/self/task reports one thread in each participant; adapter symbol audit
+  has no malloc/calloc/realloc/free/new or pthread_create dependency.
+- Actual installed-package consumer uses find_package(aether_linux_ipc 2), links
+  the installed adapter/core/shared/protocol archives, and passes the same suite.
+
+Commands and build locations:
+A temporary standalone harness at /tmp/aether-linux-ipc-harness/CMakeLists.txt:
+  project(aether_linux_ipc_qualification LANGUAGES C CXX)
+  enable_testing()
+  set(AETHER_CORE_BUILD_TESTS OFF CACHE BOOL "")
+  set(AETHER_SHARED_MEMORY_TESTS OFF CACHE BOOL "")
+  add_subdirectory(/tmp/aether-portable-core/core core)
+  add_subdirectory(/tmp/aether-portable-core/transports/shared_memory shared)
+  add_subdirectory(/tmp/aether-portable-core/transports/linux_ipc ipc)
+
+cmake -S /tmp/aether-linux-ipc-harness -B /tmp/aether-linux-ipc-build -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/aether-linux-ipc-build -j2
+ctest --test-dir /tmp/aether-linux-ipc-build --output-on-failure -V
+
+cmake -S /tmp/aether-linux-ipc-harness -B /tmp/aether-linux-ipc-sanitizers \
+  -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20 \
+  '-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
+  '-DCMAKE_CXX_FLAGS=--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -fsanitize=address,undefined -fno-omit-frame-pointer' \
+  '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined'
+cmake --build /tmp/aether-linux-ipc-sanitizers -j2
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+  ctest --test-dir /tmp/aether-linux-ipc-sanitizers --output-on-failure -V
+
+cmake --install /tmp/aether-linux-ipc-build --prefix /tmp/aether-linux-ipc-installed
+cmake -S transports/linux_ipc -B /tmp/aether-linux-ipc-consume \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-linux-ipc-installed
+cmake --build /tmp/aether-linux-ipc-consume -j2
+(the separate adapter-source configure/build above preceded final batching;
+final installed-library consumer below includes the batching API and tests)
+cmake -S transports/linux_ipc/tests/consumer -B /tmp/aether-linux-ipc-installed-test \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-linux-ipc-installed
+cmake --build /tmp/aether-linux-ipc-installed-test -j2
+ctest --test-dir /tmp/aether-linux-ipc-installed-test --output-on-failure -V
+
+strace -f -c -o /tmp/aether-linux-ipc-syscalls.txt \
+  /tmp/aether-linux-ipc-build/ipc/aether_linux_ipc_tests
+nm -u /tmp/aether-linux-ipc-build/ipc/libaether_linux_ipc.a
+clang-format --dry-run --Werror <adapter header/source/test>
+bash -n transports/linux_ipc/run.sh
+git diff --check
+
+Execution constraint: sandbox denies creation of Linux abstract sockets (EPERM).
+Actual runs were approved outside the sandbox. One approval review timed out;
+the permitted retry passed. No application or protocol failure resulted.
+
+Scheduling/accounting:
+Untraced GCC run: parent voluntary/involuntary switches 261/4, children 256/0.
+Untraced sanitizer run: parent 261/1, children 264/8.
+Installed consumer: parent 260/10, children 251/1.
+These cover the whole fixture, startup and caller polling; not fixed guarantees.
+Traced whole fixture: 3 clone calls (the fixture's 3 fork-created child processes),
+4 execve calls (parent plus children), 1515 writes including saturation, 1000
+single-message wake ordering checks, batch writes, shutdown and diagnostic output.
+Trace causes additional scheduling: never use traced context-switch/time figures
+as uninstrumented performance. Full syscall table retained. No adapter-created
+thread/executor or data-plane Unix socket message queue is present. Setup has the
+necessary kernel socket backlog/control packet storage; eventfd counters coalesce
+wakes without payload storage. Batching is caller-directed, never inferred from
+racy empty snapshots. No claim of the minimum possible scheduler context switches.
+
+SHA256 final binaries:
+GCC adapter archive a25b263a971e2cfc9b7e639156a112e06485ebebd8fb24cce5fbf52b530d8e66
+GCC test executable 971f6cb2f51a7c69670085750fc2102284c52849a9f4fccdb3b547b544042d9a
+Clang sanitizer executable 2a59217e072ad6b01d7ef625743b2b435b0e8d6f246543b31634888bfe56529e
+Installed consumer executable 971f6cb2f51a7c69670085750fc2102284c52849a9f4fccdb3b547b544042d9a
+
+Limits: cooperative authorized same-UID peers; no hostile shared-writer isolation,
+crypto identity, automatic service epoch persistence, automatic RPC retry,
+forced shared-buffer revocation, background draining or ownership recovery.
+Actual Aeolus/Ouroboros package integration and complete DAQ qualification remain
+separate release gates. Final committed candidate must be requalified by owner.

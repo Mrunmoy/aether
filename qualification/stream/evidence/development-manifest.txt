@@ -1,0 +1,14 @@
+campaign=persistent_c99_stream
+base_revision=0bc5a083010d093c89c616d8230ea5fdce17b2bd
+requested_seconds=2
+seed=20261210
+operation_limit=0
+started_utc=2026-12-10T02:12:53Z
+platform=Linux 6.8.0-149-generic x86_64
+build_type=Release
+commit_pinned=false
+source_mode=development_snapshot
+source_sha256=1b14d1f452fed974d97edcb54a391a21b5d31bd84d72541b4618b0b8a4ca492d
+binary_sha256=c85210fba9f8fac25519467213c0f3ff33731eba2b4c2ac2511bfe7dc7a628c8
+runner_exit_code=0
+finished_utc=2026-12-10T02:12:57Z

@@ -1,0 +1,247 @@
+{
+  "cmake": "cmake version 3.22.1",
+  "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "repository": "Mrunmoy/aether",
+  "scope": "local SDK build/tests and extracted consumers; not final release acceptance",
+  "sdks": [
+    {
+      "archive": "aether-core-wire-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {
+          "C": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          },
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "core-wire",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "core"
+    },
+    {
+      "archive": "aether-lite-c99-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {
+          "C": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "lite-c99",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "lite"
+    },
+    {
+      "archive": "aether-shared-memory-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "shared-memory",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "shared"
+    },
+    {
+      "archive": "aether-linux-ipc-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {
+          "C": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          },
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "qualification": {
+          "installed_components": [
+            "core",
+            "wire",
+            "shared_memory",
+            "linux_ipc",
+            "linux_service",
+            "hosted_c"
+          ],
+          "native_test_os": "Linux",
+          "service_and_c99_process_consumers": true
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "linux-ipc",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "linux"
+    },
+    {
+      "archive": "aether-byte-stream-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {
+          "C": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          },
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "qualification": {
+          "bounded_pump_tests": true,
+          "embedded_dependencies": [
+            "core",
+            "wire"
+          ],
+          "lite_is_test_only": true,
+          "native_test_os": "Linux",
+          "physical_uart_usb_qualified": false,
+          "posix_pty_tests": true
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "byte-stream",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "byte"
+    },
+    {
+      "archive": "aether-hosted-development-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "qualification": {
+          "backend": "POSIX",
+          "development_only": true,
+          "embedded_dependencies": [
+            "core",
+            "wire",
+            "shared_memory"
+          ],
+          "macos_native_qualified": false,
+          "native_test_os": "Linux",
+          "scope": "Linux POSIX development tests; not Darwin/Windows native qualification",
+          "windows_native_qualified": false
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "hosted-development",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "hosted-dev"
+    },
+    {
+      "archive": "aether-idl-sdk-v2.0.0-0e9a80afe4c8-any.tar.gz",
+      "manifest": {
+        "architecture": "any",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {},
+        "configuration": "Release",
+        "platform": "any-python3",
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "idl",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "idl"
+    },
+    {
+      "archive": "aether-python-stream-sdk-v2.0.0-0e9a80afe4c8-any.tar.gz",
+      "manifest": {
+        "architecture": "any",
+        "commit": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+        "compilers": {},
+        "configuration": "Release",
+        "platform": "any-python3",
+        "qualification": {
+          "architecture_independent_source": true,
+          "idl_core_lite_are_test_only": true,
+          "macos_native_qualified": false,
+          "native_test_os": "Linux",
+          "physical_uart_qualified": false,
+          "runtime_dependencies": [
+            "Python >= 3.9"
+          ],
+          "socketpair_pty_tests": true,
+          "windows_native_qualified": false
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "python-stream",
+        "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+        "source_epoch": 1796873525,
+        "version": "v2.0.0"
+      },
+      "sdk": "python"
+    }
+  ],
+  "source_archive": "git archive; submodule contents are not embedded",
+  "source_archive_sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+  "version": "v2.0.0"
+}

@@ -1,181 +1,101 @@
-# Aether IPC — Vision & Platform Requirements
+# Aether: portable communication infrastructure
 
-## What Aether Is
+Aether provides bounded messaging, asynchronous RPC, subscriptions and explicit
+shared-buffer ownership across hosted, embedded and RTOS applications. A small
+portable runtime separates communication semantics from platform waiting, native
+handles, memory mapping and device access. Applications choose the scheduler and
+storage policy; the library does not introduce a receiver thread or hidden
+executor to deliver work.
 
-Aether is a cross-language RPC framework with IDL code generation. Write the service
-contract once in IDL, get typed client and server stubs generated for C++, Python, and
-C99 (MCU). RPC works over shared memory (same machine) and serial/USB
-(desktop-to-device) — same wire protocol everywhere.
+## Design commitments
 
-Aether is NOT a Python networking library. If you only need Python-to-Python, use
-asyncio. If you need a Python GUI talking to a C++ service talking to an STM32 over
-serial, with typed contracts generated from one IDL file — that's what aether does.
+- Caller-owned storage and explicit capacity make accepted work and backpressure
+  visible. Inline control messages and shared acquisition payloads have different
+  ownership paths; large payloads are not copied into every subscriber queue.
+- Asynchronous submission and terminal completion are the primary RPC model.
+  Optional blocking convenience requires an application-provided driver and a
+  deadline. Cancellation and timeout cannot undo remote side effects.
+- Explicit generations, resource identities, leases and cleanup outcomes prevent
+  accidental reuse from masquerading as a live session. Platform callbacks must
+  authenticate callers and implement actual mapping/access transitions.
+- Stable wire fields use explicit widths and byte order. A generated contract
+  carries assigned service/method/event IDs and an exact schema version, rather
+  than relying on native ABI layout or generated name hashes.
+- Transport integration is caller-driven and resumable. Queue, copy, wakeup and
+  thread inventories belong in qualification evidence, alongside correctness and
+  resource-lifetime checks.
 
-## Goal
+## Language roles
 
-RPC over "channels" between desktop and device, as well as between two applications
-on the same desktop. Responsiveness comparable to existing tools, with the convenience
-of IDL-generated code and minimal modifications to data access.
+| Layer | Role |
+| --- | --- |
+| C++20 core | Bounded channels, complete-message senders, endpoint readiness, RPC tracking, ownership and publication |
+| C99 wire/lite runtime | Portable envelope/stream framing and bounded service dispatch using application buffers and callbacks |
+| Generated C++20/C99 | Typed application records/codecs and explicit integration with the corresponding public runtime |
+| Generated hosted Python | Checked portable codecs and an explicit wire-session client; application-owned I/O and deadlines |
+| Python stream adapter | Bounded caller-driven nonblocking callback progress; no descriptor ownership or worker thread |
 
-## Architecture Decisions
+Python is an independently implemented hosted adapter whose compatibility is
+checked against the C/C++ wire implementations. It is not a shared-memory ctypes
+facade, and its process memory/timing is not claimed to be allocation-free or
+hard real-time. Language integrations must be demonstrated through shared golden
+vectors and actual interoperability, not inferred from matching type names.
 
-### Service host is C++
+## Representative application
 
-The service host is always C++ (or C99 on bare-metal MCU). This is the core runtime
-and it runs everywhere — desktop (Linux, macOS, Windows), RTOS, and bare-metal.
-There is one implementation, one codebase, one set of bugs to fix.
+A multi-process data-acquisition application can publish one acquired block to
+several consumers while serving control RPCs and notifications. Storage may stall
+without blocking diagnostics or networking consumers; bounded delivery outcomes
+make that backpressure explicit. Producer and consumer references keep backing
+memory live until every accepted reader finishes. Native notifications represent
+readiness rather than carrying a second payload queue.
 
-### Python is a client language
+The [portable temperature example](../examples/portable/README.md) provides a
+small adoption path: a generated C++ client talks through the real stream bridge
+to a C99 service returning a float sample and bounded UTF-8 name. Its sample is a
+model, not sensor hardware. The [DAQ campaign](../qualification/daq/README.md)
+adds independent processes, typed control services, deliberate storage stalls,
+shared descriptors, ownership and accounting. Modeled storage/network work is
+not filesystem/network device qualification.
 
-Python client code is generated from IDL as a **ctypes wrapper over libaether**
-(the C API). This means:
+## Platform responsibilities
 
-- One runtime codebase (C++), not two
-- Python gets the same performance as C++ for shared memory transport
-- Every protocol fix or feature lands in C++ and Python gets it for free
-- Desktop Python users (PySide6, etc.) get typed RPC with `pip install`
+Applications/platform adapters provide clocks and wait mechanisms, serialized
+access, native handles, peer identity policy, shared memory/device mappings and
+actual I/O. An endpoint readiness flag alone is not a lost-wakeup protocol.
+Publication, acknowledgement, queue draining and atomic recheck/arm-wait must be
+ordered through the chosen platform's synchronization.
 
-For serial/USB transport to devices, a thin pure-Python framing layer (~150 lines)
-handles the 24-byte wire protocol + pyserial. This code is small and stable — it
-just packs/unpacks frame headers.
+Byte-stream integrations account for partial reads/writes, bounded framing,
+negotiation, interruption, EOF and reconnect generations. Shared-memory
+integrations account for ABI, mapping layout, lock-free requirements, process
+termination and outstanding readers. CRC checks corruption, not authentication;
+routing integers and descriptors are not security credentials.
 
-### Why not a pure Python runtime?
+The core can run without optional event or buffer libraries. Aeolus is intended
+to supply event-driven IPC integration without internal receiver threads;
+Ouroboros is intended to supply bounded communication storage. Their reference
+adapters support development but do not establish final package integration.
 
-Maintaining two separate codebases (C++ and Python) implementing the same wire
-protocol, ring buffers, handshake, RPC correlation, and transport logic is a
-maintenance burden. Every bug fix and protocol change must be done twice. The ctypes
-approach eliminates this — Python wraps the C++ runtime.
+## Qualification and release boundary
 
-### Why not asyncio?
+Local source/package qualification, emulated execution, RTOS task execution,
+hosted native tests and physical-board tests are separate evidence categories.
+Cross compilation demonstrates compilation/linking, not execution. A native
+platform implementation cannot be declared accepted from a compatibility layer
+or another operating system's run. Short DAQ smoke tests do not establish an
+endurance campaign, and observed stack high-water is not a worst-case bound.
 
-asyncio is a Python event loop. Aether is a cross-language RPC framework. asyncio
-can't generate your C++ service host, your MCU dispatch table, or your wire protocol.
-They're different layers. The Python client could use asyncio internally for
-serial I/O — they complement each other, they don't replace each other.
+Final integrated acceptance requires completed, qualified public APIs from
+independently installed Aeolus and Ouroboros packages. Evidence must cover
+standalone Aether, each dependency individually, and all three together in a
+realistic multi-process DAQ workload with asynchronous RPC, subscriptions, timers,
+shared ownership and backpressure. It must account for unnecessary queues,
+copies, threads and context switches. Dependency defects are reported to their
+owners; their repositories are not patched as part of integration.
 
-## Language Roles
-
-| Language | Role | Generated from IDL |
-|----------|------|--------------------|
-| C++ | Service host + client | Server skeleton + client stubs |
-| Python | Client (ctypes wrapper over C API) | Client stubs |
-| C99 | Service host on MCU (aether-lite) | Dispatch table |
-
-## Usage Scenarios
-
-### Scenario 1: Two apps on the same desktop (shared memory)
-
-```
-Desktop                              Desktop
-┌─────────────────┐   shared mem    ┌─────────────────┐
-│ Python client   │◄──────────────►│ C++ service     │
-│ (PySide6 GUI)   │   (SPSC rings)  │ host            │
-└─────────────────┘                 └─────────────────┘
-        OR
-┌─────────────────┐   shared mem    ┌─────────────────┐
-│ C++ client      │◄──────────────►│ C++ service     │
-│ (Qt C++ GUI)    │   (SPSC rings)  │ host            │
-└─────────────────┘                 └─────────────────┘
-```
-
-### Scenario 2: Desktop to device (serial / USB)
-
-```
-Desktop                              Device (RTOS / bare-metal)
-┌─────────────────┐  serial/USB     ┌─────────────────┐
-│ Python client   │────────────────►│ C++ service     │
-│ (PySide6 GUI)   │                 │ host (full C++  │
-└─────────────────┘                 │  or aether-lite)│
-        OR                          └─────────────────┘
-┌─────────────────┐  serial/USB
-│ C++ client      │────────────────►
-│ (Qt C++ GUI)    │
-└─────────────────┘
-```
-
-### Scenario 3: Device to device (serial / USB)
-
-```
-Device A (Cortex-A)                  Device B (Cortex-M)
-┌─────────────────┐  serial/USB     ┌─────────────────┐
-│ C++ client      │────────────────►│ aether-lite     │
-│ (full runtime)  │                 │ service host    │
-└─────────────────┘                 └─────────────────┘
-```
-
-## Transports
-
-| Transport      | When used | Description |
-|----------------|-----------|-------------|
-| Shared Memory  | Same machine | Lock-free SPSC ring buffers. UDS for handshake + wakeup only. Fastest. |
-| Serial (UART)  | Desktop ↔ device | Byte stream over serial port. Same wire protocol. |
-| USB            | Desktop ↔ device | USB CDC — appears as virtual serial port. Same wire protocol. |
-
-All transports use the same 24-byte frame header. Only the delivery mechanism changes.
-
-**No network transport.** For cross-machine RPC, use gRPC. Aether is for local IPC
-(same machine, shared memory) and desktop-to-device communication (serial/USB).
-
-## Platforms
-
-| Platform              | Role | Description |
-|-----------------------|------|-------------|
-| Linux                 | Desktop / embedded | Full support (UDS, memfd, epoll, serial, USB) |
-| macOS                 | Desktop | Full support (UDS, shm_open, kqueue, serial, USB) |
-| Windows               | Desktop | Full support (named pipes, named file mappings, IOCP, COM ports) |
-| RTOS — Cortex-M (lite)| Device | Bare-metal C99 dispatch table. No OS needed. Reads frames from UART/USB. |
-| RTOS — Cortex-A/R     | Device | Full aether C++ runtime. Requires POSIX-like primitives from RTOS. |
-
-## What the OS / RTOS Must Provide
-
-### Shared Memory Transport (same-machine)
-
-| Primitive             | Linux                    | macOS              | Windows                | RTOS (Cortex-A/R)       |
-|-----------------------|--------------------------|--------------------|------------------------|--------------------------|
-| Local socket          | UDS (abstract namespace) | UDS (pathname)     | Named pipes            | POSIX UDS or equivalent  |
-| Shared memory region  | memfd_create             | shm_open           | Named file mapping     | POSIX shm or MPU region  |
-| FD / handle passing   | SCM_RIGHTS               | SCM_RIGHTS         | DuplicateHandle        | OS-specific              |
-| Event loop (RunLoop)  | epoll                    | kqueue             | IOCP                   | select/poll or custom    |
-| Threading             | pthreads                 | pthreads           | Win32 threads          | RTOS threads             |
-
-### Serial / USB Transport
-
-| Primitive       | Linux/macOS              | Windows        | MCU (bare-metal)       |
-|-----------------|--------------------------|----------------|------------------------|
-| UART / USB      | File descriptor (termios)| COM port API   | HAL UART / USB CDC     |
-| Framing         | 24-byte header + payload | Same           | Same                   |
-
-## Key Concepts
-
-### RunLoop (Vortex)
-
-The Vortex project (`deps/vortex`) provides the RunLoop — an event loop built
-specifically for aether. It uses epoll on Linux, kqueue on macOS, and IOCP
-on Windows. RunLoop is the **primary dispatch model**: the server handles all clients
-on a single thread by waiting for I/O events.
-
-Thread-per-client mode exists as a **fallback** for simple deployments or
-platforms where RunLoop integration isn't available.
-
-### aether-lite
-
-Standalone C99 runtime for microcontrollers. No heap, no OS, no threads. Static
-dispatch table that reads frames from a byte stream (UART/USB), calls the handler,
-writes the response. Generated by `ipcgen --backend aether_lite`.
-
-### Wire Protocol
-
-All transports use the same 24-byte frame header:
-
-| Field          | Size    | Purpose                           |
-|----------------|---------|-----------------------------------|
-| version        | 1 byte  | Protocol version                  |
-| flags          | 1 byte  | Request / Response / Notification |
-| service_id     | 4 bytes | FNV-1a hash of service name       |
-| message_id     | 4 bytes | Method or notification ID         |
-| seq            | 4 bytes | Sequence number (for RPC pairing) |
-| payload_bytes  | 4 bytes | Payload length                    |
-| aux            | 4 bytes | Status code (in responses)        |
-| reserved       | 2 bytes | Future use                        |
-
-The wire protocol is identical regardless of transport. Only the delivery mechanism changes.
+Until those dependencies are ready, preserve the qualified local candidate and
+complete independent engineering. Defer final integrated acceptance and
+publication. Current interfaces and explicit limitations are documented in the
+[generator guide](ipcgen-hld.md), [portable contract reference](core-idl.md),
+[ARM SDK qualification](ARM_SDK.md) and linked implementation evidence.

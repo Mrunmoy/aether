@@ -1,229 +1,166 @@
-# Aether
+![Aether — The Celestial Conduit](assets/banner.png)
 
-![Build](https://github.com/Mrunmoy/aether/actions/workflows/ci.yml/badge.svg?branch=main&event=push)
+# Aether — Portable IPC Framework
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-informational)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)
+![C99](https://img.shields.io/badge/Firmware-C99-blue)
+![Status](https://img.shields.io/badge/0.1.0-portable_framework-blue)
 
-**Shared-memory IPC with IDL code generation for C++, Python, C API, and C99 firmware targets.**
+Aether provides bounded messages, native readiness, asynchronous RPC and
+shared-buffer subscriptions across components, tasks, processes and injected
+byte streams. Callers own storage and drive progress. The communication core
+creates no threads, queues outside its supplied storage, allocator, executor
+or operating-system dependency.
 
-> **Status:** Pre-1.0. The C++ API and wire protocol are stable and used in
-> internal projects. The IDL grammar and codegen output may still change between
-> minor versions. Bug reports and feedback are welcome.
+Aether v0.1.0 is the independently qualified replacement Portable IPC Framework,
+based on the [frozen local candidate](qualification/FREEZE.md). This is an
+owner-authorized version reset; historical v1.1.0 and v1.2.0 tags remain intact.
+All [five continuous eight-hour campaigns](qualification/evidence/4837ebb-endurance/README.md)
+passed. [Release scope and limitations](docs/RELEASE_v0.1.0.md) distinguish
+standalone qualification from preliminary Aeolus integration and the ecosystem
+and hardware work deferred to the [next milestone](docs/NEXT_MILESTONE.md).
 
-> **Important sanitizer note:** if you use **ThreadSanitizer** on Ubuntu 22.04
-> with newer HWE kernels, you may hit `FATAL: ThreadSanitizer: unexpected
-> memory mapping` before any test code runs. This is a known runtime/kernel
-> address-layout issue with older TSan runtimes, not an Aether-specific crash.
-> See [Build And Test](#build-and-test) below for the practical workarounds.
+## Quick start
 
-Aether gives you a typed contract between processes on the same machine, and it
-reuses that same wire protocol for desktop-to-device links over serial or USB.
-The default path is simple: write IDL, generate C++ bindings, implement your
-handlers, and let the runtime take care of shared memory, framing, dispatch,
-and notifications. If you want to understand the model before building, read
-[Aether in 5 Minutes](doc/AetherIn5Minutes.md).
+Use a C++20/C99 compiler, CMake 3.20+ and Python. No ecosystem submodules are
+needed for the default portable build:
 
-### Why Aether?
-
-Aether targets low-latency local IPC and desktop-to-device links, not
-distributed networking. It uses lock-free SPSC ring buffers in shared memory,
-so the data path is a `memcpy` plus a one-byte wakeup signal — no kernel
-round-trip per message. If you need cross-machine communication, use gRPC.
-If you need a typed contract between processes on the same host, or between a
-desktop app and an MCU over UART, Aether is designed for that.
-
-| | Aether | gRPC | D-Bus | Cap'n Proto |
-|---|---|---|---|---|
-| Transport | Shared memory, serial, USB | TCP/HTTP2 | Unix socket + daemon | Unix socket, TCP |
-| Latency | Microseconds (local) | Milliseconds | Hundreds of µs | Microseconds (local) |
-| Code generation | IDL → C++, C, Python, C99 | Protobuf → many languages | XML introspection | Cap'n Proto schema → many |
-| Embedded target | Yes (aether-lite, bare-metal C99) | No | No | No |
-| Dependency footprint | Zero runtime deps, ~50 KB static lib | Large (protobuf, gRPC libs) | libdbus | Cap'n Proto runtime |
-
-### The Basic Idea
-
-![Aether comic strip](doc/diagrams/cartoon_strip.png)
-
-### RPC And Notification Flow
-
-![Aether RPC and notification flow](doc/diagrams/process_interaction.png)
-
-The same runtime supports both synchronous RPC and asynchronous notifications:
-the client issues typed method calls to the service host, and the service host
-can independently push state changes back to the client.
-
-## Start Here
-
-If this is your first time in the repo, use the source-build C++ path and the
-typed `echo` example. That is the canonical newcomer flow.
-
-**Prerequisites:** C++17 compiler, CMake 3.14+, Python 3, and Linux, macOS,
-or Windows. If `python3` is not on your `PATH` on Windows, use `py -3`
-instead.
-
-```bash
-git clone --recursive https://github.com/Mrunmoy/aether.git
-cd aether
-python3 build.py -e
+```sh
+cmake -S . -B build/portable -DCMAKE_BUILD_TYPE=Release
+cmake --build build/portable --config Release
+ctest --test-dir build/portable -C Release --output-on-failure
 ```
 
-> **Forgot `--recursive`?** Run `git submodule update --init --recursive` from
-> the repo root. If your clone previously picked up older SSH-based submodule
-> URLs, run `git submodule sync --recursive` first, then rerun the update
-> command. The submodules provide Google Test, the Vortex event loop, and the
-> Ouroboros ring buffer used by the core IPC transport.
+The convenience script also supports `python3 build.py -t`: it executes portable
+core/C99 tests, applicable native Linux tests, examples and generator tests.
+Pytest is required for generator qualification. Canonical checks are available
+through `tools/build.sh help`.
 
-That is enough for the first success. You do not need to regenerate code or
-edit any files before running the example.
+An independently installed consumer uses:
 
-Run the example in two terminals from the repository root:
-
-Terminal 1:
-```bash
-./build/examples/getting-started/echo/device_monitor_server
+```cmake
+find_package(aether_core 0.1 CONFIG REQUIRED)
+target_link_libraries(application PRIVATE aether::core)
 ```
 
-Terminal 2:
-```bash
-./build/examples/getting-started/echo/device_monitor_client
+A capacity-one local channel is sufficient:
+
+```cpp
+#include <aether/core/channel.hpp>
+
+int main()
+{
+    aether::core::message_slot storage[1];
+    aether::core::channel channel(storage);
+    const std::uint8_t input[]{1, 2, 3};
+    const auto generation = channel.generation();
+    if (channel.send(generation, 7, input) != aether::core::error::ok)
+        return 1;
+    std::uint8_t output[3]{};
+    const auto received = channel.receive(generation, output);
+    return received.status == aether::core::error::ok && received.size == 3 ? 0 : 2;
+}
 ```
 
-## Verify
+The caller serializes access to this local channel. Concurrent/process transport
+uses the corresponding platform adapter and its documented memory-order contract.
 
-You should see output similar to:
+## Communication model
 
-```text
-[client] device count: 2
-[client] device 0: USB Audio Interface (vendor=0x1234 product=0x0001)
-[client] device 1: BLE Sensor Tag (vendor=0x4321 product=0x0002)
-[client] waiting briefly for notifications...
-[client] notification: connected -> USB Audio Interface
-[client] notification: disconnected -> id=1
-[client] disconnected.
+| Building block | Responsibility |
+|---|---|
+| [Channels](core/README.md) | Complete bounded publication, explicit rejection, generations and drain/close |
+| [Endpoints](core/ENDPOINTS.md) | Registration, platform authorization and coalesced native readiness |
+| [Asynchronous RPC](core/RPC.md) | Bounded pending/completion storage, correlation, cancellation, deadlines and late responses |
+| [Optional blocking calls](core/BLOCKING.md) | Explicit wait driver and deadline; forbidden contexts reject before publication |
+| [Ownership](core/OWNERSHIP.md) | Read-only borrowing, exclusive transfer, generation-aware leases and quiescent borrower recovery |
+| [Subscriptions](core/PUBSUB.md) | Brokerless per-subscriber delivery, independent backpressure and descriptor-only fan-out |
+| [Wire protocol](protocol/README.md) | Shared C99 little-endian framing, CRC, negotiation and bounded stream recovery |
+| [Portable firmware runtime](aether-lite/portable/README.md) | Independent C99 contexts, handlers, notifications and checked lifecycle |
+
+Small local messages do not require wire framing. Large acquisition buffers use
+resource identities, offsets and leases rather than process-local pointers.
+The platform supplies memory, protection, authorization, clocks, waiting and
+native notification mechanisms. Aether does not schedule tasks, program an MPU,
+implement USB controllers or provide a network stack.
+
+[Elysium's integration contract](docs/ELYSIUM_INTEGRATION.md) keeps privileged
+mechanisms and direct native paths in the OS, with no circular dependency.
+
+## Native IPC and embedded targets
+
+The optional [Linux IPC adapter](transports/linux_ipc/README.md) provides resumable
+connection establishment, shared lanes, native wake handles, explicit wake
+batching, peer cleanup and reconnect. It creates no receiver thread:
+
+```sh
+tools/build.sh native
 ```
 
-At that point you have already exercised:
-- IDL-defined types and methods
-- generated client and server glue
-- request/response RPC
-- notification delivery
-- the shared-memory runtime under the hood
+The [shared-region package](transports/shared_memory/README.md) also works without
+the connection adapter or the core. Its executed interprocess ABI is Linux with
+compatible compiler/atomic representation; a development build for another OS
+is not qualification of that platform.
 
-## Understand
+Actual execution evidence exists for Cortex-M0 firmware and the kernels in
+[FreeRTOS](integrations/freertos/README.md),
+[ThreadX](integrations/threadx/README.md) and
+[Zephyr](integrations/zephyr/README.md). These runs use emulators or a native
+kernel simulator, not physical MCU timing. AArch64 core/C99 tests execute under
+QEMU user-mode emulation. New macOS/Windows native paths remain in development;
+legacy platform support does not establish their acceptance.
 
-The canonical example lives in [`examples/getting-started/echo/`](examples/getting-started/echo/). It walks
-through the full flow:
+## Typed contracts
 
-1. read [`DeviceMonitor.idl`](examples/getting-started/echo/DeviceMonitor.idl)
-2. optionally regenerate code with:
+The evolved IDL compiler provides checked portable `core_cpp`, `core_c` and
+`core_python` backends. Schemas have explicit service/method/event identities,
+exact versions, bounded arrays and maximum encoded sizes. C++ clients are
+asynchronous; C99 handlers and Python clients use the same portable framing.
 
-   ```bash
-   python3 -m tools.ipcgen examples/getting-started/echo/DeviceMonitor.idl --outdir examples/getting-started/echo/gen
-   ```
-
-3. inspect the generated files in [`examples/getting-started/echo/gen/`](examples/getting-started/echo/gen/)
-4. compare them with the user-written files:
-   - [`examples/getting-started/echo/device_monitor_server.cpp`](examples/getting-started/echo/device_monitor_server.cpp)
-   - [`examples/getting-started/echo/device_monitor_client.cpp`](examples/getting-started/echo/device_monitor_client.cpp)
-
-The generated files are already checked in, so regeneration is only needed
-after you change the IDL. If you want the short mental model before reading
-more code, start with [Aether in 5 Minutes](doc/AetherIn5Minutes.md).
-
-## Branch Out
-
-Once the canonical path makes sense, use one of these next:
-
-| Goal | Start here |
-|------|------------|
-| See the raw runtime without code generation | [`examples/getting-started/c-echo/`](examples/getting-started/c-echo/) |
-| Consume a packaged SDK instead of building from source | [`examples/getting-started/sdk-usage/`](examples/getting-started/sdk-usage/) |
-| Understand custom transports | [`examples/transports/serial-loopback/`](examples/transports/serial-loopback/) |
-| Talk to an `aether-lite` device over serial | [`examples/transports/serial-sensor/`](examples/transports/serial-sensor/) |
-| Start from a firmware template | [`examples/transports/mcu-firmware/`](examples/transports/mcu-firmware/) |
-| Explore the full learning path | [Examples guide](examples/README.md) |
-
-Other integration paths are available, but they are intentionally not the first
-thing a newcomer has to choose between.
-
-## Build And Test
-
-```bash
-python3 build.py              # build library
-python3 build.py -e           # build library + examples
-python3 build.py -t           # build + run all tests
-python3 build.py -c -t        # clean rebuild + full test pass
+```sh
+python3 -m tools.ipcgen tools/ipcgen/test/fixtures/core/events.idl \
+  --backend core_cpp --service-id 42 --schema-version 3 --outdir build/generated
 ```
 
-Direct CMake:
+See the [IDL guide](doc/core-idl.md) for syntax, compatibility, status ranges,
+transport routing and unsupported constructs. Generated C++/C99/Python contracts
+are exercised together, including negotiated sessions and notifications.
 
-```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Debug -DAETHER_BUILD_EXAMPLES=ON
-cmake --build build -j$(nproc)
-ctest --test-dir build --output-on-failure
+## Qualification and packages
+
+```sh
+tools/build.sh clang
+tools/build.sh sanitizers
+tools/build.sh tsan
+tools/build.sh noalloc
+tools/build.sh consume
+tools/build.sh daq 8 HEAD
 ```
 
-Sanitizers:
+The DAQ command builds an exact committed archive and extracted SDK, then runs
+five processes at configured 160 KiB/s with repeated 2.5-second storage stalls,
+asynchronous RPC and shared-buffer lease accounting. Eight seconds is a smoke
+test, not endurance acceptance. [Campaign details](qualification/daq/README.md)
+and [measured costs](docs/PERFORMANCE.md) state the conditions and limits.
 
-```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Debug -DAETHER_SANITIZERS=address,undefined
-cmake -B build -DCMAKE_BUILD_TYPE=Debug -DAETHER_SANITIZERS=thread
-```
+[SDK packaging](doc/SDK_PACKAGES.md) separates core/wire, C99 firmware,
+standalone shared memory, native Linux IPC/C, byte streams, Python integration
+and IDL tooling. [ARM SDKs](doc/ARM_SDK.md) have separate architecture profiles. Exact-commit package
+consumers run from extracted archives. [Release gates](docs/RELEASE_READINESS.md)
+and [integrated acceptance](docs/INTEGRATED_ACCEPTANCE.md) keep local qualification,
+qualified dependency integration and publication authorization distinct.
 
-### ThreadSanitizer on Ubuntu 22.04 / HWE kernels
+The obsolete runtime and emitters are retained in Git history only. The
+[2.0 migration guide](doc/MIGRATION_RUNTIME_2.md) describes the API/wire transition.
+The runtime has no mandatory ecosystem dependency.
+Historical conceptual illustrations remain available in [doc/diagrams](doc/diagrams);
+the current module contracts above define the supported APIs and lifetimes.
 
-On some Ubuntu 22.04 setups with newer HWE kernels, **older TSan runtimes may
-fail before test execution starts** with:
+## Contributing
 
-```text
-FATAL: ThreadSanitizer: unexpected memory mapping
-```
-
-If you hit that startup failure, the practical workarounds are:
-
-```bash
-setarch "$(uname -m)" -R ctest --test-dir build --output-on-failure
-```
-
-Or run TSan on a runner/toolchain combination that avoids the older runtime
-issue:
-
-1. use a newer Clang/GCC sanitizer runtime
-2. use a runner with lower `vm.mmap_rnd_bits`
-
-ASan/UBSan is unaffected by this note.
-
-## Documentation
-
-Use the docs in this order:
-
-- [Documentation guide](doc/README.md)
-- [Adoption Guide](doc/AdoptionGuide.md)
-- [Aether in 5 Minutes](doc/AetherIn5Minutes.md)
-- [Examples guide](examples/README.md)
-- [Architecture guide](doc/architecture-guide.md)
-
-For deeper design references, use the links from [doc/README.md](doc/README.md)
-rather than treating this page as a full index.
-
-## Performance
-
-Aether's data path is a `memcpy` into a lock-free SPSC ring buffer plus a
-one-byte wakeup signal on the control socket. There is no serialization, no
-syscalls on the payload transfer path, and no intermediate daemon.
-
-Rough order-of-magnitude numbers (single-core, Linux, Release build):
-
-| Metric | Typical range |
-|--------|---------------|
-| Round-trip latency (64 B payload) | Low single-digit µs |
-| Round-trip latency (4 KB payload) | ~10 µs |
-| Ring buffer capacity | 256 KB per direction |
-| Max single-frame payload | <= `kMaxPayload` (see `inc/FrameIO.h` / `inc/Types.h`) |
-
-Run the benchmarks by building with `-DAETHER_BUILD_BENCHMARKS=ON` and executing
-the binaries under [`bench/`](bench/) to measure on your own hardware.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Read [CONTRIBUTING.md](CONTRIBUTING.md), the
+[coding standard](docs/CODING_STANDARD.md) and
+[engineering journal](docs/ENGINEERING_STATUS.md). Keep results and limitations
+specific to the tested revision and environment. Aether retains its existing
+[MIT license](LICENSE), authorship and Git history.

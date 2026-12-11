@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(aether_core_consumer LANGUAGES CXX)
+find_package(aether_core 0.1 REQUIRED CONFIG)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE aether::core)

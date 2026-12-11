@@ -1,0 +1,10 @@
+Development ThreadSanitizer qualification, not feature-freeze/endurance acceptance.
+Compiler: Clang 20.1.8, GNU C++ standard library 11
+Command: tools/build.sh tsan
+Result: 13/13 tests passed; 200000 threaded publications (capacities 1 and 16).
+TSan observes in-process accesses only; process tests independently check behavior.
+Source and threaded test binary SHA-256:
+769fb3d161ded045a5cc67c517e4313c30e7a99461ecb327bddc36eac7abb955  transports/shared_memory/src/shared_memory.cpp
+df2660a4713c6cdd710cc9310ee56685335162114f17b0a3e9bbe2b6f2748b5c  transports/shared_memory/include/aether/transports/shared_memory.hpp
+02d800993d24993ba8102f58cef3eff6a9a2433614c6fb6ec0d27d3754f7ce8b  transports/shared_memory/tests/shared_thread_test.cpp
+977b8e86a5e4e8a37a1ad863e5758cfce5095bcbf43bd667ec62dd828b034e3c  build/core-tsan/transports/shared_memory/aether_shared_thread_tests

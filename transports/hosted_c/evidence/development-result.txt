@@ -1,0 +1,14 @@
+qualification=development_only
+commit_pinned=false
+consumer_source_language=C99
+implementation_language=C++20
+final_linker=C++
+gcc=11.4.0
+clang=20.1.8
+native_fork_exec=passed
+asan_ubsan=passed
+installed_consumer=passed
+native_wake_failure_injection=not_performed
+gcc_binary_sha256=81976d723b30abe5c288e19cdb0cc4acf244a6db66f95114a013d8b29bb52747
+asan-ubsan_binary_sha256=8cf479b34749665f07eff07e466ef985ce62effe52155965b2f636b748d7a2e4
+installed_binary_sha256=229f1015bbe726933932cc6c95ce259d1e620cf98981c4f52a7826cfe11535aa

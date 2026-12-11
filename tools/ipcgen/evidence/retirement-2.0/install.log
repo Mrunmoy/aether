@@ -1,0 +1,27 @@
+-- Found Python3: /usr/bin/python3.10 (found suitable version "3.10.12", minimum required is "3.9") found components: Interpreter 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-idl-retirement-install-build
+-- Install configuration: ""
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/__init__.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/parser.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/core_emitter.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/lexer.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/core_schema.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/core_python_runtime.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/types.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/core_python_emitter.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/__main__.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/core_parser.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/ipcgen/core_c_emitter.py
+-- Installing: /tmp/aether-idl-retirement-install/bin/aether-ipcgen.py
+-- Installing: /tmp/aether-idl-retirement-install/share/aether_ipcgen/LICENSE
+-- Installing: /tmp/aether-idl-retirement-install/share/doc/aether_ipcgen/core-idl.md
+-- Installing: /tmp/aether-idl-retirement-install/share/doc/aether_ipcgen/MIGRATION_IDL_2.md
+-- Installing: /tmp/aether-idl-retirement-install/lib/cmake/aether_ipcgen/aether_ipcgenConfig.cmake
+-- Installing: /tmp/aether-idl-retirement-install/lib/cmake/aether_ipcgen/aether_ipcgenConfigVersion.cmake
+  wrote /tmp/aether-idl-retirement-install-generated/sensor_schema.json
+  wrote /tmp/aether-idl-retirement-install-generated/sensor_core.hpp
+
+Generated 2 files for service 'sensor' (serviceId=0x0000002a, backend=core_cpp)

@@ -1,0 +1,4 @@
+# Evidence archives remain in Git history, not distributable source packages.
+**/evidence/*.tar.gz export-ignore
+**/evidence/**/raw-evidence.tar.gz export-ignore
+AGENTS.md export-ignore

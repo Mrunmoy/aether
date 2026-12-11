@@ -1,0 +1,102 @@
+Portable adoption examples — extracted installed SDK development evidence
+
+SDK exact source revision: 9f51b30c3a80f8a3d420cecdc449af8b9c452a86
+Examples were uncommitted working-tree source; their hashes are below.
+Platform executed: Linux x86_64, GCC/G++11.4.0, C99/C++20, Release.
+No Windows/macOS/nativeIPC/hardware/Python temperature integration claim.
+
+SDK archive was built from git archive, configured AETHER_CORE_ONLY=ON,
+AETHER_BUILD_LITE_CORE=ON, core/lite testsOFF, Release, then installed with
+the generator from the same source archive. SDK tar was extracted before
+example configuration. No source library targets were supplied.
+
+Commands:
+cmake -S examples/portable -B /tmp/aether-portable-examples-sdk/examples-build -DCMAKE_PREFIX_PATH=/tmp/aether-portable-examples-sdk/extracted -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/aether-portable-examples-sdk/examples-build -j2
+ctest --test-dir /tmp/aether-portable-examples-sdk/examples-build --output-on-failure -V
+
+Optional blocking disabled: configure separate async-build with
+-DAETHER_EXAMPLE_BLOCKING=OFF, build portable_rpc, run portable_rpc.
+Result: rpc: response, cancellation, timeout and explicit collection complete
+
+Installed package resolution:
+aether_core_DIR:PATH=/tmp/aether-portable-examples-sdk/extracted/lib/cmake/aether_core
+aether_ipcgen_DIR:PATH=/tmp/aether-portable-examples-sdk/extracted/lib/cmake/aether_ipcgen
+aether_lite_core_DIR:PATH=/tmp/aether-portable-examples-sdk/extracted/lib/cmake/aether_lite_core
+aether_wire_DIR:PATH=/tmp/aether-portable-examples-sdk/extracted/lib/cmake/aether_wire
+
+Consolidate compiler generated dependencies of target portable_rpc
+Consolidate compiler generated dependencies of target portable_channel
+[ 33%] Built target portable_rpc
+[ 33%] Built target portable_channel
+Consolidate compiler generated dependencies of target portable_publication
+[ 50%] Built target portable_publication
+[ 83%] Built target temperature_device
+Consolidate compiler generated dependencies of target portable_temperature
+[ 91%] Building CXX object CMakeFiles/portable_temperature.dir/temperature.cpp.o
+[100%] Linking CXX executable portable_temperature
+[100%] Built target portable_temperature
+Internal ctest changing into directory: /tmp/aether-portable-examples-sdk/examples-build
+UpdateCTestConfiguration  from :/tmp/aether-portable-examples-sdk/examples-build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/aether-portable-examples-sdk/examples-build/DartConfiguration.tcl
+Test project /tmp/aether-portable-examples-sdk/examples-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: portable_channel
+
+1: Test command: /tmp/aether-portable-examples-sdk/examples-build/portable_channel
+1: Test timeout computed to be: 10
+1: channel: two messages, one readiness signal, clean shutdown
+1/4 Test #1: portable_channel .................   Passed    0.00 sec
+test 2
+    Start 2: portable_rpc
+
+2: Test command: /tmp/aether-portable-examples-sdk/examples-build/portable_rpc
+2: Test timeout computed to be: 10
+2: rpc: response, cancellation, timeout and explicit collection complete
+2/4 Test #2: portable_rpc .....................   Passed    0.00 sec
+test 3
+    Start 3: portable_publication
+
+3: Test command: /tmp/aether-portable-examples-sdk/examples-build/portable_publication
+3: Test timeout computed to be: 10
+3: publication: slow subscriber backpressured; all leases reclaimed
+3/4 Test #3: portable_publication .............   Passed    0.00 sec
+test 4
+    Start 4: portable_temperature
+
+4: Test command: /tmp/aether-portable-examples-sdk/examples-build/portable_temperature
+4: Test timeout computed to be: 10
+4: temperature: probe-µ = 23.5 C (modeled sample, generated C++/C99)
+4/4 Test #4: portable_temperature .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.01 sec
+
+SHA256:
+f6112401d4af44cd24ce19af800febc393b3e39f1739e9f85bc7ae44054d08d8  /tmp/aether-portable-examples-sdk/source.tar.gz
+4d4d7c3b897320f94bfb15e74d2f85891f13eba3fff1350812c291d0eb9f2c31  /tmp/aether-portable-examples-sdk/sdk.tar.gz
+379c02d332bf0d6a42384bbc6573bc3c80444b23b8e3947be5d5ee40467328ec  examples/portable/CMakeLists.txt
+675b5239964f69480cf0fe412e22167d765a143764b6fde17f68b041ea8b5448  examples/portable/README.md
+9fb9fa1ff1000b91a2ad68b38a83b2d6e143eebbc5608e1b0e063936da630cdc  examples/portable/channel.cpp
+3da3ef436a4950db7194a3b2783c9d422437460dc622785f5129779c1436b918  examples/portable/check.hpp
+14c04fca92c41e39c7ac321f41ff1839a3b39542c942e72ab8fe6222b2bd71f6  examples/portable/publication.cpp
+c1ef89ee965c14c0536315785fb08f63571eb5e0ec61cb656cf662d5db15ba13  examples/portable/rpc.cpp
+ba7c44f8eaed3eb2352badaa4bd184e7068a5cca8f7d19a1b829cb7d3d867d69  examples/portable/temperature.cpp
+427c3c21b4991f3a28953711dee03bdaef7847440adbfb307e19baf7bffc29fa  examples/portable/temperature.idl
+00d7163bf6378dbbd07a6f32d536d5800d14c392cbb6b07b548834701c60065b  examples/portable/temperature_device.c
+45f13611e6706f926c98083dbaba881f4b3e927c35929140015e7b125125ee1a  examples/portable/temperature_device.h
+65697f0c41eee0df1d7c9b4811af466e60f59e021f38f6cdfbb9a7c6d27c8a30  /tmp/aether-portable-examples-sdk/examples-build/generated/temperature_core.c
+aa6463b3de67bb68a194f1ee8d77d8a4c252af46992740d94a96475c12658169  /tmp/aether-portable-examples-sdk/examples-build/generated/temperature_core.h
+e03aa329d74824dac62a28adda152ffacd01a77d79c36e850b5948873b609cd6  /tmp/aether-portable-examples-sdk/examples-build/generated/temperature_core.hpp
+63c9e87de07d5d94c400e2d7f827e895df09c434faef5094391be05ae4c87c6a  /tmp/aether-portable-examples-sdk/examples-build/generated/temperature_schema.json
+31522a525692263b3af888fbe504bf8a0915e2992c0997a9a18c9d0ce8582b01  /tmp/aether-portable-examples-sdk/examples-build/portable_channel
+36e47a44af70abfc1e09c3962cf2ef8e946cc28eecf2f0a5554aedebe71a3129  /tmp/aether-portable-examples-sdk/examples-build/portable_publication
+4c5ed18056867b180eb2872a78eaae45b131c8707db5b6cca90df75e3822e668  /tmp/aether-portable-examples-sdk/examples-build/portable_rpc
+e9df613f8c35a853cb2640ba3fb9ff5895ba55415ca6a74894b953d454f54880  /tmp/aether-portable-examples-sdk/examples-build/portable_temperature

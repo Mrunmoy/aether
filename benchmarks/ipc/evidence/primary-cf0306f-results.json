@@ -1,0 +1,1519 @@
+[
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 3427424.1411829693,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 2395,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1540,
+      "max_rss_kib_start": 1028,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.035413,
+      "user_seconds": 0.011213,
+      "voluntary_context_switches": 7785
+    },
+    "child_observed_cpus": [
+      10
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 256,
+      "socket_user_kernel_boundary_bytes_per_exchange": 0,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 373458302,
+    "exchanges_per_second": 26776.751102991948,
+    "lane_capacity": 1,
+    "messages_per_second": 53553.502205983896,
+    "mode": "aether",
+    "one_way_receive_ns": {
+      "max": 13305812,
+      "p50": 4287,
+      "p95": 19008,
+      "p99": 231370
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 2173,
+      "major_faults": 0,
+      "max_rss_kib_finish": 17268,
+      "max_rss_kib_start": 17268,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.035815,
+      "user_seconds": 0.010112,
+      "voluntary_context_switches": 7959
+    },
+    "parent_observed_cpus": [
+      10
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "1-aether.csv",
+    "repetition": 1,
+    "reply_one_way_receive_ns": {
+      "max": 28461522,
+      "p50": 4275,
+      "p95": 14512,
+      "p99": 194383
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 28466100,
+      "p50": 8702,
+      "p95": 38907,
+      "p99": 487174
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 768,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 3209130.1196011207,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 2327,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1412,
+      "max_rss_kib_start": 1028,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.03488,
+      "user_seconds": 0.013751,
+      "voluntary_context_switches": 7680
+    },
+    "child_observed_cpus": [
+      0,
+      2,
+      3,
+      4,
+      9
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 256,
+      "socket_user_kernel_boundary_bytes_per_exchange": 0,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 398861982,
+    "exchanges_per_second": 25071.329059383756,
+    "lane_capacity": 1,
+    "messages_per_second": 50142.65811876751,
+    "mode": "direct",
+    "one_way_receive_ns": {
+      "max": 27267644,
+      "p50": 4422,
+      "p95": 5471,
+      "p99": 83549
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 2328,
+      "major_faults": 0,
+      "max_rss_kib_finish": 26740,
+      "max_rss_kib_start": 26740,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.028,
+      "user_seconds": 0.019979,
+      "voluntary_context_switches": 7682
+    },
+    "parent_observed_cpus": [
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "1-direct.csv",
+    "repetition": 1,
+    "reply_one_way_receive_ns": {
+      "max": 9328061,
+      "p50": 4426,
+      "p95": 5475,
+      "p99": 60435
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 29250502,
+      "p50": 8775,
+      "p95": 13242,
+      "p99": 877870
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 256,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 1470773.9813409063,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1705,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1284,
+      "max_rss_kib_start": 1028,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.061873,
+      "user_seconds": 0.010699,
+      "voluntary_context_switches": 8440
+    },
+    "child_observed_cpus": [
+      3,
+      5,
+      9,
+      11
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 0,
+      "eventfd_write_calls": 0,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 10000,
+      "socket_send_calls": 10000
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 0,
+      "shared_payload_copy_bytes_per_exchange": 0,
+      "socket_user_kernel_boundary_bytes_per_exchange": 256,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 870290076,
+    "exchanges_per_second": 11490.42172922583,
+    "lane_capacity": 0,
+    "messages_per_second": 22980.84345845166,
+    "mode": "seqpacket",
+    "one_way_receive_ns": {
+      "max": 12260232,
+      "p50": 6420,
+      "p95": 34224,
+      "p99": 1102562
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1830,
+      "major_faults": 0,
+      "max_rss_kib_finish": 35956,
+      "max_rss_kib_start": 35956,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.05681,
+      "user_seconds": 0.014895,
+      "voluntary_context_switches": 8289
+    },
+    "parent_observed_cpus": [
+      3,
+      5,
+      9,
+      11
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 0,
+      "eventfd_write_calls": 0,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 10000,
+      "socket_send_calls": 10000
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "1-seqpacket.csv",
+    "repetition": 1,
+    "reply_one_way_receive_ns": {
+      "max": 9119160,
+      "p50": 6388,
+      "p95": 33272,
+      "p99": 1007000
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 12287616,
+      "p50": 12983,
+      "p95": 389760,
+      "p99": 1879986
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 212992,
+    "socket_send_buffer_bytes": 212992,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 0,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 32,
+    "bidirectional_application_bytes_per_second": 11705093.819070341,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1040,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1548,
+      "max_rss_kib_start": 1036,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.015927,
+      "user_seconds": 0.005052,
+      "voluntary_context_switches": 1584
+    },
+    "child_observed_cpus": [
+      9
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 1700,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 520000,
+      "received_transport_bytes": 480000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "additional_rpc_payload_copy_bytes_per_exchange": 128,
+      "application_request_bytes": 32,
+      "application_response_bytes": 32,
+      "basis": "Source-derived logical byte copies, excluding metadata, zero initialization, validation and sample storage; not hardware traffic counters.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 200,
+      "transport_request_bytes": 48,
+      "transport_response_bytes": 52
+    },
+    "elapsed_ns": 54677050,
+    "exchanges_per_second": 182892.09092297408,
+    "lane_capacity": 8,
+    "messages_per_second": 365784.18184594816,
+    "mode": "rpc",
+    "one_way_receive_ns": {
+      "max": 160519,
+      "p50": 12945,
+      "p95": 37151,
+      "p99": 61593
+    },
+    "outstanding_window": 8,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 518,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.008678,
+      "user_seconds": 0.014262,
+      "voluntary_context_switches": 2110
+    },
+    "parent_observed_cpus": [
+      9
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 2196,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 480000,
+      "received_transport_bytes": 520000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 8,
+    "pending_storage_bytes": 832,
+    "raw_samples": "1-rpc.csv",
+    "repetition": 1,
+    "reply_one_way_receive_ns": {
+      "max": 8363267,
+      "p50": 8236,
+      "p95": 16549,
+      "p99": 57204
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 8368649,
+      "p50": 22808,
+      "p95": 50903,
+      "p99": 71959
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 1664,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 5509602.7662923485,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 958,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1548,
+      "max_rss_kib_start": 1036,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.030852,
+      "user_seconds": 0.017088,
+      "voluntary_context_switches": 9060
+    },
+    "child_observed_cpus": [
+      4
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 256,
+      "socket_user_kernel_boundary_bytes_per_exchange": 0,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 232321649,
+    "exchanges_per_second": 43043.77161165897,
+    "lane_capacity": 1,
+    "messages_per_second": 86087.54322331795,
+    "mode": "direct",
+    "one_way_receive_ns": {
+      "max": 9921354,
+      "p50": 4635,
+      "p95": 5335,
+      "p99": 13908
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 3011,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.038597,
+      "user_seconds": 0.007742,
+      "voluntary_context_switches": 7024
+    },
+    "parent_observed_cpus": [
+      4,
+      10
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "2-direct.csv",
+    "repetition": 2,
+    "reply_one_way_receive_ns": {
+      "max": 13544226,
+      "p50": 4661,
+      "p95": 5432,
+      "p99": 13627
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 13549421,
+      "p50": 9411,
+      "p95": 12000,
+      "p99": 52893
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 256,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 1401483.120168864,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1797,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1284,
+      "max_rss_kib_start": 1028,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.063087,
+      "user_seconds": 0.007068,
+      "voluntary_context_switches": 8237
+    },
+    "child_observed_cpus": [
+      1,
+      4,
+      10
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 0,
+      "eventfd_write_calls": 0,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 10000,
+      "socket_send_calls": 10000
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 0,
+      "shared_payload_copy_bytes_per_exchange": 0,
+      "socket_user_kernel_boundary_bytes_per_exchange": 256,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 913318171,
+    "exchanges_per_second": 10949.08687631925,
+    "lane_capacity": 0,
+    "messages_per_second": 21898.1737526385,
+    "mode": "seqpacket",
+    "one_way_receive_ns": {
+      "max": 45456978,
+      "p50": 6554,
+      "p95": 8740,
+      "p99": 238942
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 2067,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.060159,
+      "user_seconds": 0.00975,
+      "voluntary_context_switches": 7969
+    },
+    "parent_observed_cpus": [
+      1,
+      4,
+      10
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 0,
+      "eventfd_write_calls": 0,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 10000,
+      "socket_send_calls": 10000
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "2-seqpacket.csv",
+    "repetition": 2,
+    "reply_one_way_receive_ns": {
+      "max": 16094452,
+      "p50": 6527,
+      "p95": 8606,
+      "p99": 536797
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 48371366,
+      "p50": 13135,
+      "p95": 21436,
+      "p99": 2322651
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 212992,
+    "socket_send_buffer_bytes": 212992,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 0,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 32,
+    "bidirectional_application_bytes_per_second": 10682873.83260601,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 589,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1540,
+      "max_rss_kib_start": 1028,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.007063,
+      "user_seconds": 0.012945,
+      "voluntary_context_switches": 1807
+    },
+    "child_observed_cpus": [
+      4
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 1865,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 520000,
+      "received_transport_bytes": 480000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "additional_rpc_payload_copy_bytes_per_exchange": 128,
+      "application_request_bytes": 32,
+      "application_response_bytes": 32,
+      "basis": "Source-derived logical byte copies, excluding metadata, zero initialization, validation and sample storage; not hardware traffic counters.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 200,
+      "transport_request_bytes": 48,
+      "transport_response_bytes": 52
+    },
+    "elapsed_ns": 59908973,
+    "exchanges_per_second": 166919.9036344689,
+    "lane_capacity": 8,
+    "messages_per_second": 333839.8072689378,
+    "mode": "rpc",
+    "one_way_receive_ns": {
+      "max": 4718013,
+      "p50": 12791,
+      "p95": 23613,
+      "p99": 51195
+    },
+    "outstanding_window": 8,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 705,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.014057,
+      "user_seconds": 0.006914,
+      "voluntary_context_switches": 1694
+    },
+    "parent_observed_cpus": [
+      4
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 1791,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 480000,
+      "received_transport_bytes": 520000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 8,
+    "pending_storage_bytes": 832,
+    "raw_samples": "2-rpc.csv",
+    "repetition": 2,
+    "reply_one_way_receive_ns": {
+      "max": 8598820,
+      "p50": 8529,
+      "p95": 27333,
+      "p99": 57210
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 8603524,
+      "p50": 22528,
+      "p95": 46516,
+      "p99": 110656
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 1664,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 2854308.630612253,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1742,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1548,
+      "max_rss_kib_start": 1036,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.039903,
+      "user_seconds": 0.011119,
+      "voluntary_context_switches": 8265
+    },
+    "child_observed_cpus": [
+      11
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 256,
+      "socket_user_kernel_boundary_bytes_per_exchange": 0,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 448444848,
+    "exchanges_per_second": 22299.28617665823,
+    "lane_capacity": 1,
+    "messages_per_second": 44598.57235331646,
+    "mode": "aether",
+    "one_way_receive_ns": {
+      "max": 9389447,
+      "p50": 4905,
+      "p95": 5939,
+      "p99": 57556
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1340,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.032644,
+      "user_seconds": 0.017691,
+      "voluntary_context_switches": 8667
+    },
+    "parent_observed_cpus": [
+      11
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "2-aether.csv",
+    "repetition": 2,
+    "reply_one_way_receive_ns": {
+      "max": 9345676,
+      "p50": 4892,
+      "p95": 5948,
+      "p99": 19865
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 13543879,
+      "p50": 9905,
+      "p95": 15159,
+      "p99": 889529
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 768,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 1504983.9713504573,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1037,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1420,
+      "max_rss_kib_start": 1036,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.053965,
+      "user_seconds": 0.014965,
+      "voluntary_context_switches": 8976
+    },
+    "child_observed_cpus": [
+      0,
+      2,
+      6
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 0,
+      "eventfd_write_calls": 0,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 10000,
+      "socket_send_calls": 10000
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 0,
+      "shared_payload_copy_bytes_per_exchange": 0,
+      "socket_user_kernel_boundary_bytes_per_exchange": 256,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 850507397,
+    "exchanges_per_second": 11757.687276175448,
+    "lane_capacity": 0,
+    "messages_per_second": 23515.374552350895,
+    "mode": "seqpacket",
+    "one_way_receive_ns": {
+      "max": 18918025,
+      "p50": 6423,
+      "p95": 9000,
+      "p99": 661514
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1228,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.055622,
+      "user_seconds": 0.012603,
+      "voluntary_context_switches": 8782
+    },
+    "parent_observed_cpus": [
+      0,
+      2,
+      6
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 0,
+      "eventfd_write_calls": 0,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 10000,
+      "socket_send_calls": 10000
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "3-seqpacket.csv",
+    "repetition": 3,
+    "reply_one_way_receive_ns": {
+      "max": 18905042,
+      "p50": 6397,
+      "p95": 8877,
+      "p99": 671591
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 18941147,
+      "p50": 12938,
+      "p95": 22768,
+      "p99": 2843738
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 212992,
+    "socket_send_buffer_bytes": 212992,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 0,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 32,
+    "bidirectional_application_bytes_per_second": 11524790.671085319,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 91,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1548,
+      "max_rss_kib_start": 1036,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.011486,
+      "user_seconds": 0.007414,
+      "voluntary_context_switches": 1613
+    },
+    "child_observed_cpus": [
+      6
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 1621,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 520000,
+      "received_transport_bytes": 480000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "additional_rpc_payload_copy_bytes_per_exchange": 128,
+      "application_request_bytes": 32,
+      "application_response_bytes": 32,
+      "basis": "Source-derived logical byte copies, excluding metadata, zero initialization, validation and sample storage; not hardware traffic counters.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 200,
+      "transport_request_bytes": 48,
+      "transport_response_bytes": 52
+    },
+    "elapsed_ns": 55532462,
+    "exchanges_per_second": 180074.8542357081,
+    "lane_capacity": 8,
+    "messages_per_second": 360149.7084714162,
+    "mode": "rpc",
+    "one_way_receive_ns": {
+      "max": 2257958,
+      "p50": 13142,
+      "p95": 22301,
+      "p99": 94555
+    },
+    "outstanding_window": 8,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 436,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.008895,
+      "user_seconds": 0.010765,
+      "voluntary_context_switches": 1275
+    },
+    "parent_observed_cpus": [
+      6
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 1334,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 480000,
+      "received_transport_bytes": 520000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 8,
+    "pending_storage_bytes": 832,
+    "raw_samples": "3-rpc.csv",
+    "repetition": 3,
+    "reply_one_way_receive_ns": {
+      "max": 3881625,
+      "p50": 8998,
+      "p95": 28908,
+      "p99": 70593
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 3896236,
+      "p50": 22954,
+      "p95": 53278,
+      "p99": 140589
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 1664,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 1870207.3498450443,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 2252,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1412,
+      "max_rss_kib_start": 1028,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.030186,
+      "user_seconds": 0.019117,
+      "voluntary_context_switches": 7761
+    },
+    "child_observed_cpus": [
+      4,
+      10
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 256,
+      "socket_user_kernel_boundary_bytes_per_exchange": 0,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 684416089,
+    "exchanges_per_second": 14610.994920664409,
+    "lane_capacity": 1,
+    "messages_per_second": 29221.989841328817,
+    "mode": "aether",
+    "one_way_receive_ns": {
+      "max": 21907136,
+      "p50": 4685,
+      "p95": 5827,
+      "p99": 107900
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 1914,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.033051,
+      "user_seconds": 0.015781,
+      "voluntary_context_switches": 8095
+    },
+    "parent_observed_cpus": [
+      4,
+      10
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "3-aether.csv",
+    "repetition": 3,
+    "reply_one_way_receive_ns": {
+      "max": 16441670,
+      "p50": 4679,
+      "p95": 5833,
+      "p99": 99487
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 24608380,
+      "p50": 9429,
+      "p95": 13762,
+      "p99": 1461630
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 768,
+    "warmup": 1000
+  },
+  {
+    "application_payload_bytes": 64,
+    "bidirectional_application_bytes_per_second": 8043488.730519298,
+    "child": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 3513,
+      "major_faults": 0,
+      "max_rss_kib_finish": 1420,
+      "max_rss_kib_start": 1036,
+      "minor_faults": 118,
+      "nice": 10,
+      "system_seconds": 0.033437,
+      "user_seconds": 0.010543,
+      "voluntary_context_switches": 6541
+    },
+    "child_observed_cpus": [
+      5,
+      11
+    ],
+    "child_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "copy_inventory": {
+      "application_request_bytes": 64,
+      "application_response_bytes": 64,
+      "basis": "Logical explicit payload copies/shared byte loops or user/kernel boundary volume; kernel-internal copies and hardware traffic are not measured.",
+      "eventfd_writes_per_exchange": 2,
+      "shared_payload_copy_bytes_per_exchange": 256,
+      "socket_user_kernel_boundary_bytes_per_exchange": 0,
+      "transport_request_bytes": 64,
+      "transport_response_bytes": 64
+    },
+    "elapsed_ns": 159134928,
+    "exchanges_per_second": 62839.75570718202,
+    "lane_capacity": 1,
+    "messages_per_second": 125679.51141436404,
+    "mode": "direct",
+    "one_way_receive_ns": {
+      "max": 9663781,
+      "p50": 4315,
+      "p95": 5266,
+      "p99": 40139
+    },
+    "outstanding_window": 1,
+    "parent": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "involuntary_context_switches": 2851,
+      "major_faults": 0,
+      "max_rss_kib_finish": 36852,
+      "max_rss_kib_start": 36852,
+      "minor_faults": 0,
+      "nice": 10,
+      "system_seconds": 0.032276,
+      "user_seconds": 0.011174,
+      "voluntary_context_switches": 7195
+    },
+    "parent_observed_cpus": [
+      5,
+      11
+    ],
+    "parent_operations": {
+      "eintr_retries": 0,
+      "eventfd_read_calls": 10000,
+      "eventfd_write_calls": 10000,
+      "published_transport_bytes": 640000,
+      "received_transport_bytes": 640000,
+      "socket_recv_calls": 0,
+      "socket_send_calls": 0
+    },
+    "parent_request_scratch_bytes": 4096,
+    "pending_capacity": 0,
+    "pending_storage_bytes": 0,
+    "raw_samples": "3-direct.csv",
+    "repetition": 3,
+    "reply_one_way_receive_ns": {
+      "max": 5746246,
+      "p50": 4255,
+      "p95": 5223,
+      "p99": 30417
+    },
+    "rtt_or_rpc_completion_ns": {
+      "max": 9751978,
+      "p50": 8124,
+      "p95": 14224,
+      "p99": 97536
+    },
+    "sample_storage_bytes": 528000,
+    "samples": 10000,
+    "socket_receive_buffer_bytes": 0,
+    "socket_send_buffer_bytes": 0,
+    "tracer_pid": 0,
+    "transport_mapping_bytes": 256,
+    "warmup": 1000
+  }
+]

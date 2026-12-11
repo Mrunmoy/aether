@@ -1,0 +1,98 @@
+{
+  "aarch64.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/aarch64.log",
+    "raw_sha256": "cbf0caf20bdb9607ece22d651f6622fb3ea4507754f09fec7e40111ce1839433",
+    "gzip_sha256": "fab3363eb2bf90ce3da171b8a9a4d25a48051ebd7e584caedd89f80dad1979be",
+    "raw_bytes": 7130
+  },
+  "arm-sdk-first.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/arm-sdk-first.log",
+    "raw_sha256": "6255fa874070cdc8f672085ec93d3ab3cda97af322ccfcdf73f75b52ca353596",
+    "gzip_sha256": "5443cf615c4dd64e6e3da95402b67327a960b21af55718e91352cec6bac3971f",
+    "raw_bytes": 771
+  },
+  "freertos.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/freertos.log",
+    "raw_sha256": "3d5b737b28635a66ac3996b34a246eec00294b76c3246ad542d0a35bfaa835c7",
+    "gzip_sha256": "e07d64a5899c48a4f3d4a9ee3dec85f2deb2ecd07459641e722942e4d46433ed",
+    "raw_bytes": 8690
+  },
+  "threadx.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/threadx.log",
+    "raw_sha256": "7011439caf623558de575be9bfc7d06998e031a5fe76f05c0c0b37a1e0210544",
+    "gzip_sha256": "596dbb5365611e35d02471621e0c5f29619addfaa7b4ceb595c497846409c342",
+    "raw_bytes": 21521
+  },
+  "zephyr.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/zephyr.log",
+    "raw_sha256": "1f2888d318f44c005be03d82342af00057a0654a7a7553b4db998972e73635d2",
+    "gzip_sha256": "2984a605736b72c74b0df17531f98d7fb8df24f5a5350553b063993b3b811a67",
+    "raw_bytes": 23204
+  },
+  "progress.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/progress.log",
+    "raw_sha256": "520ef9d953c01be24011f1f24aaf9698553f7fd8259f6d61d2b0bbecee628557",
+    "gzip_sha256": "0cb7071be9e2ae44683d90ac64dc101f5cda3ed492872dbcffd1377f825a8602",
+    "raw_bytes": 248
+  },
+  "generated-m0.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/generated-m0.log",
+    "raw_sha256": "94636b6f991f8858be8e85a05975615c13e50a27ce1749bd3bbd92526c42597c",
+    "gzip_sha256": "202a8a56a4da98ffe36e7ed2714eabcf6bad228c5ee14d1b0d53d6e55c88f4ca",
+    "raw_bytes": 3330
+  },
+  "arm-sdk-repeat.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/arm-sdk-repeat.log",
+    "raw_sha256": "239136af1b93dbec394997401494b330ec1a2d00ac7bebdab2f93d1628e792d9",
+    "gzip_sha256": "5be0f3f50904797df1d080913c3361f9f86b4a5fb5066a1a54d5a0b589cabb4f",
+    "raw_bytes": 772
+  },
+  "arm-first/commands.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/arm-first/commands.log",
+    "raw_sha256": "19261deb57c00c4ef09d52ecdbb70f5aee9e46406a2a445adc7594d247cd38db",
+    "gzip_sha256": "cefdafb42ea4d57b15fb490b2f9c86c63862e19d78dab8aed1ef61c0da91aadd",
+    "raw_bytes": 228556
+  },
+  "arm-repeat/commands.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/arm-repeat/commands.log",
+    "raw_sha256": "ce582cf8bd528f4ed3c0e012042011b140c23582b8b39191048c154839bb6b21",
+    "gzip_sha256": "18856e59be4a46c5d5bdd00a7d88dd55fb89d652e4d3252878669599dcc988a3",
+    "raw_bytes": 229776
+  },
+  "generated-m0/run.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/generated-m0/run.log",
+    "raw_sha256": "d43efdf5658eaf8a44ebf946f2337ef2b6584d2c7a001df8bc85644355bef922",
+    "gzip_sha256": "5ef8ba7c9cf32e291d75a18fdfb0e034936f68c29bcd196dc429ab8f092302ce",
+    "raw_bytes": 160
+  },
+  "freertos/run.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/freertos/run.log",
+    "raw_sha256": "b692f2efca88485734628b6186c9e7118a1f877b0f8df456ca49878bdd5cc759",
+    "gzip_sha256": "552e4f1c1536cc0280a79c6ea400fa689fc4d927eb970d863d213062aa1b32d1",
+    "raw_bytes": 228
+  },
+  "threadx/run.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/threadx/run.log",
+    "raw_sha256": "95e03701caa2922139f34274d62edd6a4869ac509370bc86ad38ac03410c339c",
+    "gzip_sha256": "b07e32d669b23d5405569e4b1e168ede728fb5145c19dd90738a61566a38923a",
+    "raw_bytes": 146
+  },
+  "zephyr/run.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/zephyr/run.log",
+    "raw_sha256": "102e48725d41039b9f50adcde743e71038adcf2669a407167fcefa7f95711aa8",
+    "gzip_sha256": "5b954694f6a9abaec2e131a25deb946ff8e2b3e7798d6138ff47bc982d374bbf",
+    "raw_bytes": 335
+  },
+  "zephyr/run-raw.log": {
+    "tested_path": "/tmp/aether-final-0e9-qualification/zephyr/run-raw.log",
+    "raw_sha256": "755c837b949deef9204e7c5556bfbdb5c5301dd8bc033d2ecb9c8bfc5405baf7",
+    "gzip_sha256": "a0902f7e305296d1af57c5a661edfd480a88fff1a4114123a862a260210564fe",
+    "raw_bytes": 345
+  },
+  "aarch64/LastTest.log": {
+    "tested_path": "/tmp/aether-final-0e9-source/build/core-arm64/Testing/Temporary/LastTest.log",
+    "raw_sha256": "0d16ecb3ee3e8afe67a006fec7ab0e672081f83a47181813e2df0c403231331a",
+    "gzip_sha256": "a249c961cbd173bb70dfdfaa2a9ce6a2ffe550d697d34bae615919672e2c0a93",
+    "raw_bytes": 123
+  }
+}

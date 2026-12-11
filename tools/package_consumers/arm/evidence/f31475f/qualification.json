@@ -1,0 +1,261 @@
+{
+  "source_revision": "f31475f0faeb52783037a0bbb69867b4bb0c64bc",
+  "source_archive_sha256": "952059badea0e4a722ec9e6fa9e3c68a8d2725c9c66face2ec0608fd74b7fcdd",
+  "consumer_source": "same exact source archive",
+  "consumer_sha256": {
+    "CMakeLists.txt": "e7e8e8c9fd93d6dd717684738eeaba0d76e103c0452bf0ef5a59901a8fbc05a6",
+    "README.txt": "8fee6db1c7c8697c6329d03625629df2d2ca2631a72db389e52037c6addee18b",
+    "consumer.c": "88a88d0eaecf9f89e3d0b41e698c4c467477c7ef86e3a449c8013fc603d7d821",
+    "consumer.cpp": "1efdf4889b64fafda63992bb50d47314ac97e799df117eb7e1f762f218617201",
+    "link.ld": "ffabe733b185f3395d6a4f1a838845848b221ec8950445280a9f13c2b6c08d4b",
+    "runtime.c": "048d05679a5614175949809ae1d494fa00e368cfd78bfb98e1f783f625d1fc94",
+    "startup.c": "0577d8588ce36fe01c117faf13e8ce3ba6c305130c64524a5f634db581583b5c"
+  },
+  "packager_sha256": "c7ce6d759adc3594860275ec5f2c49a8381e12294326c1e5b6a056ec4de504b4",
+  "compiler_target": "arm-none-eabi",
+  "tools": {
+    "git": {
+      "path": "/usr/bin/git",
+      "version": "git version 2.34.1"
+    },
+    "tar": {
+      "path": "/usr/bin/tar",
+      "version": "tar (GNU tar) 1.34"
+    },
+    "cmake": {
+      "path": "/usr/bin/cmake",
+      "version": "cmake version 3.22.1"
+    },
+    "arm-none-eabi-gcc": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+      "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+    },
+    "arm-none-eabi-g++": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++",
+      "version": "arm-none-eabi-g++ (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+    },
+    "arm-none-eabi-nm": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+      "version": "GNU nm (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "arm-none-eabi-readelf": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-readelf",
+      "version": "GNU readelf (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "arm-none-eabi-size": {
+      "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+      "version": "GNU size (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627"
+    },
+    "qemu-system-arm": {
+      "path": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+      "version": "QEMU emulator version 8.2.7"
+    }
+  },
+  "targets": {
+    "m0": {
+      "manifest": {
+        "profile": "m0",
+        "cpu": "cortex-m0",
+        "instruction_mode": "-mthumb",
+        "float_abi": "soft",
+        "system": "Generic",
+        "language": {
+          "core": "C++20",
+          "wire_lite": "C99"
+        },
+        "source_revision": "f31475f0faeb52783037a0bbb69867b4bb0c64bc",
+        "source_archive_sha256": "952059badea0e4a722ec9e6fa9e3c68a8d2725c9c66face2ec0608fd74b7fcdd",
+        "toolchain_sha256": "8fda735baa385db846053ace63ab2275262433975763dfb214558faae6b23499",
+        "compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "cxx_compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++",
+          "version": "arm-none-eabi-g++ (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "qualification": "see external qualification.json; packaging is not hardware/dependency release acceptance"
+      },
+      "archive": "m0/aether-arm-m0.tar.gz",
+      "archive_sha256": "1080a9dab388d0368bd9b7cd466036c4bf570ac4cfcc0fa06cb95989ef2548f3",
+      "consumers": {
+        "c": {
+          "sha256": "99a927555dc3adba71e15f7c1b5e6e26b2496e3161e501199f2a02c094da32ca",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5228\t      0\t      0\t   5228\t   146c\t/tmp/aether-arm-qualified-f31475f/m0/consumer-c/sdk_consumer\n",
+          "qualification": "QEMU microbit Cortex-M0 executed",
+          "execution": "AETHER INSTALLED ARM C99 SDK PASS\n"
+        },
+        "cpp": {
+          "sha256": "b4bd07aac5df962246aab8eab03bb7751b627fba65f1e48919dfb0b55b64bd1b",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   8078\t      0\t      0\t   8078\t   1f8e\t/tmp/aether-arm-qualified-f31475f/m0/consumer-cpp/sdk_consumer\n",
+          "qualification": "QEMU microbit Cortex-M0 executed",
+          "execution": "AETHER INSTALLED ARM CPP SDK PASS\n"
+        }
+      }
+    },
+    "m0plus": {
+      "manifest": {
+        "profile": "m0plus",
+        "cpu": "cortex-m0plus",
+        "instruction_mode": "-mthumb",
+        "float_abi": "soft",
+        "system": "Generic",
+        "language": {
+          "core": "C++20",
+          "wire_lite": "C99"
+        },
+        "source_revision": "f31475f0faeb52783037a0bbb69867b4bb0c64bc",
+        "source_archive_sha256": "952059badea0e4a722ec9e6fa9e3c68a8d2725c9c66face2ec0608fd74b7fcdd",
+        "toolchain_sha256": "9286d379c6fe6dfee8f8b108c7cb467beac82b1db4049b1fab3fd49afd1ca0be",
+        "compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "cxx_compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++",
+          "version": "arm-none-eabi-g++ (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "qualification": "see external qualification.json; packaging is not hardware/dependency release acceptance"
+      },
+      "archive": "m0plus/aether-arm-m0plus.tar.gz",
+      "archive_sha256": "ea643d8179451179a296438f5f93931e3a06dbaf211408625918d9189c621854",
+      "consumers": {
+        "c": {
+          "sha256": "99a927555dc3adba71e15f7c1b5e6e26b2496e3161e501199f2a02c094da32ca",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5228\t      0\t      0\t   5228\t   146c\t/tmp/aether-arm-qualified-f31475f/m0plus/consumer-c/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        },
+        "cpp": {
+          "sha256": "b4bd07aac5df962246aab8eab03bb7751b627fba65f1e48919dfb0b55b64bd1b",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   8078\t      0\t      0\t   8078\t   1f8e\t/tmp/aether-arm-qualified-f31475f/m0plus/consumer-cpp/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        }
+      }
+    },
+    "m4": {
+      "manifest": {
+        "profile": "m4",
+        "cpu": "cortex-m4",
+        "instruction_mode": "-mthumb",
+        "float_abi": "soft",
+        "system": "Generic",
+        "language": {
+          "core": "C++20",
+          "wire_lite": "C99"
+        },
+        "source_revision": "f31475f0faeb52783037a0bbb69867b4bb0c64bc",
+        "source_archive_sha256": "952059badea0e4a722ec9e6fa9e3c68a8d2725c9c66face2ec0608fd74b7fcdd",
+        "toolchain_sha256": "3dd1e37151ee53615a22c0a42de26ad1aed7d684447bcec7490bef7b691b73ac",
+        "compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "cxx_compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++",
+          "version": "arm-none-eabi-g++ (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "qualification": "see external qualification.json; packaging is not hardware/dependency release acceptance"
+      },
+      "archive": "m4/aether-arm-m4.tar.gz",
+      "archive_sha256": "9e21b3ca0e270d5c6c1af2f80307f1865ace14cbb6fcc70dcacb7f9262bfbfa9",
+      "consumers": {
+        "c": {
+          "sha256": "afb1b387cb86fa5d8bbd181ad0eab9743f4a7211ac3086c654a17f49d8396027",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5076\t      0\t      0\t   5076\t   13d4\t/tmp/aether-arm-qualified-f31475f/m4/consumer-c/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        },
+        "cpp": {
+          "sha256": "2b95bf1698803ad4c2a3861cef917a40e2bd277bc3f8cdd85b5c01a751879198",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   7924\t      0\t      0\t   7924\t   1ef4\t/tmp/aether-arm-qualified-f31475f/m4/consumer-cpp/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        }
+      }
+    },
+    "m7": {
+      "manifest": {
+        "profile": "m7",
+        "cpu": "cortex-m7",
+        "instruction_mode": "-mthumb",
+        "float_abi": "soft",
+        "system": "Generic",
+        "language": {
+          "core": "C++20",
+          "wire_lite": "C99"
+        },
+        "source_revision": "f31475f0faeb52783037a0bbb69867b4bb0c64bc",
+        "source_archive_sha256": "952059badea0e4a722ec9e6fa9e3c68a8d2725c9c66face2ec0608fd74b7fcdd",
+        "toolchain_sha256": "34d25207d05d0b9a327ab5fe46cdc46b106c89a9b754f01a23c5b92370675415",
+        "compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "cxx_compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++",
+          "version": "arm-none-eabi-g++ (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "qualification": "see external qualification.json; packaging is not hardware/dependency release acceptance"
+      },
+      "archive": "m7/aether-arm-m7.tar.gz",
+      "archive_sha256": "b9dfbaa2bfebacefa7ea9555ebef0354609b511109d168ce74622803eec1f7d9",
+      "consumers": {
+        "c": {
+          "sha256": "f52016043a0ff3bf31c13118ca2685c9936081051bdd30f6491610a416f39629",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5076\t      0\t      0\t   5076\t   13d4\t/tmp/aether-arm-qualified-f31475f/m7/consumer-c/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        },
+        "cpp": {
+          "sha256": "fc8ef6ec34a67c279e20d244c9cc0dfd216b75b3ff447246ad1927cfefa3a2ab",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   7916\t      0\t      0\t   7916\t   1eec\t/tmp/aether-arm-qualified-f31475f/m7/consumer-cpp/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        }
+      }
+    },
+    "a9": {
+      "manifest": {
+        "profile": "a9",
+        "cpu": "cortex-a9",
+        "instruction_mode": "-marm",
+        "float_abi": "soft",
+        "system": "Generic",
+        "language": {
+          "core": "C++20",
+          "wire_lite": "C99"
+        },
+        "source_revision": "f31475f0faeb52783037a0bbb69867b4bb0c64bc",
+        "source_archive_sha256": "952059badea0e4a722ec9e6fa9e3c68a8d2725c9c66face2ec0608fd74b7fcdd",
+        "toolchain_sha256": "08c5e19e25cc1357addd004b5074c9cb0397fd87c5b500bef90c7545fe570925",
+        "compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "cxx_compiler": {
+          "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++",
+          "version": "arm-none-eabi-g++ (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626"
+        },
+        "qualification": "see external qualification.json; packaging is not hardware/dependency release acceptance"
+      },
+      "archive": "a9/aether-arm-a9.tar.gz",
+      "archive_sha256": "88b4393406bb41960265327bacc65a7aa5cfc338a2787bc3de0dd4b6b611edb5",
+      "consumers": {
+        "c": {
+          "sha256": "77e999d823a60fa1bfd9eb39e99309a496e7d206acfa6f3a9472ad79afe974df",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   8468\t      0\t      0\t   8468\t   2114\t/tmp/aether-arm-qualified-f31475f/a9/consumer-c/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        },
+        "cpp": {
+          "sha256": "0fddd68748da1225c552d27c98066d87a85fdc52692ec36385a53d8cb4e1fc8d",
+          "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  13052\t      0\t      0\t  13052\t   32fc\t/tmp/aether-arm-qualified-f31475f/a9/consumer-cpp/sdk_consumer\n",
+          "qualification": "cross-compiled and linked only",
+          "execution": null
+        }
+      }
+    }
+  }
+}

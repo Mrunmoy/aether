@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   5076	      0	      0	   5076	   13d4	/tmp/aether-arm-qualified-f31475f/m4/consumer-c/sdk_consumer

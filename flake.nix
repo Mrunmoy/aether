@@ -1,5 +1,5 @@
 {
-  description = "aether — lightweight IPC framework with shared-memory transport";
+  description = "aether — portable C++20 and C99 communication infrastructure";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
@@ -23,18 +23,14 @@
               python3
               python3Packages.pytest
               pkg-config
-              qt5.wrapQtAppsHook
             ];
 
             buildInputs = with pkgs; [
-              qt5.qtbase
-              gbenchmark
             ];
 
             shellHook = ''
               export CC="${pkgs.stdenv.cc}/bin/cc"
               export CXX="${pkgs.stdenv.cc}/bin/c++"
-              export QT_PLUGIN_PATH="${pkgs.qt5.qtbase.bin}/lib/qt-${pkgs.qt5.qtbase.version}/plugins"
             '';
           };
         }

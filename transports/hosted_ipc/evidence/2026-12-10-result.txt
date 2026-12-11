@@ -1,0 +1,163 @@
+Aether hosted native IPC development qualification, 2026-12-10
+
+Result and qualification boundaries
+-----------------------------------
+Complete Windows implementation compiled and linked as x86_64 PE32+ using the
+real MinGW Windows headers/libraries and real core/shared/protocol code. Actual
+Windows API compatibility execution under Wine 6.0.3 passed, including the
+installed-package consumer. This is NOT a native Windows OS qualification.
+
+The real POSIX backend ran actual independent Linux processes and passed GCC
+Release, Clang20 ASan/UBSan/LSan and installed-package consumption. This is NOT
+native macOS execution: Darwin credential/address/SIGPIPE branches are not
+compiled or exercised without an Apple SDK/host. They remain explicitly gated.
+
+No mock platform headers or simulated kernel APIs were used as acceptance evidence.
+No native Windows/macOS support claim, final RC, dependency integration acceptance,
+publication, push, workflow trigger or external repository mutation occurred.
+
+Snapshot and inputs
+-------------------
+Parent checkout HEAD at evidence recording:
+fc43dcac09dd07971e4d5017c0897e6be1009491.
+The new transports/hosted_ipc module was uncommitted, and other modules had
+working-tree edits. Source hashes identify the exact adapter/test inputs;
+installed-input archive hashes identify actual linked dependencies. Do not infer
+that the entire checkout HEAD or later source tree is represented by this result.
+
+Host: Linux x86_64, kernel 6.8.0-149-generic, glibc 2.35, CMake 3.22.1.
+Native Linux compiler: GCC 11.4.0. Sanitizer compiler: Clang 20.1.8.
+MinGW executable reports GCC 10-posix 20220113; Ubuntu package versions:
+  g++-mingw-w64-x86-64-posix 10.3.0-14ubuntu1+24.3
+  gcc-mingw-w64-x86-64-posix 10.3.0-14ubuntu1+24.3
+  gcc-mingw-w64-x86-64-posix-runtime 10.3.0-14ubuntu1+24.3
+  mingw-w64-common and mingw-w64-x86-64-dev 8.0.0-1
+  binutils-mingw-w64-x86-64 2.38-3ubuntu1+9build1
+Compatibility runtime packages: wine64/libwine 6.0.3~repack-1,
+libz-mingw-w64 1.2.11+dfsg-4. All .deb SHA256 hashes are recorded separately.
+Packages were downloaded from configured Ubuntu repositories and extracted under
+/tmp/aether-hosted-toolchain; no system install or dependency repository edits.
+The extracted Wine Debian wrapper assumed /usr/lib/wine. Its temporary copy was
+preserved as wineserver.packaged and replaced by a relative wineserver64 symlink.
+No upstream repository was patched. WINEPREFIX and XDG runtime were private /tmp
+paths; native test libraries/DLLs remained local temporary artifacts.
+
+Toolchain/execution-service discovery
+------------------------------------
+PATH checks for MinGW, wine, xcrun and zig found none initially. Common Windows,
+Apple SDK/osxcross and VM-image locations were absent. Named installed Nix outputs
+provided LLVM and QEMU but no usable Apple SDK/MinGW/Wine installation. A compiler
+with target support alone is not a target SDK or execution environment.
+The exposed agent bridge's configured profiles were only demo Python unittest
+jobs on this Linux machine; no authorized native Windows/macOS execution service
+was exposed. Existing QEMU installations had no configured Windows/macOS guest.
+No CI was triggered, no remote hosts were guessed/contacted, and no guest OS was
+provisioned. MinGW and Wine were obtained temporarily to complete achievable
+independent cross-build and compatibility checks. Native macOS SDK build and
+native macOS/Windows execution remain actual acceptance blockers.
+
+Actual suite coverage
+---------------------
+- 256 asynchronous RPC round trips across two independently launched clients,
+  batches of 8; one explicit wake per request/response batch, no payload staging.
+- Default automatic signal plus explicit manual sender/unnotified publication.
+- Full lane rejects; insufficient output preserves message; wakes cleared/reset
+  before drain; no wake becomes ready until manual batch notification.
+- Graceful send shutdown/drain and producer close; final committed-data drain
+  after client termination; two reconnects reject stale sender generation.
+- Actual server termination during establishment, new server reclaims endpoint;
+  POSIX recovery uses private owner directory plus nonblocking flock and stale
+  socket inode checks, Windows native namespace lifetime releases old endpoint.
+- Invalid names/capacities, authorization callback denial, over-limit offer,
+  listener timeout and client timeout with a pending handshake read.
+- Windows close requests cancellation and reaps without blocking; caller-owned
+  OVERLAPPED storage remains alive until completion. Destructor never frees an
+  outstanding operation: incomplete close deliberately fails fast.
+- Local native descriptor/HANDLE counts return to baseline after tests.
+- Adapter undefined-symbol audits show no malloc/new/free, pthread_create,
+  CreateThread, WaitNamedPipe, WaitForSingleObject or WaitForMultipleObjects import.
+  Test harness waits/process creation and Wine's internal services are excluded
+  from the adapter claim. No minimum context-switch count is claimed.
+- Native-development opt-in is required in build and installed config; missing
+  opt-in rejected during actual negative CMake checks.
+
+Exact build layout and commands
+-------------------------------
+A temporary /tmp/aether-hosted-harness/CMakeLists.txt enabled testing, disabled
+core/shared-memory fixture targets, set the two unqualified-platform flags and
+AETHER_HOSTED_IPC_POSIX_TEST=ON, then added these source directories:
+  /tmp/aether-portable-core/core -> core
+  /tmp/aether-portable-core/transports/shared_memory -> shared
+  /tmp/aether-portable-core/transports/hosted_ipc -> hosted
+No root source build file was modified by this task.
+
+cmake -S /tmp/aether-hosted-harness -B /tmp/aether-hosted-posix -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/aether-hosted-posix -j2
+ctest --test-dir /tmp/aether-hosted-posix --output-on-failure -V
+
+cmake -S /tmp/aether-hosted-harness -B /tmp/aether-hosted-posix-san \
+  -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20 \
+  '-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer' \
+  '-DCMAKE_CXX_FLAGS=--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -fsanitize=address,undefined -fno-omit-frame-pointer' \
+  '-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined'
+cmake --build /tmp/aether-hosted-posix-san -j2
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+  ctest --test-dir /tmp/aether-hosted-posix-san --output-on-failure -V
+
+/tmp/aether-hosted-toolchain/mingw.cmake selected Windows/x86_64, compilers:
+  /tmp/aether-hosted-toolchain/root/usr/bin/x86_64-w64-mingw32-gcc-posix
+  /tmp/aether-hosted-toolchain/root/usr/bin/x86_64-w64-mingw32-g++-posix
+and resource compiler x86_64-w64-mingw32-windres. Find-root modes were NEVER for
+programs and ONLY for libraries/includes/packages. Initial default root:
+  /tmp/aether-hosted-toolchain/root/usr/x86_64-w64-mingw32
+
+cmake -S /tmp/aether-hosted-harness -B /tmp/aether-hosted-windows \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-hosted-toolchain/mingw.cmake
+cmake --build /tmp/aether-hosted-windows -j2
+
+Native MinGW runtime DLLs libstdc++-6.dll, libgcc_s_seh-1.dll and libwinpthread-1.dll
+were copied from the extracted compiler into the executable directories.
+XDG_RUNTIME_DIR=/tmp/aether-hosted-runtime \
+WINEPREFIX=/tmp/aether-hosted-wineprefix WINEARCH=win64 WINEDEBUG=-all \
+WINEDLLOVERRIDES='mscoree,mshtml=' timeout 45 \
+  /tmp/aether-hosted-toolchain/wine/usr/lib/wine/wine64 \
+  /tmp/aether-hosted-windows/hosted/aether_hosted_ipc_tests.exe
+Exit 0; Windows API backend PASS (Wine compatibility runtime).
+
+Installed consumption:
+cmake --install /tmp/aether-hosted-posix --prefix /tmp/aether-hosted-installed
+cmake -S transports/hosted_ipc/tests/consumer -B /tmp/aether-hosted-consumer \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-hosted-installed
+cmake --build /tmp/aether-hosted-consumer -j2
+ctest --test-dir /tmp/aether-hosted-consumer --output-on-failure -V
+
+cmake --install /tmp/aether-hosted-windows --prefix /tmp/aether-hosted-windows-installed
+cmake -S transports/hosted_ipc/tests/consumer -B /tmp/aether-hosted-windows-consumer \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-hosted-toolchain/mingw.cmake \
+  '-DCMAKE_FIND_ROOT_PATH=/tmp/aether-hosted-windows-installed;/tmp/aether-hosted-toolchain/root/usr/x86_64-w64-mingw32' \
+  -DCMAKE_PREFIX_PATH=/tmp/aether-hosted-windows-installed \
+  -DAETHER_HOSTED_IPC_UNQUALIFIED_PLATFORM=ON
+cmake --build /tmp/aether-hosted-windows-consumer -j2
+Run aether_hosted_ipc_consumer.exe with the same Wine environment: exit 0 PASS.
+(The temporary toolchain was adjusted to honor an explicitly supplied find-root;
+its first consumer configure failed to find the installed package until fixed.)
+
+Additional checks: clang-format --dry-run --Werror, bash -n run.sh,
+git diff --check, native and MinGW nm -u audits, source checksum verification.
+The optional runner was syntax-checked; equivalent explicit commands above ran.
+
+Environment limitations
+-----------------------
+Sandbox DNS and native Unix sockets are restricted. Package downloads and actual
+local socket/Wine executions used approved outside-sandbox calls. No mock pass
+was substituted. Wine initialization initially needed its private runtime path
+and relocated wineserver wrapper; final test runs passed without API failures.
+Private Wine cleanup targeted the same WINEPREFIX. The -k request returned 1
+(already-exited/no-server case); a bounded wineserver64 -w check returned 0,
+confirming the private server had exited.
+
+Native macOS: SDK build and real Darwin execution still absent.
+Native Windows: MSVC build and real Windows execution still absent.
+Wine/POSIX-host results do not lift either qualification gate. Full installed
+Aeolus/Ouroboros DAQ integration, shared-buffer ownership/revocation, cross-OS ABI
+compatibility and final release/publication remain separate owner acceptance work.

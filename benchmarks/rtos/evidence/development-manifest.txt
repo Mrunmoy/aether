@@ -1,0 +1,10 @@
+aether_base_revision=7488fc4479c274648b26d027bf466e298bb1ab90
+threadx_revision=4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae
+samples_per_mode=500
+seed=20261210
+warmup_per_mode=64
+commit_pinned=0
+platform=Linux 6.8.0-149-generic x86_64
+started_utc=2026-12-10T02:50:24Z
+runner_exit_code=0
+finished_utc=2026-12-10T02:50:38Z

@@ -1,0 +1,9 @@
+Linux serial-device development qualification, 2026-12-10
+GCC11.4 Release integrated byte-stream suite:16/16 passed.
+Clang20.1 ASan/UBSan/LSan serial-device PTY test:1/1 passed outside ptrace.
+The initial sandbox sanitizer invocation failed because LSan rejects ptrace;
+this was not hidden or interpreted as a successful sanitizer result.
+Only pseudo terminals and /dev/null were opened; no physical device access.
+Raw8N1/baud/flags, binary control bytes, empty/nonblocking I/O, saturation,
+close/reopen, disconnect, invalid arguments and non-tty rejection covered.
+This is development evidence, not frozen-candidate or physical USB qualification.

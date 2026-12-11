@@ -1,0 +1,5 @@
+service Storage
+{
+    [method=1] int GetStatus([in] uint64 token, [out] uint64 stored_blocks,
+                           [out] uint64 echoed_token);
+};

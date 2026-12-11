@@ -1,0 +1,19 @@
+Start testing: Dec 10 14:04 AEDT
+----------------------------------------------------------
+1/1 Testing: aether_linux_service_consumer
+1/1 Test: aether_linux_service_consumer
+Command: "/tmp/aether-linux-service-consumer/aether_linux_service_consumer"
+Directory: /tmp/aether-linux-service-consumer
+"aether_linux_service_consumer" start time: Dec 10 14:04 AEDT
+Output:
+----------------------------------------------------------
+Linux service: two real clients, maxclients, full response retention, partial broadcast, disconnect, graceful/deadline stop and UID rejection passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"aether_linux_service_consumer" end time: Dec 10 14:04 AEDT
+"aether_linux_service_consumer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 10 14:04 AEDT

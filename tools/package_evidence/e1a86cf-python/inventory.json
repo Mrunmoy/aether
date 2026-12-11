@@ -1,0 +1,45 @@
+{
+  "aether-python-stream-sdk-v2.0.0-e1a86cf4d0aa-any.tar.gz": {
+    "entries": [
+      "AETHER_SDK.json",
+      "bin",
+      "bin/aether-stream.py",
+      "share",
+      "share/aether-stream",
+      "share/aether-stream/LICENSE",
+      "share/aether-stream/python",
+      "share/aether-stream/python/aether_stream",
+      "share/aether-stream/python/aether_stream/__init__.py",
+      "share/aether-stream/python/aether_stream/__main__.py",
+      "share/aether-stream/python/aether_stream/stream.py",
+      "share/doc",
+      "share/doc/aether-stream",
+      "share/doc/aether-stream/README.md"
+    ],
+    "manifest": {
+      "architecture": "any",
+      "commit": "e1a86cf4d0aaff8bfa9a80cfff84bb14b4ba7773",
+      "compilers": {},
+      "configuration": "Release",
+      "platform": "any-python3",
+      "qualification": {
+        "architecture_independent_source": true,
+        "idl_core_lite_are_test_only": true,
+        "macos_native_qualified": false,
+        "native_test_os": "Linux",
+        "physical_uart_qualified": false,
+        "runtime_dependencies": [
+          "Python >= 3.9"
+        ],
+        "socketpair_pty_tests": true,
+        "windows_native_qualified": false
+      },
+      "repository": "Mrunmoy/aether",
+      "scope": "local committed-source package qualification; not release authorization",
+      "sdk": "python-stream",
+      "source_archive_sha256": "943203fe0b1d1b5d57977594da8f2672b3b31d7d11dd4b947780350e7cb7426f",
+      "source_epoch": 1796874880,
+      "version": "v2.0.0"
+    }
+  }
+}

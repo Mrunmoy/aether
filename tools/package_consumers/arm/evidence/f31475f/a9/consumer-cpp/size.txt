@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  13052	      0	      0	  13052	   32fc	/tmp/aether-arm-qualified-f31475f/a9/consumer-cpp/sdk_consumer

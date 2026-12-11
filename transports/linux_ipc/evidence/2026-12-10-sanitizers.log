@@ -1,0 +1,20 @@
+Start testing: Dec 10 13:11 AEDT
+----------------------------------------------------------
+1/1 Testing: aether_linux_ipc_tests
+1/1 Test: aether_linux_ipc_tests
+Command: "/tmp/aether-linux-ipc-sanitizers/ipc/aether_linux_ipc_tests"
+Directory: /tmp/aether-linux-ipc-sanitizers/ipc
+"aether_linux_ipc_tests" start time: Dec 10 13:11 AEDT
+Output:
+----------------------------------------------------------
+context switches (entire fixture): parent voluntary=261 involuntary=1; children voluntary=264 involuntary=8
+AETHER LINUX IPC PASS: 2000 async RPCs in batches of 8, peer kill, reconnect, bounded queues, native wakes, fd cleanup, one thread/process
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"aether_linux_ipc_tests" end time: Dec 10 13:11 AEDT
+"aether_linux_ipc_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 10 13:11 AEDT

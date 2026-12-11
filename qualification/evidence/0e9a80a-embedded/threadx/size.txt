@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  62787	   1192	  82648	 146627	  23cc3	/tmp/aether-final-0e9-qualification/threadx/runtime/aether_threadx

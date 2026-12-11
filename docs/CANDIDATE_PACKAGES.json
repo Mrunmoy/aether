@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "path_base": "All file fields are relative to the final local delivery directory, not the repository root.",
+  "version": "2.0.0",
+  "frozen_runtime_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+  "scope": "Qualified local SDK inventory with exact historical build provenance; not final integrated release acceptance. Final delivery source archive and Git log are generated separately at the final local main commit.",
+  "runtime_equivalence_evidence": "qualification/evidence/0e9a80a-native/runtime-blob-inventory.txt",
+  "superseded": "0e9a80a Python SDK omitted; use the corrected e1a86cf Python SDK.",
+  "packages": [
+    {
+      "file": "packages/aether-byte-stream-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "sdk": "byte-stream",
+      "sha256": "3441261cc95fdc362b5532fde62791963e438b41ca9031d82691c2a827d2121d",
+      "size_bytes": 70540,
+      "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "qualification": "independent installed consumer passed",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/0e9a80a-all/README.md"
+    },
+    {
+      "file": "packages/aether-core-wire-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "sdk": "core-wire",
+      "sha256": "3a5a970c27e8617b483f278b602783bef317ad9d479693e91212d32e5328e24c",
+      "size_bytes": 64196,
+      "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "qualification": "independent installed consumer passed",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/0e9a80a-all/README.md"
+    },
+    {
+      "file": "packages/aether-hosted-development-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "sdk": "hosted-development",
+      "sha256": "359f279bc4f49ce3f8f122746110d0eaf42149aa3cfa6dbe4f620fd2800a68bc",
+      "size_bytes": 86585,
+      "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "qualification": "development-only Linux hosted adapter; not native macOS/Windows",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/0e9a80a-all/README.md"
+    },
+    {
+      "file": "packages/aether-idl-sdk-v2.0.0-0e9a80afe4c8-any.tar.gz",
+      "sdk": "idl",
+      "sha256": "5634f80479899a361f41366dac1a4fc016f261ed34e5e7d0a06bbfd020518e43",
+      "size_bytes": 38776,
+      "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "platform": "any-python3",
+      "architecture": "any",
+      "qualification": "independent installed consumer passed",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/0e9a80a-all/README.md"
+    },
+    {
+      "file": "packages/aether-linux-ipc-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "sdk": "linux-ipc",
+      "sha256": "96f8ac43fc0c2ac289bd3a9418767c530113ec1aa81a96eb9c22cbcd9f25ebf6",
+      "size_bytes": 118482,
+      "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "qualification": "independent installed consumer passed",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/0e9a80a-all/README.md"
+    },
+    {
+      "file": "packages/aether-lite-c99-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "sdk": "lite-c99",
+      "sha256": "00900e859f367c3d8be74596657ac7a63ed7b14d8e9fcaa451cd39dee093f48d",
+      "size_bytes": 25809,
+      "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "qualification": "independent installed consumer passed",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/0e9a80a-all/README.md"
+    },
+    {
+      "file": "packages/aether-shared-memory-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz",
+      "sdk": "shared-memory",
+      "sha256": "ee4e37b29eb60dc0d8a78fa438c5fa23f8b649596d914e51e9c25e5f68762945",
+      "size_bytes": 12443,
+      "source_revision": "0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "qualification": "independent installed consumer passed",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/0e9a80a-all/README.md"
+    },
+    {
+      "file": "packages/aether-python-stream-sdk-v2.0.0-e1a86cf4d0aa-any.tar.gz",
+      "sdk": "python-stream",
+      "sha256": "4591a1050101d16f63d3342bcaf6d5255f82a7542c763c3a51d6a755bb5446c3",
+      "size_bytes": 9136,
+      "source_revision": "e1a86cf4d0aaff8bfa9a80cfff84bb14b4ba7773",
+      "platform": "any-python3",
+      "architecture": "any",
+      "qualification": "architecture-independent Python source; installed tests executed on Linux; corrected licence included",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_evidence/e1a86cf-python/README.md"
+    },
+    {
+      "file": "packages/aether-arm-m0.tar.gz",
+      "sdk": "arm-m0",
+      "sha256": "e594c615f29e77b75bb76be420874125fdf62fdef036df332df571d3b5e5c794",
+      "size_bytes": 67468,
+      "source_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+      "platform": "Generic",
+      "architecture": "cortex-m0",
+      "float_abi": "soft",
+      "qualification": "extracted C99/C++ consumers executed on Cortex-M0 QEMU",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md"
+    },
+    {
+      "file": "packages/aether-arm-m0plus.tar.gz",
+      "sdk": "arm-m0plus",
+      "sha256": "9e693550dda6615605bc947039fc16e4ca30b75df106aa3ff4f5793c7e7085be",
+      "size_bytes": 67477,
+      "source_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+      "platform": "Generic",
+      "architecture": "cortex-m0plus",
+      "float_abi": "soft",
+      "qualification": "extracted C99/C++ consumers compiled and linked; not executed on target",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md"
+    },
+    {
+      "file": "packages/aether-arm-m4.tar.gz",
+      "sdk": "arm-m4",
+      "sha256": "ea7db93905e60b126d4d7a8a67be3bb329d9dbe4d4ab460030d7a3f120f4128f",
+      "size_bytes": 67070,
+      "source_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+      "platform": "Generic",
+      "architecture": "cortex-m4",
+      "float_abi": "soft",
+      "qualification": "extracted C99/C++ consumers compiled and linked; not executed on target",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md"
+    },
+    {
+      "file": "packages/aether-arm-m7.tar.gz",
+      "sdk": "arm-m7",
+      "sha256": "db2397747c81667692fe34205c9315775cd80bb0eaeff7d2758a6c7424ac0ef7",
+      "size_bytes": 67111,
+      "source_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+      "platform": "Generic",
+      "architecture": "cortex-m7",
+      "float_abi": "soft",
+      "qualification": "extracted C99/C++ consumers compiled and linked; not executed on target",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md"
+    },
+    {
+      "file": "packages/aether-arm-a9.tar.gz",
+      "sdk": "arm-a9",
+      "sha256": "1c7aaa6b7184da5a1e813a6e895a7d5a07eea256f2eb9dd5ba91d950306e9546",
+      "size_bytes": 69142,
+      "source_revision": "4837ebb22b55e2f71282a32a65f57d23179eef22",
+      "platform": "Generic",
+      "architecture": "cortex-a9",
+      "float_abi": "soft",
+      "qualification": "extracted C99/C++ consumers compiled and linked; not executed on target",
+      "repeat_archive_identical": true,
+      "evidence": "tools/package_consumers/arm/evidence/4837ebb-reproducible/RESULT.md"
+    }
+  ],
+  "qualification_source_archives": [
+    {
+      "file": "sources/aether-source-v2.0.0-0e9a80afe4c8.tar.gz",
+      "sha256": "56459982f7e7f426b30d66f976f7193aba87c0f3f1de069cf062924cd775af9d",
+      "size_bytes": 9668514
+    },
+    {
+      "file": "sources/aether-source-v2.0.0-e1a86cf4d0aa.tar.gz",
+      "sha256": "943203fe0b1d1b5d57977594da8f2672b3b31d7d11dd4b947780350e7cb7426f",
+      "size_bytes": 13389796
+    },
+    {
+      "file": "sources/aether-source-v2.0.0-4837ebb22b55.tar.gz",
+      "sha256": "59cd15a3f57f37df023d925f4158a9f25a3adb15bbff1bdce30862f096cda709",
+      "size_bytes": 9703276
+    }
+  ]
+}

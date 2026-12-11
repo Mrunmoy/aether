@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+find_program(CMAKE_C_COMPILER NAMES aarch64-linux-gnu-gcc aarch64-unknown-linux-gnu-gcc REQUIRED)
+find_program(CMAKE_CXX_COMPILER NAMES aarch64-linux-gnu-g++ aarch64-unknown-linux-gnu-g++ REQUIRED)
+find_program(AETHER_QEMU_AARCH64 NAMES qemu-aarch64 qemu-aarch64-static REQUIRED)
+execute_process(COMMAND ${CMAKE_CXX_COMPILER} -print-file-name=libc.so.6
+    OUTPUT_VARIABLE AETHER_TARGET_LIBC OUTPUT_STRIP_TRAILING_WHITESPACE
+    COMMAND_ERROR_IS_FATAL ANY)
+if(NOT EXISTS "${AETHER_TARGET_LIBC}")
+    message(FATAL_ERROR "AArch64 runtime libc must be available for emulator qualification")
+endif()
+get_filename_component(AETHER_TARGET_LIBDIR "${AETHER_TARGET_LIBC}" DIRECTORY)
+get_filename_component(AETHER_TARGET_ROOT "${AETHER_TARGET_LIBDIR}" DIRECTORY)
+set(CMAKE_CROSSCOMPILING_EMULATOR "${AETHER_QEMU_AARCH64};-L;${AETHER_TARGET_ROOT}")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)

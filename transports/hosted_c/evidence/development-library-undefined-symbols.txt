@@ -1,0 +1,37 @@
+
+hosted.cpp.o:
+                 U aether::transports::ipc_listener::open(std::basic_string_view<char, std::char_traits<char> >, int)
+                 U aether::transports::ipc_listener::close()
+                 U aether::transports::ipc_listener::accept(aether::transports::ipc_connection&, aether::transports::ipc_channel_options, aether::transports::peer_policy, unsigned long)
+                 U aether::transports::ipc_listener::~ipc_listener()
+                 U aether::transports::ipc_connection::notify_peer()
+                 U aether::transports::ipc_connection::consume_wake()
+                 U aether::transports::ipc_connection::shutdown_send()
+                 U aether::transports::ipc_connection::start_connect(std::basic_string_view<char, std::char_traits<char> >, unsigned int, aether::transports::peer_policy, unsigned long)
+                 U aether::transports::ipc_connection::send(unsigned int, std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::transports::ipc_connection::close()
+                 U aether::transports::ipc_connection::receive(std::span<unsigned char, 18446744073709551615ul>)
+                 U aether::transports::ipc_connection::progress(unsigned long)
+                 U aether::transports::ipc_connection::~ipc_connection()
+                 U aether::core::rpc_tracker::accept_response(aether::core::request_key, unsigned int, unsigned int, std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::core::rpc_tracker::accept_response(unsigned int, std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::core::rpc_tracker::transport_failed()
+                 U aether::core::rpc_tracker::take(aether::core::request_key, std::span<unsigned char, 18446744073709551615ul>)
+                 U aether::core::rpc_tracker::cancel(aether::core::request_key)
+                 U aether::core::rpc_tracker::expire(unsigned long)
+                 U aether::core::rpc_tracker::submit(unsigned int, std::span<unsigned char const, 18446744073709551615ul>, aether::core::rpc_deadline)
+                 U aether::core::rpc_tracker::shutdown()
+                 U aether::core::rpc_tracker::rpc_tracker(aether::core::message_sender, std::span<aether::core::pending_request, 18446744073709551615ul>, unsigned long)
+                 U aether::core::send_response(aether::core::message_sender, unsigned long, unsigned int, aether::core::request_key, unsigned int, std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::core::decode_request(std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::transports::ipc_listener::native_handle() const
+                 U aether::transports::ipc_connection::generation() const
+                 U aether::transports::ipc_connection::last_errno() const
+                 U aether::transports::ipc_connection::wake_handle() const
+                 U aether::transports::ipc_connection::control_events() const
+                 U aether::transports::ipc_connection::control_handle() const
+                 U aether::transports::ipc_connection::peer() const
+                 U aether::transports::ipc_connection::state() const
+                 U aether::core::rpc_tracker::poll(aether::core::request_key) const
+                 U aether::core::message_sender::send(unsigned long, unsigned int, std::span<unsigned char const, 18446744073709551615ul>) const
+                 U __stack_chk_fail

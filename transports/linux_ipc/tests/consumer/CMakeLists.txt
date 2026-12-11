@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(aether_linux_ipc_installed_test LANGUAGES CXX)
+find_package(aether_linux_ipc 0.1 CONFIG REQUIRED)
+enable_testing()
+add_executable(aether_linux_ipc_installed_test ../linux_ipc_test.cpp)
+target_link_libraries(aether_linux_ipc_installed_test PRIVATE aether::linux_ipc)
+add_test(NAME aether_linux_ipc_installed_test COMMAND aether_linux_ipc_installed_test)
+set_tests_properties(aether_linux_ipc_installed_test PROPERTIES TIMEOUT 30)

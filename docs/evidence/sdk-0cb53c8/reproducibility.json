@@ -1,0 +1,59 @@
+{
+  "commit": "0cb53c81b1674982998cc693d07759826958f97e",
+  "result": "all output files byte-identical across two clean builds",
+  "standalone_shared_memory_has_no_core_or_wire": true,
+  "files": [
+    {
+      "file": "SHA256SUMS",
+      "sha256": "10cc7cc1132171f02cd49b17aaf389c8890a0cbdc594b7d1b7c5700b99f5def8",
+      "size": 812,
+      "identical": true
+    },
+    {
+      "file": "aether-core-wire-sdk-v2.0.0-0cb53c81b167-linux-x86_64.tar.gz",
+      "sha256": "cacb631298f57c5bcde3f2879edbbcaf394117e5540aef6de94ecc272b3b87d0",
+      "size": 62167,
+      "identical": true
+    },
+    {
+      "file": "aether-idl-sdk-v2.0.0-0cb53c81b167-any.tar.gz",
+      "sha256": "4fee2378fbbc76d35aebc8250d7c6a81ffe2f064576db1ff528687f24a56db69",
+      "size": 50160,
+      "identical": true
+    },
+    {
+      "file": "aether-linux-ipc-sdk-v2.0.0-0cb53c81b167-linux-x86_64.tar.gz",
+      "sha256": "084cf6af4a6f5c0b7585911859a2c0d762be8742dcf8cfdddfeb8f87088f3946",
+      "size": 81884,
+      "identical": true
+    },
+    {
+      "file": "aether-lite-c99-sdk-v2.0.0-0cb53c81b167-linux-x86_64.tar.gz",
+      "sha256": "9a1ad08cddf20f36f4233146d6e65b731c8bdda0c6ec8b723d8a5cb58778a0be",
+      "size": 25804,
+      "identical": true
+    },
+    {
+      "file": "aether-shared-memory-sdk-v2.0.0-0cb53c81b167-linux-x86_64.tar.gz",
+      "sha256": "57321f96b34e0e2cb2e9e04aa89fc16040f91aa773fddc743985e8474b268449",
+      "size": 12435,
+      "identical": true
+    },
+    {
+      "file": "aether-source-v2.0.0-0cb53c81b167.tar.gz",
+      "sha256": "533325bde047d7cdd405fe97c73f843e83cd511ec52ae53ea8027aee6032cd2b",
+      "size": 6187387,
+      "identical": true
+    },
+    {
+      "file": "provenance.json",
+      "sha256": "5a1579cda91044df00012f10e9924ab4631cb4c3e6ba1de85aa3adc03b63114c",
+      "size": 4523,
+      "identical": true
+    }
+  ],
+  "logs": [
+    "/tmp/aether-sdk-0cb53c8-run1.log",
+    "/tmp/aether-sdk-0cb53c8-run2.log"
+  ]
+}

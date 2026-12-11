@@ -1,0 +1,51 @@
+{
+  "arm12": {
+    "path": "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+    "version": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "arm15": {
+    "path": "/nix/store/h2r7c7sq42jziins82y5rk7ws7gav2jv-gcc-arm-embedded-15.2.rel1/bin/arm-none-eabi-gcc",
+    "version": "arm-none-eabi-gcc (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 15.2.1 20251203\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "aarch64": {
+    "path": "/nix/store/9i3g254ixs9pbcr3c2n5ld3rdbjrvjii-aarch64-unknown-linux-gnu-gcc-wrapper-13.3.0/bin/aarch64-unknown-linux-gnu-g++",
+    "version": "aarch64-unknown-linux-gnu-g++ (GCC) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "qemu-arm": {
+    "path": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-system-arm",
+    "version": "QEMU emulator version 8.2.7\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers"
+  },
+  "qemu-aarch64": {
+    "path": "/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin/qemu-aarch64",
+    "version": "qemu-aarch64 version 8.2.7\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers"
+  },
+  "cmake-zephyr": {
+    "path": "/nix/store/5qng39wihv3lfgr03cf7mqbg4lpf4m45-cmake-3.30.5/bin/cmake",
+    "version": "cmake version 3.30.5\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+  },
+  "python-zephyr": {
+    "path": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/.venv/bin/python",
+    "version": "Python 3.12.8"
+  },
+  "dtc": {
+    "path": "/nix/store/gmrsn4zmv9slvywpqwi2f5pikw29612a-dtc-1.7.2/bin/dtc",
+    "version": "Version: DTC 1.7.2"
+  },
+  "host-c": {
+    "path": "/usr/bin/cc",
+    "version": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "host-cpp": {
+    "path": "/usr/bin/c++",
+    "version": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "host-cmake": {
+    "path": "/usr/bin/cmake",
+    "version": "cmake version 3.22.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+  },
+  "host-python": {
+    "path": "/usr/bin/python3",
+    "version": "Python 3.10.12"
+  },
+  "host": "Linux linux-gfx-dt 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux"
+}

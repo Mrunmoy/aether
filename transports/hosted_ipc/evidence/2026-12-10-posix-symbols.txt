@@ -1,0 +1,48 @@
+
+common.cpp.o:
+                 U _ZN6aether10transports14shared_channel4sendEjSt4spanIKhLm18446744073709551615EE
+                 U _ZN6aether10transports14shared_channel6attachESt4spanISt4byteLm18446744073709551615EEm
+                 U _ZN6aether10transports14shared_channel7receiveESt4spanIhLm18446744073709551615EE
+                 U _ZN6aether10transports14shared_channel8shutdownEv
+                 U _ZN6aether10transports17hosted_connection11notify_peerEv
+                 U _ZN6aether10transports17hosted_connection5closeEv
+                 U _ZN6aether10transports18shared_region_sizeEj
+                 U _ZN6aether10transports24initialize_shared_regionESt4spanISt4byteLm18446744073709551615EEjm
+                 U __stack_chk_fail
+                 U abort
+
+posix.cpp.o:
+                 U _ZN6aether10transports17hosted_connection11parse_offerEv
+                 U _ZN6aether10transports17hosted_connection13attach_regionEb
+                 U _ZN6aether10transports17hosted_connection13prepare_offerEv
+                 U _ZN6aether10transports17hosted_connection4failENS0_13hosted_statusEj
+                 U _ZN6aether10transports18shared_region_sizeEj
+                 U __errno_location
+                 U __snprintf_chk
+                 U __stack_chk_fail
+                 U accept
+                 U bind
+                 U close
+                 U connect
+                 U fcntl
+                 U flock
+                 U fstat
+                 U ftruncate
+                 U getentropy
+                 U geteuid
+                 U getsockopt
+                 U listen
+                 U lstat
+                 U mkdir
+                 U mmap
+                 U munmap
+                 U open
+                 U poll
+                 U recv
+                 U recvmsg
+                 U send
+                 U sendmsg
+                 U shm_open
+                 U shm_unlink
+                 U socket
+                 U unlink

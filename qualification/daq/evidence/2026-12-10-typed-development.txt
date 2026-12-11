@@ -1,0 +1,55 @@
+Typed DAQ development smoke — 2026-12-10
+
+This run consumed uncommitted DAQ edits and development-installed runtime/tooling
+packages from the working tree. It is NOT exact-commit, endurance, dependency
+integration, real sensor hardware, filesystem or network-I/O acceptance.
+Base HEAD (other work may be concurrent): cf0306f40458ef97e2320af9a0323a20d2e5f78b
+Platform: Linux 6.8.0-149-generic x86_64 GNU/Linux
+Compiler: c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+
+Commands (working directory /tmp/aether-portable-core):
+cmake -S . -B /tmp/aether-daq-typed-sdk-build -DAETHER_CORE_ONLY=ON -DAETHER_BUILD_SHARED_MEMORY=ON -DAETHER_CORE_BUILD_TESTS=OFF -DAETHER_SHARED_MEMORY_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/aether-daq-typed-sdk-build -j2
+cmake --install /tmp/aether-daq-typed-sdk-build --prefix /tmp/aether-daq-typed-sdk
+cmake -S tools/ipcgen -B /tmp/aether-daq-typed-tooling
+cmake --install /tmp/aether-daq-typed-tooling --prefix /tmp/aether-daq-typed-sdk
+cmake -S qualification/daq -B /tmp/aether-daq-typed-build -DCMAKE_PREFIX_PATH=/tmp/aether-daq-typed-sdk -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/aether-daq-typed-build -j2
+timeout 40s /tmp/aether-daq-typed-build/aether_daq_campaign 8
+
+Exit status: 0
+Installed generator: /tmp/aether-daq-typed-sdk/bin/aether-ipcgen.py
+Build log: /tmp/aether-daq-typed-build.log
+Run output:
+consumer=0 typed_service=1001 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=0 threads=1 maxrss_kib=768 voluntary_switches=321 involuntary_switches=11
+consumer=0 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+consumer=1 typed_service=1002 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=1 threads=1 maxrss_kib=1024 voluntary_switches=251 involuntary_switches=2
+consumer=1 accepted=247 rejected=73 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=2 wake_batches=127
+consumer=2 typed_service=1003 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=2 threads=1 maxrss_kib=896 voluntary_switches=321 involuntary_switches=5
+consumer=2 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+consumer=3 typed_service=1004 schema=1 method=1 typed_decoded=32 typed_verified=16 nonresponse_preserved=16
+consumer=3 threads=1 maxrss_kib=896 voluntary_switches=321 involuntary_switches=5
+consumer=3 accepted=320 rejected=0 rpc=32 responded=16 cancelled=8 timeout=8 late=16 stalls=0 wake_batches=320
+PASS seconds=8 produced=320 reclaimed=320 peak_resources=65 peak_leases=67 configured_acquisition_bytes_per_second=163840 shared_bytes=674368 parent_maxrss_kib=3584 parent_voluntary_switches=839 parent_involuntary_switches=16
+elapsed_ns=8001250730 parent_threads=1 integrity_failures=0 remaining_resources=0 remaining_leases=0
+
+SHA256 at execution (generated contracts and executable retained in /tmp):
+04ba4d7131d1b43cbf335aaa8e3f9ca64cad25ac59d4db20a3bcd9b15e0c49b9  /tmp/aether-portable-core/qualification/daq/contracts/diagnostics.idl
+843ef4f2fb4d3d2c147d5cc690b095ac63c1df8db97bd369387b037f8e83299b  /tmp/aether-portable-core/qualification/daq/contracts/networking.idl
+4c8bccc50f7f9a0a773f2f7d957dcba5d598befdbc3ebfef850fa28fc309f645  /tmp/aether-portable-core/qualification/daq/contracts/sensor_configuration.idl
+f8459aa7242dbd5a5cd2e912d371a19774d7ab7599b6e764eabf94e2ca833cd2  /tmp/aether-portable-core/qualification/daq/contracts/storage.idl
+cda18dea85ccaf2ad13dfb855783394265136296badfd20e61b69b06144bca56  /tmp/aether-portable-core/qualification/daq/main.cpp
+bb33a9955a05aa1bf2dfa35a047f849a7ff3a5dce94db9a571a1dc9941dfd958  /tmp/aether-portable-core/qualification/daq/CMakeLists.txt
+bd17cd4bb95ce65d1c7967fe5862a38e608121466eb848e02d8077ad97221d5e  /tmp/aether-portable-core/qualification/daq/run.sh
+2c9b942b29dcfdc452f8fd66233411996f8649a05b0a5a228824f6edce289702  /tmp/aether-daq-typed-build/generated/diagnostics_core.hpp
+7e2327d3e55a42962c7b625085d12a387310808f83dc85f07bcbfccd223147e2  /tmp/aether-daq-typed-build/generated/diagnostics_schema.json
+6940532c0e983dcfd31ab44c8f498b46301f5b0bbd72bf0efdfd590f67e937ae  /tmp/aether-daq-typed-build/generated/networking_core.hpp
+f422ebdd3a0cd084b31a88f39fc1991c2b1898182d3410a5a5336f953ce1c2ea  /tmp/aether-daq-typed-build/generated/networking_schema.json
+103737d69734eece8667c5f3f44540b98af82683590a608353189717a59baf1d  /tmp/aether-daq-typed-build/generated/sensor_configuration_core.hpp
+e688df89ed02b7bb0beb6b65f6552d955fd7a582d91ad5f1e21f49c6fe1ba188  /tmp/aether-daq-typed-build/generated/sensor_configuration_schema.json
+e98938eaf988f91039300cc23f12df0a6dd39c27ad139bff3f511c02762f3d56  /tmp/aether-daq-typed-build/generated/storage_core.hpp
+36778d15da19d0dcbb2f295cdf32f771142e1b58fa7154b702dd2135bf001cc6  /tmp/aether-daq-typed-build/generated/storage_schema.json
+c50512818e8b25e5f727465d07bce560efb11d79335eaa578619d441e2cb9b45  /tmp/aether-daq-typed-build/aether_daq_campaign

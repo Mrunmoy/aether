@@ -1,0 +1,24 @@
+
+linux_service.cpp.o:
+                 U aether::transports::ipc_listener::open(std::basic_string_view<char, std::char_traits<char> >, int)
+                 U aether::transports::ipc_listener::close()
+                 U aether::transports::ipc_listener::accept(aether::transports::ipc_connection&, aether::transports::ipc_channel_options, aether::transports::peer_policy, unsigned long)
+                 U aether::transports::ipc_listener::~ipc_listener()
+                 U aether::transports::ipc_connection::notify_peer()
+                 U aether::transports::ipc_connection::consume_wake()
+                 U aether::transports::ipc_connection::shutdown_send()
+                 U aether::transports::ipc_connection::send(unsigned int, std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::transports::ipc_connection::close()
+                 U aether::transports::ipc_connection::sender(aether::transports::ipc_wake_mode)
+                 U aether::transports::ipc_connection::receive(std::span<unsigned char, 18446744073709551615ul>)
+                 U aether::transports::ipc_connection::progress(unsigned long)
+                 U aether::core::send_response(aether::core::message_sender, unsigned long, unsigned int, aether::core::request_key, unsigned int, std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::core::decode_request(std::span<unsigned char const, 18446744073709551615ul>)
+                 U aether::transports::ipc_listener::native_handle() const
+                 U aether::transports::ipc_connection::generation() const
+                 U aether::transports::ipc_connection::wake_handle() const
+                 U aether::transports::ipc_connection::control_events() const
+                 U aether::transports::ipc_connection::control_handle() const
+                 U aether::transports::ipc_connection::peer() const
+                 U aether::transports::ipc_connection::state() const
+                 U __stack_chk_fail

@@ -1,0 +1,36 @@
+ARM installed SDK exact-source qualification — 2026-12-10
+
+Command:
+PATH=/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin:/nix/store/b3y5973cmdf67x82053m46ly2g04d69r-qemu-8.2.7/bin:$PATH python3 tools/package_arm.py --revision f31475f --output /tmp/aether-arm-qualified-f31475f
+
+Exit status: 0
+Full source revision: f31475f0faeb52783037a0bbb69867b4bb0c64bc
+Library sources AND independent consumer sources came from the same archive.
+All5profiles use -mfloat-abi=soft. Core C++20, wire+lite C99.
+Each SDK was archived, extracted and byte-checksummed against its installation.
+All10consumer builds resolve only extracted find_package packages.
+All5C-only configurations had no C++ compiler configured.
+Installed archives and linked consumers passed allocation/thread/C++ exception
+runtime symbol audits; linked images had no unresolved symbols. ELF architecture
+attributes matched the selected profile. Audits are preserved beside this file.
+
+Execution scope and text bytes (data/bss zero for these probe images):
+Profile   C99    C++      Qualification
+M0        5228   8078     actual QEMU microbit, bothPASS
+M0+       5228   8078     cross compile/link only
+M4        5076   7924     cross compile/link only
+M7        5076   7916     cross compile/link only
+A9        8468   13052    cross compile/link only
+
+C99 execution exercises wire encoding, one-byte fragmented service dispatch,
+correlated response, TX drain, unregister and shutdown. C++ additionally checks
+bounded channel/RPC completion/collection/drain/shutdown. No physical hardware,
+other-architecture execution, RTOS, native transport, hardware floating ABI or
+Aeolus/Ouroboros integrated-release acceptance is claimed.
+
+Archives and full build logs remain /tmp/aether-arm-qualified-f31475f.
+The accompanying SHA256SUMS paths are relative to that evidence output, not this
+checked-in text-only record. qualification.json records archive/source/binary
+hashes and exact compiler paths/versions; no compiler or SDK binary is committed.
+
+Full commands.log SHA256: abbfa2f6d773d6f9b68bb75c45f3816bfeb91ff91d2d9a66147c54ce17d03d56

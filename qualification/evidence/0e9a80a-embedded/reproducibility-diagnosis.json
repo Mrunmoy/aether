@@ -1,0 +1,1737 @@
+{
+  "m0": {
+    "libaether_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873643",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "9c038d8d50c39322e53227c8d3b3bcbe8fb2c0a672629808ab17dd1b79c3d6b9"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1948,
+          "payload_sha256": "19d082ff6125ef24c342992a4f007e4130659d6f845ba76530d0fcf0ced5ff0c"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1560,
+          "payload_sha256": "9c214f41312d1bc39946849906a921bb2ed220ba7aba65835286184f7a4bebbc"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1272,
+          "payload_sha256": "31522a8d3331bb435ccea0acfd53e26e16f349d5d5a2b533d97bee7c75406efd"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2404,
+          "payload_sha256": "779bd72573d34b084b1194b163763ef97ca6c8b133df65e15d1a78ad8ceaf84d"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873643",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5112,
+          "payload_sha256": "15757fea04279423a871b7a82c54160913370f0a09e0bae8adb39d8dbec19775"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873643",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4140,
+          "payload_sha256": "c327124fc4b3caeb6986bc66fa49403bf67d8e801fd0090de9bb91139e9909a9"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873643",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1724,
+          "payload_sha256": "bc8e414d3593275a5a29ca730dece8a54fb2ce4ae20174e4c9d96178194115f7"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873643",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4756,
+          "payload_sha256": "63564eec7fa41dac43ce063b8131cc4acf0dc574b949c35bdc62ab1bb29c95fa"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873643",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5912,
+          "payload_sha256": "0f114adb78b2b94d3d1dfe49f4e4335970307541e197357859a5ac99e431cd3a"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873662",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "9c038d8d50c39322e53227c8d3b3bcbe8fb2c0a672629808ab17dd1b79c3d6b9"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873661",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1948,
+          "payload_sha256": "19d082ff6125ef24c342992a4f007e4130659d6f845ba76530d0fcf0ced5ff0c"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873661",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1560,
+          "payload_sha256": "9c214f41312d1bc39946849906a921bb2ed220ba7aba65835286184f7a4bebbc"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873661",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1272,
+          "payload_sha256": "31522a8d3331bb435ccea0acfd53e26e16f349d5d5a2b533d97bee7c75406efd"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873662",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2404,
+          "payload_sha256": "779bd72573d34b084b1194b163763ef97ca6c8b133df65e15d1a78ad8ceaf84d"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873662",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5112,
+          "payload_sha256": "15757fea04279423a871b7a82c54160913370f0a09e0bae8adb39d8dbec19775"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873662",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4140,
+          "payload_sha256": "c327124fc4b3caeb6986bc66fa49403bf67d8e801fd0090de9bb91139e9909a9"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873662",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1724,
+          "payload_sha256": "bc8e414d3593275a5a29ca730dece8a54fb2ce4ae20174e4c9d96178194115f7"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873662",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4756,
+          "payload_sha256": "63564eec7fa41dac43ce063b8131cc4acf0dc574b949c35bdc62ab1bb29c95fa"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873662",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5912,
+          "payload_sha256": "0f114adb78b2b94d3d1dfe49f4e4335970307541e197357859a5ac99e431cd3a"
+        }
+      ]
+    },
+    "libaether_lite_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873642",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4332,
+          "payload_sha256": "1400a6753a1fdfb6590c3c8d2b2738f653d308d7f93e93e1455b119cffc06396"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873661",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873661",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4332,
+          "payload_sha256": "1400a6753a1fdfb6590c3c8d2b2738f653d308d7f93e93e1455b119cffc06396"
+        }
+      ]
+    },
+    "libaether_wire.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873642",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "ca5574f59c5ba8fc1013489e01ec890781d498d437962785bc1a99bcac176d84"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1728,
+          "payload_sha256": "02d2da67cc6196994b9d1daf66c9b7ab31962ec477bd864347a947b27c5451c3"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2140,
+          "payload_sha256": "e8b1d52250179cbf10a5b018ca5f71d584073ca9277e67e56a240dc344031616"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873642",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1992,
+          "payload_sha256": "5927c19824358d684493e3063575455ed51aced625658e423cf4826f5fe5fad8"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873661",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "ca5574f59c5ba8fc1013489e01ec890781d498d437962785bc1a99bcac176d84"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873661",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1728,
+          "payload_sha256": "02d2da67cc6196994b9d1daf66c9b7ab31962ec477bd864347a947b27c5451c3"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873661",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2140,
+          "payload_sha256": "e8b1d52250179cbf10a5b018ca5f71d584073ca9277e67e56a240dc344031616"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873661",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1992,
+          "payload_sha256": "5927c19824358d684493e3063575455ed51aced625658e423cf4826f5fe5fad8"
+        }
+      ]
+    }
+  },
+  "m0plus": {
+    "libaether_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873647",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "9c038d8d50c39322e53227c8d3b3bcbe8fb2c0a672629808ab17dd1b79c3d6b9"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873646",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1948,
+          "payload_sha256": "19d082ff6125ef24c342992a4f007e4130659d6f845ba76530d0fcf0ced5ff0c"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873646",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1560,
+          "payload_sha256": "9c214f41312d1bc39946849906a921bb2ed220ba7aba65835286184f7a4bebbc"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873646",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1272,
+          "payload_sha256": "31522a8d3331bb435ccea0acfd53e26e16f349d5d5a2b533d97bee7c75406efd"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873646",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2404,
+          "payload_sha256": "779bd72573d34b084b1194b163763ef97ca6c8b133df65e15d1a78ad8ceaf84d"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873646",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5112,
+          "payload_sha256": "15757fea04279423a871b7a82c54160913370f0a09e0bae8adb39d8dbec19775"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873646",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4140,
+          "payload_sha256": "c327124fc4b3caeb6986bc66fa49403bf67d8e801fd0090de9bb91139e9909a9"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873646",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1724,
+          "payload_sha256": "bc8e414d3593275a5a29ca730dece8a54fb2ce4ae20174e4c9d96178194115f7"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873647",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4756,
+          "payload_sha256": "63564eec7fa41dac43ce063b8131cc4acf0dc574b949c35bdc62ab1bb29c95fa"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873647",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5912,
+          "payload_sha256": "0f114adb78b2b94d3d1dfe49f4e4335970307541e197357859a5ac99e431cd3a"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873667",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "9c038d8d50c39322e53227c8d3b3bcbe8fb2c0a672629808ab17dd1b79c3d6b9"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873665",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1948,
+          "payload_sha256": "19d082ff6125ef24c342992a4f007e4130659d6f845ba76530d0fcf0ced5ff0c"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873665",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1560,
+          "payload_sha256": "9c214f41312d1bc39946849906a921bb2ed220ba7aba65835286184f7a4bebbc"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873665",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1272,
+          "payload_sha256": "31522a8d3331bb435ccea0acfd53e26e16f349d5d5a2b533d97bee7c75406efd"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873666",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2404,
+          "payload_sha256": "779bd72573d34b084b1194b163763ef97ca6c8b133df65e15d1a78ad8ceaf84d"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873666",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5112,
+          "payload_sha256": "15757fea04279423a871b7a82c54160913370f0a09e0bae8adb39d8dbec19775"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873666",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4140,
+          "payload_sha256": "c327124fc4b3caeb6986bc66fa49403bf67d8e801fd0090de9bb91139e9909a9"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873666",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1724,
+          "payload_sha256": "bc8e414d3593275a5a29ca730dece8a54fb2ce4ae20174e4c9d96178194115f7"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873666",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4756,
+          "payload_sha256": "63564eec7fa41dac43ce063b8131cc4acf0dc574b949c35bdc62ab1bb29c95fa"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873667",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5912,
+          "payload_sha256": "0f114adb78b2b94d3d1dfe49f4e4335970307541e197357859a5ac99e431cd3a"
+        }
+      ]
+    },
+    "libaether_lite_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873646",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873645",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4332,
+          "payload_sha256": "1400a6753a1fdfb6590c3c8d2b2738f653d308d7f93e93e1455b119cffc06396"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873665",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873665",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4332,
+          "payload_sha256": "1400a6753a1fdfb6590c3c8d2b2738f653d308d7f93e93e1455b119cffc06396"
+        }
+      ]
+    },
+    "libaether_wire.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873645",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "ca5574f59c5ba8fc1013489e01ec890781d498d437962785bc1a99bcac176d84"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873645",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1728,
+          "payload_sha256": "02d2da67cc6196994b9d1daf66c9b7ab31962ec477bd864347a947b27c5451c3"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873645",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2140,
+          "payload_sha256": "e8b1d52250179cbf10a5b018ca5f71d584073ca9277e67e56a240dc344031616"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873645",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1992,
+          "payload_sha256": "5927c19824358d684493e3063575455ed51aced625658e423cf4826f5fe5fad8"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873665",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "ca5574f59c5ba8fc1013489e01ec890781d498d437962785bc1a99bcac176d84"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873665",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1728,
+          "payload_sha256": "02d2da67cc6196994b9d1daf66c9b7ab31962ec477bd864347a947b27c5451c3"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873665",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2140,
+          "payload_sha256": "e8b1d52250179cbf10a5b018ca5f71d584073ca9277e67e56a240dc344031616"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873665",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1992,
+          "payload_sha256": "5927c19824358d684493e3063575455ed51aced625658e423cf4826f5fe5fad8"
+        }
+      ]
+    }
+  },
+  "m4": {
+    "libaether_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873651",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "5287b3b88b51cfa758624584844da100b70c6d0646229390a570e91d9882e352"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873649",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1936,
+          "payload_sha256": "7534b468a46eb61f19412329f1112ffe3a291d485a315e615a952efbab7c5df8"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873649",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1520,
+          "payload_sha256": "b6335323939bbb68f9eb025f94327238e46907d5ff2303b0f6e2d9abc172d56e"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873649",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1260,
+          "payload_sha256": "3103cc0cd33f6a66de4ac6216ed9c02b1ecf17d2242674df3b583155da682e32"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873650",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2368,
+          "payload_sha256": "38dd600374c0eaeed2e759fc8494ca1d36e1cac70b7dacd3346548ef92a33c1e"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873650",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4976,
+          "payload_sha256": "a6bf0822db183005ac6736c0100d0e24d2f0d52ae691eb9a0d4455871c818f95"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873650",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4128,
+          "payload_sha256": "9f9e5117d421b733afbb4293441fd9d3a1db0827d9b54a4dd589875feba618a4"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873650",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1708,
+          "payload_sha256": "7e6bfa03172a2044d3ab1325462d69f48331d2f4213e036542c33a4892a98e3c"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873650",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4760,
+          "payload_sha256": "b69a2f3a99ace8539bcd561cc16365d0c6535a32a329ee5e6666f270ea1167d5"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873650",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5628,
+          "payload_sha256": "5dc4fdf5bb6f649e6f81f2eaf815f8a89c4bac15f84ea6a9ac0ee068cd9a4583"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873670",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "5287b3b88b51cfa758624584844da100b70c6d0646229390a570e91d9882e352"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873669",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1936,
+          "payload_sha256": "7534b468a46eb61f19412329f1112ffe3a291d485a315e615a952efbab7c5df8"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873669",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1520,
+          "payload_sha256": "b6335323939bbb68f9eb025f94327238e46907d5ff2303b0f6e2d9abc172d56e"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873669",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1260,
+          "payload_sha256": "3103cc0cd33f6a66de4ac6216ed9c02b1ecf17d2242674df3b583155da682e32"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873669",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2368,
+          "payload_sha256": "38dd600374c0eaeed2e759fc8494ca1d36e1cac70b7dacd3346548ef92a33c1e"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873669",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4976,
+          "payload_sha256": "a6bf0822db183005ac6736c0100d0e24d2f0d52ae691eb9a0d4455871c818f95"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873670",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4128,
+          "payload_sha256": "9f9e5117d421b733afbb4293441fd9d3a1db0827d9b54a4dd589875feba618a4"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873670",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1708,
+          "payload_sha256": "7e6bfa03172a2044d3ab1325462d69f48331d2f4213e036542c33a4892a98e3c"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873670",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4760,
+          "payload_sha256": "b69a2f3a99ace8539bcd561cc16365d0c6535a32a329ee5e6666f270ea1167d5"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873670",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5628,
+          "payload_sha256": "5dc4fdf5bb6f649e6f81f2eaf815f8a89c4bac15f84ea6a9ac0ee068cd9a4583"
+        }
+      ]
+    },
+    "libaether_lite_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873649",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873649",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4112,
+          "payload_sha256": "df50e0dc58d9a1e6e0a4935cb4f3e4172edf3ae02bc1593b066e64c134f1ba2f"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873669",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873669",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4112,
+          "payload_sha256": "df50e0dc58d9a1e6e0a4935cb4f3e4172edf3ae02bc1593b066e64c134f1ba2f"
+        }
+      ]
+    },
+    "libaether_wire.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873649",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "9db92cd8ed9fe6e21989fdfa46d7a8a0d86da32952fbf81d933bb002d6d4e748"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873649",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1712,
+          "payload_sha256": "6332ea6706d3625d3711ed8730a6cf8391ae1c268116d0532d93df20b3e41025"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873649",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2108,
+          "payload_sha256": "80a2269cf1f7262a531fbe7ea27d22f38577c25dd4ff12f3dde49b38f9f6cca7"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873649",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1912,
+          "payload_sha256": "3c87ca4613dc8044c7b4ee47265c4eff70dbcb1022a8995590b8b959e63b7831"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873669",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "9db92cd8ed9fe6e21989fdfa46d7a8a0d86da32952fbf81d933bb002d6d4e748"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873668",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1712,
+          "payload_sha256": "6332ea6706d3625d3711ed8730a6cf8391ae1c268116d0532d93df20b3e41025"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873668",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2108,
+          "payload_sha256": "80a2269cf1f7262a531fbe7ea27d22f38577c25dd4ff12f3dde49b38f9f6cca7"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873669",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1912,
+          "payload_sha256": "3c87ca4613dc8044c7b4ee47265c4eff70dbcb1022a8995590b8b959e63b7831"
+        }
+      ]
+    }
+  },
+  "m7": {
+    "libaether_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873654",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "cbcdd6769c758caa2a3f80acdb25f0d0cf7466e4fc227fc9e53b763e4d56cb61"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873653",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1936,
+          "payload_sha256": "7cd024789d8fd8ad9dc6e5eb5d1abb4da32231b59bad99de83b38639e62aa2af"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873653",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1520,
+          "payload_sha256": "c3e6a60e2b0291d5dfe69f20126bda53a7be72b0e2be14ccc320ff3ed7c585b2"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873653",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1260,
+          "payload_sha256": "1d1b821b64faaf90f75d25d215a1d2d1623397805248dccb8f1a9b7aaf48f23c"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873653",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2368,
+          "payload_sha256": "f924a9bf4cde59d2240d7cd9712c93fca1e2293100d7c47c5ce1d12719ef264c"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873653",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4972,
+          "payload_sha256": "b376ec8c65c3774840a06a40809299e3a1dbf0824bb575897d26f11a87de6208"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873653",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4128,
+          "payload_sha256": "8d32119805d3128b270007b194ccf589ebc46bb8536ff42547b3161a4a8cb222"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873654",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1708,
+          "payload_sha256": "e8b5a3353dd498b79813942e488ca70f7a523ccb6ea9bf6d282a7103284c0af2"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873654",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4760,
+          "payload_sha256": "15b1ee86ac7f943410ee6661afccbdda4a09c3b83ed1add9d0a8920e4e9ac8c9"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873654",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5628,
+          "payload_sha256": "a3a2834fe1adc85d1ed6ebef68759f599394db84d256d13af2c6536adf07df7d"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873674",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "cbcdd6769c758caa2a3f80acdb25f0d0cf7466e4fc227fc9e53b763e4d56cb61"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873673",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1936,
+          "payload_sha256": "7cd024789d8fd8ad9dc6e5eb5d1abb4da32231b59bad99de83b38639e62aa2af"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873673",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1520,
+          "payload_sha256": "c3e6a60e2b0291d5dfe69f20126bda53a7be72b0e2be14ccc320ff3ed7c585b2"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873673",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1260,
+          "payload_sha256": "1d1b821b64faaf90f75d25d215a1d2d1623397805248dccb8f1a9b7aaf48f23c"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873673",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2368,
+          "payload_sha256": "f924a9bf4cde59d2240d7cd9712c93fca1e2293100d7c47c5ce1d12719ef264c"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873673",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4972,
+          "payload_sha256": "b376ec8c65c3774840a06a40809299e3a1dbf0824bb575897d26f11a87de6208"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873674",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4128,
+          "payload_sha256": "8d32119805d3128b270007b194ccf589ebc46bb8536ff42547b3161a4a8cb222"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873674",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1708,
+          "payload_sha256": "e8b5a3353dd498b79813942e488ca70f7a523ccb6ea9bf6d282a7103284c0af2"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873674",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4760,
+          "payload_sha256": "15b1ee86ac7f943410ee6661afccbdda4a09c3b83ed1add9d0a8920e4e9ac8c9"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873674",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5628,
+          "payload_sha256": "a3a2834fe1adc85d1ed6ebef68759f599394db84d256d13af2c6536adf07df7d"
+        }
+      ]
+    },
+    "libaether_lite_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873653",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873653",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4108,
+          "payload_sha256": "200552ca29cfc132144222c3ece64c43829d6c908e0f5dbc81ea0ef42018cbbd"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873673",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873673",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 4108,
+          "payload_sha256": "200552ca29cfc132144222c3ece64c43829d6c908e0f5dbc81ea0ef42018cbbd"
+        }
+      ]
+    },
+    "libaether_wire.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873652",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "9db92cd8ed9fe6e21989fdfa46d7a8a0d86da32952fbf81d933bb002d6d4e748"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873652",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1712,
+          "payload_sha256": "5c5a59b212aee38ebc876abd5251594d961e869f79e7d09afdfde9c2cabf0773"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873652",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2108,
+          "payload_sha256": "4e86675d2d7934304600fc78196f6197e5cc78c0643bd618e1ee3e1b9a838ab6"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873652",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1912,
+          "payload_sha256": "7dfc4789324ab6a0aa99ad2d51e65e854e211541030a0a3e21861d4928767450"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873672",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "9db92cd8ed9fe6e21989fdfa46d7a8a0d86da32952fbf81d933bb002d6d4e748"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873672",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1712,
+          "payload_sha256": "5c5a59b212aee38ebc876abd5251594d961e869f79e7d09afdfde9c2cabf0773"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873672",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2108,
+          "payload_sha256": "4e86675d2d7934304600fc78196f6197e5cc78c0643bd618e1ee3e1b9a838ab6"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873672",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1912,
+          "payload_sha256": "7dfc4789324ab6a0aa99ad2d51e65e854e211541030a0a3e21861d4928767450"
+        }
+      ]
+    }
+  },
+  "a9": {
+    "libaether_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873658",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "e782efc0753186dd164b2e1d3cc096b4b108be2c56e0a87156deb14881efff58"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873656",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2296,
+          "payload_sha256": "da9429b40dde07f59ee4184898f21423a29dfbc6b8013488139f501e921535c2"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873657",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1624,
+          "payload_sha256": "c2ee65b9a02f3f694d07bc2e0b2178fd07ceb8141566c1facdd0b85243e0e970"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873657",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1384,
+          "payload_sha256": "3a312902bc8ee79308994ffb443f47aef5c450e49645d368762e74a6a54ad40b"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873657",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2756,
+          "payload_sha256": "03384c20f019a10cfe48c1fddd82355dcb72c99b25e072d8e6aad166480a0052"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873657",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 6076,
+          "payload_sha256": "e8b668ff25e5683b292517f5021b270e0ba6c6e4c4c4a609160eeb850d5ec226"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873657",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5128,
+          "payload_sha256": "97da6b82f37286cbe62f8c7fbd4e3203874bff38477b0900202136b3dcb8fd08"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873657",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1888,
+          "payload_sha256": "6772854b2035d774aa1707f05cb0028cdd0ff30cdf615201abf882298a22a1b4"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873658",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5672,
+          "payload_sha256": "6e2fe89236fcca60a8188418db75ccfd50b52781407c61936cd50b292a2aea13"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873658",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 7000,
+          "payload_sha256": "c8723d236049c4908d0e294d4f4b283e1df124c1fae7f09354667ca45603ce87"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873678",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 6608,
+          "payload_sha256": "e782efc0753186dd164b2e1d3cc096b4b108be2c56e0a87156deb14881efff58"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 58,
+          "payload_sha256": "3521e8a1feb370bf5268ebc1f1eaa5be786424323221fa1d389f860d5c4f7f91"
+        },
+        {
+          "name": "channel.cpp.obj/",
+          "timestamp": "1796873677",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2296,
+          "payload_sha256": "da9429b40dde07f59ee4184898f21423a29dfbc6b8013488139f501e921535c2"
+        },
+        {
+          "name": "sender.cpp.obj/",
+          "timestamp": "1796873677",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1624,
+          "payload_sha256": "c2ee65b9a02f3f694d07bc2e0b2178fd07ceb8141566c1facdd0b85243e0e970"
+        },
+        {
+          "name": "wire.cpp.obj/",
+          "timestamp": "1796873677",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1384,
+          "payload_sha256": "3a312902bc8ee79308994ffb443f47aef5c450e49645d368762e74a6a54ad40b"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873677",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2756,
+          "payload_sha256": "03384c20f019a10cfe48c1fddd82355dcb72c99b25e072d8e6aad166480a0052"
+        },
+        {
+          "name": "rpc.cpp.obj/",
+          "timestamp": "1796873677",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 6076,
+          "payload_sha256": "e8b668ff25e5683b292517f5021b270e0ba6c6e4c4c4a609160eeb850d5ec226"
+        },
+        {
+          "name": "/19",
+          "timestamp": "1796873678",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5128,
+          "payload_sha256": "97da6b82f37286cbe62f8c7fbd4e3203874bff38477b0900202136b3dcb8fd08"
+        },
+        {
+          "name": "stream.cpp.obj/",
+          "timestamp": "1796873678",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 1888,
+          "payload_sha256": "6772854b2035d774aa1707f05cb0028cdd0ff30cdf615201abf882298a22a1b4"
+        },
+        {
+          "name": "/38",
+          "timestamp": "1796873678",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5672,
+          "payload_sha256": "6e2fe89236fcca60a8188418db75ccfd50b52781407c61936cd50b292a2aea13"
+        },
+        {
+          "name": "pubsub.cpp.obj/",
+          "timestamp": "1796873678",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 7000,
+          "payload_sha256": "c8723d236049c4908d0e294d4f4b283e1df124c1fae7f09354667ca45603ce87"
+        }
+      ]
+    },
+    "libaether_lite_core.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873656",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873656",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5512,
+          "payload_sha256": "08b592e568ba0c7b488760ba456118401bbaa2effec9f2f1c05ac0cf3116aebc"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873677",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 270,
+          "payload_sha256": "4aaa19aaf67b8a0c9dbc3e286de41c087ddc3321780cc59df1c488cff1ac6a70"
+        },
+        {
+          "name": "lite.c.obj/",
+          "timestamp": "1796873677",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 5512,
+          "payload_sha256": "08b592e568ba0c7b488760ba456118401bbaa2effec9f2f1c05ac0cf3116aebc"
+        }
+      ]
+    },
+    "libaether_wire.a": {
+      "member_payloads_identical": true,
+      "first_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873656",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "f44b46f108dec7b6763be5ed6d103d7fc62086debb09e53ab146541fd40ee3d8"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873656",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2196,
+          "payload_sha256": "5b61db95fc3ae5d45c08154061f8fd585af8ecd5d29fb2f806a64c12e10937b0"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873656",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2632,
+          "payload_sha256": "76273e6c1c9ff5ab6cb4e84ebd8543c05cd3776b8fcbc68cad77399e44fbaa4d"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873656",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2592,
+          "payload_sha256": "4d46ee0b98bac0bd8e7aff3a5b4d528b361fca251bed5bf491ac1e8c8fdd0681"
+        }
+      ],
+      "repeat_members": [
+        {
+          "name": "/",
+          "timestamp": "1796873676",
+          "uid": "0",
+          "gid": "0",
+          "mode": "0",
+          "size": 382,
+          "payload_sha256": "f44b46f108dec7b6763be5ed6d103d7fc62086debb09e53ab146541fd40ee3d8"
+        },
+        {
+          "name": "//",
+          "timestamp": "",
+          "uid": "",
+          "gid": "",
+          "mode": "",
+          "size": 20,
+          "payload_sha256": "435e80b6dddebd1d1e5286916ef157bbd64909c5782770f44a4aa0a10dca3c80"
+        },
+        {
+          "name": "wire.c.obj/",
+          "timestamp": "1796873676",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2196,
+          "payload_sha256": "5b61db95fc3ae5d45c08154061f8fd585af8ecd5d29fb2f806a64c12e10937b0"
+        },
+        {
+          "name": "stream.c.obj/",
+          "timestamp": "1796873676",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2632,
+          "payload_sha256": "76273e6c1c9ff5ab6cb4e84ebd8543c05cd3776b8fcbc68cad77399e44fbaa4d"
+        },
+        {
+          "name": "/0",
+          "timestamp": "1796873676",
+          "uid": "1000",
+          "gid": "1000",
+          "mode": "100664",
+          "size": 2592,
+          "payload_sha256": "4d46ee0b98bac0bd8e7aff3a5b4d528b361fca251bed5bf491ac1e8c8fdd0681"
+        }
+      ]
+    }
+  }
+}

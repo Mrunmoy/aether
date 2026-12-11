@@ -1,0 +1,20 @@
+Read-only committed-state dependency check, 2026-12-10
+
+Aeolus checkout: ded10e88c13ebb03b221a697d91d744aadcb64d0
+Committed engineering-journal records host/RTOS/emulator/installed-package
+qualification and says four 28,800-second campaigns are launching. It does not
+record their successful completion at this revision. This is substantial progress,
+but not evidence of completed final qualification. No installed qualified package
+was supplied or consumed in this check. README platform claims are owner claims,
+not Aether-observed native macOS/Windows evidence.
+
+Ouroboros checkout: 4fed4da8cacadd37b8ab2eb37b88fe761ca4a2dd
+The checked committed main tree is the legacy baseline. No completed replacement
+public API and qualified installed package was established by this check.
+
+Neither repository was edited, built in-place, or used through uncommitted files.
+Aether continues independent implementation/qualification. Final integrated
+acceptance remains pending actual qualified installed packages and all four
+execution modes in docs/INTEGRATED_ACCEPTANCE.md. This readiness snapshot is not
+an integration defect report, a package rejection, or a claim about owner work
+that has not been committed to these checked trees.

@@ -1,0 +1,2 @@
+context switches (entire fixture): parent voluntary=10711 involuntary=3; children voluntary=2073 involuntary=1
+AETHER LINUX IPC PASS: 2000 async RPCs in batches of 8, peer kill, reconnect, bounded queues, native wakes, fd cleanup, one thread/process

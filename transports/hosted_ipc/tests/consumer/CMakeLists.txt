@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(aether_hosted_ipc_consumer LANGUAGES CXX)
+find_package(aether_hosted_ipc 0.1 CONFIG REQUIRED)
+enable_testing()
+add_executable(aether_hosted_ipc_consumer ../hosted_ipc_test.cpp)
+target_link_libraries(aether_hosted_ipc_consumer PRIVATE aether::hosted_ipc)
+add_test(NAME aether_hosted_ipc_consumer COMMAND aether_hosted_ipc_consumer)
+set_tests_properties(aether_hosted_ipc_consumer PROPERTIES TIMEOUT 45)

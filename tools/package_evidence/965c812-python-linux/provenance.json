@@ -1,0 +1,81 @@
+{
+  "cmake": "cmake version 3.22.1",
+  "commit": "965c812c0363d53cf61514cdcce058a396574d54",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "repository": "Mrunmoy/aether",
+  "scope": "local SDK build/tests and extracted consumers; not final release acceptance",
+  "sdks": [
+    {
+      "archive": "aether-linux-ipc-sdk-v2.0.0-965c812c0363-linux-x86_64.tar.gz",
+      "manifest": {
+        "architecture": "x86_64",
+        "commit": "965c812c0363d53cf61514cdcce058a396574d54",
+        "compilers": {
+          "C": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          },
+          "CXX": {
+            "frontend_variant": "",
+            "id": "GNU",
+            "version": "11.4.0"
+          }
+        },
+        "configuration": "Release",
+        "platform": "linux",
+        "qualification": {
+          "installed_components": [
+            "core",
+            "wire",
+            "shared_memory",
+            "linux_ipc",
+            "linux_service",
+            "hosted_c"
+          ],
+          "native_test_os": "Linux",
+          "service_and_c99_process_consumers": true
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "linux-ipc",
+        "source_archive_sha256": "97882d8701bc751116cca97ba6351b15b1a06916ffdfec781df7e5e0cbf646eb",
+        "source_epoch": 1796872843,
+        "version": "v2.0.0"
+      },
+      "sdk": "linux"
+    },
+    {
+      "archive": "aether-python-stream-sdk-v2.0.0-965c812c0363-any.tar.gz",
+      "manifest": {
+        "architecture": "any",
+        "commit": "965c812c0363d53cf61514cdcce058a396574d54",
+        "compilers": {},
+        "configuration": "Release",
+        "platform": "any-python3",
+        "qualification": {
+          "architecture_independent_source": true,
+          "idl_core_lite_are_test_only": true,
+          "macos_native_qualified": false,
+          "native_test_os": "Linux",
+          "physical_uart_qualified": false,
+          "runtime_dependencies": [
+            "Python >= 3.9"
+          ],
+          "socketpair_pty_tests": true,
+          "windows_native_qualified": false
+        },
+        "repository": "Mrunmoy/aether",
+        "scope": "local committed-source package qualification; not release authorization",
+        "sdk": "python-stream",
+        "source_archive_sha256": "97882d8701bc751116cca97ba6351b15b1a06916ffdfec781df7e5e0cbf646eb",
+        "source_epoch": 1796872843,
+        "version": "v2.0.0"
+      },
+      "sdk": "python"
+    }
+  ],
+  "source_archive": "git archive; submodule contents are not embedded",
+  "source_archive_sha256": "97882d8701bc751116cca97ba6351b15b1a06916ffdfec781df7e5e0cbf646eb",
+  "version": "v2.0.0"
+}
