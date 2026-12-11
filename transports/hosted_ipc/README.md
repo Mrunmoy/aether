@@ -9,14 +9,17 @@ signals the peer; explicit batching publishes without a wake syscall and signals
 once at the caller's batch boundary. No application payload staging queue or
 extra payload copy is introduced by this adapter.
 
-**Native macOS and Windows execution are not yet qualified.** The complete
-Windows backend and process tests cross-compile/link with MinGW and execute under
-Wine compatibility emulation. The POSIX backend passes actual independent-process
-Linux execution, including sanitizers. Neither substitutes for native Windows or
-macOS evidence. No Apple SDK or native execution service was available in this
-session. Native builds require `AETHER_HOSTED_IPC_UNQUALIFIED_PLATFORM=ON`; the
-underlying shared-memory package independently requires its unqualified-platform
-opt-in. This is not final release acceptance or Aeolus/Ouroboros integration.
+**Finite native macOS and Windows CI execution is now recorded during v0.1.0
+publication.** The hosted fixture executes lifecycle, bounded backpressure,
+peer failure, reconnection, asynchronous RPC and exact resource restoration.
+Windows performs one OS failure-path warmup followed by 16 complete failure
+cycles. This is finite runner qualification, not native eight-hour endurance or
+physical-device timing acceptance. Historical Wine/Linux surrogate evidence is
+retained separately. Native builds retain the explicit development opt-ins
+`AETHER_HOSTED_IPC_UNQUALIFIED_PLATFORM=ON` and
+`AETHER_SHARED_MEMORY_UNQUALIFIED_PLATFORM=ON`; their names are preserved for
+compatibility and do not imply broader platform acceptance. See the
+[release scope](../../docs/RELEASE_v0.1.0.md) and exact tagged main-push CI.
 
 ## Native mechanisms
 
@@ -28,7 +31,8 @@ opt-in. This is not final release acceptance or Aeolus/Ouroboros integration.
 The POSIX source includes a separately selected real Linux execution path for
 its platform-neutral socket/shm state machine. Linux credential and SIGPIPE APIs
 are used there; macOS `getpeereid`, `LOCAL_PEERPID` (when available), `SO_NOSIGPIPE`
-and Darwin address fields still require native SDK compilation/execution. The
+and Darwin address fields are exercised by native CI. Broader deployment and
+endurance remain separate qualification work. The
 existing `transports/linux_ipc` eventfd/memfd adapter is unchanged.
 
 The useful native socket/shm and overlapped pipe concepts from the project's

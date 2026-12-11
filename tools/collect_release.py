@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Collect only qualified ARM SDKs and their summary into release assets."""
 import hashlib
 import json

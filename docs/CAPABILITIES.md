@@ -1,5 +1,11 @@
 # Frozen candidate capability and evidence matrix
 
+> v0.1.0 publication update: finite native macOS 15 and Windows Server 2022
+> hosted CI execution is now available. Historical qualification limits below
+> retain their original scope; see [release scope](RELEASE_v0.1.0.md) for the
+> current distinction between hosted CI, endurance and physical hardware.
+
+
 The implementation is frozen at `4837ebb22b55e2f71282a32a65f57d23179eef22`.
 This matrix records completed independent qualification, including all five
 eight-hour campaigns, and its limits. It does not declare final integrated release acceptance. See the

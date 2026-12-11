@@ -520,3 +520,21 @@ results. Original baseline ancestry and both original tag refs remain unchanged.
 Ouroboros/all-three acceptance and unavailable native-platform/physical execution
 remain explicitly deferred. Final local main and recovery artifacts are finalized
 separately after these engineering commits; nothing is published.
+
+## Owner-authorized v0.1.0 publication preparation (2026-12-11)
+
+The owner selected baseline b0edd2b1d78963ae1e33bea492342c05ccad0322 and
+deferred the ecosystem gate to the next milestone. Legacy tags remain pinned.
+The full hosted/ARM matrix passed at e4045b8e654c045a0bea382354d5752e5a3cc185
+(run 48762320469). Genuine CI defects corrected: reset-version installed CMake
+dependencies; retired macOS runner; Darwin declaration and shm page rounding;
+MSVC intentional-padding diagnostic; Windows fixture path escaping. Windows
+resource diagnostics identified a native WaitCompletionPacket on first failure
+cycle; all 16 subsequent cycles require exact resource restoration.
+
+Local preparation also qualified 13 SDKs and 21 extracted consumer groups,
+including both M0 QEMU consumers. Source exports omit raw working archives and
+private metadata. Final publication still requires exact merged-main push CI,
+owner SHA authorization, release packaging and verification of downloaded assets.
+No dependency repository changes were made. See RELEASE_v0.1.0.md and
+NEXT_MILESTONE.md for the accepted scope and retained integration work.

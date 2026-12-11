@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Verify actual downloaded release assets and run isolated installed consumers.
 
 Usage: python3 tools/verify_downloads.py DOWNLOAD_DIRECTORY EXACT_SHA OUTPUT_DIRECTORY

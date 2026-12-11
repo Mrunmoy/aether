@@ -53,10 +53,14 @@ M0 additionally executes under QEMU. AArch64 has QEMU user-mode execution.
 FreeRTOS and Zephyr have Cortex-M3 QEMU execution; ThreadX has Linux simulator
 execution. These do not establish physical-board timing or hardware readiness.
 
-The publication CI requires Linux, native macOS and native Windows core and
-applicable hosted-adapter checks. Consult the exact tagged commit's CI for the
-actual result and runner versions; historical Linux POSIX or Wine checks alone
-do not qualify native macOS/Windows. The hosted-development SDK is a Linux POSIX
+Publication CI executes Linux (Ubuntu 24.04), native macOS 15 ARM64 and native
+Windows Server 2022 x86_64 core and applicable hosted-adapter checks. The complete [preparation matrix](https://github.com/Mrunmoy/aether/actions/runs/48762320469)
+passed at `e4045b8e654c045a0bea382354d5752e5a3cc185`, including native hosted
+IPC, 16 repeated failure cycles with exact resource restoration, and all 139
+generator tests on each host. MSVC compiles the C99 source subset in C11 mode. Final acceptance additionally requires the full matrix on
+the exact tagged main-push revision. This is finite native runner qualification,
+not native eight-hour endurance or broad hardware certification. Historical
+Linux POSIX/Wine results are not substituted for native execution. The hosted-development SDK is a Linux POSIX
 development package, not a macOS or Windows binary. Python native qualification
 is Linux socketpair/PTY only. Physical UART/USB, DMA, board timing and hardware
 FPU qualification remain outstanding. Elysium support is a capability model,
@@ -91,6 +95,13 @@ They are not prerequisites for this owner-authorized standalone release and are
 not represented as completed.
 
 ## Assets and provenance
+
+Native CI corrections include the Darwin getentropy declaration and exact
+page-rounded shm backing validation, an MSVC diagnostic exception for intentional
+cache-line padding, Windows test-fixture path normalization and native resource
+warmup accounting. Core algorithms, public runtime APIs and wire formats retain
+the feature freeze. Linux endurance results remain tied to their original
+implementation and are not claimed as a new release-revision endurance run.
 
 Release assets contain commit-pinned source, eight independent Linux/tooling or
 development SDKs, five ARM SDKs, manifests, ARM qualification summary and SHA-256
