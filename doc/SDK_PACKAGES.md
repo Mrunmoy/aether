@@ -108,7 +108,7 @@ links and runs without core/wire in its extracted prefix. Linux additionally run
 sender consumer, independent-process native IPC tests, bounded multi-client service
 consumer and pure-C99 hosted API process consumer. The static hosted C99 API
 requires a C++ final linker/runtime, documented by its imported target. The
-versioned shared C API library (`.so.2.0.0` with `.so.2`/`.so` links on Linux)
+versioned shared C API library (`.so.0.1.0` with `.so.0`/`.so` links on Linux)
 also passed an independently extracted process consumer configured with only C;
 its implementation still uses C++. Byte-stream packaging
 runs the pump, Linux serial/PTY fixtures and extracted consumer; C99 lite is only

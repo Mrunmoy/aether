@@ -1,11 +1,11 @@
 ![Aether — The Celestial Conduit](assets/banner.png)
 
-# Aether — Portable Communication Infrastructure
+# Aether — Portable IPC Framework
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)
 ![C99](https://img.shields.io/badge/Firmware-C99-blue)
-![Status](https://img.shields.io/badge/2.0.0-in_development-orange)
+![Status](https://img.shields.io/badge/0.1.0-portable_framework-blue)
 
 Aether provides bounded messages, native readiness, asynchronous RPC and
 shared-buffer subscriptions across components, tasks, processes and injected
@@ -13,16 +13,13 @@ byte streams. Callers own storage and drive progress. The communication core
 creates no threads, queues outside its supplied storage, allocator, executor
 or operating-system dependency.
 
-This branch is a breaking 2.0.0 candidate with a [frozen runtime](qualification/FREEZE.md).
+Aether v0.1.0 is the independently qualified replacement Portable IPC Framework,
+based on the [frozen local candidate](qualification/FREEZE.md). This is an
+owner-authorized version reset; historical v1.1.0 and v1.2.0 tags remain intact.
 All [five continuous eight-hour campaigns](qualification/evidence/4837ebb-endurance/README.md)
-passed independent qualification. Final installed Aeolus/Ouroboros integration
-remains pending.
-[Actual Aeolus package results](qualification/integration/aeolus/evidence/RESULT.md)
-and the [local candidate delivery index](docs/LOCAL_CANDIDATE.md) retain the
-executed scope and remaining acceptance gates.
-[Capabilities and limits](docs/CAPABILITIES.md) distinguish
-implemented behavior from actual execution evidence. Nothing here authorizes
-publication.
+passed. [Release scope and limitations](docs/RELEASE_v0.1.0.md) distinguish
+standalone qualification from preliminary Aeolus integration and the ecosystem
+and hardware work deferred to the [next milestone](docs/NEXT_MILESTONE.md).
 
 ## Quick start
 
@@ -43,7 +40,7 @@ through `tools/build.sh help`.
 An independently installed consumer uses:
 
 ```cmake
-find_package(aether_core 2 CONFIG REQUIRED)
+find_package(aether_core 0.1 CONFIG REQUIRED)
 target_link_libraries(application PRIVATE aether::core)
 ```
 

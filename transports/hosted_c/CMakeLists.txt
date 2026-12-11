@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_hosted_c VERSION 2.0.0 LANGUAGES C CXX)
+project(aether_hosted_c VERSION 0.1.0 LANGUAGES C CXX)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "The hosted C adapter currently qualifies Linux only")
 endif()
@@ -14,7 +14,7 @@ if(NOT TARGET aether::linux_ipc)
         add_subdirectory(${AETHER_SOURCE_ROOT}/transports/shared_memory ${CMAKE_CURRENT_BINARY_DIR}/shared)
         add_subdirectory(${AETHER_SOURCE_ROOT}/transports/linux_ipc ${CMAKE_CURRENT_BINARY_DIR}/ipc)
     else()
-        find_package(aether_linux_ipc 2 CONFIG REQUIRED)
+        find_package(aether_linux_ipc 0.1 CONFIG REQUIRED)
     endif()
 endif()
 option(AETHER_HOSTED_C_SHARED "Build the Linux shared C ABI alongside the static library" ON)
@@ -55,7 +55,7 @@ if(AETHER_HOSTED_C_SHARED)
         "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cmake/hosted_c.map"
         "LINKER:--no-undefined" "LINKER:-z,text")
     set_target_properties(aether_hosted_c_shared PROPERTIES
-        OUTPUT_NAME aether_hosted_c VERSION ${PROJECT_VERSION} SOVERSION 2
+        OUTPUT_NAME aether_hosted_c VERSION ${PROJECT_VERSION} SOVERSION 0
         EXPORT_NAME hosted_c_shared
         LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/hosted_c.map")
 endif()

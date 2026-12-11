@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.20)
 project(aether_portable_examples LANGUAGES C CXX)
-find_package(aether_core 2 CONFIG REQUIRED)
-find_package(aether_lite_core 2 CONFIG REQUIRED)
-find_package(aether_ipcgen 2 CONFIG REQUIRED)
+find_package(aether_core 0.1 CONFIG REQUIRED)
+find_package(aether_lite_core 0.1 CONFIG REQUIRED)
+find_package(aether_ipcgen 0.1 CONFIG REQUIRED)
 option(AETHER_EXAMPLE_BLOCKING "Show the optional synchronous RPC convenience" ON)
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)

@@ -1,5 +1,13 @@
 # Integrated release acceptance
 
+> Publication update (2026-12-11): the owner authorizes v0.1.0 as the
+> independently usable Portable IPC Framework from baseline
+> `b0edd2b1d78963ae1e33bea492342c05ccad0322`. The ecosystem acceptance gate
+> is deferred to the next milestone. Historical 2.0.0 candidate records below
+> retain their original revisions and scope. See
+> [release scope](https://github.com/Mrunmoy/aether/blob/main/docs/RELEASE_v0.1.0.md).
+
+
 Aether can be developed and qualified independently. Final integrated acceptance
 requires the completed, qualified public APIs of Aeolus and Ouroboros, consumed
 as independently installed packages. Candidate-commit experiments and reference

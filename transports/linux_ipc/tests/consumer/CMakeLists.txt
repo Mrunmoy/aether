@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_linux_ipc_installed_test LANGUAGES CXX)
-find_package(aether_linux_ipc 2 CONFIG REQUIRED)
+find_package(aether_linux_ipc 0.1 CONFIG REQUIRED)
 enable_testing()
 add_executable(aether_linux_ipc_installed_test ../linux_ipc_test.cpp)
 target_link_libraries(aether_linux_ipc_installed_test PRIVATE aether::linux_ipc)

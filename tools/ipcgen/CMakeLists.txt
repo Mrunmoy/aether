@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.20)
-project(aether_ipcgen VERSION 2.0.0 LANGUAGES NONE)
+project(aether_ipcgen VERSION 0.1.0 LANGUAGES NONE)
 include(CMakePackageConfigHelpers)
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/" DESTINATION share/aether_ipcgen/ipcgen

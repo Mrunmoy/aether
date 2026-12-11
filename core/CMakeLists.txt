@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_core VERSION 2.0.0 LANGUAGES C CXX)
+project(aether_core VERSION 0.1.0 LANGUAGES C CXX)
 
 option(AETHER_CORE_BUILD_TESTS "Build standalone core tests" ON)
 if(NOT TARGET aether_wire)

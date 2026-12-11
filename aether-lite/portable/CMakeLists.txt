@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_lite_core VERSION 2.0.0 LANGUAGES C)
+project(aether_lite_core VERSION 0.1.0 LANGUAGES C)
 if(NOT TARGET aether_wire)
     add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../protocol ${CMAKE_CURRENT_BINARY_DIR}/protocol)
 endif()

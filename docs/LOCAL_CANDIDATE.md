@@ -1,5 +1,13 @@
 # Qualified local candidate delivery
 
+> Publication update (2026-12-11): the owner authorizes v0.1.0 as the
+> independently usable Portable IPC Framework from baseline
+> `b0edd2b1d78963ae1e33bea492342c05ccad0322`. The ecosystem acceptance gate
+> is deferred to the next milestone. Historical 2.0.0 candidate records below
+> retain their original revisions and scope. See
+> [release scope](https://github.com/Mrunmoy/aether/blob/main/docs/RELEASE_v0.1.0.md).
+
+
 Aether 2.0.0 has completed independent Linux, freestanding, emulator/RTOS,
 installed-package and five continuous eight-hour qualifications within the
 scopes below. Runtime freeze is `4837ebb22b55e2f71282a32a65f57d23179eef22`.

@@ -15,6 +15,8 @@ import tempfile
 REPOSITORY = "Mrunmoy/aether"
 ROOT = Path(__file__).resolve().parents[1]
 SEMVER = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
+LEGACY_TAGS = {"v1.1.0": "935810328a457915a473bc9e6512ca3151a4b5d7",
+               "v1.2.0": "0dc5ca88ba3e9de5f2f02108f66679c28bff69a7"}
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 
 
@@ -44,7 +46,8 @@ def validate(repository, sha, version, runs, prs, tags, releases):
     existing = set(tags) | {r["tag_name"] for r in releases}
     if version in existing:
         raise ValueError("version already has a tag or release")
-    if any(SEMVER.fullmatch(v) and version_tuple(v) >= candidate for v in existing):
+    if any(SEMVER.fullmatch(v) and version_tuple(v) >= candidate
+           for v in existing if v not in LEGACY_TAGS):
         raise ValueError("version must exceed all existing stable versions")
 
 
@@ -91,7 +94,11 @@ def check(args):
                                   f"{repo}/actions/workflows/ci.yml/runs?event=push&branch=main&head_sha={sha}&per_page=100"))
         runs = [r for page in pages for r in page["workflow_runs"]]
     prs = [api(f"{repo}/pulls/{p['number']}") for p in api(f"{repo}/commits/{sha}/pulls?per_page=100", True)]
-    tags = [t["name"] for t in api(f"{repo}/tags?per_page=100", True)]
+    tag_records = api(f"{repo}/tags?per_page=100", True)
+    for name, expected in LEGACY_TAGS.items():
+        if not any(t["name"] == name and t["commit"]["sha"] == expected for t in tag_records):
+            raise ValueError("preserved legacy tag changed or missing: " + name)
+    tags = [t["name"] for t in tag_records]
     releases = api(f"{repo}/releases?per_page=100", True)
     validate(os.environ.get("GITHUB_REPOSITORY", REPOSITORY), sha, version, runs, prs, tags, releases)
     comparison = api(f"{repo}/compare/{sha}...main")
@@ -373,7 +380,7 @@ def main():
         sha = command("git", "rev-parse", "HEAD")
         version = source_version(sha)
         tags = command("git", "tag", "--list").splitlines()
-        newest = max((version_tuple(v) for v in tags if SEMVER.fullmatch(v)), default=(0, 0, 0))
+        newest = max((version_tuple(v) for v in tags if SEMVER.fullmatch(v) and v not in LEGACY_TAGS), default=(0, 0, 0))
         if version_tuple(version) <= newest:
             version = f"v{newest[0]}.{newest[1]}.{newest[2] + 1}"
         print(version)

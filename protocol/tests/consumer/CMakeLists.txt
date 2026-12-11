@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_wire_consumer LANGUAGES C)
-find_package(aether_wire 2 CONFIG REQUIRED)
+find_package(aether_wire 0.1 CONFIG REQUIRED)
 add_executable(aether_wire_consumer main.c)
 set_target_properties(aether_wire_consumer PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
 target_link_libraries(aether_wire_consumer PRIVATE aether::wire)

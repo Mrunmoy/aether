@@ -4,8 +4,8 @@ project(aether_supplemental_measurements LANGUAGES C CXX ASM)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "Native Linux measurement fixture required")
 endif()
-find_package(aether_core 2 CONFIG REQUIRED)
-find_package(aether_shared_memory 2 CONFIG REQUIRED COMPONENTS sender)
+find_package(aether_core 0.1 CONFIG REQUIRED)
+find_package(aether_shared_memory 0.1 CONFIG REQUIRED COMPONENTS sender)
 # The existing ThreadX target sees aether::core above and therefore uses only
 # installed runtime code. THREADX_DIR is the separately archived pinned kernel.
 add_subdirectory(../rtos threadx-benchmark)

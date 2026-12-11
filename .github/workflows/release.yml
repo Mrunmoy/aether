@@ -55,12 +55,12 @@ jobs:
         with:
           python-version: '3.12'
       - id: check
-        name: Verify exact commit, CI, merged PR, version and integrated acceptance
+        name: Verify exact commit, CI, merged PR, version and owner authorization
         env:
           GH_TOKEN: ${{ github.token }}
           SELECTED_SHA: ${{ github.event.workflow_run.head_sha || inputs.sha }}
           RUN_ID: ${{ github.event.workflow_run.id }}
-          ACCEPTED_SHA: ${{ vars.AETHER_INTEGRATED_ACCEPTANCE_SHA }}
+          ACCEPTED_SHA: ${{ vars.AETHER_RELEASE_ACCEPTED_SHA }}
         run: |
           test -n "$ACCEPTED_SHA"
           test "$SELECTED_SHA" = "$ACCEPTED_SHA"
@@ -86,8 +86,12 @@ jobs:
         env:
           SELECTED_SHA: ${{ needs.gate.outputs.sha }}
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
           python3 -m pip install 'pytest>=7,<9'
-          tools/release.sh package --sha "$SELECTED_SHA" --out "$RUNNER_TEMP/package"
+          AETHER_PACKAGE_SDKS=core,lite,shared,linux,byte,hosted-dev,idl,python tools/release.sh package --sha "$SELECTED_SHA" --out "$RUNNER_TEMP/package"
+          tools/build.sh package-arm --revision "$SELECTED_SHA" --output "$RUNNER_TEMP/arm"
+          python3 tools/collect_release.py "$RUNNER_TEMP/package" "$RUNNER_TEMP/arm"
       - uses: actions/upload-artifact@v4
         with:
           name: authorized-release-package
@@ -123,7 +127,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SELECTED_SHA: ${{ needs.gate.outputs.sha }}
           VERSION: ${{ needs.gate.outputs.version }}
-          ACCEPTED_SHA: ${{ vars.AETHER_INTEGRATED_ACCEPTANCE_SHA }}
+          ACCEPTED_SHA: ${{ vars.AETHER_RELEASE_ACCEPTED_SHA }}
         run: |
           test "$SELECTED_SHA" = "$ACCEPTED_SHA"
           tools/release.sh check --sha "$SELECTED_SHA" --version "$VERSION"
@@ -131,5 +135,4 @@ jobs:
           python3 -c 'import json,os; p=json.load(open("release-package/provenance.json")); assert p["commit"] == os.environ["SELECTED_SHA"]; assert p["version"] == os.environ["VERSION"]'
           gh release create "$VERSION" release-package/* \
             --repo Mrunmoy/aether --target "$SELECTED_SHA" \
-            --title "Aether $VERSION" --generate-notes \
-            --notes 'Assets contain independently packaged runtimes and IDL tooling; consult each SDK manifest for its components and platform. Source archive excludes submodule contents. Integrated acceptance is an owner-maintained exact-commit gate; consult repository qualification records for platform and dependency evidence.'
+            --title "Aether $VERSION — Portable IPC Framework" --latest --notes-file docs/RELEASE_v0.1.0.md

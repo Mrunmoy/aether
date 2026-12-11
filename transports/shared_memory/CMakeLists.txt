@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_shared_memory VERSION 2.0.0 LANGUAGES CXX)
+project(aether_shared_memory VERSION 0.1.0 LANGUAGES CXX)
 option(AETHER_SHARED_MEMORY_UNQUALIFIED_PLATFORM "Enable unqualified Darwin/Windows development builds" OFF)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     if(NOT AETHER_SHARED_MEMORY_UNQUALIFIED_PLATFORM OR

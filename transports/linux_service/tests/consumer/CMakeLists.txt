@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_linux_service_consumer LANGUAGES CXX)
-find_package(aether_linux_service 2 CONFIG REQUIRED)
+find_package(aether_linux_service 0.1 CONFIG REQUIRED)
 add_executable(aether_linux_service_consumer ../service_test.cpp)
 target_link_libraries(aether_linux_service_consumer PRIVATE aether::linux_service)
 enable_testing()

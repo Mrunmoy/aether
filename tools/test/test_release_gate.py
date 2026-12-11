@@ -24,13 +24,20 @@ class ReleaseGateTest(unittest.TestCase):
                    "base": {"ref": "main", "repo": {"full_name": gate.REPOSITORY}}}
 
     def validate(self, **changes):
-        values = dict(repository=gate.REPOSITORY, sha=self.sha, version="v2.0.0",
+        values = dict(repository=gate.REPOSITORY, sha=self.sha, version="v0.1.0",
                       runs=[self.run], prs=[self.pr], tags=["v1.2.0"], releases=[])
         values.update(changes)
         return gate.validate(**values)
 
     def test_exact_merged_main_push_passes(self):
         self.validate()
+
+    def test_legacy_version_reset_preserves_duplicate_guard(self):
+        self.validate(tags=["v1.1.0", "v1.2.0"])
+        with self.assertRaises(ValueError):
+            self.validate(tags=["v1.1.0", "v1.2.0", "v0.1.0"])
+        with self.assertRaises(ValueError):
+            self.validate(tags=["v1.3.0"])
 
     def test_repository_and_revision_rejected(self):
         for change in ({"repository": "fork/aether"}, {"sha": "a" * 7}, {"sha": "b" * 40}):
@@ -68,8 +75,8 @@ class ReleaseGateTest(unittest.TestCase):
             self.validate(runs=[])
 
     def test_duplicate_tag_and_draft_release_rejected(self):
-        for change in ({"tags": ["v2.0.0"]},
-                       {"releases": [{"tag_name": "v2.0.0", "draft": True}]},
+        for change in ({"tags": ["v0.1.0"]},
+                       {"releases": [{"tag_name": "v0.1.0", "draft": True}]},
                        {"tags": ["v2.1.0"]}, {"tags": ["v10.0.0"]}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.validate(**change)

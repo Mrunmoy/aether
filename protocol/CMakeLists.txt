@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_wire VERSION 2.0.0 LANGUAGES C)
+project(aether_wire VERSION 0.1.0 LANGUAGES C)
 
 add_library(aether_wire STATIC src/wire.c src/stream.c src/negotiation.c)
 add_library(aether::wire ALIAS aether_wire)

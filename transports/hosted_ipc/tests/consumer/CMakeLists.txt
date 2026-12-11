@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_hosted_ipc_consumer LANGUAGES CXX)
-find_package(aether_hosted_ipc 2 CONFIG REQUIRED)
+find_package(aether_hosted_ipc 0.1 CONFIG REQUIRED)
 enable_testing()
 add_executable(aether_hosted_ipc_consumer ../hosted_ipc_test.cpp)
 target_link_libraries(aether_hosted_ipc_consumer PRIVATE aether::hosted_ipc)
