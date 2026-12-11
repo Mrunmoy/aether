@@ -69,3 +69,15 @@ comparison and reproduced every output. See
 The older `0e9a80a` Python SDK is superseded for delivery; the other independently
 qualified SDKs retain their actual provenance. This packaging correction does
 not relabel or restart the unchanged-runtime endurance evidence.
+
+## Publication compilation corrections
+
+The v0.1.0 publication preserves runtime behavior. Metadata changes select 0.1.0
+CMake package versions and the corresponding installed dependencies/SONAME. Native
+CI exposed a missing Darwin-only `<sys/random.h>` declaration include and MSVC
+C4324 on deliberately cache-line-aligned shared atomics. The include is guarded
+by `__APPLE__`; the MSVC build suppresses only the intentional padding diagnostic.
+Neither changes protocol, storage layout, algorithms, queues or threading.
+The complete hosted matrix requalifies these compilation inputs. Historical
+eight-hour evidence remains tied to its original unchanged Linux implementation;
+no new endurance execution is implied by publication.

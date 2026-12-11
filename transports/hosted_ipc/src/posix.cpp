@@ -9,6 +9,9 @@
 #include <poll.h>
 #include <sys/file.h>
 #include <sys/mman.h>
+#if defined(__APPLE__)
+#include <sys/random.h>
+#endif
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/un.h>

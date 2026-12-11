@@ -87,7 +87,7 @@ jobs:
           SELECTED_SHA: ${{ needs.gate.outputs.sha }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev qemu-system-arm
           python3 -m pip install 'pytest>=7,<9'
           AETHER_PACKAGE_SDKS=core,lite,shared,linux,byte,hosted-dev,idl,python tools/release.sh package --sha "$SELECTED_SHA" --out "$RUNNER_TEMP/package"
           tools/build.sh package-arm --revision "$SELECTED_SHA" --output "$RUNNER_TEMP/arm"

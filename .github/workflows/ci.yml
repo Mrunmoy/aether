@@ -89,14 +89,40 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  arm-packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install freestanding compiler and emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev qemu-system-arm
+      - name: Qualify all five installed ARM SDKs
+        run: tools/build.sh package-arm --revision "$GITHUB_SHA" --output "$RUNNER_TEMP/arm"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arm-sdk-qualification
+          path: |
+            ${{ runner.temp }}/arm/*/aether-arm-*.tar.gz
+            ${{ runner.temp }}/arm/qualification.json
+          if-no-files-found: error
+          retention-days: 7
+
   ci-success:
     name: ci-success
     if: always()
-    needs: [core, linux-qualification]
+    needs: [core, linux-qualification, arm-packages]
     runs-on: ubuntu-24.04
     steps:
       - name: Require every qualification job
         env:
           CORE_RESULT: ${{ needs.core.result }}
+          ARM_RESULT: ${{ needs.arm-packages.result }}
           LINUX_RESULT: ${{ needs.linux-qualification.result }}
-        run: test "$CORE_RESULT" = success && test "$LINUX_RESULT" = success
+        run: test "$CORE_RESULT" = success && test "$LINUX_RESULT" = success && test "$ARM_RESULT" = success

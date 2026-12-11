@@ -15,7 +15,8 @@ target_include_directories(aether_shared_memory PUBLIC
     $<INSTALL_INTERFACE:include>)
 target_compile_features(aether_shared_memory PUBLIC cxx_std_20)
 if(MSVC)
-    target_compile_options(aether_shared_memory PRIVATE /W4 /WX /GR-)
+    # region_header intentionally pads atomics to independent cache lines.
+    target_compile_options(aether_shared_memory PRIVATE /W4 /WX /GR- /wd4324)
 else()
     target_compile_options(aether_shared_memory PRIVATE
         -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Werror
