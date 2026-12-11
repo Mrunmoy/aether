@@ -8,7 +8,6 @@
 #include <cstring>
 #if defined(_WIN32)
 #include <cwchar>
-#include <winternl.h>
 #else
 #include <fcntl.h>
 #include <poll.h>
@@ -167,49 +166,6 @@ std::size_t resources()
     return count;
 #endif
 }
-#if defined(_WIN32)
-bool known_handles[16384]{};
-void capture_handles()
-{
-    for (std::size_t i = 1; i < 16384; ++i)
-    {
-        DWORD flags = 0;
-        known_handles[i] = ::GetHandleInformation(reinterpret_cast<HANDLE>(i * 4), &flags) != 0;
-    }
-}
-void diagnose_handles()
-{
-    using query_type = LONG(NTAPI*)(HANDLE, ULONG, PVOID, ULONG, PULONG);
-    const auto query = reinterpret_cast<query_type>(
-        ::GetProcAddress(::GetModuleHandleW(L"ntdll.dll"), "NtQueryObject"));
-    for (std::size_t i = 1; i < 16384; ++i)
-    {
-        DWORD flags = 0;
-        const auto handle = reinterpret_cast<HANDLE>(i * 4);
-        if (!known_handles[i] && ::GetHandleInformation(handle, &flags))
-        {
-            alignas(void*) std::byte buffer[2048]{};
-            ULONG size = 0;
-            if (query != nullptr && query(handle, 2, buffer, sizeof(buffer), &size) >= 0)
-            {
-                const auto& type = *reinterpret_cast<UNICODE_STRING*>(buffer);
-                std::fprintf(stderr, "added handle=%zu type=%.*ls\n", i * 4,
-                             static_cast<int>(type.Length / sizeof(wchar_t)), type.Buffer);
-            }
-            if (query != nullptr && query(handle, 1, buffer, sizeof(buffer), &size) >= 0)
-            {
-                const auto& name = *reinterpret_cast<UNICODE_STRING*>(buffer);
-                if (name.Buffer != nullptr)
-                {
-                    std::fprintf(stderr, "object=%.*ls\n",
-                                 static_cast<int>(name.Length / sizeof(wchar_t)), name.Buffer);
-                }
-            }
-        }
-    }
-}
-#endif
-
 void resources_restored(std::size_t baseline)
 {
     auto current = resources();
@@ -224,12 +180,6 @@ void resources_restored(std::size_t baseline)
     }
 #endif
     std::fprintf(stderr, "resource accounting baseline=%zu final=%zu\n", baseline, current);
-#if defined(_WIN32)
-    if (current != baseline)
-    {
-        diagnose_handles();
-    }
-#endif
     CHECK(current == baseline);
 }
 
@@ -287,11 +237,8 @@ bool deny(void* context, hosted_peer) noexcept
     ++*static_cast<unsigned*>(context);
     return false;
 }
-void failures(const char* name)
+void failures(const char* name, bool warmup = false)
 {
-#if defined(_WIN32)
-    capture_handles();
-#endif
     const auto baseline = resources();
     hosted_connection server;
     hosted_connection client;
@@ -302,7 +249,6 @@ void failures(const char* name)
     CHECK(server.listen(name, {8, 1}, {}, deadline) == hosted_status::pending);
     CHECK(server.progress(deadline) == hosted_status::timed_out);
     finish_close(server);
-    std::fprintf(stderr, "after listen timeout resources=%zu\n", resources());
     unsigned denied = 0;
     CHECK(server.listen(name, {8, 1}, {&denied, deny}, now() + k_timeout) ==
           hosted_status::pending);
@@ -317,7 +263,6 @@ void failures(const char* name)
     CHECK(denied == 1);
     finish_close(client);
     finish_close(server);
-    std::fprintf(stderr, "after authorization denial resources=%zu\n", resources());
     // Expire while a client handshake read is pending. Windows must reap
     // CancelIoEx without freeing its persistent OVERLAPPED or blocking here.
     const auto read_deadline = now() + k_timeout;
@@ -332,7 +277,6 @@ void failures(const char* name)
     CHECK(client.progress(read_deadline) == hosted_status::timed_out);
     finish_close(client);
     finish_close(server);
-    std::fprintf(stderr, "after read timeout resources=%zu\n", resources());
     // Reject a capacity offer before attaching a mapping.
     const auto offer_deadline = now() + k_timeout;
     CHECK(server.listen(name, {8, 4}, {}, offer_deadline) == hosted_status::pending);
@@ -349,7 +293,10 @@ void failures(const char* name)
     }
     finish_close(client);
     finish_close(server);
-    resources_restored(baseline);
+    if (!warmup)
+    {
+        resources_restored(baseline);
+    }
 }
 int child_mode(const char* name, const char* mode)
 {
@@ -528,9 +475,6 @@ void server_crash_recovery(const char* name)
 }
 void processes(const char* name)
 {
-#if defined(_WIN32)
-    capture_handles();
-#endif
     const auto baseline = resources();
     hosted_connection server;
     CHECK(server.listen(name, {8, 101}, {}, now() + k_timeout) == hosted_status::pending);
@@ -618,7 +562,16 @@ int main(int argc, char** argv)
     char name[49]{};
     std::snprintf(name, sizeof(name), "aether-hosted-%u", pid());
     lifecycle(name); // Also warms up native libraries before resource-count checks.
-    failures(name);
+#if defined(_WIN32)
+    // Native Windows lazily retains a WaitCompletionPacket on the first full
+    // failure cycle. Warm that OS machinery once, then demand exact restoration
+    // after every repeated cycle; never allow a growing per-connection count.
+    failures(name, true);
+#endif
+    for (unsigned round = 0; round < 16; ++round)
+    {
+        failures(name);
+    }
     server_crash_recovery(name);
     processes(name);
 #if defined(_WIN32)

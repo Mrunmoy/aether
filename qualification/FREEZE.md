@@ -81,3 +81,11 @@ Neither changes protocol, storage layout, algorithms, queues or threading.
 The complete hosted matrix requalifies these compilation inputs. Historical
 eight-hour evidence remains tied to its original unchanged Linux implementation;
 no new endurance execution is implied by publication.
+
+Native CI additionally exposed Darwin page-rounded POSIX shared-memory backing.
+Darwin now validates that exact rounded backing size while retaining the original
+logical lane layout. Linux's expected size and runtime semantics are unchanged.
+Windows diagnostics identified an OS WaitCompletionPacket retained on first
+failure-path use. The fixture warms that path once, then requires exact handle
+restoration after each of 16 complete failure cycles. No per-cycle tolerance is
+permitted. These fixes add no feature, queue, copy or runtime thread.
