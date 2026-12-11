@@ -445,8 +445,20 @@ hosted_status hosted_connection::receive_offer() noexcept
         return fail(hosted_status::protocol_error);
     }
     m_mapping_size = mapping_size(m_capacity);
+    std::size_t backing_size = m_mapping_size;
+#if defined(__APPLE__)
+    // Darwin reports page-rounded POSIX shm backing size through fstat.
+    // The protocol and mapped lane layout still use the exact logical size.
+    const long native_page = ::sysconf(_SC_PAGESIZE);
+    if (native_page <= 0)
+    {
+        return fail(hosted_status::system_error, static_cast<std::uint32_t>(errno));
+    }
+    const auto page = static_cast<std::size_t>(native_page);
+    backing_size += (page - backing_size % page) % page;
+#endif
     struct stat metadata{};
-    if (::fstat(m_memory, &metadata) != 0 || metadata.st_size != static_cast<off_t>(m_mapping_size))
+    if (::fstat(m_memory, &metadata) != 0 || metadata.st_size != static_cast<off_t>(backing_size))
     {
         return fail(hosted_status::protocol_error);
     }

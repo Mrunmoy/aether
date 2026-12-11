@@ -166,6 +166,23 @@ std::size_t resources()
     return count;
 #endif
 }
+void resources_restored(std::size_t baseline)
+{
+    auto current = resources();
+#if defined(_WIN32)
+    // Closing cancelled OVERLAPPED operations can leave transient kernel
+    // handle accounting. Require eventual exact restoration, never a tolerance.
+    const auto deadline = now() + k_timeout;
+    while (current != baseline && now() < deadline)
+    {
+        ::Sleep(1);
+        current = resources();
+    }
+#endif
+    std::fprintf(stderr, "resource accounting baseline=%zu final=%zu\n", baseline, current);
+    CHECK(current == baseline);
+}
+
 void lifecycle(const char* name)
 {
     hosted_connection server;
@@ -279,10 +296,7 @@ void failures(const char* name)
     }
     finish_close(client);
     finish_close(server);
-    const auto final_resources = resources();
-    std::fprintf(stderr, "resource accounting baseline=%zu final=%zu\n", baseline,
-                 final_resources);
-    CHECK(final_resources == baseline);
+    resources_restored(baseline);
 }
 int child_mode(const char* name, const char* mode)
 {
@@ -536,10 +550,7 @@ void processes(const char* name)
         join(child, false);
         finish_close(server);
     }
-    const auto final_resources = resources();
-    std::fprintf(stderr, "resource accounting baseline=%zu final=%zu\n", baseline,
-                 final_resources);
-    CHECK(final_resources == baseline);
+    resources_restored(baseline);
 }
 } // namespace
 int main(int argc, char** argv)
