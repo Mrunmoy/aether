@@ -112,7 +112,7 @@ cmake --install /tmp/aether-hosted-c --prefix /tmp/aether-host-sdk
 ```
 
 An enclosing build can supply `aether::linux_ipc`. Installed consumers use
-`find_package(aether_hosted_c 2 CONFIG REQUIRED)` / `aether::hosted_c`; a standalone
+`find_package(aether_hosted_c 0.1 CONFIG REQUIRED)` / `aether::hosted_c`; a standalone
 C99 CMake consumer fixture is under `tests/consumer`. Its sources compile with the
 C compiler and the final static link uses a C++ linker for the implementation.
 `aether::hosted_c_shared` additionally provides `libaether_hosted_c.so.2` with

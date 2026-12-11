@@ -12,7 +12,7 @@ ctest --test-dir build/wire-c --output-on-failure
 cmake --install build/wire-c --prefix /your/sdk
 ```
 
-A pure C consumer uses `find_package(aether_wire 2 CONFIG REQUIRED)` and links
+A pure C consumer uses `find_package(aether_wire 0.1 CONFIG REQUIRED)` and links
 `aether::wire`. Include `<aether/wire.h>` and `<aether/stream.h>`. Headers also have
 C++ linkage guards. This package requires only a C compiler; its native result and
 state structures are API objects, never serialized layouts. The package version

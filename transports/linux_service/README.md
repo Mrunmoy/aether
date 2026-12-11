@@ -108,7 +108,7 @@ cmake --install /tmp/aether-linux-service --prefix /tmp/aether-service-sdk
 
 An enclosing build can supply `aether::linux_ipc`; otherwise omit the source root
 and use installed packages through `CMAKE_PREFIX_PATH`. Installed consumers use
-`find_package(aether_linux_service 2 CONFIG REQUIRED)` / `aether::linux_service`.
+`find_package(aether_linux_service 0.1 CONFIG REQUIRED)` / `aether::linux_service`.
 The separate consumer fixture links only exported package targets.
 
 The bounded native fixture execs two independent client processes. It validates

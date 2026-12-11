@@ -38,7 +38,7 @@ ctest --test-dir /tmp/aether-byte-stream --output-on-failure
 ```
 
 An enclosing build can supply core/lite targets, or an installed consumer can use
-`find_package(aether_byte_stream 2 CONFIG REQUIRED)` and link `aether::byte_stream`.
+`find_package(aether_byte_stream 0.1 CONFIG REQUIRED)` and link `aether::byte_stream`.
 The library uses portable C++20; the host PTY fixture is Linux-only and requires
 permission to open a pseudo terminal. No hardware or dependencies are modified.
 

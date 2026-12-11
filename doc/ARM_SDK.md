@@ -63,7 +63,7 @@ cmake -S /path/to/application -B /tmp/application-m4 \
   -DCMAKE_PREFIX_PATH=/tmp/aether-m4 -DCMAKE_BUILD_TYPE=MinSizeRel
 ```
 
-Application CMake uses `find_package(aether_core 2 CONFIG REQUIRED)` and links
+Application CMake uses `find_package(aether_core 0.1 CONFIG REQUIRED)` and links
 `aether::core`; pure-C applications instead find `aether_lite_core` and link
 `aether::lite_core` (wire is a transitive dependency), or directly find/link
 `aether_wire` / `aether::wire`. For the bundled C-only toolchain discovery path,

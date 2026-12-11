@@ -136,7 +136,14 @@ void pair(hosted_connection& server, hosted_connection& client, const char* name
             {
                 continue;
             }
+            const auto before = connection->state();
             const auto status = connection->progress(now());
+            if (status != hosted_status::pending && status != hosted_status::ok)
+            {
+                std::fprintf(stderr, "pair state=%u status=%u native=%u\n",
+                             static_cast<unsigned>(before), static_cast<unsigned>(status),
+                             connection->native_error());
+            }
             CHECK(status == hosted_status::pending || status == hosted_status::ok);
         }
     }
@@ -225,6 +232,7 @@ void failures(const char* name)
     CHECK(server.listen(name, {8, 1}, {}, deadline) == hosted_status::pending);
     CHECK(server.progress(deadline) == hosted_status::timed_out);
     finish_close(server);
+    std::fprintf(stderr, "after listen timeout resources=%zu\n", resources());
     unsigned denied = 0;
     CHECK(server.listen(name, {8, 1}, {&denied, deny}, now() + k_timeout) ==
           hosted_status::pending);
@@ -239,6 +247,7 @@ void failures(const char* name)
     CHECK(denied == 1);
     finish_close(client);
     finish_close(server);
+    std::fprintf(stderr, "after authorization denial resources=%zu\n", resources());
     // Expire while a client handshake read is pending. Windows must reap
     // CancelIoEx without freeing its persistent OVERLAPPED or blocking here.
     const auto read_deadline = now() + k_timeout;
@@ -253,6 +262,7 @@ void failures(const char* name)
     CHECK(client.progress(read_deadline) == hosted_status::timed_out);
     finish_close(client);
     finish_close(server);
+    std::fprintf(stderr, "after read timeout resources=%zu\n", resources());
     // Reject a capacity offer before attaching a mapping.
     const auto offer_deadline = now() + k_timeout;
     CHECK(server.listen(name, {8, 4}, {}, offer_deadline) == hosted_status::pending);
@@ -269,7 +279,10 @@ void failures(const char* name)
     }
     finish_close(client);
     finish_close(server);
-    CHECK(resources() == baseline);
+    const auto final_resources = resources();
+    std::fprintf(stderr, "resource accounting baseline=%zu final=%zu\n", baseline,
+                 final_resources);
+    CHECK(final_resources == baseline);
 }
 int child_mode(const char* name, const char* mode)
 {
@@ -523,7 +536,10 @@ void processes(const char* name)
         join(child, false);
         finish_close(server);
     }
-    CHECK(resources() == baseline);
+    const auto final_resources = resources();
+    std::fprintf(stderr, "resource accounting baseline=%zu final=%zu\n", baseline,
+                 final_resources);
+    CHECK(final_resources == baseline);
 }
 } // namespace
 int main(int argc, char** argv)

@@ -38,7 +38,7 @@ Each library SDK is self-contained for its stated targets. Wire/core dependencie
 are intentionally included where needed, so recipients can choose one SDK without
 reconstructing a dependency graph. Use separate prefixes when combining SDKs;
 CMake resolves matching dependencies through `CMAKE_PREFIX_PATH`. The Linux
-shared sender is opt-in through `find_package(aether_shared_memory 2 CONFIG
+shared sender is opt-in through `find_package(aether_shared_memory 0.1 CONFIG
 REQUIRED COMPONENTS sender)` and its `aether::shared_sender` target. No external
 ecosystem, RTOS, USB or other optional dependency is fetched or bundled.
 The current tree has no mandatory ecosystem dependency gitlinks; external
@@ -53,8 +53,8 @@ The Python stream SDK includes the project licence at `share/aether-stream/LICEN
 Extract into a fresh prefix and use ordinary imported packages:
 
 ```cmake
-find_package(aether_core 2 CONFIG REQUIRED)
-find_package(aether_lite_core 2 CONFIG REQUIRED)
+find_package(aether_core 0.1 CONFIG REQUIRED)
+find_package(aether_lite_core 0.1 CONFIG REQUIRED)
 target_link_libraries(application PRIVATE aether::core aether::lite_core)
 ```
 
@@ -69,7 +69,7 @@ Its CMake config exposes `AETHER_IPCGEN_EXECUTABLE` and the command list
 `AETHER_IPCGEN_COMMAND` (Python interpreter plus relocatable launcher):
 
 ```cmake
-find_package(aether_ipcgen 2 CONFIG REQUIRED)
+find_package(aether_ipcgen 0.1 CONFIG REQUIRED)
 execute_process(COMMAND ${AETHER_IPCGEN_COMMAND} "${CMAKE_CURRENT_SOURCE_DIR}/service.idl"
   --backend core_cpp --service-id 42 --schema-version 3 --outdir "${CMAKE_CURRENT_BINARY_DIR}/generated"
   COMMAND_ERROR_IS_FATAL ANY)

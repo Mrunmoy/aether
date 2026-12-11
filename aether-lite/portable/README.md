@@ -13,7 +13,7 @@ ctest --test-dir build/lite-core --output-on-failure
 cmake --install build/lite-core --prefix /your/sdk
 ```
 
-A C99 consumer uses `find_package(aether_lite_core 2 CONFIG REQUIRED)` and links
+A C99 consumer uses `find_package(aether_lite_core 0.1 CONFIG REQUIRED)` and links
 `aether::lite_core`. Its package locates `aether::wire` transitively. Standalone
 configuration enables only C. If an enclosing build already provides `aether_core`,
 the optional C++ interoperability test is also built; this does not add a C++

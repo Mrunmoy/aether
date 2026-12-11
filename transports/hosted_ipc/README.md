@@ -54,7 +54,7 @@ cmake --install build/hosted-ipc --config Release --prefix /target/package/prefi
 ```
 
 A consumer sets the same development opt-in and uses
-`find_package(aether_hosted_ipc 2 CONFIG REQUIRED)` and `aether::hosted_ipc`.
+`find_package(aether_hosted_ipc 0.1 CONFIG REQUIRED)` and `aether::hosted_ipc`.
 Installed configs reject mismatched target OSes. Tests in `tests/consumer` link
 only installed packages. Windows links system `advapi32` and `bcrypt`. The
 implementation requires Windows 8-or-newer API declarations, C++20, and a

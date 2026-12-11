@@ -44,7 +44,7 @@ done
 The directory contains `temperature_core.hpp`, `temperature_core.h/.c`,
 `temperature_core.py` and `temperature_schema.json`. All backends share the
 application encoding; their language interfaces differ. CMake consumers can use
-`find_package(aether_ipcgen 2 CONFIG REQUIRED)` and `AETHER_IPCGEN_COMMAND` instead
+`find_package(aether_ipcgen 0.1 CONFIG REQUIRED)` and `AETHER_IPCGEN_COMMAND` instead
 of constructing a launcher path. The portable example CMake shows the complete
 build dependency chain.
 

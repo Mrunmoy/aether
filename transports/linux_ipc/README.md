@@ -28,7 +28,7 @@ ctest --test-dir build/linux-ipc --output-on-failure
 cmake --install build/linux-ipc --prefix /path/to/installed/packages
 ```
 
-A consumer uses `find_package(aether_linux_ipc 2 CONFIG REQUIRED)` and links
+A consumer uses `find_package(aether_linux_ipc 0.1 CONFIG REQUIRED)` and links
 `aether::linux_ipc`. The package resolves core/shared-memory dependencies through
 CMake; it does not require their source trees. Existing CMake targets are also
 accepted when this directory is added to a larger build. The optional runner

@@ -150,7 +150,7 @@ The standalone CMake project installs the `aether_shared_memory` package and
 `aether::shared_memory` target without requiring the communication core:
 
 ```cmake
-find_package(aether_shared_memory 2 REQUIRED CONFIG)
+find_package(aether_shared_memory 0.1 REQUIRED CONFIG)
 target_link_libraries(application PRIVATE aether::shared_memory)
 ```
 
@@ -158,7 +158,7 @@ Applications using the optional direct RPC sender explicitly request its core
 dependency. This adapter adds no staging channel or receiver thread:
 
 ```cmake
-find_package(aether_shared_memory 2 REQUIRED CONFIG COMPONENTS sender)
+find_package(aether_shared_memory 0.1 REQUIRED CONFIG COMPONENTS sender)
 target_link_libraries(application PRIVATE aether::shared_sender)
 ```
 

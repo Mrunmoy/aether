@@ -56,7 +56,7 @@ saved as `main.cpp`:
 ```cmake
 cmake_minimum_required(VERSION 3.20)
 project(my_consumer LANGUAGES CXX)
-find_package(aether_core 2 CONFIG REQUIRED)
+find_package(aether_core 0.1 CONFIG REQUIRED)
 add_executable(my_consumer main.cpp)
 target_link_libraries(my_consumer PRIVATE aether::core)
 ```
