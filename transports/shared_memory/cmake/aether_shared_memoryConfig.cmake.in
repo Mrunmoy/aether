@@ -8,7 +8,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/aetherSharedMemoryTargets.cmake")
 foreach(component IN LISTS aether_shared_memory_FIND_COMPONENTS)
     if(component STREQUAL "sender")
         include(CMakeFindDependencyMacro)
-        find_dependency(aether_core 2 CONFIG)
+        find_dependency(aether_core 0.1 CONFIG)
         if(NOT TARGET aether::shared_sender)
             add_library(aether::shared_sender INTERFACE IMPORTED)
             set_target_properties(aether::shared_sender PROPERTIES
