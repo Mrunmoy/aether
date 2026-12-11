@@ -23,7 +23,7 @@ def build_generated(directory, mode):
     """
     build = directory / ("build-" + mode)
     command(["cmake", "-S", FIXTURES / "host", "-B", build,
-             f"-DAETHER_ROOT={ROOT}", f"-DGENERATED_DIR={directory}",
+             f"-DAETHER_ROOT={ROOT.as_posix()}", f"-DGENERATED_DIR={directory.as_posix()}",
              f"-DCHECK_MODE={mode}", "-DCMAKE_BUILD_TYPE=Release"])
     command(["cmake", "--build", build, "--config", "Release", "--parallel", "2"])
     suffix = ".exe" if sys.platform == "win32" else ""
