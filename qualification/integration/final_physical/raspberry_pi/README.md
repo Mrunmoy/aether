@@ -38,7 +38,14 @@ The generated files are reproducible from the published Aether source:
 ```sh
 python3 -m tools.ipcgen tools/aether_stream/tests/fixtures/echo.idl --outdir GENERATED --backend core_c --service-id 42 --schema-version 3
 python3 -m tools.ipcgen tools/aether_stream/tests/fixtures/echo.idl --outdir GENERATED --backend core_python --service-id 42 --schema-version 3
+clang-format --version  # Required formatter: 23.1.0
+clang-format --style=file:.clang-format -i GENERATED/echo_core.c GENERATED/echo_core.h
 ```
+
+The generated C/header files receive this explicit post-generation formatting
+step with clang-format 23.1.0. Campaign source and binary hashes identify the
+original frozen inputs; subsequent formatting is validated in separate finite
+build directories and does not replace those historical artifacts.
 
 `distributed.py --host pi2b --root WORKDIR --seconds 10 --output NEW_OUTPUT`
 runs the finite workload. WORKDIR contains `published/` (the checksum-verified
@@ -112,9 +119,12 @@ quiescence. USB DMA qualification belongs to the separate H743-A workstream.
    the qualification consumer adds `atomic` explicitly. The dependency stays
    unchanged. This is a package/toolchain integration accommodation, not proof
    of a runtime accounting defect.
-3. Aether's published historical integration fixture requests package version 2
-   although its published package is 0.1.0. `prepare.sh` copies the fixture and
-   changes that requirement only in the separate qualification application.
+3. Aether's historical integration fixture intentionally requests version 2 of
+   the earlier candidate SDK it qualified. This is a historical fixture pin,
+   not an unconditional defect in current package metadata. `prepare.sh` copies
+   that workload and changes its package requirement to published release 0.1.0
+   only in the separate qualification application. The old archive-pinned runner
+   remains historical evidence and is not used to qualify the new packages.
 
 Failed initial builds are retained alongside passing results. These packaging
 findings are separate from the two earlier Aeolus owner-review runtime concerns.

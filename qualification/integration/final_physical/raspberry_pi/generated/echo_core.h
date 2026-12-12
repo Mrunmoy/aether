@@ -2,44 +2,74 @@
 #ifndef ECHO_CORE_C_H
 #define ECHO_CORE_C_H
 #include "aether/lite.h"
-#include <stdint.h>
+
 #include <stddef.h>
+#include <stdint.h>
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 #define ECHO_SERVICE_ID UINT32_C(42)
 #define ECHO_SCHEMA_VERSION 3u
-typedef enum echo_codec { ECHO_OK, ECHO_INVALID, ECHO_CAPACITY, ECHO_MALFORMED, ECHO_VALUE, ECHO_VERSION, ECHO_IDENTITY } echo_codec;
-typedef struct echo_copy_request {
-    struct { uint8_t values[8]; uint16_t size; } data;
-} echo_copy_request;
+    typedef enum echo_codec
+    {
+        ECHO_OK,
+        ECHO_INVALID,
+        ECHO_CAPACITY,
+        ECHO_MALFORMED,
+        ECHO_VALUE,
+        ECHO_VERSION,
+        ECHO_IDENTITY
+    } echo_codec;
+    typedef struct echo_copy_request
+    {
+        struct
+        {
+            uint8_t values[8];
+            uint16_t size;
+        } data;
+    } echo_copy_request;
 #define ECHO_COPY_REQUEST_MAX_SIZE 16u
 #define ECHO_COPY_REQUEST_MIN_SIZE 8u
-echo_codec echo_encode_copy_request(const echo_copy_request* value, uint8_t* output, size_t capacity, size_t* size);
-echo_codec echo_decode_copy_request(const uint8_t* input, size_t size, echo_copy_request* value);
-typedef struct echo_copy_response {
-    struct { uint8_t values[8]; uint16_t size; } result;
-} echo_copy_response;
+    echo_codec echo_encode_copy_request(const echo_copy_request* value, uint8_t* output,
+                                        size_t capacity, size_t* size);
+    echo_codec echo_decode_copy_request(const uint8_t* input, size_t size,
+                                        echo_copy_request* value);
+    typedef struct echo_copy_response
+    {
+        struct
+        {
+            uint8_t values[8];
+            uint16_t size;
+        } result;
+    } echo_copy_response;
 #define ECHO_COPY_RESPONSE_MAX_SIZE 16u
 #define ECHO_COPY_RESPONSE_MIN_SIZE 8u
-echo_codec echo_encode_copy_response(const echo_copy_response* value, uint8_t* output, size_t capacity, size_t* size);
-echo_codec echo_decode_copy_response(const uint8_t* input, size_t size, echo_copy_response* value);
-typedef struct echo_note_notification {
-    uint32_t value;
-} echo_note_notification;
+    echo_codec echo_encode_copy_response(const echo_copy_response* value, uint8_t* output,
+                                         size_t capacity, size_t* size);
+    echo_codec echo_decode_copy_response(const uint8_t* input, size_t size,
+                                         echo_copy_response* value);
+    typedef struct echo_note_notification
+    {
+        uint32_t value;
+    } echo_note_notification;
 #define ECHO_NOTE_NOTIFICATION_MAX_SIZE 10u
 #define ECHO_NOTE_NOTIFICATION_MIN_SIZE 10u
-echo_codec echo_encode_note_notification(const echo_note_notification* value, uint8_t* output, size_t capacity, size_t* size);
-echo_codec echo_decode_note_notification(const uint8_t* input, size_t size, echo_note_notification* value);
-/* Borrowed callbacks/context must outlive registration; no reentrancy. Application status is 0..0x7fffffff. */
-typedef struct echo_handlers {
-    void* context;
-    uint32_t (*copy)(void*, const echo_copy_request*, echo_copy_response*);
-    void (*note)(void*, const echo_note_notification*);
-} echo_handlers;
-aether_lite_status echo_register_service(aether_lite_context*, echo_handlers*);
-aether_lite_status echo_register_note(aether_lite_context*, echo_handlers*);
-aether_lite_status echo_send_note(aether_lite_context*, const echo_note_notification*);
+    echo_codec echo_encode_note_notification(const echo_note_notification* value, uint8_t* output,
+                                             size_t capacity, size_t* size);
+    echo_codec echo_decode_note_notification(const uint8_t* input, size_t size,
+                                             echo_note_notification* value);
+    /* Borrowed callbacks/context must outlive registration; no reentrancy. Application status is
+     * 0..0x7fffffff. */
+    typedef struct echo_handlers
+    {
+        void* context;
+        uint32_t (*copy)(void*, const echo_copy_request*, echo_copy_response*);
+        void (*note)(void*, const echo_note_notification*);
+    } echo_handlers;
+    aether_lite_status echo_register_service(aether_lite_context*, echo_handlers*);
+    aether_lite_status echo_register_note(aether_lite_context*, echo_handlers*);
+    aether_lite_status echo_send_note(aether_lite_context*, const echo_note_notification*);
 #ifdef __cplusplus
 }
 #endif

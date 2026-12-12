@@ -36,9 +36,14 @@ extern void h743_finish(int);
 #define configPRIO_BITS 4
 #define configLIBRARY_LOWEST_INTERRUPT_PRIORITY 15
 #define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY 5
-#define configKERNEL_INTERRUPT_PRIORITY (15<<4)
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY (5<<4)
-#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+#define configKERNEL_INTERRUPT_PRIORITY (15 << 4)
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY (5 << 4)
+#define configASSERT(x)                                                                            \
+    do                                                                                             \
+    {                                                                                              \
+        if (!(x))                                                                                  \
+            h743_finish(201);                                                                      \
+    } while (0)
 #define INCLUDE_vTaskDelay 1
 #define INCLUDE_uxTaskGetStackHighWaterMark 1
 #define vPortSVCHandler SVC_Handler
