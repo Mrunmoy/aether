@@ -1,3 +1,6 @@
+#ifdef AETHER_H743_CPU_PROFILE
+#include "../profiling/profile.h"
+#endif
 #include "../common/cpu_sampling.hpp"
 // SPDX-License-Identifier: MIT
 #include "platform.h"
@@ -104,6 +107,9 @@ extern "C" void tx_application_define(void*)
 }
 int main()
 {
+#ifdef AETHER_H743_CPU_PROFILE
+    h743_profile_clock_init();
+#endif
     tx_kernel_enter();
     h743_finish(230);
 }

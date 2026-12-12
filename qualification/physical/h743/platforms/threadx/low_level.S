@@ -2,6 +2,9 @@
  * Adapted from Eclipse ThreadX 4b6e8100 ports/cortex_m7/gnu/example_build/
  * tx_initialize_low_level.S, Copyright Microsoft Corporation, MIT.
  */
+#ifdef AETHER_H743_CPU_PROFILE
+#include "tx_user.h"
+#endif
 .syntax unified
 .cpu cortex-m7
 .thumb
@@ -33,6 +36,9 @@ _tx_initialize_low_level:
 .thumb_func
 SysTick_Handler:
  push {r0,lr}
+#ifdef TX_EXECUTION_PROFILE_ENABLE
+ bl _tx_execution_isr_enter
+#endif
  ldr r0,=h743_native_irq_events
  ldr r1,[r0]
  adds r1,#1
@@ -40,6 +46,9 @@ SysTick_Handler:
  bl h743_tick_sample
  bl _tx_timer_interrupt
  bl h743_tick_isr
+#ifdef TX_EXECUTION_PROFILE_ENABLE
+ bl _tx_execution_isr_exit
+#endif
  pop {r0,lr}
  bx lr
 .section .bss

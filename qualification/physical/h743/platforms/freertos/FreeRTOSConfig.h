@@ -10,7 +10,15 @@ extern void h743_finish(int);
 #define configMINIMAL_STACK_SIZE 256
 #define configMAX_TASK_NAME_LEN 16
 #define configUSE_16_BIT_TICKS 0
+#ifdef AETHER_H743_CPU_PROFILE
+#define configIDLE_SHOULD_YIELD 0
+#include "profile.h"
+#define configGENERATE_RUN_TIME_STATS 1
+#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() h743_profile_clock_init()
+#define portGET_RUN_TIME_COUNTER_VALUE() h743_profile_clock()
+#else
 #define configIDLE_SHOULD_YIELD 1
+#endif
 #define configSUPPORT_STATIC_ALLOCATION 1
 #define configSUPPORT_DYNAMIC_ALLOCATION 0
 #define configUSE_MUTEXES 1

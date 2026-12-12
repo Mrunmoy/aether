@@ -1,3 +1,6 @@
+if(AETHER_H743_CPU_PROFILE)
+  set(TX_USER_FILE ${CMAKE_CURRENT_LIST_DIR}/../profiling/tx_user.h CACHE FILEPATH "" FORCE)
+endif()
 set(THREADX_ARCH cortex_m7 CACHE STRING "" FORCE)
 set(THREADX_TOOLCHAIN gnu CACHE STRING "" FORCE)
 add_subdirectory(${THREADX_DIR} threadx_kernel)
