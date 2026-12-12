@@ -1,5 +1,14 @@
 # Portable core engineering status
 
+> Corrected-package maintenance update (2026-12-13): current finite integration
+> uses Aeolus 0.1.2 and Ouroboros 2.0.1 through standard CMake exported targets.
+> Both ARM32 consumer workarounds are absent from the current fixture; older
+> physical reproduction fixtures retain their original versions. Native Pi 2B,
+> Pi 3B+ and x86-64 checks pass, as do five embedded cross-links. Runtime source
+> remains behavior-equivalent to v0.1.0. See the [maintenance report](../qualification/integration/current/REPORT.md)
+> and [v0.1.1 release scope](RELEASE_v0.1.1.md). Successful verified publication
+> concludes standalone development and enters feature freeze for Elysium.
+
 > Physical integration update (2026-12-13): the final published-package physical
 > campaign passed on H743-A, H743-B, Pi 2B and Pi 3B+, with 29,671.121894 seconds
 > of conservative concurrent process overlap and independent workload verification.
