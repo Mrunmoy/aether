@@ -17,13 +17,28 @@ One deferred work slot is filled, a second post is rejected, and the accepted
 item is cancelled with one owner-context terminal callback.
 
 Each round submits four generated typed RPCs: two replies, one cancellation,
-one expiry and two classified late responses. Independent subscriptions share
+one expiry and two classified late responses. Generated typed-topic subscriptions share
 one payload; the slow subscription rejects a delivery while the fast one proceeds.
 An actual Ouroboros capacity-64 byte ring backs the payload. It exercises write
 reservation cancellation, publication, full rejection and a read reservation held
 through Aether lease retirement, producer transfer, injected reclaim failure/retry
 and ledger quiescence. Only then is the ring read reservation released. Subscribers
-read the same address with no payload staging queue or copy.
+decode the same shared encoded buffer through the generated topic wrapper. The
+codec writes 64 encoded bytes per round and materializes 58 value bytes per
+subscriber decode; these are logical sizes, not load/store traffic, recorded separately from zero-copy transport/lease
+ownership. No transport payload staging queue is added. The wrapper rejects a
+short descriptor without creating leases, and a second resource registration
+rejects while the capacity-one ledger is occupied.
+
+Before mixed rounds, one separate Aeolus work callback tests logical transport
+failure and fresh sender generation. Five accepted requests terminate as two
+replies, one cancellation, one expiry and one transport failure. Previous terminal
+states survive transport failure/shutdown. Each result is taken once; duplicate
+takes are rejected. The old request channel is drained, closed and reopened at
+generation two; an old-generation response is rejected while the new request
+remains pending, then a fresh response succeeds. `H743_RECOVERY` accounts this
+startup check separately from mixed rounds and records callback cycle cost.
+It is injected core recovery, not a physical B cable/controller reset.
 
 All four profiles support cache-on/off. This B fixture covers ordinary single-core
 memory, not DMA or physical transport recovery. USB/DMA belong to H743-A.
@@ -61,7 +76,12 @@ an incomplete campaign never counts as eight hours. Start after frozen finite te
 
 ## Measurement boundaries
 
-Reports retain first-128 RPC RTT/fanout-call distributions, aggregate counts,
+Reports retain first-128 RPC RTT/fanout-call raw samples and bounded all-sample
+histograms covering every successful response and both publication outcomes.
+Bin zero is zero; bin i>0 spans [2^(i-1),2^i-1]. RPC tick RTT uses 65 bins and each
+fanout cycle histogram uses 33 bins, for 1,048 fixed bytes. The independent verifier
+reconciles every bin inventory, totals and aggregate maxima. Campaign quantiles
+are bin bounds, not precise samples or latency guarantees. Reports also retain aggregate counts,
 fixed storage, stack sentinels, sampled CPU residency and protected-step cycles.
 All executor work appears in producer cycles; zero server cycles does not mean
 no server work. SysTick sampling aliases with periodic activity; DWT may stop

@@ -118,3 +118,45 @@ quiescence. USB DMA qualification belongs to the separate H743-A workstream.
 
 Failed initial builds are retained alongside passing results. These packaging
 findings are separate from the two earlier Aeolus owner-review runtime concerns.
+
+## Additional physical paths to H743-B
+
+Both Pis also passed NEW finite sessions through Ubuntu to H743-B's probe UART.
+These supplement the Aether-only UART path; they do not replace or extend the
+three-library combined B image and do not repeat standalone endurance.
+
+`b_uart_build.py --aether ARCHIVE --repository AETHER_REPO --output NEW_BUILD`
+extracts the checksum-verified published Aether 0.1.0 source and overlays only
+`qualification/physical/h743` from preserved commit
+`5d088f0b209bfe5c07553dc39d5cf7496f691f5a`. No core code changes or kernel are used.
+The fresh ELF is byte-identical to the earlier independently qualified UART ELF:
+`e6641a4f320214f9efa5e1c193afa797b2944f2a470a0c0d89dfc16f804bc931`.
+The build manifest separately records package/fixture archive hashes, exact
+revisions, generated files, toolchain commands, ELF/map hashes and the absence
+of kernel dependencies. Retained build observations are in `evidence/b-uart-build`.
+
+Stage `b_uart_client.py`, the build's preserved `transport/driver.py`, and its
+`firmware/transport/generated/echo_core.py` under each Pi's
+`/tmp/aether-final-physical/b-uart-client/` through SSH/SCP. After an explicit
+exclusive B handoff, run:
+
+```sh
+python3 b_uart_relay.py --host pi2b --build NEW_BUILD --output NEW_CAPTURE
+python3 verify_b_uart.py NEW_CAPTURE
+```
+
+Repeat with `pi3b` and another output directory. The relay pins probe
+`E660C0D1C78B2E32`, checks silicon UID before programming, holds the shared probe
+lock across flashing and serial use, explicitly configures 115200 baud and DTR,
+and records both raw byte directions. Each session uses the same unchanged
+qualified protocol/driver, including CRC rejection and partial-frame idle reset.
+Firmware halts after Finish, so each finite session programs/resets the same
+verified image. All handles close before ownership returns for the combined run.
+
+Both captures and independent verifications passed: 35 total Copy handlers
+(32 measurement samples plus three preflight calls), eight typed notifications,
+2,367 transmitted bytes and 2,557 received bytes per Pi. The verifier reconciles
+raw stream hashes/lengths, client/device counters, generated-driver hashes and
+firmware/build identity. `evidence/pi2b-h743-b` and `evidence/pi3b-h743-b` retain
+these new results. The topology is Pi -> SSH stdio -> Ubuntu -> probe UART ->
+H743-B, explicitly host-mediated, with no claimed direct physical Pi/MCU link.

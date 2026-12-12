@@ -108,6 +108,10 @@ void mixed_workload::record_rpc(unsigned index, std::uint64_t now) noexcept
     const auto elapsed =
         static_cast<std::uint32_t>(m_platform.cycles(m_platform.context) - m_rpc_begin[index]);
     const auto ticks = now - m_rpc_tick[index];
+    unsigned histogram_bin = 0;
+    for (auto remaining = ticks; remaining != 0; remaining >>= 1U)
+        ++histogram_bin;
+    ++m_rpc_tick_histogram[histogram_bin];
     ++m_timings.rpc_count;
     m_timings.rpc_cycles += elapsed;
     if (elapsed > m_timings.rpc_max_cycles)
@@ -122,6 +126,10 @@ void mixed_workload::record_fanout(std::uint32_t begin, const publication_result
     if (!m_platform.cycles)
         return;
     const auto elapsed = static_cast<std::uint32_t>(m_platform.cycles(m_platform.context) - begin);
+    unsigned histogram_bin = 0;
+    for (auto remaining = elapsed; remaining != 0; remaining >>= 1U)
+        ++histogram_bin;
+    ++m_fanout_cycle_histogram[result.rejected ? 1 : 0][histogram_bin];
     ++m_timings.fanout_count;
     m_timings.fanout_cycles += elapsed;
     if (elapsed > m_timings.fanout_max_cycles)
@@ -292,8 +300,11 @@ bool mixed_workload::ownership_round() noexcept
     REQUIRE(m_payload_queue.reserve_write(64, &write) == os::k_ok);
     auto* payload = write.spans().first.data;
     REQUIRE(write.spans().first.count == 64);
-    for (unsigned i = 0; i < 64; ++i)
-        payload[i] = static_cast<std::uint8_t>(m_counts.rounds + i);
+    typed::data_event event{};
+    for (unsigned i = 0; i < event.value.bytes.size(); ++i)
+        event.value.bytes[i] = static_cast<std::uint8_t>(m_counts.rounds + i);
+    const auto encoded = typed::encode_data_event(event, {payload, 64});
+    REQUIRE(encoded.status == typed::codec_status::ok && encoded.size == 64);
     REQUIRE(write.commit(64) == os::k_ok);
     payload_queue::write_reservation full;
     REQUIRE(m_payload_queue.reserve_write(1, &full) == os::k_full);
@@ -302,50 +313,60 @@ bool mixed_workload::ownership_round() noexcept
     const auto* m_payload = read.spans().first.data;
     REQUIRE(m_payload == payload);
 
-    const auto fast = m_publisher.subscribe(91, 2, m_fast);
-    const auto slow = m_publisher.subscribe(91, 3, m_slow);
+    const auto fast = typed::data_topic::subscribe(m_publisher, 2, m_fast);
+    const auto slow = typed::data_topic::subscribe(m_publisher, 3, m_slow);
     REQUIRE(fast.status == publication_status::ok && slow.status == publication_status::ok);
     const auto resource = m_ledger.register_resource(1, 1, 64);
     REQUIRE(resource.status == ownership_status::ok);
     ++m_counts.resources_registered;
+    REQUIRE(m_ledger.register_resource(1, 1, 64).status == ownership_status::full);
+    REQUIRE(m_ledger.counts().resources == 1 && m_ledger.counts().producers == 1);
     const auto check_payload = [&](buffer_descriptor descriptor) noexcept
     {
         if (descriptor.index != resource.descriptor.index ||
             descriptor.generation != resource.descriptor.generation || descriptor.offset != 0 ||
             descriptor.length != 64)
             return false;
-        for (unsigned i = 0; i < 64; ++i)
-            if (m_payload[i] != static_cast<std::uint8_t>(m_counts.rounds + i))
+        typed::data_event decoded{};
+        if (typed::data_topic::decode({m_payload, 64}, decoded) != typed::codec_status::ok)
+            return false;
+        for (unsigned i = 0; i < decoded.value.bytes.size(); ++i)
+            if (decoded.value.bytes[i] != static_cast<std::uint8_t>(m_counts.rounds + i))
                 return false;
         ++m_counts.payload_checks;
         return true;
     };
     subscriber_delivery outcomes[2];
+    auto short_descriptor = resource.descriptor;
+    --short_descriptor.length;
+    REQUIRE(typed::data_topic::publish(m_publisher, 1, short_descriptor, outcomes).status ==
+            publication_status::invalid_argument);
+    REQUIRE(m_ledger.counts().leases == 0);
     auto begin = m_platform.cycles ? m_platform.cycles(m_platform.context) : 0;
-    auto published = m_publisher.publish(1, 91, resource.descriptor, outcomes);
+    auto published = typed::data_topic::publish(m_publisher, 1, resource.descriptor, outcomes);
     record_fanout(begin, published);
     REQUIRE(published.status == publication_status::ok && published.delivered == 2 &&
             published.rejected == 0);
     ++m_counts.publications;
     m_counts.deliveries += 2;
-    auto first = m_publisher.receive(fast.subscription);
+    auto first = typed::data_topic::receive(m_publisher, fast.subscription);
     REQUIRE(first.status == publication_status::ok && check_payload(first.descriptor));
     REQUIRE(m_ledger.release_lease(2, first.lease) == ownership_status::ok);
     begin = m_platform.cycles ? m_platform.cycles(m_platform.context) : 0;
-    published = m_publisher.publish(1, 91, resource.descriptor, outcomes);
+    published = typed::data_topic::publish(m_publisher, 1, resource.descriptor, outcomes);
     record_fanout(begin, published);
     REQUIRE(published.status == publication_status::ok && published.delivered == 1 &&
             published.rejected == 1);
     ++m_counts.publications;
     ++m_counts.deliveries;
     ++m_counts.subscriber_rejections;
-    auto held = m_publisher.receive(slow.subscription);
-    auto live = m_publisher.receive(fast.subscription);
+    auto held = typed::data_topic::receive(m_publisher, slow.subscription);
+    auto live = typed::data_topic::receive(m_publisher, fast.subscription);
     REQUIRE(held.status == publication_status::ok && check_payload(held.descriptor));
     REQUIRE(live.status == publication_status::ok && check_payload(live.descriptor));
     REQUIRE(m_ledger.release_producer(1, resource.descriptor) == ownership_status::ok);
-    REQUIRE(m_publisher.unsubscribe(1, slow.subscription).removed &&
-            m_publisher.unsubscribe(1, fast.subscription).removed);
+    REQUIRE(typed::data_topic::unsubscribe(m_publisher, 1, slow.subscription).removed &&
+            typed::data_topic::unsubscribe(m_publisher, 1, fast.subscription).removed);
     m_retirement_allowed = false;
     auto retired = m_ledger.retire_borrower(1, 3);
     REQUIRE(retired.denied == 1 && retired.retired == 0);

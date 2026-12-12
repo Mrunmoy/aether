@@ -5,6 +5,7 @@
 #endif
 #include "aeolus/aeolus.hpp"
 #include "aeolus/platforms/baremetal.hpp"
+#include "recovery.hpp"
 #include "workload.hpp"
 
 #include <algorithm>
@@ -51,6 +52,15 @@ void timer_callback(const aeolus::timer_event&, void*) noexcept
     ++timer_callbacks;
     if (executor->notify(role_sources[0]) != aeolus::status::ok)
         dispatch_okay = false;
+}
+recovery_counts recovery;
+std::uint32_t recovery_callbacks{}, recovery_cycles{};
+void recovery_work(aeolus::work_id, void*) noexcept
+{
+    const auto start = h743_cycles();
+    recovery = verify_recovery();
+    recovery_cycles = static_cast<std::uint32_t>(h743_cycles() - start);
+    ++recovery_callbacks;
 }
 void unused_work(aeolus::work_id, void*) noexcept {}
 void cancelled_work(aeolus::work_id, void*) noexcept
@@ -269,6 +279,21 @@ void report(const counters& c, bool terminal, std::uint64_t elapsed)
         output.number("rpc_samples", workload->rpc_samples().size());
         output.number("fanout_samples", workload->fanout_samples().size());
         output.emit();
+        const auto histogram = [&](const char* kind, std::span<const std::uint64_t> bins)
+        {
+            for (unsigned bin = 0; bin < bins.size(); ++bin)
+            {
+                output = {};
+                output.text("H743_HISTOGRAM kind=");
+                output.text(kind);
+                output.number("bin", bin);
+                output.number("count", bins[bin]);
+                output.emit();
+            }
+        };
+        histogram("rpc_ticks", workload->rpc_tick_histogram());
+        histogram("fanout_both_cycles", workload->fanout_cycle_histogram(false));
+        histogram("fanout_partial_cycles", workload->fanout_cycle_histogram(true));
         unsigned index = 0;
         for (const auto& sample : workload->rpc_samples())
         {
@@ -304,6 +329,28 @@ void initialize()
     config.clock = {[](void*) noexcept { return h743_ticks() * 1000000ULL; }, nullptr};
     if (executor->init(config, executor_storage) != aeolus::status::ok)
         h743_finish(95);
+    const auto recovery_request = executor->post({recovery_work, nullptr, nullptr});
+    if (!recovery_request.ok() || executor->poll_one().code != aeolus::status::ok ||
+        recovery_callbacks != 1 || recovery.fault_line != 0)
+        h743_finish(97);
+    line recovery_line;
+    recovery_line.text("H743_RECOVERY");
+#define RECOVERY_FIELD(name) recovery_line.number(#name, recovery.name)
+    RECOVERY_FIELD(accepted);
+    RECOVERY_FIELD(replied);
+    RECOVERY_FIELD(cancelled);
+    RECOVERY_FIELD(expired);
+    RECOVERY_FIELD(transport_failed);
+    RECOVERY_FIELD(collected);
+    RECOVERY_FIELD(duplicate_takes_rejected);
+    RECOVERY_FIELD(stale_responses_rejected);
+    RECOVERY_FIELD(requests_drained);
+    RECOVERY_FIELD(generations);
+    RECOVERY_FIELD(fault_line);
+#undef RECOVERY_FIELD
+    recovery_line.number("executor_callbacks", recovery_callbacks);
+    recovery_line.number("cycles", recovery_cycles);
+    recovery_line.emit();
     for (unsigned i = 0; i < 2; ++i)
     {
         auto source = executor->register_source(execute_role);
@@ -445,6 +492,11 @@ void run_client(bool baremetal)
             combined.number("reservation_cancels", snapshot.rounds);
             combined.number("buffer_full", snapshot.rounds);
             combined.number("zero_copy_reclaims", snapshot.rounds);
+            combined.number("resource_full", snapshot.rounds);
+            combined.number("typed_length_rejections", snapshot.rounds);
+            combined.number("typed_decodes", snapshot.payload_checks);
+            combined.number("typed_encode_bytes", 64 * snapshot.rounds);
+            combined.number("typed_decode_bytes", 58 * snapshot.payload_checks);
             combined.emit();
             const auto clean = executor->deinit();
             h743_finish(passed && clean == aeolus::status::ok && irq_callbacks > 0 &&

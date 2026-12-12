@@ -1,0 +1,6 @@
+struct Reading { uint32 sequence; uint32 checksum; };
+struct Payload { uint8[58] bytes; };
+service Measurement {
+    [method=1] int Exchange([in] Reading reading, [out] Reading result);
+};
+topics Measurement { [topic=91] void Data([in] Payload value); };

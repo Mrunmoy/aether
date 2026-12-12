@@ -1,0 +1,63 @@
+{
+  "platform": "uart",
+  "development": false,
+  "revision": "5d088f0b209bfe5c07553dc39d5cf7496f691f5a",
+  "fixture_revision": "5d088f0b209bfe5c07553dc39d5cf7496f691f5a",
+  "published_revision": "9f37b5f2a7fd3259cec2881eaed15ce9d5be3a16",
+  "published_version": "0.1.0",
+  "published_archive_sha256": "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2",
+  "fixture_archive_sha256": "60e4cf758decb99cc380417b50d9d6f615af6f018ce5e95e37c1bbc5c8d8acc3",
+  "kernel_dependencies": {},
+  "cache_requested": false,
+  "hardware_access": false,
+  "commands": [
+    [
+      "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+      "-S",
+      "/tmp/aether-final-pi/b-uart-published/source/qualification/physical/h743/platforms",
+      "-B",
+      "/tmp/aether-final-pi/b-uart-published/firmware",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-pi/b-uart-published/source/qualification/physical/h743/platforms/common/toolchain.cmake",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DAETHER_H743_PLATFORM=uart"
+    ],
+    [
+      "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+      "--build",
+      "/tmp/aether-final-pi/b-uart-published/firmware",
+      "--parallel",
+      "2"
+    ],
+    [
+      "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+      "--version"
+    ],
+    [
+      "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+      "--version"
+    ],
+    [
+      "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+      "/tmp/aether-final-pi/b-uart-published/firmware/aether_h743"
+    ],
+    [
+      "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+      "-S",
+      "/tmp/aether-final-pi/b-uart-published/firmware/aether_h743"
+    ]
+  ],
+  "scope": "Aether-only published-source UART image; separate from combined B workload",
+  "binary": {
+    "path": "/tmp/aether-final-pi/b-uart-published/firmware/aether_h743",
+    "sha256": "e6641a4f320214f9efa5e1c193afa797b2944f2a470a0c0d89dfc16f804bc931"
+  },
+  "artifacts": {
+    "firmware/aether_h743.hex": "66b23c432be2902a3ba82e1758252784ecd7d3be52a24d04e63e2930c1d7819e",
+    "firmware/aether_h743.map": "eaa7b994a768a383e0af8f3f9863dff51c8e8240e0324b4b55b5f1174a38b7c0",
+    "firmware/transport/generated/echo_core.c": "ba51999daf2d97516cb3ed52a83aa161ff258fa023ac1a4fef476732df058064",
+    "firmware/transport/generated/echo_core.h": "ad4a057d32fc4db679cf418154ea5845918c7b0aa96ea7e7d34ea6c6226752f8",
+    "firmware/transport/generated/echo_core.py": "72b7f2f358f2c9a203590a616a6dceabc4d21b3089f92bf1c4ec50db69a5bed4",
+    "source/qualification/physical/h743/transport/driver.py": "d18b8cde63aad77c39453a8b42ef9cf6d024c9cccb45170db4371f8d0609ec16"
+  },
+  "result": "BUILD_PASS_NOT_PHYSICAL_EXECUTION"
+}

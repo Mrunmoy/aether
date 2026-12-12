@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "host": "pi2b",
+  "elapsed_ns": 2409750640,
+  "pi_to_uart_bytes": 2367,
+  "uart_to_pi_bytes": 2557,
+  "tx_sha256": "4e423d0c8ffbcbee029ff5224511c65a3402dd21cf8cb14bcc413cd1d0473614",
+  "rx_sha256": "196f7497f4e4f0a4bb8b6694c1eb54e7f2baf4f8b82a968619f074db7ff75f7c",
+  "topology": "Pi -> SSH stdio -> Ubuntu -> H743-B probe UART"
+}

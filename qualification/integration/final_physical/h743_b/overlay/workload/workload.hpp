@@ -77,7 +77,19 @@ public:
         return {m_fanout_samples, m_fanout_sample_count};
     }
 
+    // Bin zero contains zero; bin i>0 contains [2^(i-1), 2^i-1].
+    std::span<const std::uint64_t> rpc_tick_histogram() const noexcept
+    {
+        return m_rpc_tick_histogram;
+    }
+    std::span<const std::uint64_t> fanout_cycle_histogram(bool partial) const noexcept
+    {
+        return m_fanout_cycle_histogram[partial ? 1 : 0];
+    }
+
 private:
+    std::uint64_t m_rpc_tick_histogram[65]{};
+    std::uint64_t m_fanout_cycle_histogram[2][33]{};
     void record_rpc(unsigned index, std::uint64_t now) noexcept;
     void record_fanout(std::uint32_t begin, const core::publication_result&) noexcept;
     timing_totals m_timings{};

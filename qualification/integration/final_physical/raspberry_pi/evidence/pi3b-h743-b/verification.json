@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "copies": 35,
+  "measured_copies": 32,
+  "notifications": 8,
+  "tx_bytes": 2367,
+  "rx_bytes": 2557,
+  "firmware_sha256": "e6641a4f320214f9efa5e1c193afa797b2944f2a470a0c0d89dfc16f804bc931",
+  "topology": "Pi -> SSH stdio -> Ubuntu -> H743-B probe UART",
+  "scope": "new finite Aether-only distributed UART path"
+}
