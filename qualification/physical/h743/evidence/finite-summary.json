@@ -1,0 +1,1654 @@
+{
+  "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+  "generated_utc": "2026-12-12T01:30:57Z",
+  "finite_profiles_passed": 8,
+  "finite_profiles_required": 8,
+  "endurance_status": "NOT_STARTED_OR_NOT_ESTABLISHED_BY_THIS_FINITE_REPORT",
+  "profiles": [
+    {
+      "evidence_id": "qualified-baremetal-off-b8943fc",
+      "result_sha256": "c0f8d138cbc98e0421cf2078568e5d0cc39eff7b445cd9d2eb1045e3a55ac25f",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 10.140161724062636,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.11952703492716,
+        "uart_bytes": 33901,
+        "end_utc": "2026-12-12T01:25:52.148098+00:00",
+        "uart_sha256": "cfed7ed1d0b292597fa8c3d000bf26db0da884fd815fd3ebf9ea61f7f535b8ee"
+      },
+      "verified": true,
+      "variant": "baremetal-off",
+      "capture_revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "capture_only_changed_paths": [],
+      "build_manifest_sha256": "c55b37d8b9b8042129df6b5d50ab6eb615d1ef1c2842f2ae920b2e520e88394a",
+      "elf_sha256": "242385c06bf779d871797710213dea1b0defa1c8d2fcb7c8a3819bd7abb38dd9",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "7b0a507c940ffd167157d83d962a18bc1d339f272b0bde5c288b848a3edec81e",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626",
+      "dependencies": {},
+      "size": {
+        "text": 22364,
+        "data": 0,
+        "bss": 74888,
+        "text_plus_data": 22364,
+        "data_plus_bss": 74888,
+        "additional_main_exception_stack_reserve": 16384
+      },
+      "qualification": {
+        "platform": "baremetal",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10097",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "11360",
+        "cache_state": "0",
+        "expected_cache_state": "0",
+        "irq_events": "11360",
+        "isr_notifications": "11360",
+        "cpu_tick_samples": "10110",
+        "cpu_idle_tick_samples": "7991",
+        "cpu_nonidle_ppm": "209594",
+        "rounds": "1998",
+        "submitted": "7992",
+        "handlers": "7992",
+        "responded": "3996",
+        "cancelled": "1998",
+        "expired": "1998",
+        "late": "3996",
+        "request_full": "1998",
+        "response_full": "1998",
+        "response_retries": "1998",
+        "short_outputs": "3996",
+        "endpoint_registrations": "3996",
+        "endpoint_removals": "3996",
+        "stale_endpoints": "3996",
+        "coalesced": "1998",
+        "native_signals": "19980",
+        "publications": "3996",
+        "deliveries": "5994",
+        "subscriber_rejections": "1998",
+        "payload_checks": "5994",
+        "resources_registered": "3996",
+        "borrows": "7992",
+        "lease_releases": "5994",
+        "transfers": "1998",
+        "retire_denied": "1998",
+        "retired": "1998",
+        "reclaims": "3996",
+        "reclaim_retries": "1998",
+        "client_steps": "17982",
+        "server_steps": "17982",
+        "client_cycles": "186632846",
+        "server_cycles": "81626413",
+        "lock_cycles": "3396628",
+        "max_step_cycles": "58009",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "16384",
+        "client_stack_unused": "13648",
+        "server_stack_capacity": "0",
+        "server_stack_unused": "0",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.2095944609297725,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 2602,
+            "p95": 2602,
+            "p99": 2731,
+            "max": 2761
+          },
+          "native_queue_cycles": {
+            "p50": 1259,
+            "p95": 1261,
+            "p99": 1396,
+            "max": 1408
+          },
+          "endpoint_cycles": {
+            "p50": 884,
+            "p95": 884,
+            "p99": 971,
+            "max": 1018
+          },
+          "native_notify_cycles": {
+            "p50": 193,
+            "p95": 216,
+            "p99": 216,
+            "max": 216
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 219556,
+          "p95": 233668,
+          "p99": 233668,
+          "max": 233668
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 7586,
+            "p95": 7586,
+            "p99": 7586,
+            "max": 7586
+          },
+          "one_delivery_one_full": {
+            "p50": 4784,
+            "p95": 4785,
+            "p99": 4785,
+            "max": 4785
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 3996,
+          "rpc_cycles": 918006944,
+          "rpc_max_cycles": 6395624,
+          "rpc_max_ticks": 100,
+          "fanout_count": 3996,
+          "fanout_cycles": 24691599,
+          "fanout_max_cycles": 7586,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 395.7611171635139,
+          "represented_shared_buffer_deliveries": 593.6416757452708,
+          "represented_shared_buffer_bytes_validated": 37993.067247697334,
+          "unique_payload_bytes_generated": 12664.355749232445
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1022976,
+          "rpc_local_framing_completion_collection_including_full_attempt": 363636,
+          "publication_descriptor_send_receive": 479520,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.4151283472194711,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 10.140161724062636
+    },
+    {
+      "evidence_id": "qualified-baremetal-on-b8943fc",
+      "result_sha256": "3c8bc184c072119d71248c3c8cee09970ebe49cfe2f168bb62ecadcacc49196b",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 10.027157045900822,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.080863059964031,
+        "uart_bytes": 33508,
+        "end_utc": "2026-12-12T01:26:07.404027+00:00",
+        "uart_sha256": "b5455d175deb3c40c36979629716fcc3c7765841f33bb25f4d42c35b962bc5e7"
+      },
+      "verified": true,
+      "variant": "baremetal-on",
+      "capture_revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "capture_only_changed_paths": [],
+      "build_manifest_sha256": "de5523c76326fe503913cf224d6bfb96ea0270609fa1c8aca4c1f613357939e1",
+      "elf_sha256": "6e678d396b4d19794595072b2382616c5567146c4247a88520434911c43cb3f0",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "79e25f93247163f6af5b4ae582d6ea865d6158d0923cbe8b62714bc0e9a601fb",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626",
+      "dependencies": {
+        "cmsis": {
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        }
+      },
+      "size": {
+        "text": 22508,
+        "data": 0,
+        "bss": 74888,
+        "text_plus_data": 22508,
+        "data_plus_bss": 74888,
+        "additional_main_exception_stack_reserve": 16384
+      },
+      "qualification": {
+        "platform": "baremetal",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10095",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "11312",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11312",
+        "isr_notifications": "11312",
+        "cpu_tick_samples": "10107",
+        "cpu_idle_tick_samples": "9988",
+        "cpu_nonidle_ppm": "11774",
+        "rounds": "1998",
+        "submitted": "7992",
+        "handlers": "7992",
+        "responded": "3996",
+        "cancelled": "1998",
+        "expired": "1998",
+        "late": "3996",
+        "request_full": "1998",
+        "response_full": "1998",
+        "response_retries": "1998",
+        "short_outputs": "3996",
+        "endpoint_registrations": "3996",
+        "endpoint_removals": "3996",
+        "stale_endpoints": "3996",
+        "coalesced": "1998",
+        "native_signals": "19980",
+        "publications": "3996",
+        "deliveries": "5994",
+        "subscriber_rejections": "1998",
+        "payload_checks": "5994",
+        "resources_registered": "3996",
+        "borrows": "7992",
+        "lease_releases": "5994",
+        "transfers": "1998",
+        "retire_denied": "1998",
+        "retired": "1998",
+        "reclaims": "3996",
+        "reclaim_retries": "1998",
+        "client_steps": "17982",
+        "server_steps": "17982",
+        "client_cycles": "52427226",
+        "server_cycles": "22496318",
+        "lock_cycles": "637362",
+        "max_step_cycles": "17611",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "16384",
+        "client_stack_unused": "13648",
+        "server_stack_capacity": "0",
+        "server_stack_unused": "0",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.011774018007321658,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 482,
+            "p95": 492,
+            "p99": 539,
+            "max": 564
+          },
+          "native_queue_cycles": {
+            "p50": 239,
+            "p95": 251,
+            "p99": 251,
+            "max": 291
+          },
+          "endpoint_cycles": {
+            "p50": 273,
+            "p95": 296,
+            "p99": 296,
+            "max": 356
+          },
+          "native_notify_cycles": {
+            "p50": 37,
+            "p95": 60,
+            "p99": 60,
+            "max": 71
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 253328,
+          "p95": 257064,
+          "p99": 257088,
+          "max": 257091
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2038,
+            "p95": 2048,
+            "p99": 2246,
+            "max": 2246
+          },
+          "one_delivery_one_full": {
+            "p50": 1245,
+            "p95": 1255,
+            "p99": 1271,
+            "max": 1271
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 3996,
+          "rpc_cycles": 1031585542,
+          "rpc_max_cycles": 6251652,
+          "rpc_max_ticks": 97,
+          "fanout_count": 3996,
+          "fanout_cycles": 6573011,
+          "fanout_max_cycles": 2246,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 395.8395245170876,
+          "represented_shared_buffer_deliveries": 593.7592867756315,
+          "represented_shared_buffer_bytes_validated": 38000.594353640416,
+          "unique_payload_bytes_generated": 12666.864784546804
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1022976,
+          "rpc_local_framing_completion_collection_including_full_attempt": 363636,
+          "publication_descriptor_send_receive": 479520,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.11596635710747895,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 10.027157045900822
+    },
+    {
+      "evidence_id": "qualified-freertos-off-b8943fc",
+      "result_sha256": "4b3fb5da415aa4ae81ffa89e91852a645cf7f6f05477f46d88b96b1fbe294a7a",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 9.919940755004063,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.14409454294946,
+        "uart_bytes": 33069,
+        "end_utc": "2026-12-12T01:26:22.688572+00:00",
+        "uart_sha256": "e60b287df72e9cf48bc97c5204ecbcffcf8b43feff6db04dc9fb591e2c6b2f38"
+      },
+      "verified": true,
+      "variant": "freertos-off",
+      "capture_revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "capture_only_changed_paths": [],
+      "build_manifest_sha256": "86930b74ef181753adbfc1787df473069f3b742fc1ed54358865aedd8d95acbb",
+      "elf_sha256": "411e7b69a60145c4ffc9946a904d5555e73d1d41d83dedd0b172f0aa282a9e75",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "1100aaf8fdf22ae3df42bd1760d434d9fa67007c1274a9874ef0cc61f114dbb3",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626",
+      "dependencies": {
+        "freertos": {
+          "revision": "6cd736cfeb90ad31223c3c74eb17be6c454863f8",
+          "archive_sha256": "606a40a437b372a2269a95b549b36e9172bec85712d7de30299bd2088727c1a4"
+        }
+      },
+      "size": {
+        "text": 30481,
+        "data": 8,
+        "bss": 95376,
+        "text_plus_data": 30489,
+        "data_plus_bss": 95384,
+        "additional_main_exception_stack_reserve": 16384
+      },
+      "qualification": {
+        "platform": "freertos",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10001",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1131",
+        "cache_state": "0",
+        "expected_cache_state": "0",
+        "irq_events": "11317",
+        "isr_notifications": "1131",
+        "cpu_tick_samples": "10013",
+        "cpu_idle_tick_samples": "6495",
+        "cpu_nonidle_ppm": "351343",
+        "rounds": "1498",
+        "submitted": "5992",
+        "handlers": "5992",
+        "responded": "2996",
+        "cancelled": "1498",
+        "expired": "1498",
+        "late": "2996",
+        "request_full": "1498",
+        "response_full": "1498",
+        "response_retries": "1498",
+        "short_outputs": "2996",
+        "endpoint_registrations": "2996",
+        "endpoint_removals": "2996",
+        "stale_endpoints": "2996",
+        "coalesced": "1498",
+        "native_signals": "14980",
+        "publications": "2996",
+        "deliveries": "4494",
+        "subscriber_rejections": "1498",
+        "payload_checks": "4494",
+        "resources_registered": "2996",
+        "borrows": "5992",
+        "lease_releases": "4494",
+        "transfers": "1498",
+        "retire_denied": "1498",
+        "retired": "1498",
+        "reclaims": "2996",
+        "reclaim_retries": "1498",
+        "client_steps": "12986",
+        "server_steps": "12988",
+        "client_cycles": "162555600",
+        "server_cycles": "65332171",
+        "lock_cycles": "14363038",
+        "max_step_cycles": "72855",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "5436",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "7656",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.3513432537700989,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 2500,
+            "p95": 7311,
+            "p99": 7347,
+            "max": 7535
+          },
+          "native_queue_cycles": {
+            "p50": 1520,
+            "p95": 6399,
+            "p99": 6414,
+            "max": 12617
+          },
+          "endpoint_cycles": {
+            "p50": 1876,
+            "p95": 1882,
+            "p99": 6625,
+            "max": 6635
+          },
+          "native_notify_cycles": {
+            "p50": 1113,
+            "p95": 1137,
+            "p99": 5909,
+            "max": 5927
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 251906,
+          "p95": 272047,
+          "p99": 272047,
+          "max": 284238
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 8409,
+            "p95": 8409,
+            "p99": 8409,
+            "max": 8409
+          },
+          "one_delivery_one_full": {
+            "p50": 5054,
+            "p95": 5054,
+            "p99": 10648,
+            "max": 10648
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 2996,
+          "rpc_cycles": 756313213,
+          "rpc_max_cycles": 284238,
+          "rpc_max_ticks": 4,
+          "fanout_count": 2996,
+          "fanout_cycles": 20173168,
+          "fanout_max_cycles": 10648,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 299.5700429957004,
+          "represented_shared_buffer_deliveries": 449.3550644935507,
+          "represented_shared_buffer_bytes_validated": 28758.724127587244,
+          "unique_payload_bytes_generated": 9586.241375862413
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 766976,
+          "rpc_local_framing_completion_collection_including_full_attempt": 272636,
+          "publication_descriptor_send_receive": 359520,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.3560390382836716,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 9.919940755004063
+    },
+    {
+      "evidence_id": "qualified-freertos-on-b8943fc",
+      "result_sha256": "343fa00fc1f90e03facf94e9a355a5ea0643eced2b0afa6941f1998c7e8b5464",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 10.031182089005597,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.251574496971443,
+        "uart_bytes": 33642,
+        "end_utc": "2026-12-12T01:26:38.096539+00:00",
+        "uart_sha256": "f122989ec16ebe16b4d4e242b346ed93b46a64ff2049ad4dd81394a46a575f8a"
+      },
+      "verified": true,
+      "variant": "freertos-on",
+      "capture_revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "capture_only_changed_paths": [],
+      "build_manifest_sha256": "dad986c7ac4fe5de2cf58cc766b6163ce9d5ef42e96c1bc031ee3b682ca29d04",
+      "elf_sha256": "a26e20e487bc9a797a26b14bdc6d97cae492acdb252c01ad138ad56ed070ae10",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "1d77b03e1c97da7349e935a0464980e2e8dffec18da2ef0a85ee1669b20b7e86",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626",
+      "dependencies": {
+        "cmsis": {
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        },
+        "freertos": {
+          "revision": "6cd736cfeb90ad31223c3c74eb17be6c454863f8",
+          "archive_sha256": "606a40a437b372a2269a95b549b36e9172bec85712d7de30299bd2088727c1a4"
+        }
+      },
+      "size": {
+        "text": 30625,
+        "data": 8,
+        "bss": 95376,
+        "text_plus_data": 30633,
+        "data_plus_bss": 95384,
+        "additional_main_exception_stack_reserve": 16384
+      },
+      "qualification": {
+        "platform": "freertos",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10097",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1133",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11331",
+        "isr_notifications": "1133",
+        "cpu_tick_samples": "10109",
+        "cpu_idle_tick_samples": "9990",
+        "cpu_nonidle_ppm": "11771",
+        "rounds": "1998",
+        "submitted": "7992",
+        "handlers": "7992",
+        "responded": "3996",
+        "cancelled": "1998",
+        "expired": "1998",
+        "late": "3996",
+        "request_full": "1998",
+        "response_full": "1998",
+        "response_retries": "1998",
+        "short_outputs": "3996",
+        "endpoint_registrations": "3996",
+        "endpoint_removals": "3996",
+        "stale_endpoints": "3996",
+        "coalesced": "1998",
+        "native_signals": "19980",
+        "publications": "3996",
+        "deliveries": "5994",
+        "subscriber_rejections": "1998",
+        "payload_checks": "5994",
+        "resources_registered": "3996",
+        "borrows": "7992",
+        "lease_releases": "5994",
+        "transfers": "1998",
+        "retire_denied": "1998",
+        "retired": "1998",
+        "reclaims": "3996",
+        "reclaim_retries": "1998",
+        "client_steps": "17984",
+        "server_steps": "18077",
+        "client_cycles": "56524297",
+        "server_cycles": "24572841",
+        "lock_cycles": "5908403",
+        "max_step_cycles": "19692",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "5436",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "7656",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.011771688594321891,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 495,
+            "p95": 495,
+            "p99": 593,
+            "max": 2377
+          },
+          "native_queue_cycles": {
+            "p50": 460,
+            "p95": 470,
+            "p99": 534,
+            "max": 2401
+          },
+          "endpoint_cycles": {
+            "p50": 581,
+            "p95": 586,
+            "p99": 665,
+            "max": 2197
+          },
+          "native_notify_cycles": {
+            "p50": 356,
+            "p95": 363,
+            "p99": 374,
+            "max": 2254
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 253286,
+          "p95": 260717,
+          "p99": 260749,
+          "max": 260954
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2120,
+            "p95": 2159,
+            "p99": 2209,
+            "max": 2209
+          },
+          "one_delivery_one_full": {
+            "p50": 1253,
+            "p95": 1282,
+            "p99": 1289,
+            "max": 1289
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 3996,
+          "rpc_cycles": 1038771448,
+          "rpc_max_cycles": 6371865,
+          "rpc_max_ticks": 99,
+          "fanout_count": 3996,
+          "fanout_cycles": 6743357,
+          "fanout_max_cycles": 2209,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 395.7611171635139,
+          "represented_shared_buffer_deliveries": 593.6416757452708,
+          "represented_shared_buffer_bytes_validated": 37993.067247697334,
+          "unique_payload_bytes_generated": 12664.355749232445
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1022976,
+          "rpc_local_framing_completion_collection_including_full_attempt": 363636,
+          "publication_descriptor_send_receive": 479520,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.12549695763593147,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 10.031182089005597
+    },
+    {
+      "evidence_id": "qualified-threadx-off-b8943fc",
+      "result_sha256": "a63c594b09bde67997ac2688f6d00bea9e5bd9e7d1da876753d38788ee638668",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 10.041300912969746,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.088152111973614,
+        "uart_bytes": 32808,
+        "end_utc": "2026-12-12T01:26:53.335295+00:00",
+        "uart_sha256": "17de4b5d9b66d32ba4ce8a1222e647542fb73f671946d07001b2196ab1455934"
+      },
+      "verified": true,
+      "variant": "threadx-off",
+      "capture_revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "capture_only_changed_paths": [],
+      "build_manifest_sha256": "7f91a8e686ccb609401e5a0f50cf6cf17d5282ec5b96940a0db67c18fe0a06c4",
+      "elf_sha256": "5d18816fda66053e9ee9543073239073db3673d57b50464e5f38ee8ab4a0ba66",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "d54611ac16ee73ed0da22d29e62d2edc1bae65d7e09dda7c56010419d9793662",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626",
+      "dependencies": {
+        "threadx": {
+          "revision": "4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae",
+          "archive_sha256": "a3acb0b5bfa6ecf9fa4c63460d1de1786dc81258920baafb25607c27bbce824c"
+        }
+      },
+      "size": {
+        "text": 30304,
+        "data": 8,
+        "bss": 93488,
+        "text_plus_data": 30312,
+        "data_plus_bss": 93496,
+        "additional_main_exception_stack_reserve": 16384
+      },
+      "qualification": {
+        "platform": "threadx",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10000",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1127",
+        "cache_state": "0",
+        "expected_cache_state": "0",
+        "irq_events": "11275",
+        "isr_notifications": "1127",
+        "cpu_tick_samples": "10012",
+        "cpu_idle_tick_samples": "6658",
+        "cpu_nonidle_ppm": "334998",
+        "rounds": "1665",
+        "submitted": "6660",
+        "handlers": "6660",
+        "responded": "3330",
+        "cancelled": "1665",
+        "expired": "1665",
+        "late": "3330",
+        "request_full": "1665",
+        "response_full": "1665",
+        "response_retries": "1665",
+        "short_outputs": "3330",
+        "endpoint_registrations": "3330",
+        "endpoint_removals": "3330",
+        "stale_endpoints": "3330",
+        "coalesced": "1665",
+        "native_signals": "16650",
+        "publications": "3330",
+        "deliveries": "4995",
+        "subscriber_rejections": "1665",
+        "payload_checks": "4995",
+        "resources_registered": "3330",
+        "borrows": "6660",
+        "lease_releases": "4995",
+        "transfers": "1665",
+        "retire_denied": "1665",
+        "retired": "1665",
+        "reclaims": "3330",
+        "reclaim_retries": "1665",
+        "client_steps": "14984",
+        "server_steps": "18645",
+        "client_cycles": "167221850",
+        "server_cycles": "71579783",
+        "lock_cycles": "12059324",
+        "max_step_cycles": "61747",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "5432",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "7648",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.33499800239712346,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 2472,
+            "p95": 4612,
+            "p99": 5434,
+            "max": 5928
+          },
+          "native_queue_cycles": {
+            "p50": 707,
+            "p95": 707,
+            "p99": 707,
+            "max": 707
+          },
+          "endpoint_cycles": {
+            "p50": 1173,
+            "p95": 1173,
+            "p99": 3305,
+            "max": 3326
+          },
+          "native_notify_cycles": {
+            "p50": 451,
+            "p95": 451,
+            "p99": 497,
+            "max": 3408
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 4,
+          "p95": 4,
+          "p99": 4,
+          "max": 4
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 247593,
+          "p95": 269192,
+          "p99": 269200,
+          "max": 269204
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 8355,
+            "p95": 8355,
+            "p99": 8355,
+            "max": 8355
+          },
+          "one_delivery_one_full": {
+            "p50": 5067,
+            "p95": 5067,
+            "p99": 5067,
+            "max": 5067
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 3330,
+          "rpc_cycles": 849756325,
+          "rpc_max_cycles": 269261,
+          "rpc_max_ticks": 4,
+          "fanout_count": 3330,
+          "fanout_cycles": 22347630,
+          "fanout_max_cycles": 8355,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 333.0,
+          "represented_shared_buffer_deliveries": 499.5,
+          "represented_shared_buffer_bytes_validated": 31968.0,
+          "unique_payload_bytes_generated": 10656.0
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 852480,
+          "rpc_local_framing_completion_collection_including_full_attempt": 303030,
+          "publication_descriptor_send_receive": 399600,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.3731275515625,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 10.041300912969746
+    },
+    {
+      "evidence_id": "qualified-threadx-on-b8943fc",
+      "result_sha256": "2ee61fdd966144bbbbc1f675051f29560c1b0ee95f3ce3c50fbad1f86d8ab3c0",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 10.037677192944102,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.160986574948765,
+        "uart_bytes": 33635,
+        "end_utc": "2026-12-12T01:27:08.656177+00:00",
+        "uart_sha256": "9c38b3ceae840b15d1b7ab31d3da37a895edf2f118eb3ae2b78de5debacc3fe6"
+      },
+      "verified": true,
+      "variant": "threadx-on",
+      "capture_revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "capture_only_changed_paths": [],
+      "build_manifest_sha256": "2e15b1c1cf5d4ce73423cb05e7d88291b2cd96b91342194920da655195f2ec02",
+      "elf_sha256": "c2a30a7476f66aa3bd01ea136df697e79dd21b8533cb694c808ea1e3b1aaca5b",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "a86febf71368837c6d7cb013d8a91b58dd215a972de5733d1c0246bfbd972af0",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626",
+      "dependencies": {
+        "cmsis": {
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        },
+        "threadx": {
+          "revision": "4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae",
+          "archive_sha256": "a3acb0b5bfa6ecf9fa4c63460d1de1786dc81258920baafb25607c27bbce824c"
+        }
+      },
+      "size": {
+        "text": 30448,
+        "data": 8,
+        "bss": 93488,
+        "text_plus_data": 30456,
+        "data_plus_bss": 93496,
+        "additional_main_exception_stack_reserve": 16384
+      },
+      "qualification": {
+        "platform": "threadx",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10096",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1132",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11328",
+        "isr_notifications": "1132",
+        "cpu_tick_samples": "10108",
+        "cpu_idle_tick_samples": "9990",
+        "cpu_nonidle_ppm": "11673",
+        "rounds": "2498",
+        "submitted": "9992",
+        "handlers": "9992",
+        "responded": "4996",
+        "cancelled": "2498",
+        "expired": "2498",
+        "late": "4996",
+        "request_full": "2498",
+        "response_full": "2498",
+        "response_retries": "2498",
+        "short_outputs": "4996",
+        "endpoint_registrations": "4996",
+        "endpoint_removals": "4996",
+        "stale_endpoints": "4996",
+        "coalesced": "2498",
+        "native_signals": "24981",
+        "publications": "4996",
+        "deliveries": "7494",
+        "subscriber_rejections": "2498",
+        "payload_checks": "7494",
+        "resources_registered": "4996",
+        "borrows": "9992",
+        "lease_releases": "7494",
+        "transfers": "2498",
+        "retire_denied": "2498",
+        "retired": "2498",
+        "reclaims": "4996",
+        "reclaim_retries": "2498",
+        "client_steps": "19985",
+        "server_steps": "25035",
+        "client_cycles": "69616410",
+        "server_cycles": "32417490",
+        "lock_cycles": "5256714",
+        "max_step_cycles": "18005",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "5420",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "7648",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.011673921646220815,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 485,
+            "p95": 485,
+            "p99": 1154,
+            "max": 1160
+          },
+          "native_queue_cycles": {
+            "p50": 240,
+            "p95": 240,
+            "p99": 246,
+            "max": 382
+          },
+          "endpoint_cycles": {
+            "p50": 368,
+            "p95": 368,
+            "p99": 371,
+            "max": 492
+          },
+          "native_notify_cycles": {
+            "p50": 148,
+            "p95": 150,
+            "p99": 150,
+            "max": 158
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 190402,
+          "p95": 196733,
+          "p99": 196787,
+          "max": 196886
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2082,
+            "p95": 2126,
+            "p99": 2193,
+            "max": 2193
+          },
+          "one_delivery_one_full": {
+            "p50": 1237,
+            "p95": 1250,
+            "p99": 1253,
+            "max": 1253
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 4996,
+          "rpc_cycles": 975676032,
+          "rpc_max_cycles": 6135342,
+          "rpc_max_ticks": 95,
+          "fanout_count": 4996,
+          "fanout_cycles": 8292817,
+          "fanout_max_cycles": 2193,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 494.8494453248811,
+          "represented_shared_buffer_deliveries": 742.2741679873217,
+          "represented_shared_buffer_bytes_validated": 47505.54675118859,
+          "unique_payload_bytes_generated": 15835.182250396196
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1278976,
+          "rpc_local_framing_completion_collection_including_full_attempt": 454636,
+          "publication_descriptor_send_receive": 599520,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.1579120134211569,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 10.037677192944102
+    },
+    {
+      "evidence_id": "qualified-zephyr-off-b8943fc",
+      "result_sha256": "8687cf7e528df165cc1809f8e859a89b0ba47b155e8fab49702d30fb24e28c4b",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 10.029012759099714,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.40183781995438,
+        "uart_bytes": 32724,
+        "end_utc": "2026-12-12T01:27:24.275278+00:00",
+        "uart_sha256": "b753dcb804d3c968c1ceb94dc4f7335e062bf7286ecdef48b4bff4b7f6103882"
+      },
+      "verified": true,
+      "variant": "zephyr-off",
+      "capture_revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "capture_only_changed_paths": [],
+      "build_manifest_sha256": "1413cb3d882301929c8458e7e0c7471a479e6557d0c2bbec9e834519c80f1a3b",
+      "elf_sha256": "da9567b5828e393c6b61a1f887d0ff328acfa4ecf9ee2b9829cdc1e67b1c43aa",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "fee0241d34fbaf797073e4ac7e8d24494037be673ee52035f0c5d59af85d6930",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627",
+      "dependencies": {
+        "cmsis": {
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        },
+        "cmsis_6": {
+          "revision": "b2dfbe1a20bbd49c2d2c605073799671074bbb30",
+          "archive_sha256": "fb97ba322ad405ac9fa2d41ec805fc1af62b7074f34a9822c11125178785d8a3"
+        },
+        "hal_stm32": {
+          "revision": "02baa06ccea3304d1f65ec6550c68e5e300fcc58",
+          "archive_sha256": "4d695e91a1eb472f1fa18020da0da4cdc4625a3d46b17e78abb8a6a53a02b6d1"
+        },
+        "zephyr": {
+          "revision": "4c6971ba90a3231092758d876d03f8d73b41554e",
+          "archive_sha256": "c4a2487e5c08606bb639f5311df1cf96b63b7a2ef4ac2386506439b82e03e1b1"
+        }
+      },
+      "size": {
+        "text": 41324,
+        "data": 304,
+        "bss": 103292,
+        "text_plus_data": 41628,
+        "data_plus_bss": 103596,
+        "additional_main_exception_stack_reserve": 0
+      },
+      "qualification": {
+        "platform": "zephyr",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10000",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1126",
+        "cache_state": "0",
+        "expected_cache_state": "0",
+        "irq_events": "11263",
+        "isr_notifications": "1126",
+        "cpu_tick_samples": "10012",
+        "cpu_idle_tick_samples": "8989",
+        "cpu_nonidle_ppm": "102177",
+        "rounds": "999",
+        "submitted": "3996",
+        "handlers": "3996",
+        "responded": "1998",
+        "cancelled": "999",
+        "expired": "999",
+        "late": "1998",
+        "request_full": "999",
+        "response_full": "999",
+        "response_retries": "999",
+        "short_outputs": "1998",
+        "endpoint_registrations": "1998",
+        "endpoint_removals": "1998",
+        "stale_endpoints": "1998",
+        "coalesced": "999",
+        "native_signals": "9990",
+        "publications": "1998",
+        "deliveries": "2997",
+        "subscriber_rejections": "999",
+        "payload_checks": "2997",
+        "resources_registered": "1998",
+        "borrows": "3996",
+        "lease_releases": "2997",
+        "transfers": "999",
+        "retire_denied": "999",
+        "retired": "999",
+        "reclaims": "1998",
+        "reclaim_retries": "999",
+        "client_steps": "8991",
+        "server_steps": "9990",
+        "client_cycles": "66654139",
+        "server_cycles": "28529493",
+        "lock_cycles": "5181820",
+        "max_step_cycles": "39772",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "5552",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "7672",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.10217738713543748,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 1404,
+            "p95": 1404,
+            "p99": 2455,
+            "max": 2459
+          },
+          "native_queue_cycles": {
+            "p50": 910,
+            "p95": 910,
+            "p99": 910,
+            "max": 1939
+          },
+          "endpoint_cycles": {
+            "p50": 1055,
+            "p95": 1055,
+            "p99": 2097,
+            "max": 3300
+          },
+          "native_notify_cycles": {
+            "p50": 489,
+            "p95": 489,
+            "p99": 1523,
+            "max": 1532
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 86748,
+          "p95": 105316,
+          "p99": 105316,
+          "max": 105316
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 5808,
+            "p95": 5808,
+            "p99": 5808,
+            "max": 5808
+          },
+          "one_delivery_one_full": {
+            "p50": 2894,
+            "p95": 2894,
+            "p99": 2894,
+            "max": 2894
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 1998,
+          "rpc_cycles": 191837326,
+          "rpc_max_cycles": 105316,
+          "rpc_max_ticks": 8,
+          "fanout_count": 1998,
+          "fanout_cycles": 8692353,
+          "fanout_max_cycles": 5808,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 199.8,
+          "represented_shared_buffer_deliveries": 299.7,
+          "represented_shared_buffer_bytes_validated": 19180.8,
+          "unique_payload_bytes_generated": 6393.6
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 511488,
+          "rpc_local_framing_completion_collection_including_full_attempt": 181818,
+          "publication_descriptor_send_receive": 239760,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.148724425,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 10.029012759099714
+    },
+    {
+      "evidence_id": "qualified-zephyr-on-b8943fc-retry",
+      "result_sha256": "6055491863fe1c0a434d0d2df169bbdee69d6c88249cd36cf8a7d9bff79644e5",
+      "result": {
+        "terminal_expected": true,
+        "flash_verified": true,
+        "host_workload_elapsed_s": 10.134783186018467,
+        "minimum_wall_seconds": 0,
+        "failure_marker": false,
+        "qualification_error": null,
+        "flash_exit": 0,
+        "elapsed_s": 15.301572070922703,
+        "uart_bytes": 33491,
+        "end_utc": "2026-12-12T01:30:20.332259+00:00",
+        "uart_sha256": "0b267b73d2eddac5650a24405f6bdad53c9b7313602982097c832eb5a89d3928"
+      },
+      "verified": true,
+      "variant": "zephyr-on",
+      "capture_revision": "761b86437553497fa746e1545f0d3603ec800392",
+      "capture_only_changed_paths": [
+        "qualification/physical/h743/README.md",
+        "qualification/physical/h743/host/run_board.py"
+      ],
+      "build_manifest_sha256": "ad8b856ee53921a3cc37c2d7cf05ebd96ec575cfc86cb90f4080e33521b006e4",
+      "elf_sha256": "2ef1e52a2758f90614736dfbd5d9a9e6844497adac6fbde900db6c7969bce477",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "linker_map_sha256": "6e7bd582ae25e95b54b2978460f7ae05bf058a5a41cae5f5704cd26b107f5ccb",
+      "compiler": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627",
+      "dependencies": {
+        "cmsis": {
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        },
+        "cmsis_6": {
+          "revision": "b2dfbe1a20bbd49c2d2c605073799671074bbb30",
+          "archive_sha256": "fb97ba322ad405ac9fa2d41ec805fc1af62b7074f34a9822c11125178785d8a3"
+        },
+        "hal_stm32": {
+          "revision": "02baa06ccea3304d1f65ec6550c68e5e300fcc58",
+          "archive_sha256": "4d695e91a1eb472f1fa18020da0da4cdc4625a3d46b17e78abb8a6a53a02b6d1"
+        },
+        "zephyr": {
+          "revision": "4c6971ba90a3231092758d876d03f8d73b41554e",
+          "archive_sha256": "c4a2487e5c08606bb639f5311df1cf96b63b7a2ef4ac2386506439b82e03e1b1"
+        }
+      },
+      "size": {
+        "text": 41484,
+        "data": 304,
+        "bss": 103292,
+        "text_plus_data": 41788,
+        "data_plus_bss": 103596,
+        "additional_main_exception_stack_reserve": 0
+      },
+      "qualification": {
+        "platform": "zephyr",
+        "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10097",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1132",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11330",
+        "isr_notifications": "1132",
+        "cpu_tick_samples": "10109",
+        "cpu_idle_tick_samples": "9991",
+        "cpu_nonidle_ppm": "11672",
+        "rounds": "1000",
+        "submitted": "4000",
+        "handlers": "4000",
+        "responded": "2000",
+        "cancelled": "1000",
+        "expired": "1000",
+        "late": "2000",
+        "request_full": "1000",
+        "response_full": "1000",
+        "response_retries": "1000",
+        "short_outputs": "2000",
+        "endpoint_registrations": "2000",
+        "endpoint_removals": "2000",
+        "stale_endpoints": "2000",
+        "coalesced": "1000",
+        "native_signals": "10001",
+        "publications": "2000",
+        "deliveries": "3000",
+        "subscriber_rejections": "1000",
+        "payload_checks": "3000",
+        "resources_registered": "2000",
+        "borrows": "4000",
+        "lease_releases": "3000",
+        "transfers": "1000",
+        "retire_denied": "1000",
+        "retired": "1000",
+        "reclaims": "2000",
+        "reclaim_retries": "1000",
+        "client_steps": "8999",
+        "server_steps": "10999",
+        "client_cycles": "28824358",
+        "server_cycles": "13417517",
+        "lock_cycles": "2889899",
+        "max_step_cycles": "17263",
+        "fault_line": "0",
+        "workload_bytes": "7120",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "5520",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "7672",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.01167276684142843,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 483,
+            "p95": 486,
+            "p99": 1004,
+            "max": 1006
+          },
+          "native_queue_cycles": {
+            "p50": 413,
+            "p95": 416,
+            "p99": 538,
+            "max": 918
+          },
+          "endpoint_cycles": {
+            "p50": 475,
+            "p95": 475,
+            "p99": 482,
+            "max": 518
+          },
+          "native_notify_cycles": {
+            "p50": 256,
+            "p95": 257,
+            "p99": 257,
+            "max": 262
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 42989,
+          "p95": 52011,
+          "p99": 52072,
+          "max": 52084
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2063,
+            "p95": 2084,
+            "p99": 2092,
+            "max": 2092
+          },
+          "one_delivery_one_full": {
+            "p50": 1267,
+            "p95": 1277,
+            "p99": 1281,
+            "max": 1281
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 2000,
+          "rpc_cycles": 106834799,
+          "rpc_max_cycles": 6084286,
+          "rpc_max_ticks": 96,
+          "fanout_count": 2000,
+          "fanout_cycles": 3331502,
+          "fanout_max_cycles": 2098,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 198.07863721897596,
+          "represented_shared_buffer_deliveries": 297.1179558284639,
+          "represented_shared_buffer_bytes_validated": 19015.54917302169,
+          "unique_payload_bytes_generated": 6338.516391007231
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 512000,
+          "rpc_local_framing_completion_collection_including_full_attempt": 182000,
+          "publication_descriptor_send_receive": 240000,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.06536885182479944,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "host_workload_elapsed_s": 10.134783186018467
+    }
+  ],
+  "attempts": [
+    {
+      "evidence_id": "qualified-baremetal-off-b8943fc",
+      "result_sha256": "c0f8d138cbc98e0421cf2078568e5d0cc39eff7b445cd9d2eb1045e3a55ac25f",
+      "verified": true,
+      "variant": "baremetal-off",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "cfed7ed1d0b292597fa8c3d000bf26db0da884fd815fd3ebf9ea61f7f535b8ee"
+    },
+    {
+      "evidence_id": "qualified-baremetal-on-b8943fc",
+      "result_sha256": "3c8bc184c072119d71248c3c8cee09970ebe49cfe2f168bb62ecadcacc49196b",
+      "verified": true,
+      "variant": "baremetal-on",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "b5455d175deb3c40c36979629716fcc3c7765841f33bb25f4d42c35b962bc5e7"
+    },
+    {
+      "evidence_id": "qualified-freertos-off-b8943fc",
+      "result_sha256": "4b3fb5da415aa4ae81ffa89e91852a645cf7f6f05477f46d88b96b1fbe294a7a",
+      "verified": true,
+      "variant": "freertos-off",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "e60b287df72e9cf48bc97c5204ecbcffcf8b43feff6db04dc9fb591e2c6b2f38"
+    },
+    {
+      "evidence_id": "qualified-freertos-on-b8943fc",
+      "result_sha256": "343fa00fc1f90e03facf94e9a355a5ea0643eced2b0afa6941f1998c7e8b5464",
+      "verified": true,
+      "variant": "freertos-on",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "f122989ec16ebe16b4d4e242b346ed93b46a64ff2049ad4dd81394a46a575f8a"
+    },
+    {
+      "evidence_id": "qualified-threadx-off-b8943fc",
+      "result_sha256": "a63c594b09bde67997ac2688f6d00bea9e5bd9e7d1da876753d38788ee638668",
+      "verified": true,
+      "variant": "threadx-off",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "17de4b5d9b66d32ba4ce8a1222e647542fb73f671946d07001b2196ab1455934"
+    },
+    {
+      "evidence_id": "qualified-threadx-on-b8943fc",
+      "result_sha256": "2ee61fdd966144bbbbc1f675051f29560c1b0ee95f3ce3c50fbad1f86d8ab3c0",
+      "verified": true,
+      "variant": "threadx-on",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "9c38b3ceae840b15d1b7ab31d3da37a895edf2f118eb3ae2b78de5debacc3fe6"
+    },
+    {
+      "evidence_id": "qualified-zephyr-off-b8943fc",
+      "result_sha256": "8687cf7e528df165cc1809f8e859a89b0ba47b155e8fab49702d30fb24e28c4b",
+      "verified": true,
+      "variant": "zephyr-off",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "b753dcb804d3c968c1ceb94dc4f7335e062bf7286ecdef48b4bff4b7f6103882"
+    },
+    {
+      "evidence_id": "qualified-zephyr-on-b8943fc",
+      "result_sha256": "7694fc3d800c86f478764223a0bb6a75afabd65c686490c4c777c364cb847452",
+      "verified": false,
+      "qualification_error": "one ordered workload start/stop pair required",
+      "platform_pass_received": true,
+      "uart_sha256": "17de6977eea404cd29f9c378bce20bb248a8083abc0dd31f7c118ec5702b2426"
+    },
+    {
+      "evidence_id": "qualified-zephyr-on-b8943fc-retry",
+      "result_sha256": "6055491863fe1c0a434d0d2df169bbdee69d6c88249cd36cf8a7d9bff79644e5",
+      "verified": true,
+      "variant": "zephyr-on",
+      "qualification_error": null,
+      "platform_pass_received": true,
+      "uart_sha256": "0b267b73d2eddac5650a24405f6bdad53c9b7313602982097c832eb5a89d3928"
+    }
+  ],
+  "uart": {
+    "result": {
+      "samples": 128,
+      "rtt_nearest_rank_ns": {
+        "p50": 25646046,
+        "p95": 27045600,
+        "p99": 28324037,
+        "max": 28342756
+      },
+      "measurement_elapsed_ns": 4040520835,
+      "measurement_wire_tx_bytes": 8128,
+      "measurement_wire_rx_bytes": 8640,
+      "bidirectional_rpc_application_bytes": 2048,
+      "rpc_application_bytes_per_second": 506.8653482144462,
+      "wire_bytes_per_second": 4149.960038505778,
+      "device_counters": [
+        131,
+        32,
+        32,
+        8463,
+        8926,
+        1,
+        1,
+        4786,
+        239693
+      ],
+      "total_host_tx_bytes": 8463,
+      "total_host_rx_bytes_including_terminal": 9037,
+      "host_write_calls": 2333,
+      "host_read_calls": 1833,
+      "status": "passed",
+      "mode": "physical_uart",
+      "generated_sha256": "72b7f2f358f2c9a203590a616a6dceabc4d21b3089f92bf1c4ec50db69a5bed4",
+      "driver_sha256": "d18b8cde63aad77c39453a8b42ef9cf6d024c9cccb45170db4371f8d0609ec16",
+      "binary_sha256": "e6641a4f320214f9efa5e1c193afa797b2944f2a470a0c0d89dfc16f804bc931",
+      "baud": 115200,
+      "dtr_asserted": true,
+      "allocated_probe_lock": true,
+      "scope": "host-observed stop-and-wait RTT including fragmented writes, OS scheduling, wire and generated decode; not core CPU latency"
+    },
+    "supplemental": {
+      "schema": 1,
+      "verified_utc": "2026-12-12T01:26:03.748360+00:00",
+      "result": "PASS",
+      "revision": "b8943fcf468fdfd87846f17a6a56eb38467eb73e",
+      "source_archive_sha256": "e0dff4c8d9c63532fc75a92682bed703dfddc7c95754f07e9e34764591924155",
+      "frozen_driver_member": "qualification/physical/h743/transport/driver.py",
+      "frozen_driver_copy": "driver-frozen.py",
+      "frozen_driver_sha256": "d18b8cde63aad77c39453a8b42ef9cf6d024c9cccb45170db4371f8d0609ec16",
+      "generated_client_sha256": "72b7f2f358f2c9a203590a616a6dceabc4d21b3089f92bf1c4ec50db69a5bed4",
+      "firmware_sha256": "e6641a4f320214f9efa5e1c193afa797b2944f2a470a0c0d89dfc16f804bc931",
+      "checks": {
+        "frozen_source_archive_sha256": true,
+        "source_archive_commit": true,
+        "build_result_and_platform": true,
+        "retained_build_manifest": true,
+        "frozen_driver_archive_vs_commit": true,
+        "recorded_driver_hash": true,
+        "retained_generated_client_hash": true,
+        "retained_generated_client_vs_build": true,
+        "elf_hash_all_manifests": true,
+        "driver_log_matches_result": true,
+        "flash_verified_marker": true,
+        "physical_pass_mode": true,
+        "allocated_probe_route": true,
+        "raw_sample_inventory": true,
+        "nearest_rank_distributions": true,
+        "handler_and_notification_counts": true,
+        "rx_byte_accounting": true,
+        "tx_byte_accounting": true,
+        "rejection_and_interruption_recovery": true,
+        "measurement_wire_totals": true,
+        "application_byte_total": true,
+        "throughput_rates": true
+      },
+      "artifact_sha256": {
+        "build-manifest.json": "a18e3999be5ac7cfb39639d186e17d48d17ae8a4f9f1359dde76282941a53d83",
+        "driver-frozen.py": "d18b8cde63aad77c39453a8b42ef9cf6d024c9cccb45170db4371f8d0609ec16",
+        "driver.log": "67feaf2550b48ec068df3a4410fbc5af14df162712ac95d0a8f87b88445769d2",
+        "echo_core.py": "72b7f2f358f2c9a203590a616a6dceabc4d21b3089f92bf1c4ec50db69a5bed4",
+        "firmware.elf": "e6641a4f320214f9efa5e1c193afa797b2944f2a470a0c0d89dfc16f804bc931",
+        "flash.log": "572b3ebd40af220a2db10fa82c98ce09731bd8e1c61c8eb17ea89af36fc33b9d",
+        "manifest.json": "5ad09aea535a8c2b5154a100ee023a507bfd9999c6e318c4c3efa2aa01320d94",
+        "uart-result.json": "67feaf2550b48ec068df3a4410fbc5af14df162712ac95d0a8f87b88445769d2"
+      },
+      "observations": {
+        "copy_calls": 131,
+        "notifications": 32,
+        "host_tx_bytes": 8463,
+        "device_tx_snapshot_bytes": 8926,
+        "finish_response_bytes": 84,
+        "terminal_ascii_bytes": 27
+      },
+      "scope": "Offline artifact and accounting verification only. No device access or independent observation of the physical run. Driver record and flash log provide the captured execution evidence. No UART raw byte stream was retained; payload/CRC checks are established by the hash-matched frozen driver execution record.",
+      "coordination_limit": "The flash wrapper releases its probe lock before the driver reacquires it. Root, the sole hardware operator, reports that no interleaving occurred. Atomic session lock handoff remains future hardening; this offline check cannot independently prove absence of interleaving."
+    },
+    "supplemental_sha256": "54b7fecc6c4adf3f6631b3b6a08db20cb5883bb70b551622a5a8a76c8cd1a35a"
+  },
+  "scope": "Offline read-only verification of captured physical evidence and frozen build artifacts. No hardware access by report author; no frozen checkout changes.",
+  "source_summary_sha256": "624cdf7e49a95bc65ef30020e5f7f5e208075a2533133c8fb152d9fb3952eebb",
+  "export_scope": "Copied measurement values; private locations and duplicated attempt/qualification records omitted. Endurance is reported separately."
+}
