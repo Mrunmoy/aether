@@ -98,6 +98,9 @@ def main():
                     'start_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                     'timeout_seconds': args.timeout, 'command': command,
                     'source_revision': revision, 'source_clean': not bool(status),
+                    'capture_script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                    'verifier_sha256': hashlib.sha256(verifier_snapshot.read_bytes()).hexdigest(),
+                    'firmware_source_revision': build_manifest['revision'] if build_manifest else None,
                     'scope': 'physical execution; exact source-to-binary correspondence requires separate build provenance'}
         (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
         with (args.output / 'flash.log').open('wb') as flash, (args.output / 'uart.bin').open('wb') as raw, (args.output / 'uart.jsonl').open('w') as events:
@@ -109,6 +112,7 @@ def main():
             workload_start = workload_stop = None
             start_count = stop_count = 0
             received = 0
+            dirty_logs = False
             while time.monotonic() - started < args.timeout:
                 data = port.read(4096)
                 now = time.monotonic()
@@ -116,14 +120,12 @@ def main():
                     received += len(data)
                     raw.write(data)
                     raw.flush()
-                    os.fsync(raw.fileno())
+                    dirty_logs = True
                     pending.extend(data)
                     while b'\n' in pending:
                         line, _, pending = pending.partition(b'\n')
                         text = line.decode('utf-8', errors='replace').rstrip('\r')
                         events.write(json.dumps({'elapsed_s': now - started, 'text': text}) + '\n')
-                        events.flush()
-                        os.fsync(events.fileno())
                         print(text, flush=True)
                         terminal |= args.expect == text
                         if text.startswith('H743_START '):
@@ -132,10 +134,17 @@ def main():
                         if text.startswith('H743_STOP '):
                             stop_count += 1
                             workload_stop = now
+                    events.flush()
+                elif dirty_logs:
+                    # Drain each UART burst before potentially slow disk sync.
+                    # No receiver thread or additional staging queue is needed.
+                    os.fsync(raw.fileno())
+                    os.fsync(events.fileno())
+                    dirty_logs = False
                 if now - last_checkpoint >= 60:
                     events.write(json.dumps({'host_checkpoint_s': now - started, 'uart_bytes': received}) + '\n')
                     events.flush()
-                    os.fsync(events.fileno())
+                    dirty_logs = True
                     print(f'UART capture checkpoint {now-started:.1f}s bytes={received}', flush=True)
                     last_checkpoint = now
                 code = process.poll()
@@ -147,6 +156,10 @@ def main():
                 process.terminate()
                 process.wait(timeout=10)
             port.close()
+            raw.flush()
+            events.flush()
+            os.fsync(raw.fileno())
+            os.fsync(events.fileno())
             flash.flush()
             verified = 'AETHER_FLASH_VERIFIED' in (args.output / 'flash.log').read_text(errors='replace')
             captured = (args.output / 'uart.bin').read_text(errors='replace')

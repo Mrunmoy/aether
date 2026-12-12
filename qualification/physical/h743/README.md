@@ -43,7 +43,9 @@ receive-timestamp margin, plus complete accounting, sample inventories, expected
 cache/revision/platform and successful terminal. HSI-derived ticks alone do not
 prove eight wall-clock hours. Short or interrupted runs cannot be summed.
 
-Raw UART bytes and timestamped lines are flushed and fsynced. Firmware checkpoints
+Raw UART bytes and timestamped lines are flushed as received and fsynced after
+each burst reaches a 100 ms idle read, avoiding disk-sync stalls in the receive
+path. Both logs are also fsynced before terminal results are saved. Firmware checkpoints
 recur every ten seconds; host capture checkpoints every minute. Retain flash
 verification, binary, source snapshot, frozen verifier, terminal results and hashes.
 Do not halt, reset or reflash during endurance. Preserve private raw evidence
