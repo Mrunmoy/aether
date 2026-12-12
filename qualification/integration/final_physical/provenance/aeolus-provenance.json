@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "package": "aeolus",
+  "version": "0.1.1",
+  "repository": "Mrunmoy/aeolus",
+  "source": {
+    "commit_sha": "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+    "git_dirty": false,
+    "embedded_runtime_sha256": "0de0ebd76dd19c97473209967378eb1c6ca1fbb14367673904cffac2d55277ee"
+  },
+  "build": {
+    "target": "release-bundle",
+    "preset": "host-minsizerel+arm-cortex-m4",
+    "build_type": "MinSizeRel",
+    "cxx_standard": "C++20",
+    "cmake_version": "cmake version 3.31.6",
+    "built_utc": "2026-12-12T09:01:44Z"
+  },
+  "toolchain": {
+    "compiler": "c++",
+    "compiler_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "host_os": "Linux",
+    "host_arch": "x86_64"
+  },
+  "ci": {
+    "workflow": "CI",
+    "run_id": "48955159754",
+    "run_url": "https://github.com/Mrunmoy/aeolus/actions/runs/48955159754",
+    "head_sha": "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+    "conclusion": "success"
+  },
+  "qualification": {
+    "physical_silicon_stm32f407": {
+      "board": "FK407 (STM32F407ZGT6 @ 168 MHz)",
+      "baremetal_tests": "10/10 PASS (DWT CYCCNT, real DMA2_Stream0, nested TIM3/TIM2 IRQs)",
+      "freertos_tests": "7/7 PASS (ARM_CM4F static-only, real TIM2 + DMA2)",
+      "threadx_tests": "7/7 PASS (cortex_m4/gnu static-only, real TIM2 + DMA2)",
+      "zephyr_tests": "6/6 PASS (Zephyr v4.2.99, zero heap)",
+      "baremetal_endurance_8h": "28800s PASS (28,799,999 DMA transfers, 12,708,483 work reconciled, 0 errors)",
+      "report": "docs/QUALIFICATION_FK407.md"
+    },
+    "host_endurance": {
+      "v0_1_0_campaigns": "4x8h PASS (daq, concurrent, timers, desktop-io)",
+      "v0_1_1_targeted_linux_campaign": "8h linux-epoll-signal PASS (SIGUSR1 EINTR deadlines, eventfd wakeups, 0 errors)"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "aeolus-0.1.1-arm-cortex-m4.tar.gz",
+      "size_bytes": 31868,
+      "sha256": "9560a44e0b5e03c2d272e4b64731a657175d060a56828f635d33611c8ec8755d"
+    },
+    {
+      "path": "aeolus-0.1.1-linux-x86_64.tar.gz",
+      "size_bytes": 41579,
+      "sha256": "52aafb14613bf5b9095673b66d5084cbd98963065c30784b9de2b9d756a7c68f"
+    },
+    {
+      "path": "aeolus-0.1.1-src.tar.gz",
+      "size_bytes": 2123898,
+      "sha256": "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c"
+    }
+  ]
+}

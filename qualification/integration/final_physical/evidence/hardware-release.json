@@ -1,0 +1,25 @@
+{
+  "status": "RELINQUISHED",
+  "released_utc": "2026-12-12T21:42:34.727227+00:00",
+  "allocated_hardware": [
+    "STM32H743-A / probe 1029 / UID 00170035-3033510E-31373838",
+    "STM32H743-B / probe E660C0D1C78B2E32 / UID 00340017-3033510A-31373838",
+    "Raspberry Pi 2B / SSH pi2b / ARMv7 32-bit",
+    "Raspberry Pi 3B+ / SSH pi3b / AArch64 64-bit"
+  ],
+  "mcu_checks": {
+    "checked_utc": "2026-12-12T21:39:11.071516+00:00",
+    "open_serial_handles": [],
+    "locks_free": [
+      "1029",
+      "E660C0D1C78B2E32"
+    ],
+    "supervisor_pid_exists": false,
+    "scope": "Read-only /proc serial-handle census and brief nonblocking acquisition/release of the two allocated probe lock files; no device opened or reset."
+  },
+  "pi_checks": "Both final and post-format SSH process scans reported no processes referencing qualification directories; all SSH sessions exited. Logs retained under supporting/pi/final-verification and supporting/pi/post-format-validation.",
+  "firmware_state": "Both completed campaign images remain loaded; no restoration, reset or reflash after completion. No serial/native USB/probe handle is retained.",
+  "remaining_work": "Offline evidence retention, documentation and local commits only; no hardware ownership required.",
+  "prohibited_hardware_accessed": [],
+  "publication": "No push, tag or release performed."
+}

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_byte_stream VERSION 0.1.0 LANGUAGES C CXX)
+project(aether_byte_stream VERSION 0.1.1 LANGUAGES C CXX)
 set(AETHER_SOURCE_ROOT "" CACHE PATH "Optional Aether source root")
 if(NOT TARGET aether::core)
     if(AETHER_SOURCE_ROOT)

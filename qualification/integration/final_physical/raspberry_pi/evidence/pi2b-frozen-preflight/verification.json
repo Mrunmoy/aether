@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "submitted": 6398,
+  "elapsed_ns": 10007703761,
+  "checkpoint_count": 2,
+  "remote_checkpoints": 2,
+  "final_remote_metrics": {
+    "published": 6398,
+    "reclaimed": 6398,
+    "monotonic_ns": 449157240140690,
+    "user_us": 452440,
+    "system_us": 884316,
+    "maxrss_kib": 3820,
+    "audited_allocations": 0,
+    "pipeline_bytes": 832
+  },
+  "versions": {
+    "aether": "0.1.0",
+    "aeolus": "0.1.1",
+    "ouroboros": "2.0.0"
+  }
+}

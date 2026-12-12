@@ -1,0 +1,2362 @@
+{
+  "baremetal": {
+    "manifest": {
+      "platform": "baremetal",
+      "cache_requested": true,
+      "duration_seconds": 10,
+      "development": false,
+      "commands": [
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "-S",
+          "/tmp/aether-final-b/accepted-baremetal/build/source/qualification/physical/h743/platforms",
+          "-B",
+          "/tmp/aether-final-b/accepted-baremetal/build/firmware",
+          "-DAETHER_H743_DURATION_SECONDS=10",
+          "-DAETHER_H743_REVISION=a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+          "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-b/accepted-baremetal/build/source/qualification/physical/h743/platforms/common/toolchain.cmake",
+          "-DCMAKE_BUILD_TYPE=MinSizeRel",
+          "-DAETHER_H743_PLATFORM=baremetal",
+          "-DH743_ENABLE_CACHE=ON",
+          "-DCMSIS_DIR=/tmp/aether-final-b/accepted-baremetal/build/cmsis"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--build",
+          "/tmp/aether-final-b/accepted-baremetal/build/firmware",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+          "/tmp/aether-final-b/accepted-baremetal/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+          "-S",
+          "/tmp/aether-final-b/accepted-baremetal/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "--version"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--version"
+        ]
+      ],
+      "dependencies": {
+        "cmsis": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis",
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        }
+      },
+      "hardware_access": false,
+      "cpu_profile": false,
+      "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "source_archive_sha256": "a9683ea6a93abbfaab744de6ce652a7cbacce2725948be9c982c7f4f863e9fc5",
+      "binary": {
+        "path": "/tmp/aether-final-b/accepted-baremetal/build/firmware/aether_h743",
+        "sha256": "240c8d216158056c74ccb5d64a48736d9641fbd1347dff610925f3eb8c47bd12"
+      },
+      "vector_audit": {
+        "Reset_Handler": "0x800040d",
+        "Fault_Handler": "0x800049d",
+        "SysTick_Handler": "0x8000299"
+      },
+      "hex": {
+        "path": "/tmp/aether-final-b/accepted-baremetal/build/firmware/aether_h743.hex",
+        "sha256": "77a8c171e07dce69ebf2bad31151c6c201f8631d401df0fcda26fef0173ea02b"
+      },
+      "result": "BUILD_PASS_NOT_PHYSICAL_EXECUTION",
+      "source_packages": {
+        "aether": [
+          "0.1.0",
+          "9f37b5f2a7fd3259cec2881eaed15ce9d5be3a16",
+          "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2"
+        ],
+        "aeolus": [
+          "0.1.1",
+          "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+          "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c"
+        ],
+        "ouroboros": [
+          "2.0.0",
+          "a5898f9649e13f479b29794aad7531c5f0e270c9",
+          "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073"
+        ]
+      },
+      "fixture_inventory_sha256": "ce5f827628eef028c7f234c323efb99f2f9ee134116b83a0b49d1d81b12c2121",
+      "fixture_identity": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "baseline_fixture_commit": "5d088f0"
+    },
+    "result": {
+      "terminal_expected": true,
+      "flash_verified": true,
+      "host_workload_elapsed_s": 9.938228732906282,
+      "minimum_wall_seconds": 0,
+      "failure_marker": false,
+      "qualification": {
+        "platform": "baremetal",
+        "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10000",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "11240",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11240",
+        "isr_notifications": "11240",
+        "cpu_tick_samples": "10014",
+        "cpu_idle_tick_samples": "9986",
+        "cpu_nonidle_ppm": "2796",
+        "rounds": "3329",
+        "submitted": "13316",
+        "handlers": "13316",
+        "responded": "6658",
+        "cancelled": "3329",
+        "expired": "3329",
+        "late": "6658",
+        "request_full": "3329",
+        "response_full": "3329",
+        "response_retries": "3329",
+        "short_outputs": "6658",
+        "endpoint_registrations": "6658",
+        "endpoint_removals": "6658",
+        "stale_endpoints": "6658",
+        "coalesced": "3329",
+        "native_signals": "33290",
+        "publications": "6658",
+        "deliveries": "9987",
+        "subscriber_rejections": "3329",
+        "payload_checks": "9987",
+        "resources_registered": "6658",
+        "borrows": "13316",
+        "lease_releases": "9987",
+        "transfers": "3329",
+        "retire_denied": "3329",
+        "retired": "3329",
+        "reclaims": "6658",
+        "reclaim_retries": "3329",
+        "client_steps": "23303",
+        "server_steps": "29961",
+        "client_cycles": "252472332",
+        "server_cycles": "0",
+        "lock_cycles": "511763",
+        "max_step_cycles": "33381",
+        "fault_line": "0",
+        "workload_bytes": "8232",
+        "client_stack_capacity": "16384",
+        "client_stack_unused": "11408",
+        "server_stack_capacity": "0",
+        "server_stack_unused": "0",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.0027960854803275414,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 482,
+            "p95": 499,
+            "p99": 499,
+            "max": 554
+          },
+          "native_queue_cycles": {
+            "p50": 239,
+            "p95": 249,
+            "p99": 251,
+            "max": 282
+          },
+          "endpoint_cycles": {
+            "p50": 257,
+            "p95": 270,
+            "p99": 270,
+            "max": 346
+          },
+          "native_notify_cycles": {
+            "p50": 40,
+            "p95": 58,
+            "p99": 58,
+            "max": 85
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 125396,
+          "p95": 130930,
+          "p99": 130963,
+          "max": 130990
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2089,
+            "p95": 2116,
+            "p99": 2259,
+            "max": 2259
+          },
+          "one_delivery_one_full": {
+            "p50": 1270,
+            "p95": 1281,
+            "p99": 1306,
+            "max": 1306
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 6658,
+          "rpc_cycles": 852645918,
+          "rpc_max_cycles": 131047,
+          "rpc_max_ticks": 2,
+          "fanout_count": 6658,
+          "fanout_cycles": 11172515,
+          "fanout_max_cycles": 2259,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 665.8,
+          "represented_shared_buffer_deliveries": 998.7,
+          "represented_shared_buffer_bytes_validated": 63916.8,
+          "unique_payload_bytes_generated": 21305.6
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1704448,
+          "rpc_local_framing_completion_collection_including_full_attempt": 605878,
+          "publication_descriptor_send_receive": 798960,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.39448801875,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "qualification_error": null,
+      "flash_exit": 0,
+      "elapsed_s": 15.697119244025089,
+      "uart_bytes": 39551,
+      "end_utc": "2026-12-12T13:15:16.956486+00:00",
+      "uart_sha256": "04a4336a60830056cb0881922f7febfcdb595fd5e3a330a1d4a37c29d66c3eef"
+    },
+    "combined": {
+      "irq_callbacks": 9987,
+      "timer_callbacks": 9987,
+      "work_cancelled": 1,
+      "dispatches": 53264,
+      "reservation_cancels": 3329,
+      "buffer_full": 3329,
+      "zero_copy_reclaims": 3329,
+      "resource_full": 3329,
+      "typed_length_rejections": 3329,
+      "typed_decodes": 9987,
+      "typed_encode_bytes": 213056,
+      "typed_decode_bytes": 579246,
+      "histograms": {
+        "rpc_ticks": [
+          0,
+          0,
+          6658,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_both_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3326,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_partial_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3329,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logical_recovery": {
+        "accepted": 5,
+        "replied": 2,
+        "cancelled": 1,
+        "expired": 1,
+        "transport_failed": 1,
+        "collected": 5,
+        "duplicate_takes_rejected": 5,
+        "stale_responses_rejected": 1,
+        "requests_drained": 5,
+        "generations": 2,
+        "fault_line": 0,
+        "executor_callbacks": 1,
+        "cycles": 10271
+      }
+    },
+    "symbol_audit": {
+      "firmware_sha256": "240c8d216158056c74ccb5d64a48736d9641fbd1347dff610925f3eb8c47bd12",
+      "allocation_exception_atomic_symbols_for_review": [],
+      "scope": "Linked inventory. Absence does not rule out custom/inlined allocation; stack reservations and watermark require separate evidence."
+    },
+    "capture_path": "/tmp/aether-final-b/accepted-baremetal-run",
+    "uart_sha256": "04a4336a60830056cb0881922f7febfcdb595fd5e3a330a1d4a37c29d66c3eef",
+    "source_archive_verified": true,
+    "verifier_sha256": "12fc229a36fb25d3865b70342db0f602972d4538e0eb22835aa94abf59d38734",
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  31808\t      0\t  77280\t 109088\t  1aa20\t/tmp/aether-final-b/accepted-baremetal/build/firmware/aether_h743\n",
+    "all_sample_histogram_quantile_bounds": {
+      "rpc_ticks": {
+        "p50": [
+          2,
+          3
+        ],
+        "p95": [
+          2,
+          3
+        ],
+        "p99": [
+          2,
+          3
+        ]
+      },
+      "fanout_both_cycles": {
+        "p50": [
+          2048,
+          4095
+        ],
+        "p95": [
+          2048,
+          4095
+        ],
+        "p99": [
+          2048,
+          4095
+        ]
+      },
+      "fanout_partial_cycles": {
+        "p50": [
+          1024,
+          2047
+        ],
+        "p95": [
+          1024,
+          2047
+        ],
+        "p99": [
+          1024,
+          2047
+        ]
+      }
+    }
+  },
+  "freertos": {
+    "manifest": {
+      "platform": "freertos",
+      "cache_requested": true,
+      "duration_seconds": 10,
+      "development": false,
+      "commands": [
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "-S",
+          "/tmp/aether-final-b/accepted-freertos/build/source/qualification/physical/h743/platforms",
+          "-B",
+          "/tmp/aether-final-b/accepted-freertos/build/firmware",
+          "-DAETHER_H743_DURATION_SECONDS=10",
+          "-DAETHER_H743_REVISION=a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+          "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-b/accepted-freertos/build/source/qualification/physical/h743/platforms/common/toolchain.cmake",
+          "-DCMAKE_BUILD_TYPE=MinSizeRel",
+          "-DAETHER_H743_PLATFORM=freertos",
+          "-DFREERTOS_KERNEL_DIR=/tmp/aether-final-b/accepted-freertos/build/freertos",
+          "-DH743_ENABLE_CACHE=ON",
+          "-DCMSIS_DIR=/tmp/aether-final-b/accepted-freertos/build/cmsis"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--build",
+          "/tmp/aether-final-b/accepted-freertos/build/firmware",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+          "/tmp/aether-final-b/accepted-freertos/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+          "-S",
+          "/tmp/aether-final-b/accepted-freertos/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "--version"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--version"
+        ]
+      ],
+      "dependencies": {
+        "cmsis": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis",
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        },
+        "freertos": {
+          "repository": "/home/mrumoy/sandbox/embedded/rtos/FreeRTOS/FreeRTOS/Source",
+          "revision": "6cd736cfeb90ad31223c3c74eb17be6c454863f8",
+          "archive_sha256": "606a40a437b372a2269a95b549b36e9172bec85712d7de30299bd2088727c1a4"
+        }
+      },
+      "hardware_access": false,
+      "cpu_profile": false,
+      "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "source_archive_sha256": "a9683ea6a93abbfaab744de6ce652a7cbacce2725948be9c982c7f4f863e9fc5",
+      "binary": {
+        "path": "/tmp/aether-final-b/accepted-freertos/build/firmware/aether_h743",
+        "sha256": "863f5ddb687a942694666b03e0e81ceccf81497a121d0704d9d4190272346cbe"
+      },
+      "vector_audit": {
+        "Reset_Handler": "0x8000631",
+        "Fault_Handler": "0x80006c1",
+        "SysTick_Handler": "0x8003fa1",
+        "PendSV_Handler": "0x8003e75",
+        "SVC_Handler": "0x8003e2d"
+      },
+      "hex": {
+        "path": "/tmp/aether-final-b/accepted-freertos/build/firmware/aether_h743.hex",
+        "sha256": "b4c6932b02b31d503116f2bebe8bb29159a77c90a45381fe9d9edcf2778837fe"
+      },
+      "result": "BUILD_PASS_NOT_PHYSICAL_EXECUTION",
+      "source_packages": {
+        "aether": [
+          "0.1.0",
+          "9f37b5f2a7fd3259cec2881eaed15ce9d5be3a16",
+          "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2"
+        ],
+        "aeolus": [
+          "0.1.1",
+          "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+          "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c"
+        ],
+        "ouroboros": [
+          "2.0.0",
+          "a5898f9649e13f479b29794aad7531c5f0e270c9",
+          "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073"
+        ]
+      },
+      "fixture_inventory_sha256": "ce5f827628eef028c7f234c323efb99f2f9ee134116b83a0b49d1d81b12c2121",
+      "fixture_identity": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "baseline_fixture_commit": "5d088f0"
+    },
+    "result": {
+      "terminal_expected": true,
+      "flash_verified": true,
+      "host_workload_elapsed_s": 10.122155094984919,
+      "minimum_wall_seconds": 0,
+      "failure_marker": false,
+      "qualification": {
+        "platform": "freertos",
+        "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10097",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1135",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11353",
+        "isr_notifications": "1135",
+        "cpu_tick_samples": "10112",
+        "cpu_idle_tick_samples": "9986",
+        "cpu_nonidle_ppm": "12460",
+        "rounds": "3329",
+        "submitted": "13316",
+        "handlers": "13316",
+        "responded": "6658",
+        "cancelled": "3329",
+        "expired": "3329",
+        "late": "6658",
+        "request_full": "3329",
+        "response_full": "3329",
+        "response_retries": "3329",
+        "short_outputs": "6658",
+        "endpoint_registrations": "6658",
+        "endpoint_removals": "6658",
+        "stale_endpoints": "6658",
+        "coalesced": "3329",
+        "native_signals": "33290",
+        "publications": "6658",
+        "deliveries": "9987",
+        "subscriber_rejections": "3329",
+        "payload_checks": "9987",
+        "resources_registered": "6658",
+        "borrows": "13316",
+        "lease_releases": "9987",
+        "transfers": "3329",
+        "retire_denied": "3329",
+        "retired": "3329",
+        "reclaims": "6658",
+        "reclaim_retries": "3329",
+        "client_steps": "23303",
+        "server_steps": "29961",
+        "client_cycles": "269291834",
+        "server_cycles": "0",
+        "lock_cycles": "3969920",
+        "max_step_cycles": "33965",
+        "fault_line": "0",
+        "workload_bytes": "8232",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "3212",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "8036",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.012460443037974684,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 490,
+            "p95": 500,
+            "p99": 715,
+            "max": 1880
+          },
+          "native_queue_cycles": {
+            "p50": 460,
+            "p95": 481,
+            "p99": 481,
+            "max": 499
+          },
+          "endpoint_cycles": {
+            "p50": 596,
+            "p95": 606,
+            "p99": 608,
+            "max": 679
+          },
+          "native_notify_cycles": {
+            "p50": 369,
+            "p95": 387,
+            "p99": 573,
+            "max": 580
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 3,
+          "max": 3
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 128493,
+          "p95": 134592,
+          "p99": 134821,
+          "max": 136406
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2121,
+            "p95": 2179,
+            "p99": 2246,
+            "max": 2246
+          },
+          "one_delivery_one_full": {
+            "p50": 1281,
+            "p95": 1305,
+            "p99": 1307,
+            "max": 1307
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 6658,
+          "rpc_cycles": 866558397,
+          "rpc_max_cycles": 6348645,
+          "rpc_max_ticks": 99,
+          "fanout_count": 6658,
+          "fanout_cycles": 11360031,
+          "fanout_max_cycles": 2246,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 659.4037833019709,
+          "represented_shared_buffer_deliveries": 989.1056749529564,
+          "represented_shared_buffer_bytes_validated": 63302.76319698921,
+          "unique_payload_bytes_generated": 21100.921065663068
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1704448,
+          "rpc_local_framing_completion_collection_including_full_attempt": 605878,
+          "publication_descriptor_send_receive": 798960,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.41672624603842723,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "qualification_error": null,
+      "flash_exit": 0,
+      "elapsed_s": 15.8799522559857,
+      "uart_bytes": 40791,
+      "end_utc": "2026-12-12T13:16:10.371687+00:00",
+      "uart_sha256": "210c9a63b3a8ed52ce8fba20c3da3f7f616cbb95372141c77936ca75468f94af"
+    },
+    "combined": {
+      "irq_callbacks": 9987,
+      "timer_callbacks": 9988,
+      "work_cancelled": 1,
+      "dispatches": 53264,
+      "reservation_cancels": 3329,
+      "buffer_full": 3329,
+      "zero_copy_reclaims": 3329,
+      "resource_full": 3329,
+      "typed_length_rejections": 3329,
+      "typed_decodes": 9987,
+      "typed_encode_bytes": 213056,
+      "typed_decode_bytes": 579246,
+      "histograms": {
+        "rpc_ticks": [
+          0,
+          0,
+          6656,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_both_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3329,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_partial_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3329,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logical_recovery": {
+        "accepted": 5,
+        "replied": 2,
+        "cancelled": 1,
+        "expired": 1,
+        "transport_failed": 1,
+        "collected": 5,
+        "duplicate_takes_rejected": 5,
+        "stale_responses_rejected": 1,
+        "requests_drained": 5,
+        "generations": 2,
+        "fault_line": 0,
+        "executor_callbacks": 1,
+        "cycles": 10376
+      }
+    },
+    "symbol_audit": {
+      "firmware_sha256": "863f5ddb687a942694666b03e0e81ceccf81497a121d0704d9d4190272346cbe",
+      "allocation_exception_atomic_symbols_for_review": [],
+      "scope": "Linked inventory. Absence does not rule out custom/inlined allocation; stack reservations and watermark require separate evidence."
+    },
+    "capture_path": "/tmp/aether-final-b/accepted-freertos-run",
+    "uart_sha256": "210c9a63b3a8ed52ce8fba20c3da3f7f616cbb95372141c77936ca75468f94af",
+    "source_archive_verified": true,
+    "verifier_sha256": "12fc229a36fb25d3865b70342db0f602972d4538e0eb22835aa94abf59d38734",
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  39837\t      8\t  97768\t 137613\t  2198d\t/tmp/aether-final-b/accepted-freertos/build/firmware/aether_h743\n",
+    "all_sample_histogram_quantile_bounds": {
+      "rpc_ticks": {
+        "p50": [
+          2,
+          3
+        ],
+        "p95": [
+          2,
+          3
+        ],
+        "p99": [
+          2,
+          3
+        ]
+      },
+      "fanout_both_cycles": {
+        "p50": [
+          2048,
+          4095
+        ],
+        "p95": [
+          2048,
+          4095
+        ],
+        "p99": [
+          2048,
+          4095
+        ]
+      },
+      "fanout_partial_cycles": {
+        "p50": [
+          1024,
+          2047
+        ],
+        "p95": [
+          1024,
+          2047
+        ],
+        "p99": [
+          1024,
+          2047
+        ]
+      }
+    }
+  },
+  "threadx": {
+    "manifest": {
+      "platform": "threadx",
+      "cache_requested": true,
+      "duration_seconds": 10,
+      "development": false,
+      "commands": [
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "-S",
+          "/tmp/aether-final-b/accepted-threadx/build/source/qualification/physical/h743/platforms",
+          "-B",
+          "/tmp/aether-final-b/accepted-threadx/build/firmware",
+          "-DAETHER_H743_DURATION_SECONDS=10",
+          "-DAETHER_H743_REVISION=a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+          "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-b/accepted-threadx/build/source/qualification/physical/h743/platforms/common/toolchain.cmake",
+          "-DCMAKE_BUILD_TYPE=MinSizeRel",
+          "-DAETHER_H743_PLATFORM=threadx",
+          "-DTHREADX_DIR=/tmp/aether-final-b/accepted-threadx/build/threadx",
+          "-DH743_ENABLE_CACHE=ON",
+          "-DCMSIS_DIR=/tmp/aether-final-b/accepted-threadx/build/cmsis"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--build",
+          "/tmp/aether-final-b/accepted-threadx/build/firmware",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+          "/tmp/aether-final-b/accepted-threadx/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+          "-S",
+          "/tmp/aether-final-b/accepted-threadx/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "--version"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--version"
+        ]
+      ],
+      "dependencies": {
+        "cmsis": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis",
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        },
+        "threadx": {
+          "repository": "/home/mrumoy/sandbox/embedded/rtos/threadx",
+          "revision": "4b6e8100d932a3a67b34c6eb17f84f3bffb9e2ae",
+          "archive_sha256": "a3acb0b5bfa6ecf9fa4c63460d1de1786dc81258920baafb25607c27bbce824c"
+        }
+      },
+      "hardware_access": false,
+      "cpu_profile": false,
+      "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "source_archive_sha256": "a9683ea6a93abbfaab744de6ce652a7cbacce2725948be9c982c7f4f863e9fc5",
+      "binary": {
+        "path": "/tmp/aether-final-b/accepted-threadx/build/firmware/aether_h743",
+        "sha256": "c6afcccf8286e23ecdf020ff3ef8df228aa6ddefcc3cf27a68a718b7201d1292"
+      },
+      "vector_audit": {
+        "Reset_Handler": "0x8000655",
+        "Fault_Handler": "0x80006e5",
+        "SysTick_Handler": "0x8000617",
+        "PendSV_Handler": "0x800247d"
+      },
+      "hex": {
+        "path": "/tmp/aether-final-b/accepted-threadx/build/firmware/aether_h743.hex",
+        "sha256": "8c410fb774b99b7d4bedcb0c941ea8b83e6040d3e28c11022460f7d6eb3cf473"
+      },
+      "result": "BUILD_PASS_NOT_PHYSICAL_EXECUTION",
+      "source_packages": {
+        "aether": [
+          "0.1.0",
+          "9f37b5f2a7fd3259cec2881eaed15ce9d5be3a16",
+          "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2"
+        ],
+        "aeolus": [
+          "0.1.1",
+          "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+          "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c"
+        ],
+        "ouroboros": [
+          "2.0.0",
+          "a5898f9649e13f479b29794aad7531c5f0e270c9",
+          "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073"
+        ]
+      },
+      "fixture_inventory_sha256": "ce5f827628eef028c7f234c323efb99f2f9ee134116b83a0b49d1d81b12c2121",
+      "fixture_identity": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "baseline_fixture_commit": "5d088f0"
+    },
+    "result": {
+      "terminal_expected": true,
+      "flash_verified": true,
+      "host_workload_elapsed_s": 10.126041669980623,
+      "minimum_wall_seconds": 0,
+      "failure_marker": false,
+      "qualification": {
+        "platform": "threadx",
+        "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10099",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1135",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11353",
+        "isr_notifications": "1135",
+        "cpu_tick_samples": "10114",
+        "cpu_idle_tick_samples": "9988",
+        "cpu_nonidle_ppm": "12457",
+        "rounds": "3330",
+        "submitted": "13320",
+        "handlers": "13320",
+        "responded": "6660",
+        "cancelled": "3330",
+        "expired": "3330",
+        "late": "6660",
+        "request_full": "3330",
+        "response_full": "3330",
+        "response_retries": "3330",
+        "short_outputs": "6660",
+        "endpoint_registrations": "6660",
+        "endpoint_removals": "6660",
+        "stale_endpoints": "6660",
+        "coalesced": "3330",
+        "native_signals": "33300",
+        "publications": "6660",
+        "deliveries": "9990",
+        "subscriber_rejections": "3330",
+        "payload_checks": "9990",
+        "resources_registered": "6660",
+        "borrows": "13320",
+        "lease_releases": "9990",
+        "transfers": "3330",
+        "retire_denied": "3330",
+        "retired": "3330",
+        "reclaims": "6660",
+        "reclaim_retries": "3330",
+        "client_steps": "23310",
+        "server_steps": "29970",
+        "client_cycles": "265976393",
+        "server_cycles": "0",
+        "lock_cycles": "2878334",
+        "max_step_cycles": "48180",
+        "fault_line": "0",
+        "workload_bytes": "8232",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "3188",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "8028",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.012457979038955902,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 481,
+            "p95": 492,
+            "p99": 571,
+            "max": 767
+          },
+          "native_queue_cycles": {
+            "p50": 239,
+            "p95": 249,
+            "p99": 383,
+            "max": 510
+          },
+          "endpoint_cycles": {
+            "p50": 365,
+            "p95": 367,
+            "p99": 505,
+            "max": 632
+          },
+          "native_notify_cycles": {
+            "p50": 142,
+            "p95": 142,
+            "p99": 145,
+            "max": 157
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 3,
+          "max": 3
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 130243,
+          "p95": 131554,
+          "p99": 138742,
+          "max": 144655
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2211,
+            "p95": 2238,
+            "p99": 2309,
+            "max": 2309
+          },
+          "one_delivery_one_full": {
+            "p50": 1270,
+            "p95": 1274,
+            "p99": 1277,
+            "max": 1277
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 6660,
+          "rpc_cycles": 864836310,
+          "rpc_max_cycles": 6305103,
+          "rpc_max_ticks": 98,
+          "fanout_count": 6660,
+          "fanout_cycles": 11596154,
+          "fanout_max_cycles": 2309,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 659.4712347757204,
+          "represented_shared_buffer_deliveries": 989.2068521635805,
+          "represented_shared_buffer_bytes_validated": 63309.23853846915,
+          "unique_payload_bytes_generated": 21103.079512823053
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1704960,
+          "rpc_local_framing_completion_collection_including_full_attempt": 606060,
+          "publication_descriptor_send_receive": 799200,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.4115141242325973,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "qualification_error": null,
+      "flash_exit": 0,
+      "elapsed_s": 15.88590376090724,
+      "uart_bytes": 40786,
+      "end_utc": "2026-12-12T13:16:26.401735+00:00",
+      "uart_sha256": "6a8b92d1f5dee22c2bb3a9b68094e8c09856d795ed8d8f47b6d91c5fe8067a42"
+    },
+    "combined": {
+      "irq_callbacks": 9990,
+      "timer_callbacks": 9991,
+      "work_cancelled": 1,
+      "dispatches": 53280,
+      "reservation_cancels": 3330,
+      "buffer_full": 3330,
+      "zero_copy_reclaims": 3330,
+      "resource_full": 3330,
+      "typed_length_rejections": 3330,
+      "typed_decodes": 9990,
+      "typed_encode_bytes": 213120,
+      "typed_decode_bytes": 579420,
+      "histograms": {
+        "rpc_ticks": [
+          0,
+          0,
+          6658,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_both_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3330,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_partial_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3330,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logical_recovery": {
+        "accepted": 5,
+        "replied": 2,
+        "cancelled": 1,
+        "expired": 1,
+        "transport_failed": 1,
+        "collected": 5,
+        "duplicate_takes_rejected": 5,
+        "stale_responses_rejected": 1,
+        "requests_drained": 5,
+        "generations": 2,
+        "fault_line": 0,
+        "executor_callbacks": 1,
+        "cycles": 10266
+      }
+    },
+    "symbol_audit": {
+      "firmware_sha256": "c6afcccf8286e23ecdf020ff3ef8df228aa6ddefcc3cf27a68a718b7201d1292",
+      "allocation_exception_atomic_symbols_for_review": [],
+      "scope": "Linked inventory. Absence does not rule out custom/inlined allocation; stack reservations and watermark require separate evidence."
+    },
+    "capture_path": "/tmp/aether-final-b/accepted-threadx-run",
+    "uart_sha256": "6a8b92d1f5dee22c2bb3a9b68094e8c09856d795ed8d8f47b6d91c5fe8067a42",
+    "source_archive_verified": true,
+    "verifier_sha256": "12fc229a36fb25d3865b70342db0f602972d4538e0eb22835aa94abf59d38734",
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  39644\t      8\t  95880\t 135532\t  2116c\t/tmp/aether-final-b/accepted-threadx/build/firmware/aether_h743\n",
+    "all_sample_histogram_quantile_bounds": {
+      "rpc_ticks": {
+        "p50": [
+          2,
+          3
+        ],
+        "p95": [
+          2,
+          3
+        ],
+        "p99": [
+          2,
+          3
+        ]
+      },
+      "fanout_both_cycles": {
+        "p50": [
+          2048,
+          4095
+        ],
+        "p95": [
+          2048,
+          4095
+        ],
+        "p99": [
+          2048,
+          4095
+        ]
+      },
+      "fanout_partial_cycles": {
+        "p50": [
+          1024,
+          2047
+        ],
+        "p95": [
+          1024,
+          2047
+        ],
+        "p99": [
+          1024,
+          2047
+        ]
+      }
+    }
+  },
+  "zephyr": {
+    "manifest": {
+      "platform": "zephyr",
+      "cache_requested": true,
+      "duration_seconds": 10,
+      "development": false,
+      "commands": [
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "-S",
+          "/tmp/aether-final-b/accepted-zephyr/build/source/qualification/physical/h743/platforms/zephyr",
+          "-B",
+          "/tmp/aether-final-b/accepted-zephyr/build/firmware",
+          "-DAETHER_H743_DURATION_SECONDS=10",
+          "-DAETHER_H743_REVISION=a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+          "-DBOARD=aether_h743",
+          "-DBUILD_VERSION=4c6971ba90a3231092758d876d03f8d73b41554e",
+          "-DPython3_EXECUTABLE=/home/mrumoy/sandbox/embedded/stm32f407-zephyr/.venv/bin/python3",
+          "-DDTC=/nix/store/gmrsn4zmv9slvywpqwi2f5pikw29612a-dtc-1.7.2/bin/dtc",
+          "-DZEPHYR_MODULES=/tmp/aether-final-b/accepted-zephyr/build/cmsis;/tmp/aether-final-b/accepted-zephyr/build/cmsis_6;/tmp/aether-final-b/accepted-zephyr/build/hal_stm32",
+          "-DEXTRA_CONF_FILE=/tmp/aether-final-b/accepted-zephyr/build/source/qualification/physical/h743/platforms/zephyr/cache.conf"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--build",
+          "/tmp/aether-final-b/accepted-zephyr/build/firmware",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/nix/store/8im8fi1g72flhxjqarv43ykdcdjcl5sw-gcc-arm-embedded-15.3.rel1/bin/arm-none-eabi-size",
+          "/tmp/aether-final-b/accepted-zephyr/build/firmware/zephyr/zephyr.elf"
+        ],
+        [
+          "/nix/store/8im8fi1g72flhxjqarv43ykdcdjcl5sw-gcc-arm-embedded-15.3.rel1/bin/arm-none-eabi-nm",
+          "-S",
+          "/tmp/aether-final-b/accepted-zephyr/build/firmware/zephyr/zephyr.elf"
+        ],
+        [
+          "/nix/store/8im8fi1g72flhxjqarv43ykdcdjcl5sw-gcc-arm-embedded-15.3.rel1/bin/arm-none-eabi-gcc",
+          "--version"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--version"
+        ]
+      ],
+      "dependencies": {
+        "cmsis": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis",
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        },
+        "cmsis_6": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis_6",
+          "revision": "b2dfbe1a20bbd49c2d2c605073799671074bbb30",
+          "archive_sha256": "fb97ba322ad405ac9fa2d41ec805fc1af62b7074f34a9822c11125178785d8a3"
+        },
+        "hal_stm32": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/stm32",
+          "revision": "02baa06ccea3304d1f65ec6550c68e5e300fcc58",
+          "archive_sha256": "4d695e91a1eb472f1fa18020da0da4cdc4625a3d46b17e78abb8a6a53a02b6d1"
+        },
+        "zephyr": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/zephyr",
+          "revision": "4c6971ba90a3231092758d876d03f8d73b41554e",
+          "archive_sha256": "c4a2487e5c08606bb639f5311df1cf96b63b7a2ef4ac2386506439b82e03e1b1"
+        }
+      },
+      "hardware_access": false,
+      "cpu_profile": false,
+      "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "source_archive_sha256": "a9683ea6a93abbfaab744de6ce652a7cbacce2725948be9c982c7f4f863e9fc5",
+      "binary": {
+        "path": "/tmp/aether-final-b/accepted-zephyr/build/firmware/zephyr/zephyr.elf",
+        "sha256": "a8974e80aedae08b25a269c617d6c4bdadd19578f845e7bb4101e364a6e5ceff"
+      },
+      "hex": {
+        "path": "/tmp/aether-final-b/accepted-zephyr/build/firmware/zephyr/zephyr.hex",
+        "sha256": "9b982ecbb3f7b9c594b122d889f940f73157a1efba85e0e6854f1331726d96be"
+      },
+      "result": "BUILD_PASS_NOT_PHYSICAL_EXECUTION",
+      "source_packages": {
+        "aether": [
+          "0.1.0",
+          "9f37b5f2a7fd3259cec2881eaed15ce9d5be3a16",
+          "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2"
+        ],
+        "aeolus": [
+          "0.1.1",
+          "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+          "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c"
+        ],
+        "ouroboros": [
+          "2.0.0",
+          "a5898f9649e13f479b29794aad7531c5f0e270c9",
+          "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073"
+        ]
+      },
+      "fixture_inventory_sha256": "ce5f827628eef028c7f234c323efb99f2f9ee134116b83a0b49d1d81b12c2121",
+      "fixture_identity": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "baseline_fixture_commit": "5d088f0"
+    },
+    "result": {
+      "terminal_expected": true,
+      "flash_verified": true,
+      "host_workload_elapsed_s": 10.123675349983387,
+      "minimum_wall_seconds": 0,
+      "failure_marker": false,
+      "qualification": {
+        "platform": "zephyr",
+        "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10098",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "1135",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11353",
+        "isr_notifications": "1135",
+        "cpu_tick_samples": "10113",
+        "cpu_idle_tick_samples": "9987",
+        "cpu_nonidle_ppm": "12459",
+        "rounds": "1665",
+        "submitted": "6660",
+        "handlers": "6660",
+        "responded": "3330",
+        "cancelled": "1665",
+        "expired": "1665",
+        "late": "3330",
+        "request_full": "1665",
+        "response_full": "1665",
+        "response_retries": "1665",
+        "short_outputs": "3330",
+        "endpoint_registrations": "3330",
+        "endpoint_removals": "3330",
+        "stale_endpoints": "3330",
+        "coalesced": "1665",
+        "native_signals": "16650",
+        "publications": "3330",
+        "deliveries": "4995",
+        "subscriber_rejections": "1665",
+        "payload_checks": "4995",
+        "resources_registered": "3330",
+        "borrows": "6660",
+        "lease_releases": "4995",
+        "transfers": "1665",
+        "retire_denied": "1665",
+        "retired": "1665",
+        "reclaims": "3330",
+        "reclaim_retries": "1665",
+        "client_steps": "11656",
+        "server_steps": "14985",
+        "client_cycles": "132037476",
+        "server_cycles": "0",
+        "lock_cycles": "1730840",
+        "max_step_cycles": "37340",
+        "fault_line": "0",
+        "workload_bytes": "8232",
+        "client_stack_capacity": "8192",
+        "client_stack_unused": "3376",
+        "server_stack_capacity": "8192",
+        "server_stack_unused": "8016",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.012459210916641946,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 517,
+            "p95": 522,
+            "p99": 551,
+            "max": 1054
+          },
+          "native_queue_cycles": {
+            "p50": 409,
+            "p95": 420,
+            "p99": 525,
+            "max": 939
+          },
+          "endpoint_cycles": {
+            "p50": 484,
+            "p95": 493,
+            "p99": 517,
+            "max": 1011
+          },
+          "native_notify_cycles": {
+            "p50": 261,
+            "p95": 268,
+            "p99": 269,
+            "max": 269
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 4,
+          "p95": 4,
+          "p99": 5,
+          "max": 5
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 43437,
+          "p95": 44604,
+          "p99": 44671,
+          "max": 49282
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2169,
+            "p95": 2185,
+            "p99": 2208,
+            "max": 2208
+          },
+          "one_delivery_one_full": {
+            "p50": 1324,
+            "p95": 1331,
+            "p99": 1337,
+            "max": 1337
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 3330,
+          "rpc_cycles": 149850020,
+          "rpc_max_cycles": 6248945,
+          "rpc_max_ticks": 101,
+          "fanout_count": 3330,
+          "fanout_cycles": 5820272,
+          "fanout_max_cycles": 2208,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 329.7682709447415,
+          "represented_shared_buffer_deliveries": 494.6524064171123,
+          "represented_shared_buffer_bytes_validated": 31657.754010695186,
+          "unique_payload_bytes_generated": 10552.584670231729
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 852480,
+          "rpc_local_framing_completion_collection_including_full_attempt": 303030,
+          "publication_descriptor_send_receive": 399600,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.20430635398098634,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "qualification_error": null,
+      "flash_exit": 0,
+      "elapsed_s": 15.981208195909858,
+      "uart_bytes": 40649,
+      "end_utc": "2026-12-12T13:17:16.070539+00:00",
+      "uart_sha256": "5624a09e2d79a03a1d3773fb3730d821a01cad6d7ef4d6e9857074561ac59eaa"
+    },
+    "combined": {
+      "irq_callbacks": 4997,
+      "timer_callbacks": 4997,
+      "work_cancelled": 1,
+      "dispatches": 26641,
+      "reservation_cancels": 1665,
+      "buffer_full": 1665,
+      "zero_copy_reclaims": 1665,
+      "resource_full": 1665,
+      "typed_length_rejections": 1665,
+      "typed_decodes": 4995,
+      "typed_encode_bytes": 106560,
+      "typed_decode_bytes": 289710,
+      "histograms": {
+        "rpc_ticks": [
+          0,
+          0,
+          2,
+          3326,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_both_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1665,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_partial_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1665,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logical_recovery": {
+        "accepted": 5,
+        "replied": 2,
+        "cancelled": 1,
+        "expired": 1,
+        "transport_failed": 1,
+        "collected": 5,
+        "duplicate_takes_rejected": 5,
+        "stale_responses_rejected": 1,
+        "requests_drained": 5,
+        "generations": 2,
+        "fault_line": 0,
+        "executor_callbacks": 1,
+        "cycles": 9386
+      }
+    },
+    "symbol_audit": {
+      "firmware_sha256": "a8974e80aedae08b25a269c617d6c4bdadd19578f845e7bb4101e364a6e5ceff",
+      "allocation_exception_atomic_symbols_for_review": [],
+      "scope": "Linked inventory. Absence does not rule out custom/inlined allocation; stack reservations and watermark require separate evidence."
+    },
+    "capture_path": "/tmp/aether-final-b/accepted-zephyr-run",
+    "uart_sha256": "5624a09e2d79a03a1d3773fb3730d821a01cad6d7ef4d6e9857074561ac59eaa",
+    "source_archive_verified": true,
+    "verifier_sha256": "12fc229a36fb25d3865b70342db0f602972d4538e0eb22835aa94abf59d38734",
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  50668\t    304\t 105669\t 156641\t  263e1\t/tmp/aether-final-b/accepted-zephyr/build/firmware/zephyr/zephyr.elf\n",
+    "all_sample_histogram_quantile_bounds": {
+      "rpc_ticks": {
+        "p50": [
+          4,
+          7
+        ],
+        "p95": [
+          4,
+          7
+        ],
+        "p99": [
+          4,
+          7
+        ]
+      },
+      "fanout_both_cycles": {
+        "p50": [
+          2048,
+          4095
+        ],
+        "p95": [
+          2048,
+          4095
+        ],
+        "p99": [
+          2048,
+          4095
+        ]
+      },
+      "fanout_partial_cycles": {
+        "p50": [
+          1024,
+          2047
+        ],
+        "p95": [
+          1024,
+          2047
+        ],
+        "p99": [
+          1024,
+          2047
+        ]
+      }
+    }
+  },
+  "cpu-baremetal": {
+    "manifest": {
+      "platform": "baremetal",
+      "cache_requested": true,
+      "duration_seconds": 10,
+      "development": false,
+      "commands": [
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "-S",
+          "/tmp/aether-final-b/accepted-cpu-baremetal/build/source/qualification/physical/h743/platforms",
+          "-B",
+          "/tmp/aether-final-b/accepted-cpu-baremetal/build/firmware",
+          "-DAETHER_H743_DURATION_SECONDS=10",
+          "-DAETHER_H743_REVISION=a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+          "-DAETHER_H743_CPU_PROFILE=ON",
+          "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-b/accepted-cpu-baremetal/build/source/qualification/physical/h743/platforms/common/toolchain.cmake",
+          "-DCMAKE_BUILD_TYPE=MinSizeRel",
+          "-DAETHER_H743_PLATFORM=baremetal",
+          "-DH743_ENABLE_CACHE=ON",
+          "-DCMSIS_DIR=/tmp/aether-final-b/accepted-cpu-baremetal/build/cmsis"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--build",
+          "/tmp/aether-final-b/accepted-cpu-baremetal/build/firmware",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-size",
+          "/tmp/aether-final-b/accepted-cpu-baremetal/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-nm",
+          "-S",
+          "/tmp/aether-final-b/accepted-cpu-baremetal/build/firmware/aether_h743"
+        ],
+        [
+          "/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc",
+          "--version"
+        ],
+        [
+          "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+          "--version"
+        ]
+      ],
+      "dependencies": {
+        "cmsis": {
+          "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis",
+          "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+          "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546"
+        }
+      },
+      "hardware_access": false,
+      "cpu_profile": true,
+      "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "source_archive_sha256": "a9683ea6a93abbfaab744de6ce652a7cbacce2725948be9c982c7f4f863e9fc5",
+      "binary": {
+        "path": "/tmp/aether-final-b/accepted-cpu-baremetal/build/firmware/aether_h743",
+        "sha256": "c650dc8636ad8f6857354c57bcd3d87090b85b01b03727a050a007595eb34e37"
+      },
+      "vector_audit": {
+        "Reset_Handler": "0x8000429",
+        "Fault_Handler": "0x80004b9",
+        "SysTick_Handler": "0x8000299"
+      },
+      "hex": {
+        "path": "/tmp/aether-final-b/accepted-cpu-baremetal/build/firmware/aether_h743.hex",
+        "sha256": "913f7e058f091a04af379d91b93fab6dafcbe6624ad494900ab1657679ce2c79"
+      },
+      "result": "BUILD_PASS_NOT_PHYSICAL_EXECUTION",
+      "source_packages": {
+        "aether": [
+          "0.1.0",
+          "9f37b5f2a7fd3259cec2881eaed15ce9d5be3a16",
+          "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2"
+        ],
+        "aeolus": [
+          "0.1.1",
+          "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+          "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c"
+        ],
+        "ouroboros": [
+          "2.0.0",
+          "a5898f9649e13f479b29794aad7531c5f0e270c9",
+          "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073"
+        ]
+      },
+      "fixture_inventory_sha256": "ce5f827628eef028c7f234c323efb99f2f9ee134116b83a0b49d1d81b12c2121",
+      "fixture_identity": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+      "baseline_fixture_commit": "5d088f0"
+    },
+    "result": {
+      "terminal_expected": true,
+      "flash_verified": true,
+      "host_workload_elapsed_s": 10.122275689034723,
+      "minimum_wall_seconds": 0,
+      "failure_marker": false,
+      "qualification": {
+        "platform": "baremetal",
+        "revision": "a6b4c02cfb78eacc4a204980de9539433feb95b9f9806dae385298f7335f95b5",
+        "requested_seconds": "10",
+        "elapsed_ticks": "10099",
+        "tick_hz": "1000",
+        "cpu_hz": "64000000",
+        "timer_events": "11375",
+        "cache_state": "3",
+        "expected_cache_state": "3",
+        "irq_events": "11375",
+        "isr_notifications": "11375",
+        "cpu_tick_samples": "10150",
+        "cpu_idle_tick_samples": "9988",
+        "cpu_nonidle_ppm": "15960",
+        "rounds": "3330",
+        "submitted": "13320",
+        "handlers": "13320",
+        "responded": "6660",
+        "cancelled": "3330",
+        "expired": "3330",
+        "late": "6660",
+        "request_full": "3330",
+        "response_full": "3330",
+        "response_retries": "3330",
+        "short_outputs": "6660",
+        "endpoint_registrations": "6660",
+        "endpoint_removals": "6660",
+        "stale_endpoints": "6660",
+        "coalesced": "3330",
+        "native_signals": "33300",
+        "publications": "6660",
+        "deliveries": "9990",
+        "subscriber_rejections": "3330",
+        "payload_checks": "9990",
+        "resources_registered": "6660",
+        "borrows": "13320",
+        "lease_releases": "9990",
+        "transfers": "3330",
+        "retire_denied": "3330",
+        "retired": "3330",
+        "reclaims": "6660",
+        "reclaim_retries": "3330",
+        "client_steps": "23311",
+        "server_steps": "29970",
+        "client_cycles": "252354027",
+        "server_cycles": "0",
+        "lock_cycles": "472994",
+        "max_step_cycles": "46390",
+        "fault_line": "0",
+        "workload_bytes": "8232",
+        "client_stack_capacity": "16384",
+        "client_stack_unused": "11408",
+        "server_stack_capacity": "0",
+        "server_stack_unused": "0",
+        "wall_duration_scope": "Firmware ticks alone do not establish physical wall duration. Independent host-monotonic START-to-STOP capture and conservative reception margin are required for endurance acceptance.",
+        "cpu_tick_sampled_nonidle_fraction": 0.015960591133004926,
+        "cpu_tick_sample_scope": "Actual SysTick sampled preempted-context residency estimate; not exact CPU utilization. Includes the workload observation window and checkpoint reporting; excludes initial primitive benchmark. Interrupt service time, sample phase aliasing, and 1 ms granularity limit interpretation.",
+        "same_task_cycles_nearest_rank": {
+          "channel_cycles": {
+            "p50": 487,
+            "p95": 505,
+            "p99": 505,
+            "max": 584
+          },
+          "native_queue_cycles": {
+            "p50": 223,
+            "p95": 240,
+            "p99": 247,
+            "max": 267
+          },
+          "endpoint_cycles": {
+            "p50": 262,
+            "p95": 263,
+            "p99": 263,
+            "max": 355
+          },
+          "native_notify_cycles": {
+            "p50": 41,
+            "p95": 52,
+            "p99": 52,
+            "max": 82
+          }
+        },
+        "first_successful_rpc_rtt_ticks_nearest_rank": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 3,
+          "max": 3
+        },
+        "first_successful_rpc_observed_cycles_nearest_rank": {
+          "p50": 130569,
+          "p95": 130847,
+          "p99": 144678,
+          "max": 150208
+        },
+        "first_publish_call_cycles_nearest_rank": {
+          "two_deliveries": {
+            "p50": 2127,
+            "p95": 2180,
+            "p99": 2260,
+            "max": 2260
+          },
+          "one_delivery_one_full": {
+            "p50": 1264,
+            "p95": 1270,
+            "p99": 1302,
+            "max": 1302
+          }
+        },
+        "timing_totals": {
+          "rpc_count": 6660,
+          "rpc_cycles": 864587149,
+          "rpc_max_cycles": 6301393,
+          "rpc_max_ticks": 98,
+          "fanout_count": 6660,
+          "fanout_cycles": 11307942,
+          "fanout_max_cycles": 2260,
+          "rpc_samples": 128,
+          "fanout_samples": 128
+        },
+        "observed_rates_per_second": {
+          "successful_rpc_replies": 659.4712347757204,
+          "represented_shared_buffer_deliveries": 989.2068521635805,
+          "represented_shared_buffer_bytes_validated": 63309.23853846915,
+          "unique_payload_bytes_generated": 21103.079512823053
+        },
+        "source_derived_logical_bytes": {
+          "rpc_channel_send_receive": 1704960,
+          "rpc_local_framing_completion_collection_including_full_attempt": 606060,
+          "publication_descriptor_send_receive": 799200,
+          "publication_payload_copies": 0,
+          "same_task_primitive_channel_per_sample": 64,
+          "same_task_native_queue_per_sample": 64
+        },
+        "protected_step_elapsed_cycle_fraction": 0.3904378326443212,
+        "cycle_scope": "Protected step elapsed intervals include instrumentation, interrupt and preemption time; exclude waits, benchmark and UART reporting. This fraction is not CPU utilization. Lock acquisition intervals can overlap protected steps and are not added. RPC tick spans measure coarse elapsed RTT; observed DWT cycles may stop during sleep and are not an independent wall-time clock. RPC RTT includes inter-task/superloop scheduling and intentional response backpressure; publish-call timing is local synchronous fanout, not remote consumer latency."
+      },
+      "qualification_error": null,
+      "flash_exit": 0,
+      "elapsed_s": 15.882541764061898,
+      "uart_bytes": 41075,
+      "end_utc": "2026-12-12T13:16:42.423811+00:00",
+      "uart_sha256": "cd8ae76d8d5381264c7c93bfae28c80a9a20657108b33b8b1816c1f4a820f22e"
+    },
+    "combined": {
+      "irq_callbacks": 9991,
+      "timer_callbacks": 9991,
+      "work_cancelled": 1,
+      "dispatches": 53281,
+      "reservation_cancels": 3330,
+      "buffer_full": 3330,
+      "zero_copy_reclaims": 3330,
+      "resource_full": 3330,
+      "typed_length_rejections": 3330,
+      "typed_decodes": 9990,
+      "typed_encode_bytes": 213120,
+      "typed_decode_bytes": 579420,
+      "histograms": {
+        "rpc_ticks": [
+          0,
+          0,
+          6658,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_both_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3330,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fanout_partial_cycles": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3330,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "logical_recovery": {
+        "accepted": 5,
+        "replied": 2,
+        "cancelled": 1,
+        "expired": 1,
+        "transport_failed": 1,
+        "collected": 5,
+        "duplicate_takes_rejected": 5,
+        "stale_responses_rejected": 1,
+        "requests_drained": 5,
+        "generations": 2,
+        "fault_line": 0,
+        "executor_callbacks": 1,
+        "cycles": 10342
+      }
+    },
+    "symbol_audit": {
+      "firmware_sha256": "c650dc8636ad8f6857354c57bcd3d87090b85b01b03727a050a007595eb34e37",
+      "allocation_exception_atomic_symbols_for_review": [],
+      "scope": "Linked inventory. Absence does not rule out custom/inlined allocation; stack reservations and watermark require separate evidence."
+    },
+    "capture_path": "/tmp/aether-final-b/accepted-cpu-baremetal-run",
+    "uart_sha256": "cd8ae76d8d5381264c7c93bfae28c80a9a20657108b33b8b1816c1f4a820f22e",
+    "source_archive_verified": true,
+    "verifier_sha256": "12fc229a36fb25d3865b70342db0f602972d4538e0eb22835aa94abf59d38734",
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  34736\t      8\t  77424\t 112168\t  1b628\t/tmp/aether-final-b/accepted-cpu-baremetal/build/firmware/aether_h743\n",
+    "all_sample_histogram_quantile_bounds": {
+      "rpc_ticks": {
+        "p50": [
+          2,
+          3
+        ],
+        "p95": [
+          2,
+          3
+        ],
+        "p99": [
+          2,
+          3
+        ]
+      },
+      "fanout_both_cycles": {
+        "p50": [
+          2048,
+          4095
+        ],
+        "p95": [
+          2048,
+          4095
+        ],
+        "p99": [
+          2048,
+          4095
+        ]
+      },
+      "fanout_partial_cycles": {
+        "p50": [
+          1024,
+          2047
+        ],
+        "p95": [
+          1024,
+          2047
+        ],
+        "p99": [
+          1024,
+          2047
+        ]
+      }
+    },
+    "native_cpu_profile": [
+      "H743_CPU_PROFILE method=baremetal_wfi_bracket_includes_wake_isr elapsed_us=10086060 ticks=10086 idle_us=5918639 isr_us=0 native_load_permille=-1 valid=1 rcc_cr=49189 rcc_cfgr=0 rcc_d1cfgr=0 rcc_d2cfgr=0 timer_cr1=1 timer_smcr=0 timer_arr=4294967295 timer_psc=63 timer_dier=0 sleep_clock=1 timer_enabled=1 scb_scr=0 idle_us_available=1 isr_us_available=0 nonidle_ppm=413186 read_pairs=32 read_min_us=0 read_max_us=1"
+    ]
+  }
+}

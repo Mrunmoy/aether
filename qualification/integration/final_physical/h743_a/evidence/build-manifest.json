@@ -1,0 +1,84 @@
+{
+  "fixture_revision": "9c159d6ed51e5e154d125df912225d64f28d858c",
+  "fixture_archive_sha256": "d8248f0e672d39653fec11c5fc317ddc7699861f189fe747748c77d63fe1d8e4",
+  "commands": [
+    [
+      "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+      "-S",
+      "/tmp/aether-final-a/frozen-9c159d6/fixture/qualification/integration/final_physical/h743_a/firmware",
+      "-B",
+      "/tmp/aether-final-a/frozen-9c159d6/build",
+      "-DBOARD=aether_h743",
+      "-DBUILD_VERSION=4c6971ba90a3231092758d876d03f8d73b41554e",
+      "-DPython3_EXECUTABLE=/home/mrumoy/sandbox/embedded/stm32f407-zephyr/.venv/bin/python3",
+      "-DDTC=/nix/store/gmrsn4zmv9slvywpqwi2f5pikw29612a-dtc-1.7.2/bin/dtc",
+      "-DAETHER_ROOT=/tmp/aether-final-a/frozen-9c159d6/aether",
+      "-DOUROBOROS_PREFIX=/tmp/aether-final-a/frozen-9c159d6/ouroboros",
+      "-DZEPHYR_MODULES=/tmp/aether-h743-kernels/cmsis;/tmp/aether-h743-kernels/cmsis_6;/tmp/aether-h743-kernels/hal_stm32"
+    ],
+    [
+      "/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake",
+      "--build",
+      "/tmp/aether-final-a/frozen-9c159d6/build",
+      "-j2"
+    ],
+    [
+      "/nix/store/8im8fi1g72flhxjqarv43ykdcdjcl5sw-gcc-arm-embedded-15.3.rel1/bin/arm-none-eabi-gcc",
+      "--version"
+    ],
+    [
+      "/nix/store/8im8fi1g72flhxjqarv43ykdcdjcl5sw-gcc-arm-embedded-15.3.rel1/bin/arm-none-eabi-size",
+      "/tmp/aether-final-a/frozen-9c159d6/build/zephyr/zephyr.elf"
+    ],
+    [
+      "/nix/store/8im8fi1g72flhxjqarv43ykdcdjcl5sw-gcc-arm-embedded-15.3.rel1/bin/arm-none-eabi-nm",
+      "-S",
+      "/tmp/aether-final-a/frozen-9c159d6/build/zephyr/zephyr.elf"
+    ]
+  ],
+  "hardware_access": false,
+  "aether_version": "0.1.0",
+  "ouroboros_version": "2.0.0",
+  "aether_build_kind": "exact published source rebuilt for GCC15.3 softfp Zephyr ABI; not a precompiled archive",
+  "aether": {
+    "archive": "/tmp/aether-v0.1.0-publication/downloads/aether-source-v0.1.0-9f37b5f2a7fd.tar.gz",
+    "sha256": "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2",
+    "checksum_file": "/tmp/aether-v0.1.0-publication/downloads/SHA256SUMS"
+  },
+  "ouroboros": {
+    "archive": "/tmp/ouroboros-v2-verify/ouroboros-v2.0.0.tar.gz",
+    "sha256": "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073",
+    "checksum_file": "/tmp/ouroboros-v2-verify/ouroboros-v2.0.0.tar.gz.sha256"
+  },
+  "kernels": {
+    "zephyr": {
+      "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/zephyr",
+      "revision": "4c6971ba90a3231092758d876d03f8d73b41554e",
+      "archive_sha256": "c4a2487e5c08606bb639f5311df1cf96b63b7a2ef4ac2386506439b82e03e1b1",
+      "verified_files": 42061
+    },
+    "cmsis": {
+      "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis",
+      "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8",
+      "archive_sha256": "227ab297e5c7d388be43e8273af023105ec8231b90a98d8ad99eaf7486e1b546",
+      "verified_files": 56
+    },
+    "cmsis_6": {
+      "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/cmsis_6",
+      "revision": "b2dfbe1a20bbd49c2d2c605073799671074bbb30",
+      "archive_sha256": "fb97ba322ad405ac9fa2d41ec805fc1af62b7074f34a9822c11125178785d8a3",
+      "verified_files": 793
+    },
+    "hal_stm32": {
+      "repository": "/home/mrumoy/sandbox/embedded/stm32f407-zephyr/modules/hal/stm32",
+      "revision": "02baa06ccea3304d1f65ec6550c68e5e300fcc58",
+      "archive_sha256": "4d695e91a1eb472f1fa18020da0da4cdc4625a3d46b17e78abb8a6a53a02b6d1",
+      "verified_files": 8384
+    }
+  },
+  "result": "BUILD_PASS_NOT_PHYSICAL_EXECUTION",
+  "firmware": "/tmp/aether-final-a/frozen-9c159d6/build/zephyr/zephyr.elf",
+  "firmware_sha256": "20e9a1a39716341dbb7b3ce365c38f67143cf24060cd322333ac5ff5f429f7cd",
+  "map_sha256": "5fd16995f689f145628cea148ef27b1ce482f509fbb52cd7130763c0957b0810",
+  "config_sha256": "23422cf8c438248318e6bb201e2e0d5acef43a691df167707db7038ed1c6e45d"
+}

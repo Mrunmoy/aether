@@ -1,4 +1,4 @@
-"""Aether 2.0 bounded C++20, C99 and hosted Python IDL generator."""
+"""Aether bounded C++20, C99 and hosted Python IDL generator."""
 
 from .types import TYPE_MAP
 from .lexer import (

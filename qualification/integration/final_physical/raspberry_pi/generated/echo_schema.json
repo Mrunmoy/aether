@@ -1,0 +1,51 @@
+{
+  "encoding": "aether-core-cpp-v1",
+  "enums": [],
+  "methods": [
+    {
+      "id": 1,
+      "name": "Copy",
+      "request": [
+        {
+          "array_size": null,
+          "max_count": 8,
+          "name": "data",
+          "type": "uint8"
+        }
+      ],
+      "request_minimum_size": 8,
+      "request_size": 16,
+      "response": [
+        {
+          "array_size": null,
+          "max_count": 8,
+          "name": "result",
+          "type": "uint8"
+        }
+      ],
+      "response_minimum_size": 8,
+      "response_size": 16
+    }
+  ],
+  "notifications": [
+    {
+      "contract_id": 9,
+      "fields": [
+        {
+          "array_size": null,
+          "max_count": null,
+          "name": "value",
+          "type": "uint32"
+        }
+      ],
+      "maximum_encoded_size": 10,
+      "minimum_encoded_size": 10,
+      "name": "Note"
+    }
+  ],
+  "schema_version": 3,
+  "service": "Echo",
+  "service_id": 42,
+  "structs": [],
+  "topics": []
+}

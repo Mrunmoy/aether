@@ -1,0 +1,84 @@
+qualification/physical/h743/platforms/baremetal/smoke.cpp:4:11: error: code should be clang-formatted [-Wclang-format-violations]
+int main() { h743_write("AETHER H743 BOARD SMOKE HSI64 USART1 PA9 115200\r\n"); h743_finish(0); }
+          ^
+qualification/physical/h743/platforms/baremetal/smoke.cpp:4:13: error: code should be clang-formatted [-Wclang-format-violations]
+int main() { h743_write("AETHER H743 BOARD SMOKE HSI64 USART1 PA9 115200\r\n"); h743_finish(0); }
+            ^
+qualification/physical/h743/platforms/baremetal/smoke.cpp:4:80: error: code should be clang-formatted [-Wclang-format-violations]
+int main() { h743_write("AETHER H743 BOARD SMOKE HSI64 USART1 PA9 115200\r\n"); h743_finish(0); }
+                                                                               ^
+qualification/physical/h743/platforms/baremetal/smoke.cpp:4:96: error: code should be clang-formatted [-Wclang-format-violations]
+int main() { h743_write("AETHER H743 BOARD SMOKE HSI64 USART1 PA9 115200\r\n"); h743_finish(0); }
+                                                                                               ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:39:44: error: code should be clang-formatted [-Wclang-format-violations]
+#define configKERNEL_INTERRUPT_PRIORITY (15<<4)
+                                           ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:39:46: error: code should be clang-formatted [-Wclang-format-violations]
+#define configKERNEL_INTERRUPT_PRIORITY (15<<4)
+                                             ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:40:48: error: code should be clang-formatted [-Wclang-format-violations]
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY (5<<4)
+                                               ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:40:50: error: code should be clang-formatted [-Wclang-format-violations]
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY (5<<4)
+                                                 ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:41:24: error: code should be clang-formatted [-Wclang-format-violations]
+#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+                       ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:41:27: error: code should be clang-formatted [-Wclang-format-violations]
+#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+                          ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:41:29: error: code should be clang-formatted [-Wclang-format-violations]
+#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+                            ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:41:32: error: code should be clang-formatted [-Wclang-format-violations]
+#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+                               ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:41:38: error: code should be clang-formatted [-Wclang-format-violations]
+#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+                                     ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:41:56: error: code should be clang-formatted [-Wclang-format-violations]
+#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+                                                       ^
+qualification/physical/h743/platforms/freertos/FreeRTOSConfig.h:41:64: error: code should be clang-formatted [-Wclang-format-violations]
+#define configASSERT(x) do { if(!(x)) h743_finish(201); } while(0)
+                                                               ^
+qualification/physical/h743/platforms/profiling/format_test.cpp:2:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "format.hpp"
+^
+qualification/physical/h743/platforms/profiling/format_test.cpp:6:11: error: code should be clang-formatted [-Wclang-format-violations]
+int main() {
+          ^
+qualification/physical/h743/platforms/profiling/format_test.cpp:13:37: error: code should be clang-formatted [-Wclang-format-violations]
+    assert(std::strcmp(output.bytes, "sample max=18446744073709551615 zero=0 native_load_permille=-1") == 0);
+                                    ^
+qualification/physical/h743/platforms/profiling/format_test.cpp:14:24: error: code should be clang-formatted [-Wclang-format-violations]
+    while (output.good) output.character('x');
+                       ^
+qualification/physical/h743/platforms/profiling/profile.h:5:11: error: code should be clang-formatted [-Wclang-format-violations]
+extern "C" {
+          ^
+qualification/physical/h743/platforms/profiling/profile.h:6:7: error: code should be clang-formatted [-Wclang-format-violations]
+#endif
+      ^
+qualification/physical/h743/platforms/profiling/profile.h:7:36: error: code should be clang-formatted [-Wclang-format-violations]
+void h743_profile_clock_init(void);
+                                   ^
+qualification/physical/h743/platforms/profiling/profile.h:8:35: error: code should be clang-formatted [-Wclang-format-violations]
+uint32_t h743_profile_clock(void);
+                                  ^
+qualification/physical/h743/platforms/profiling/profile.h:9:31: error: code should be clang-formatted [-Wclang-format-violations]
+void h743_profile_start(void);
+                              ^
+qualification/physical/h743/platforms/profiling/profile.h:10:30: error: code should be clang-formatted [-Wclang-format-violations]
+void h743_profile_stop(void);
+                             ^
+qualification/physical/h743/platforms/profiling/profile.h:11:32: error: code should be clang-formatted [-Wclang-format-violations]
+void h743_profile_report(void);
+                               ^
+qualification/physical/h743/platforms/profiling/profile.h:12:36: error: code should be clang-formatted [-Wclang-format-violations]
+void h743_profile_wait_enter(void);
+                                   ^
+qualification/physical/h743/platforms/profiling/tx_user.h:5:59: error: code should be clang-formatted [-Wclang-format-violations]
+#define TX_EXECUTION_TIME_SOURCE (*(volatile unsigned long *)0x40000024UL)
+                                                          ^

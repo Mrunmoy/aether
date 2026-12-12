@@ -1,0 +1,9 @@
+{
+  "host": "pi2b",
+  "device": "/dev/serial/by-id/usb-Aether_Aether_H743-A_Qualification_383033510E00170035-if00",
+  "elapsed_ns": 1861838451,
+  "pi_to_usb_bytes": 2367,
+  "usb_to_pi_bytes": 2557,
+  "passed": true,
+  "topology": "Pi -> SSH stdio -> Ubuntu relay -> H743-A native USB CDC"
+}

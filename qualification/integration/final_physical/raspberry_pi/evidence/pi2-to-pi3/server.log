@@ -1,0 +1,3 @@
+REMOTE_METRICS {"published":32,"reclaimed":32,"monotonic_ns":463028691746910,"user_us":5011,"system_us":10023,"maxrss_kib":4464,"audited_allocations":0,"pipeline_bytes":960}
+pipeline_published=32 reclaimed=32 reservation_cancelled=32 full=32 dispatched=32
+calls=32 notifications=8

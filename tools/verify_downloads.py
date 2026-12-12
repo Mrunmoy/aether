@@ -3,6 +3,7 @@
 """Verify actual downloaded release assets and run isolated installed consumers.
 
 Usage: python3 tools/verify_downloads.py DOWNLOAD_DIRECTORY EXACT_SHA OUTPUT_DIRECTORY
+Optional fourth argument is the expected release version (default v0.1.1).
 Requires Linux C/C++, Python/pytest, ARM GNU tools and qemu-system-arm.
 """
 import hashlib
@@ -51,7 +52,8 @@ for line in (assets / 'SHA256SUMS').read_text().splitlines():
     checksums[name] = expected
 assert {p.name for p in assets.iterdir()} == set(checksums) | {'SHA256SUMS'}
 provenance = json.loads((assets / 'provenance.json').read_text())
-assert provenance['commit'] == revision and provenance['version'] == 'v0.1.0'
+expected_version = sys.argv[4] if len(sys.argv) > 4 else 'v0.1.1'
+assert provenance['commit'] == revision and provenance['version'] == expected_version
 source_archive = next(assets.glob('aether-source-*.tar.gz'))
 assert digest(source_archive) == provenance['source_archive_sha256']
 source = out / 'source'
@@ -63,6 +65,7 @@ for sdk in provenance['sdks']:
     extract(assets / sdk['archive'], prefix)
     manifest = json.loads((prefix / 'AETHER_SDK.json').read_text())
     assert manifest == sdk['manifest'] and manifest['commit'] == revision
+    assert manifest['version'] == expected_version
     prefixes[sdk['sdk']] = prefix
 assert set(prefixes) == {'core', 'lite', 'shared', 'linux', 'byte', 'hosted-dev', 'idl', 'python'}
 
@@ -111,6 +114,8 @@ run([sys.executable, '-m', 'pytest', str(source / 'tools/aether_stream/tests'), 
 records.append({'consumer': 'python-stream', 'result': 'passed'})
 arm = json.loads((assets / 'arm-qualification.json').read_text())
 assert arm['source_revision'] == revision
+if expected_version != 'v0.1.0':
+    assert arm['version'] == expected_version
 for profile, data in arm['targets'].items():
     archive = assets / data['archive']
     assert digest(archive) == data['archive_sha256']
@@ -118,6 +123,10 @@ for profile, data in arm['targets'].items():
     extract(archive, prefix)
     manifest = json.loads((prefix / 'share/aether-arm/manifest.json').read_text())
     assert manifest['source_revision'] == revision
+    if expected_version != 'v0.1.0':
+        assert manifest['version'] == expected_version
+    for config in prefix.rglob('*ConfigVersion.cmake'):
+        assert f'set(PACKAGE_VERSION "{expected_version[1:]}")' in config.read_text(), str(config)
     for line in (prefix / 'SHA256SUMS').read_text().splitlines():
         expected, name = line.split('  ', 1)
         path = (prefix / name).resolve()

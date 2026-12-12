@@ -1,0 +1,4 @@
+struct Reading { uint32 sequence; uint32 checksum; };
+service Measurement {
+    [method=1] int Exchange([in] Reading reading, [out] Reading result);
+};

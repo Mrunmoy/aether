@@ -1,0 +1,18 @@
+/tmp/aether-final-pi/pi2b-distributed-final-build.log:2:  Could not find a configuration file for package "ouroboros" that is
+/tmp/aether-final-pi/pi2b-distributed-final-build.log:7:    /tmp/aether-final-physical/install/ouroboros/lib/cmake/ouroboros/ouroborosConfig.cmake, version: 2.0.0 (64bit)
+/tmp/aether-final-pi/pi2b.log:1210:tar: ./lib/cmake/ouroboros/ouroborosConfigVersion.cmake: time stamp 2026-12-10 11:00:00 is 338886.678798924 s in the future
+/tmp/aether-final-pi/pi2b.log:1726:-- Installing: /tmp/aether-final-physical/install/aether/lib/cmake/aether_wire/aether_wireConfigVersion.cmake
+/tmp/aether-final-pi/pi2b.log:1757:-- Installing: /tmp/aether-final-physical/install/aether/lib/cmake/aether_core/aether_coreConfigVersion.cmake
+/tmp/aether-final-pi/pi2b.log:1765:-- Installing: /tmp/aether-final-physical/install/aether/lib/cmake/aether_lite_core/aether_lite_coreConfigVersion.cmake
+/tmp/aether-final-pi/pi2b.log:1780:-- Installing: /tmp/aether-final-physical/install/aether/lib/cmake/aether_shared_memory/aether_shared_memoryConfigVersion.cmake
+/tmp/aether-final-pi/pi2b.log:1791:-- Installing: /tmp/aether-final-physical/install/aether/lib/cmake/aether_linux_ipc/aether_linux_ipcConfigVersion.cmake
+/tmp/aether-final-pi/pi2b.log:1803:-- Installing: /tmp/aether-final-physical/install/aether/lib/cmake/aether_byte_stream/aether_byte_streamConfigVersion.cmake
+/tmp/aether-final-pi/pi2b.log:1875:-- Installing: /tmp/aether-final-physical/install/aeolus/lib/cmake/aeolus/aeolusConfigVersion.cmake
+/tmp/aether-final-pi/pi2b.log:1900:linux_epoll.cpp:(.text._ZN6aeolus14linux_platform13epoll_reactor11wake_bridgeEPv+0x7c): undefined reference to `__atomic_fetch_add_8'
+/tmp/aether-final-pi/pi2b.log:1901:/usr/bin/ld: linux_epoll.cpp:(.text._ZN6aeolus14linux_platform13epoll_reactor11wake_bridgeEPv+0xa8): undefined reference to `__atomic_fetch_add_8'
+/tmp/aether-final-pi/pi2b.log:1903:linux_epoll.cpp:(.text._ZN6aeolus14linux_platform13epoll_reactor4initERNS_8executorEPNS0_13fd_watch_slotEj+0x16c): undefined reference to `__atomic_store_8'
+/tmp/aether-final-pi/pi2b.log:1904:/usr/bin/ld: linux_epoll.cpp:(.text._ZN6aeolus14linux_platform13epoll_reactor4initERNS_8executorEPNS0_13fd_watch_slotEj+0x180): undefined reference to `__atomic_store_8'
+/tmp/aether-final-pi/pi2b.log:1906:linux_epoll.cpp:(.text._ZNK6aeolus14linux_platform13epoll_reactor16wake_error_countEv+0x8): undefined reference to `__atomic_load_8'
+/tmp/aether-final-pi/pi2b.log:1908:linux_epoll.cpp:(.text._ZNK6aeolus14linux_platform13epoll_reactor20wake_coalesced_countEv+0x8): undefined reference to `__atomic_load_8'
+/tmp/aether-final-pi/pi2b.log:1910:linux_epoll.cpp:(.text._ZN6aeolus14linux_platform13epoll_reactor17record_wake_errorEi+0x28): undefined reference to `__atomic_fetch_add_8'
+/tmp/aether-final-pi/pi2b.log:1912:linux_epoll.cpp:(.text._ZN6aeolus14linux_platform13epoll_reactor13drain_eventfdEv+0x8c): undefined reference to `__atomic_fetch_add_8'

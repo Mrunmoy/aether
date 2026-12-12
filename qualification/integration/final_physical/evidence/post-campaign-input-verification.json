@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "inputs": [
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/raspberry_pi/distributed.py",
+      "expected": "abf4aaf06b971f4d789dafa2dddcb1279e4d708b6cdc36c4ab8a3a310d95723d",
+      "actual": "abf4aaf06b971f4d789dafa2dddcb1279e4d708b6cdc36c4ab8a3a310d95723d",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/raspberry_pi/verify.py",
+      "expected": "d1574de27bedf8b6086ff547c9445de0ed6d3ec65b185b181dee0e28d3339086",
+      "actual": "d1574de27bedf8b6086ff547c9445de0ed6d3ec65b185b181dee0e28d3339086",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-pi/generated/echo_core.py",
+      "expected": "327ae8faa70a2f37042b6881a69c2c3ce35eb513213574d907cba7b3054fe358",
+      "actual": "327ae8faa70a2f37042b6881a69c2c3ce35eb513213574d907cba7b3054fe358",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-pi/fixture/CMakeLists.txt",
+      "expected": "2d7d1e6ba1c3feb2edf4ef3320763690d5810cf2017882ab40cc22cf7ea58f7b",
+      "actual": "2d7d1e6ba1c3feb2edf4ef3320763690d5810cf2017882ab40cc22cf7ea58f7b",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-pi/fixture/bridge.cpp",
+      "expected": "a6d0867e356f1d24f25fec4c5266601d40af89966fd84386589dcccfe424711c",
+      "actual": "a6d0867e356f1d24f25fec4c5266601d40af89966fd84386589dcccfe424711c",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-pi/fixture/service.c",
+      "expected": "1d4d7a6bb3e2c8cf13ebb3c85a2de47c81141f940cf275a632be516efc802971",
+      "actual": "1d4d7a6bb3e2c8cf13ebb3c85a2de47c81141f940cf275a632be516efc802971",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-pi/published/tools/aether_stream/__init__.py",
+      "expected": "69ac4db009d22560c962482f5d7a6d6f144bc7817864cc23bc27942e70e1fe96",
+      "actual": "69ac4db009d22560c962482f5d7a6d6f144bc7817864cc23bc27942e70e1fe96",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-pi/published/tools/aether_stream/stream.py",
+      "expected": "e45e0bbd86969a225e25360d866d56bf47d357ed62cf492cec4fe5dcce745e2c",
+      "actual": "e45e0bbd86969a225e25360d866d56bf47d357ed62cf492cec4fe5dcce745e2c",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-v0.1.0-publication/downloads/aether-source-v0.1.0-9f37b5f2a7fd.tar.gz",
+      "expected": "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2",
+      "actual": "b6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-b/assets/aeolus/aeolus-0.1.1-src.tar.gz",
+      "expected": "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c",
+      "actual": "e83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c",
+      "passed": true
+    },
+    {
+      "path": "/tmp/ouroboros-v2-verify/ouroboros-v2.0.0.tar.gz",
+      "expected": "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073",
+      "actual": "df0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-a/frozen-9c159d6/manifest.json",
+      "expected": "a5e82c7a98dd6afe0f2a5ea36d0a6640f3297e8a7499b38f5b12cc4ef129c80b",
+      "actual": "a5e82c7a98dd6afe0f2a5ea36d0a6640f3297e8a7499b38f5b12cc4ef129c80b",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-a/frozen-9c159d6/build/zephyr/zephyr.elf",
+      "expected": "20e9a1a39716341dbb7b3ce365c38f67143cf24060cd322333ac5ff5f429f7cd",
+      "actual": "20e9a1a39716341dbb7b3ce365c38f67143cf24060cd322333ac5ff5f429f7cd",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-a/frozen-9c159d6/build/service/generated/echo_core.py",
+      "expected": "72b7f2f358f2c9a203590a616a6dceabc4d21b3089f92bf1c4ec50db69a5bed4",
+      "actual": "72b7f2f358f2c9a203590a616a6dceabc4d21b3089f92bf1c4ec50db69a5bed4",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-b/accepted-endurance/build/manifest.json",
+      "expected": "6d9ca7c56f1065dd01de812eff521c758f001df05ae4ac385419a15bff078875",
+      "actual": "6d9ca7c56f1065dd01de812eff521c758f001df05ae4ac385419a15bff078875",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-b/accepted-endurance/build/aether.tar",
+      "expected": "a9683ea6a93abbfaab744de6ce652a7cbacce2725948be9c982c7f4f863e9fc5",
+      "actual": "a9683ea6a93abbfaab744de6ce652a7cbacce2725948be9c982c7f4f863e9fc5",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-final-b/accepted-endurance/build/firmware/aether_h743",
+      "expected": "2b94921d9557532438a20e5c9f1b9cc671622b676c8d329f3b732e472ca10d4c",
+      "actual": "2b94921d9557532438a20e5c9f1b9cc671622b676c8d329f3b732e472ca10d4c",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/physical/h743/host/run_board.py",
+      "expected": "fd23a9fc3c7b10f862f1cd4d1d80c66e6624b6d4eccc6946aeb3deca79023a52",
+      "actual": "fd23a9fc3c7b10f862f1cd4d1d80c66e6624b6d4eccc6946aeb3deca79023a52",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/protocol.py",
+      "expected": "c37ead928ea8a3d33a0bfbdb647340ca666452e9af5eb54b0491e139ac0e1f2b",
+      "actual": "c37ead928ea8a3d33a0bfbdb647340ca666452e9af5eb54b0491e139ac0e1f2b",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/build.py",
+      "expected": "df21ea4f1c6ef8be46d3236f812694172472158f99baa8c656d0314137881c86",
+      "actual": "df21ea4f1c6ef8be46d3236f812694172472158f99baa8c656d0314137881c86",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/verify.py",
+      "expected": "4bfc20aefc8b7d1cc4ea81b25ea42dba60dfb260f852070ecd46f5ace4ce1035",
+      "actual": "4bfc20aefc8b7d1cc4ea81b25ea42dba60dfb260f852070ecd46f5ace4ce1035",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/flash_capture.py",
+      "expected": "9bee8a4b70a47c7c22fe462e98f5b608a61f433295bfd45954e7f20782061b72",
+      "actual": "9bee8a4b70a47c7c22fe462e98f5b608a61f433295bfd45954e7f20782061b72",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/run_lane.py",
+      "expected": "b58691613575bb946a6c110739543acd49e2b30c16f9452f0b56736e25f9cda9",
+      "actual": "b58691613575bb946a6c110739543acd49e2b30c16f9452f0b56736e25f9cda9",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/driver.py",
+      "expected": "39330a693ce8de9458e14b533bfcdce4d49888232cd3c21ef9fd05afd316d867",
+      "actual": "39330a693ce8de9458e14b533bfcdce4d49888232cd3c21ef9fd05afd316d867",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_b/verify_combined.py",
+      "expected": "12fc229a36fb25d3865b70342db0f602972d4538e0eb22835aa94abf59d38734",
+      "actual": "12fc229a36fb25d3865b70342db0f602972d4538e0eb22835aa94abf59d38734",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_b/verify_combined_test.py",
+      "expected": "99a24a2861ff46fd0c22202085c7d4a43d19b07f32d3d8467a7599a16395d04a",
+      "actual": "99a24a2861ff46fd0c22202085c7d4a43d19b07f32d3d8467a7599a16395d04a",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_b/build.py",
+      "expected": "9ccbe593f6933f213ed83148c0ef5532fcf8b504a416262cfb4f48c2da05a85c",
+      "actual": "9ccbe593f6933f213ed83148c0ef5532fcf8b504a416262cfb4f48c2da05a85c",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_b/overlay/platforms/build.py",
+      "expected": "ca12abfe570f22bad1e0c0f76025dee35592541d26b8e47de6703154ae4f6528",
+      "actual": "ca12abfe570f22bad1e0c0f76025dee35592541d26b8e47de6703154ae4f6528",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/campaign/supervise.py",
+      "expected": "6ea7556f896d97260d603edd8838feed8480ead8395244d53df2f102890c9fa1",
+      "actual": "6ea7556f896d97260d603edd8838feed8480ead8395244d53df2f102890c9fa1",
+      "passed": true
+    },
+    {
+      "path": "/tmp/aether-h743-physical/qualification/integration/final_physical/campaign/test_supervise.py",
+      "expected": "88cc5193bedc450c282f28af5327d5b01cd1e50e0c468c3b1549fce42b2a7a0a",
+      "actual": "88cc5193bedc450c282f28af5327d5b01cd1e50e0c468c3b1549fce42b2a7a0a",
+      "passed": true
+    }
+  ]
+}

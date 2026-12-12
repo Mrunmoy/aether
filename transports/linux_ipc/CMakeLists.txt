@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_linux_ipc VERSION 0.1.0 LANGUAGES CXX)
+project(aether_linux_ipc VERSION 0.1.1 LANGUAGES CXX)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "aether_linux_ipc requires Linux")
 endif()

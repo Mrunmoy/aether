@@ -74,6 +74,12 @@ jobs:
           tools/build.sh tsan
           python3 -m pip install 'pytest>=7,<9'
           tools/build.sh python
+      - name: Corrected published-package integration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 qualification/integration/current/download.py --output "$RUNNER_TEMP/current-assets"
+          python3 qualification/integration/current/prepare.py --source . --assets "$RUNNER_TEMP/current-assets" --output "$RUNNER_TEMP/current-integration" --aeolus-binary
       - name: Independently configured C99 library
         run: |
           cmake -S protocol -B build/c99-only -DCMAKE_BUILD_TYPE=Release
@@ -105,6 +111,24 @@ jobs:
           sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev qemu-system-arm
       - name: Qualify all five installed ARM SDKs
         run: tools/build.sh package-arm --revision "$GITHUB_SHA" --output "$RUNNER_TEMP/arm"
+      - name: Cross-link corrected ecosystem packages on all ARM profiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 qualification/integration/current/download.py --output "$RUNNER_TEMP/current-assets"
+          mkdir "$RUNNER_TEMP/aeolus" "$RUNNER_TEMP/ouroboros"
+          tar -xzf "$RUNNER_TEMP/current-assets/aeolus-0.1.2-src.tar.gz" -C "$RUNNER_TEMP/aeolus"
+          tar -xzf "$RUNNER_TEMP/current-assets/ouroboros-v2.0.1.tar.gz" -C "$RUNNER_TEMP/ouroboros"
+          python3 qualification/integration/current/cross.py --arm-packages "$RUNNER_TEMP/arm" --aeolus-source "$RUNNER_TEMP/aeolus/aeolus-0.1.2" --ouroboros-prefix "$RUNNER_TEMP/ouroboros" --output "$RUNNER_TEMP/current-cross"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corrected-embedded-integration
+          path: |
+            ${{ runner.temp }}/current-cross/**/commands.log
+            ${{ runner.temp }}/current-cross/result.json
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: arm-sdk-qualification

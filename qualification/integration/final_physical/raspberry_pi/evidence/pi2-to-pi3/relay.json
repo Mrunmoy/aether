@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "host": "pi-2b-01",
+  "completed": 32,
+  "notifications": 8,
+  "sent": 2080,
+  "received": 2212,
+  "client": "pi2b",
+  "server": "pi3b",
+  "topology": "Pi client -> SSH stdio -> Ubuntu relay -> SSH stdio -> Pi server",
+  "elapsed_ns": 1457127917
+}

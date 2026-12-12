@@ -112,11 +112,15 @@ def main():
     source = out / "source"
     source.mkdir()
     run(["tar", "-xzf", source_archive, "-C", source], log)
+    version_match = re.search(r"project\(aether\s+VERSION\s+(\d+\.\d+\.\d+)", (source / "CMakeLists.txt").read_text())
+    if not version_match:
+        raise RuntimeError("missing committed package version")
+    version = "v" + version_match.group(1)
     consumer = (ROOT if args.development_consumer else source) / "tools/package_consumers/arm"
     if not (consumer / "CMakeLists.txt").is_file():
         parser.error("selected revision lacks consumer fixture; commit it or explicitly use --development-consumer")
     consumer_hashes = {str(path.relative_to(consumer)): sha(path) for path in sorted(consumer.rglob("*")) if path.is_file() and "evidence" not in path.parts}
-    report = {"source_revision": revision, "source_archive_sha256": sha(source_archive),
+    report = {"version": version, "source_revision": revision, "source_archive_sha256": sha(source_archive),
               "consumer_source": "working-tree development snapshot" if args.development_consumer else "same exact source archive",
               "consumer_sha256": consumer_hashes, "packager_sha256": sha(Path(__file__).resolve()),
               "compiler_target": run(["arm-none-eabi-gcc", "-dumpmachine"], log).strip(),
@@ -137,7 +141,7 @@ def main():
         metadata = sdk / "share/aether-arm"
         metadata.mkdir(parents=True)
         shutil.copyfile(tc, metadata / "toolchain.cmake")
-        manifest = {"profile": profile, "cpu": cpu, "instruction_mode": mode,
+        manifest = {"version": version, "profile": profile, "cpu": cpu, "instruction_mode": mode,
                     "float_abi": "soft", "system": "Generic", "language": {"core": "C++20", "wire_lite": "C99"},
                     "source_revision": revision, "source_archive_sha256": sha(source_archive),
                     "toolchain_sha256": sha(tc), "compiler": tools["arm-none-eabi-gcc"],

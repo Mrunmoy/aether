@@ -74,6 +74,9 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,6 +95,10 @@ jobs:
           AETHER_PACKAGE_SDKS=core,lite,shared,linux,byte,hosted-dev,idl,python tools/release.sh package --sha "$SELECTED_SHA" --out "$RUNNER_TEMP/package"
           tools/build.sh package-arm --revision "$SELECTED_SHA" --output "$RUNNER_TEMP/arm"
           python3 tools/collect_release.py "$RUNNER_TEMP/package" "$RUNNER_TEMP/arm"
+      - name: Attest every release asset
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: '${{ runner.temp }}/package/*'
       - uses: actions/upload-artifact@v4
         with:
           name: authorized-release-package
@@ -133,6 +140,11 @@ jobs:
           tools/release.sh check --sha "$SELECTED_SHA" --version "$VERSION"
           (cd release-package && sha256sum -c SHA256SUMS)
           python3 -c 'import json,os; p=json.load(open("release-package/provenance.json")); assert p["commit"] == os.environ["SELECTED_SHA"]; assert p["version"] == os.environ["VERSION"]'
+          for asset in release-package/*; do
+            gh attestation verify "$asset" --repo Mrunmoy/aether \
+              --signer-workflow Mrunmoy/aether/.github/workflows/release.yml \
+              --source-digest "$SELECTED_SHA"
+          done
           gh release create "$VERSION" release-package/* \
             --repo Mrunmoy/aether --target "$SELECTED_SHA" \
-            --title "Aether $VERSION — Portable IPC Framework" --latest --notes-file docs/RELEASE_v0.1.0.md
+            --title "Aether $VERSION — Portable IPC Framework" --latest --notes-file "docs/RELEASE_${VERSION}.md"

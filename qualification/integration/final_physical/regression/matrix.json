@@ -1,0 +1,67 @@
+[
+  {
+    "operation": "debug",
+    "returncode": 0,
+    "elapsed_seconds": 3.321178606012836
+  },
+  {
+    "operation": "release",
+    "returncode": 0,
+    "elapsed_seconds": 3.9220522730611265
+  },
+  {
+    "operation": "clang",
+    "returncode": 0,
+    "elapsed_seconds": 5.0246921620564535
+  },
+  {
+    "operation": "sanitizers",
+    "returncode": 0,
+    "elapsed_seconds": 5.124507934087887
+  },
+  {
+    "operation": "consume",
+    "returncode": 0,
+    "elapsed_seconds": 0.8159123789519072
+  },
+  {
+    "operation": "noalloc",
+    "returncode": 0,
+    "elapsed_seconds": 4.023450501030311
+  },
+  {
+    "operation": "examples",
+    "returncode": 0,
+    "elapsed_seconds": 7.129130963003263
+  },
+  {
+    "operation": "ipc",
+    "returncode": 0,
+    "elapsed_seconds": 5.575516758020967
+  },
+  {
+    "operation": "native",
+    "returncode": 0,
+    "elapsed_seconds": 8.132300651981495
+  },
+  {
+    "operation": "hosted",
+    "returncode": 0,
+    "elapsed_seconds": 5.275261853006668
+  },
+  {
+    "operation": "byte-stream",
+    "returncode": 0,
+    "elapsed_seconds": 16.552722225082107
+  },
+  {
+    "operation": "tsan",
+    "returncode": 0,
+    "elapsed_seconds": 11.690672236960381
+  },
+  {
+    "operation": "format",
+    "returncode": 128,
+    "elapsed_seconds": 0.03241738805081695
+  }
+]

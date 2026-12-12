@@ -1,0 +1,78 @@
+{
+  "verification.json": {
+    "original": "/tmp/aether-final-a/final-preflight/verification.json",
+    "sha256": "7a8e180415a5ca0dc8d4c91b69916302023497e964255cb190035c6b22d4c831"
+  },
+  "host-result.json": {
+    "original": "/tmp/aether-final-a/final-preflight/host/result.json",
+    "sha256": "c45047118fedc5f74ff281dd9be2043558e377de4141a08765d36ec6ef8ecf14"
+  },
+  "host-checkpoints.jsonl": {
+    "original": "/tmp/aether-final-a/final-preflight/host/checkpoints.jsonl",
+    "sha256": "7171e51e0ed94eb54864a533c03d1ac3388a900200b3579a1c75a0100083085a"
+  },
+  "host-manifest.json": {
+    "original": "/tmp/aether-final-a/final-preflight/host/manifest.json",
+    "sha256": "fb6b564340d43aa8417ed9406e365b3e5d20e8de2091d93330f47d49badfb9d4"
+  },
+  "lane-manifest.json": {
+    "original": "/tmp/aether-final-a/final-preflight/lane-manifest.json",
+    "sha256": "3fe96cd3427d32d298ca587cf32f0dedfeacc0c769f547154cab4cf16b090802"
+  },
+  "capture-manifest.json": {
+    "original": "/tmp/aether-final-a/final-preflight/capture/manifest.json",
+    "sha256": "afd7d20fd7848a5d6e31c95e8d434c2e2bef582a17ffad3dda30bea6884b0346"
+  },
+  "build-manifest.json": {
+    "original": "/tmp/aether-final-a/final-preflight/capture/build-manifest.json",
+    "sha256": "a5e82c7a98dd6afe0f2a5ea36d0a6640f3297e8a7499b38f5b12cc4ef129c80b"
+  },
+  "raw_uart": {
+    "original": "/tmp/aether-final-a/final-preflight/capture/uart.bin",
+    "sha256": "3886a7704729cf09af29fb840dba25675e62c4799eff4698bf3761ddd2773097",
+    "bytes": 3205,
+    "retained_outside_repository": true
+  },
+  "timestamped_uart": {
+    "original": "/tmp/aether-final-a/final-preflight/capture/uart.jsonl",
+    "sha256": "ec99dffbdd25f5a47a77017ea32610ea860d2cbdc8c9f7826057d4b23b616347",
+    "bytes": 5238,
+    "retained_outside_repository": true
+  },
+  "raw_latency_u64le_ns": {
+    "original": "/tmp/aether-final-a/final-preflight/host/latency-u64le-ns.bin",
+    "sha256": "195b752ea08c3abfd226adf7965f9e9c44b281c3e905311a2f5264c82caf7a2a",
+    "bytes": 95840,
+    "retained_outside_repository": true
+  },
+  "firmware": {
+    "original": "/tmp/aether-final-a/final-preflight/capture/firmware.elf",
+    "sha256": "20e9a1a39716341dbb7b3ce365c38f67143cf24060cd322333ac5ff5f429f7cd",
+    "bytes": 1098896,
+    "retained_outside_repository": true
+  },
+  "flash_log": {
+    "original": "/tmp/aether-final-a/final-preflight/capture/flash.log",
+    "sha256": "3ab3ce36388b468f941ad1534501b2ea32b28eb2b9e4c45bd2b5b4e3c0c2fead",
+    "bytes": 1905,
+    "retained_outside_repository": true
+  },
+  "source_archive": {
+    "original": "/tmp/aether-final-a/frozen-9c159d6/fixture.tar",
+    "sha256": "d8248f0e672d39653fec11c5fc317ddc7699861f189fe747748c77d63fe1d8e4",
+    "bytes": 92160,
+    "retained_outside_repository": true
+  },
+  "initial_flash_backup": {
+    "original": "/tmp/aether-final-a/initial/flash.bin",
+    "sha256": "a73e02566561a9baa7db38705823f607f1758b61b21453a7d0db8185bbca3437",
+    "bytes": 2097152,
+    "retained_outside_repository": true
+  },
+  "unsuccessful_probe_attempt": {
+    "original": "/tmp/aether-final-a/usb-run-02/flash.log",
+    "sha256": "bf519bbc51f0a487c6d43f3bd0afc594904e7982bd189a437033fbdbeafaf142",
+    "bytes": 901,
+    "retained_outside_repository": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "compared_files": {
+    "aether": 134,
+    "aeolus": 13,
+    "ouroboros": 11
+  },
+  "build": "/tmp/aether-final-b/accepted-baremetal",
+  "excluded": "uncompiled evidence directories and Python bytecode, matching snapshot filter",
+  "result": "exact byte match for selected runtime, generator and dependency source/header trees"
+}

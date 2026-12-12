@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /tmp/aether-final-review/reproducible
+Test project /tmp/aether-final-review/reproducible
+    Start 1: published_linux_review
+1/2 Test #1: published_linux_review ...........   Passed    0.19 sec
+    Start 2: independent_wake_faults
+2/2 Test #2: independent_wake_faults ..........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.19 sec

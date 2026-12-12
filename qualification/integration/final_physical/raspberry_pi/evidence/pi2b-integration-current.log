@@ -1,0 +1,70 @@
+CMake Error at CMakeLists.txt:5 (find_package):
+  Could not find a configuration file for package "ouroboros" that is
+  compatible with requested version "2".
+
+  The following configuration files were considered but not accepted:
+
+    /tmp/aether-final-physical/install/ouroboros/lib/cmake/ouroboros/ouroborosConfig.cmake, version: 2.0.0 (64bit)
+
+
+
+-- Configuring incomplete, errors occurred!
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/aether-final-physical/build/integration-current
+[ 50%] Building CXX object CMakeFiles/integration.dir/main.cpp.o
+In file included from /usr/include/c++/14/bits/alloc_traits.h:33,
+                 from /usr/include/c++/14/condition_variable:44,
+                 from /tmp/aether-final-physical/install/aeolus/include/aeolus/platforms/hosted.hpp:10,
+                 from /tmp/aether-final-physical/ipc-fixture/main.cpp:8:
+In function ‘constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = aether::core::rpc_tracker; _Args = {aether::core::message_sender, array<aether::core::pending_request, 8>&}]’,
+    inlined from ‘constexpr void std::_Optional_payload_base<_Tp>::_M_construct(_Args&& ...) [with _Args = {aether::core::message_sender, std::array<aether::core::pending_request, 8>&}; _Tp = aether::core::rpc_tracker]’ at /usr/include/c++/14/optional:274:19,
+    inlined from ‘constexpr void std::_Optional_base_impl<_Tp, _Dp>::_M_construct(_Args&& ...) [with _Args = {aether::core::message_sender, std::array<aether::core::pending_request, 8>&}; _Tp = aether::core::rpc_tracker; _Dp = std::_Optional_base<aether::core::rpc_tracker, false, false>]’ at /usr/include/c++/14/optional:455:52,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<_Tp, _Args ...>), _Tp&> std::optional<_Tp>::emplace(_Args&& ...) [with _Args = {aether::core::message_sender, std::array<aether::core::pending_request, 8>&}; _Tp = aether::core::rpc_tracker]’ at /usr/include/c++/14/optional:916:22,
+    inlined from ‘void {anonymous}::session::_ZN12_GLOBAL__N_17session8progressEv.part.0()’ at /tmp/aether-final-physical/ipc-fixture/main.cpp:452:28:
+/usr/include/c++/14/bits/stl_construct.h:119:7: note: parameter passing for argument of type ‘std::span<aether::core::pending_request>’ changed in GCC 7.1
+  119 |       ::new((void*)__p) _Tp(std::forward<_Args>(__args)...);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[100%] Linking CXX executable integration
+[100%] Built target integration
+{"mode":"standalone","role":"client","pid":5245,"threads":1,"submitted":128,"received":120,"responded":112,"cancelled":8,"timed_out":8,"late":8,"collected":128,"server_sent":0,"server_omitted":0,"send_full":2,"response_full":0,"wake_write_calls":73,"wake_read_calls":93,"request_transport_bytes":6144,"response_transport_bytes":6240,"source_callbacks":90,"timer_callbacks":6,"loop_cycles":95,"max_dispatch":0,"modified_watches":0,"aeolus_work_accepted":0,"aeolus_notifications":0,"aeolus_timers":0,"voluntary_switches":20,"involuntary_switches":1,"max_rss_kib":2460,"elapsed_ns":43182969,"aeolus_storage_bytes":248,"pending_storage_bytes":768,"connection_bytes":224,"timer_arms":0,"timer_cancels":0,"progress_calls":95,"idle_duration_ns":25000000,"idle_timer_callbacks":1,"idle_source_callbacks":0,"idle_elapsed_ns":25203541,"idle_wait_cycles":1,"max_wakes_per_progress":1}
+{"mode":"standalone","role":"server","pid":5244,"threads":1,"submitted":0,"received":128,"responded":0,"cancelled":0,"timed_out":0,"late":0,"collected":0,"server_sent":120,"server_omitted":8,"send_full":0,"response_full":0,"wake_write_calls":70,"wake_read_calls":87,"request_transport_bytes":6144,"response_transport_bytes":6240,"source_callbacks":87,"timer_callbacks":1,"loop_cycles":88,"max_dispatch":0,"modified_watches":0,"aeolus_work_accepted":0,"aeolus_notifications":0,"aeolus_timers":0,"voluntary_switches":21,"involuntary_switches":0,"max_rss_kib":2588,"elapsed_ns":54456458,"aeolus_storage_bytes":248,"pending_storage_bytes":768,"connection_bytes":224,"timer_arms":0,"timer_cancels":0,"progress_calls":88,"idle_duration_ns":0,"idle_timer_callbacks":0,"idle_source_callbacks":0,"idle_elapsed_ns":0,"idle_wait_cycles":0,"max_wakes_per_progress":1}
+PASS: bounded two-process RPC with exact terminal accounting and fd recovery
+{"mode":"aeolus","role":"client","pid":5247,"threads":1,"submitted":128,"received":120,"responded":112,"cancelled":8,"timed_out":8,"late":8,"collected":128,"server_sent":0,"server_omitted":0,"send_full":2,"response_full":0,"wake_write_calls":71,"wake_read_calls":91,"request_transport_bytes":6144,"response_transport_bytes":6240,"source_callbacks":87,"timer_callbacks":6,"loop_cycles":37,"max_dispatch":4,"modified_watches":3,"aeolus_work_accepted":0,"aeolus_notifications":87,"aeolus_timers":6,"voluntary_switches":20,"involuntary_switches":0,"max_rss_kib":2460,"elapsed_ns":43538489,"aeolus_storage_bytes":248,"pending_storage_bytes":768,"connection_bytes":224,"timer_arms":12,"timer_cancels":6,"progress_calls":93,"idle_duration_ns":25000000,"idle_timer_callbacks":1,"idle_source_callbacks":0,"idle_elapsed_ns":25215938,"idle_wait_cycles":1,"max_wakes_per_progress":1}
+{"mode":"aeolus","role":"server","pid":5246,"threads":1,"submitted":0,"received":128,"responded":0,"cancelled":0,"timed_out":0,"late":0,"collected":0,"server_sent":120,"server_omitted":8,"send_full":0,"response_full":0,"wake_write_calls":68,"wake_read_calls":86,"request_transport_bytes":6144,"response_transport_bytes":6240,"source_callbacks":86,"timer_callbacks":1,"loop_cycles":37,"max_dispatch":4,"modified_watches":0,"aeolus_work_accepted":0,"aeolus_notifications":86,"aeolus_timers":1,"voluntary_switches":18,"involuntary_switches":0,"max_rss_kib":2588,"elapsed_ns":54912239,"aeolus_storage_bytes":248,"pending_storage_bytes":768,"connection_bytes":224,"timer_arms":3,"timer_cancels":2,"progress_calls":87,"idle_duration_ns":0,"idle_timer_callbacks":0,"idle_source_callbacks":0,"idle_elapsed_ns":0,"idle_wait_cycles":0,"max_wakes_per_progress":1}
+PASS: bounded two-process RPC with exact terminal accounting and fd recovery
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/aether-final-physical/build/consumer
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/aether-final-physical/build/consumer
+gmake[2]: Warning: File '/tmp/aether-final-physical/source/aether/transports/linux_ipc/tests/linux_ipc_test.cpp' has modification time 462491 s in the future
+[ 50%] Building CXX object CMakeFiles/aether_linux_ipc_installed_test.dir/tmp/aether-final-physical/source/aether/transports/linux_ipc/tests/linux_ipc_test.cpp.o
+/tmp/aether-final-physical/source/aether/transports/linux_ipc/tests/linux_ipc_test.cpp: In function ‘int {anonymous}::client_mode(const char*, const char*)’:
+/tmp/aether-final-physical/source/aether/transports/linux_ipc/tests/linux_ipc_test.cpp:370:82: note: parameter passing for argument of type ‘std::span<aether::core::pending_request>’ changed in GCC 7.1
+  370 |     rpc_tracker tracker(connection.sender(ipc_wake_mode::caller_managed), storage);
+      |                                                                                  ^
+[100%] Linking CXX executable aether_linux_ipc_installed_test
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target aether_linux_ipc_installed_test
+Internal ctest changing into directory: /tmp/aether-final-physical/build/consumer
+Test project /tmp/aether-final-physical/build/consumer
+    Start 1: aether_linux_ipc_installed_test
+1/1 Test #1: aether_linux_ipc_installed_test ...   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.09 sec

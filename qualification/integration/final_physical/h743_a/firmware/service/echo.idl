@@ -1,0 +1,6 @@
+service Echo {
+    [method=1] int Copy([in] uint8[max=8] data, [out] uint8[max=8] result);
+    [method=2] int Stats([out] uint32[max=9] counters);
+    [method=3] int Finish([out] uint32[max=9] counters);
+};
+notifications Echo { [notify=9] void Note([in] uint32 value); };

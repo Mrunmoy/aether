@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "fixture_revision": "4d056fe9544149b91f53795093e1ea6206ee5ec2",
+  "daq_invocations": 12,
+  "rpc_invocations": 6,
+  "process_records": 84,
+  "daq_totals": [
+    {
+      "timer_callbacks": 723,
+      "source_callbacks": 5159,
+      "wake_write_attempts": 6252,
+      "voluntary_switches": 5606,
+      "involuntary_switches": 325,
+      "cpu_user_us": 55274,
+      "cpu_system_us": 147892,
+      "descriptor_bytes": 221600,
+      "ack_bytes": 132960,
+      "acquisition_bytes": 11520,
+      "rpc_frame_bytes": 4224,
+      "mode": "Aether",
+      "process_records": 18,
+      "storage_accepted": [
+        204,
+        203,
+        203
+      ],
+      "response_full": [
+        31,
+        37,
+        33
+      ],
+      "rss_kib_range": [
+        1152,
+        17764
+      ],
+      "ack_full": 0,
+      "acquisition_full": 0
+    },
+    {
+      "timer_callbacks": 722,
+      "source_callbacks": 5126,
+      "wake_write_attempts": 6214,
+      "voluntary_switches": 5526,
+      "involuntary_switches": 317,
+      "cpu_user_us": 100795,
+      "cpu_system_us": 142470,
+      "descriptor_bytes": 221520,
+      "ack_bytes": 132912,
+      "acquisition_bytes": 11520,
+      "rpc_frame_bytes": 4224,
+      "mode": "Aether + Aeolus",
+      "process_records": 18,
+      "storage_accepted": [
+        203,
+        203,
+        203
+      ],
+      "response_full": [
+        31,
+        31,
+        31
+      ],
+      "rss_kib_range": [
+        1152,
+        17892
+      ],
+      "ack_full": 0,
+      "acquisition_full": 0
+    },
+    {
+      "timer_callbacks": 723,
+      "source_callbacks": 5170,
+      "wake_write_attempts": 6257,
+      "voluntary_switches": 5651,
+      "involuntary_switches": 227,
+      "cpu_user_us": 53224,
+      "cpu_system_us": 146801,
+      "descriptor_bytes": 221520,
+      "ack_bytes": 132912,
+      "acquisition_bytes": 11520,
+      "rpc_frame_bytes": 4224,
+      "mode": "Aether + Ouroboros",
+      "process_records": 18,
+      "storage_accepted": [
+        203,
+        203,
+        203
+      ],
+      "response_full": [
+        33,
+        31,
+        31
+      ],
+      "rss_kib_range": [
+        1280,
+        17636
+      ],
+      "ack_full": 0,
+      "acquisition_full": 0
+    },
+    {
+      "timer_callbacks": 722,
+      "source_callbacks": 5131,
+      "wake_write_attempts": 6242,
+      "voluntary_switches": 5574,
+      "involuntary_switches": 272,
+      "cpu_user_us": 84509,
+      "cpu_system_us": 152916,
+      "descriptor_bytes": 221520,
+      "ack_bytes": 132912,
+      "acquisition_bytes": 11520,
+      "rpc_frame_bytes": 4224,
+      "mode": "All three",
+      "process_records": 18,
+      "storage_accepted": [
+        203,
+        203,
+        203
+      ],
+      "response_full": [
+        31,
+        31,
+        33
+      ],
+      "rss_kib_range": [
+        1152,
+        17764
+      ],
+      "ack_full": 0,
+      "acquisition_full": 0
+    }
+  ],
+  "rpc_totals": [
+    {
+      "timer_callbacks": 19,
+      "source_callbacks": 555,
+      "wake_write_calls": 423,
+      "voluntary_switches": 168,
+      "involuntary_switches": 10,
+      "response_full": 24,
+      "send_full": 51,
+      "mode": "standalone"
+    },
+    {
+      "timer_callbacks": 19,
+      "source_callbacks": 564,
+      "wake_write_calls": 429,
+      "voluntary_switches": 169,
+      "involuntary_switches": 11,
+      "response_full": 22,
+      "send_full": 47,
+      "mode": "aeolus"
+    }
+  ],
+  "all_raw_checksums_reverified": true,
+  "all_binary_and_fixture_hashes_reverified": true
+}

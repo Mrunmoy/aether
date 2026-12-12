@@ -1,5 +1,14 @@
 # Aeolus package and public-API owner review
 
+> Update (2026-12-13): both runtime findings below are resolved in the published
+> Aeolus v0.1.1 implementation at `4c814b9c87195cea27483d6d28d1f1d6dbcb6892`.
+> Seven published reactor tests and independent wake-write fault injection pass
+> against the downloaded, checksum-verified Linux binary package. See the
+> [reproducible review](../qualification/integration/final_physical/aeolus_review/README.md).
+> The original observations remain below as historical evidence. Separate ARM32
+> package/toolchain findings are recorded in the
+> [physical Pi qualification](../qualification/integration/final_physical/raspberry_pi/README.md).
+
 Read-only review on 2026-12-10, reported in the Aether engineering conversation.
 No dependency repository was edited, built in place, or patched. The findings
 below are static observations for owner confirmation, not reproduced failures.

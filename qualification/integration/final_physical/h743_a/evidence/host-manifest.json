@@ -1,0 +1,17 @@
+{
+  "device": "/dev/serial/by-id/usb-Aether_Aether_H743-A_Qualification_383033510E00170035-if00",
+  "mode": "physical_native_usb_dma",
+  "firmware_sha256": "20e9a1a39716341dbb7b3ce365c38f67143cf24060cd322333ac5ff5f429f7cd",
+  "generated_sha256": "72b7f2f358f2c9a203590a616a6dceabc4d21b3089f92bf1c4ec50db69a5bed4",
+  "driver_sha256": "39330a693ce8de9458e14b533bfcdce4d49888232cd3c21ef9fd05afd316d867",
+  "protocol_sha256": "c37ead928ea8a3d33a0bfbdb647340ca666452e9af5eb54b0491e139ac0e1f2b",
+  "arguments": {
+    "generated": "/tmp/aether-final-a/frozen-9c159d6/build/service/generated/echo_core.py",
+    "firmware": "/tmp/aether-final-a/frozen-9c159d6/build/zephyr/zephyr.elf",
+    "out": "/tmp/aether-final-a/final-preflight/host",
+    "samples": 128,
+    "seconds": 65.0,
+    "recover_every": 10.0,
+    "recovery": true
+  }
+}

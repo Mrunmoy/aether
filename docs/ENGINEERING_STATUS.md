@@ -1,5 +1,24 @@
 # Portable core engineering status
 
+> Corrected-package maintenance update (2026-12-13): current finite integration
+> uses Aeolus 0.1.2 and Ouroboros 2.0.1 through standard CMake exported targets.
+> Both ARM32 consumer workarounds are absent from the current fixture; older
+> physical reproduction fixtures retain their original versions. Native Pi 2B,
+> Pi 3B+ and x86-64 checks pass, as do five embedded cross-links. Runtime source
+> remains behavior-equivalent to v0.1.0. See the [maintenance report](../qualification/integration/current/REPORT.md)
+> and [v0.1.1 release scope](RELEASE_v0.1.1.md). Successful verified publication
+> concludes standalone development and enters feature freeze for Elysium.
+
+> Physical integration update (2026-12-13): the final published-package physical
+> campaign passed on H743-A, H743-B, Pi 2B and Pi 3B+, with 29,671.121894 seconds
+> of conservative concurrent process overlap and independent workload verification.
+> Aether 0.1.0, Aeolus 0.1.1 and Ouroboros 2.0.0 were consumed from verified
+> downloaded packages/exact published source. Both original Aeolus owner findings
+> are resolved. See [consolidated qualification](../qualification/integration/final_physical/REPORT.md)
+> for exact scope, ARM32 packaging accommodations, metric limits and hardware release.
+> Historical candidate statements below retain their original dates and scope;
+> no new release is authorized or published.
+
 > Publication update (2026-12-11): the owner authorizes v0.1.0 as the
 > independently usable Portable IPC Framework from baseline
 > `b0edd2b1d78963ae1e33bea492342c05ccad0322`. The ecosystem acceptance gate
@@ -8,7 +27,7 @@
 > [release scope](https://github.com/Mrunmoy/aether/blob/main/docs/RELEASE_v0.1.0.md).
 
 
-## Baseline and version decision
+## Historical baseline and version decision
 
 Development started from `c22a561` with a clean checkout. Published history and
 tags remain unchanged. The [release history](https://github.com/Mrunmoy/aether/releases)
@@ -21,7 +40,7 @@ C++17 and fixed shared rings. The replacement core is independently selectable
 without those dependencies. The legacy implementation is retired from the current
 tree while its history and attribution remain preserved.
 
-## Acceptance boundaries
+## Historical candidate acceptance boundaries
 
 Independent qualification and integrated qualification are separate obligations.
 Development reference adapters do not establish real ecosystem compatibility.
@@ -31,7 +50,7 @@ Dependency repositories must not be modified or their uncommitted changes consum
 
 Required final configurations:
 
-| Configuration | Required evidence | Current status |
+| Configuration | Required evidence | Historical candidate status |
 |---|---|---|
 | Aether alone | Caller-driven communication, no ecosystem linkage | Independently qualified; five eight-hour campaigns passed |
 | Aether + Aeolus | Event-driven IPC without internal receiver threads | Actual package fixture passed six finite comparison runs; final dependency provenance/failure-path review remains open |
@@ -538,3 +557,31 @@ private metadata. Final publication still requires exact merged-main push CI,
 owner SHA authorization, release packaging and verification of downloaded assets.
 No dependency repository changes were made. See RELEASE_v0.1.0.md and
 NEXT_MILESTONE.md for the accepted scope and retained integration work.
+
+## 2026-12-13 — final physical integration and retained evidence
+
+Preserved standalone H743 qualification `5d088f0` and its 23,511,804-request
+endurance. Frozen integration revision `078e6f4` ran four concurrent physical lanes:
+H743-A 6,089,090 replies and 12,178,180 actual DMA transfers; H743-B 39,177,332 mixed
+RPC outcomes; Pi 2B 19,367,580 and Pi 3B+ 29,263,927 accepted requests. All terminal
+accounting, duration, bounded ownership, scoped allocation and latency checks pass.
+A performed eight native USB controller disconnect/re-enumeration recoveries.
+B's all-three-library finite cache-on matrix passed bare metal, FreeRTOS, ThreadX
+and Zephyr; its endurance lane is bare metal. The Pis also passed native IPC and
+finite Ubuntu-mediated Pi/Pi and Pi/H743 paths. No direct MCU-to-MCU topology or
+native Aether network-stack capability is inferred.
+
+Both published Aeolus 0.1.1 owner-review paths passed independent checks. The ARM32
+Ouroboros package-version architecture restriction and Aeolus libatomic export
+accommodation remain documented; no dependency repository was changed. Original
+runtime regressions, all 63 installed-package command groups, verifier tests and
+post-campaign canonical formatting/targeted finite checks passed within their
+reported scope. Raw unsuccessful attempts and the optional ThreadX header probe
+failure remain available alongside accepted evidence.
+
+Lossless local archives retain raw UART/latency/checkpoint data, executed firmware,
+build/source identities and independent verification. Fresh extraction and all
+four workload replays pass. Post-campaign style-only changes preserve the executed
+source/binary identities; new finite Pi builds are separately identified. Exact
+commands, counts, limitations and release checks are linked from the consolidated
+report. No runtime features, mandatory dependencies, push, tag or release added.

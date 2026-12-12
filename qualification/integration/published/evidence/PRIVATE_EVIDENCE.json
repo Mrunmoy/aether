@@ -1,0 +1,12 @@
+[
+  {
+    "filename": "development-logs.tar.gz",
+    "sha256": "b65ab3248868cec5b5304667824998fc955e319d0cbe2b8e74a0ad8511c4c5f3",
+    "retention": "private external evidence; excluded from repository and source packages"
+  },
+  {
+    "filename": "primary-4d056fe.tar.gz",
+    "sha256": "7c284aece247b38c069639784dfe53dfbb52e7d3321c2e0aab2b19202d2e752f",
+    "retention": "private external evidence; excluded from repository and source packages"
+  }
+]
