@@ -1,0 +1,46 @@
+{
+  "binaries": {
+    "daq": "aacbad178d03c1783b8ef465706b30c5ad7415e89fd1c8d6a89725699e31df0e",
+    "rpc": "404b510baa2c64769230af91a041b629a47cc472fe6242bacdf704baded82245"
+  },
+  "cmake_packages": {
+    "aeolus_DIR:PATH": "aeolus/aeolus-0.1.0-linux-x86_64/lib/cmake/aeolus",
+    "aether_core_DIR:PATH": "aether/lib/cmake/aether_core",
+    "aether_linux_ipc_DIR:PATH": "aether/lib/cmake/aether_linux_ipc",
+    "aether_shared_memory_DIR:PATH": "aether/lib/cmake/aether_shared_memory",
+    "aether_wire_DIR:PATH": "aether/lib/cmake/aether_wire"
+  },
+  "cmake_path_scope": "relative to private extracted SDK install roots",
+  "finished_utc": "2026-12-12T01:08:57Z",
+  "fixture_revision": "4d056fe9544149b91f53795093e1ea6206ee5ec2",
+  "fixture_status": "",
+  "note": "Published header-only Ouroboros is consumed directly; no source-tree fallback, no dependency modifications.",
+  "packages": {
+    "aeolus": {
+      "file": "aeolus-0.1.0-linux-x86_64.tar.gz",
+      "sha256": "59640aa3cfc7a39d92b29f1df664657b83b6258bf258f722ab8c6215f0e9a222"
+    },
+    "aether": {
+      "file": "aether-linux-ipc-sdk-v0.1.0-9f37b5f2a7fd-linux-x86_64.tar.gz",
+      "sha256": "1c9b9c7b93bb4c2069051161af8e5e41ca99b3210e3762cd3979133c843cf99c"
+    },
+    "ouroboros": {
+      "file": "ouroboros-1.0.0.tar.gz",
+      "publisher_checksum": false,
+      "sha256": "8ec8608a196176f7de6bd8b3f710fe0b65d15f5b2d0ac8883ebe3b4deec0db13",
+      "spsc_header_matches_tag": true,
+      "tag_commit": "df296508079fc47de9775cf9f027ac03c9cdbae9"
+    }
+  },
+  "passed": true,
+  "primary_untraced_assertion": true,
+  "repetitions": 3,
+  "source_sha256": {
+    "CMakeLists.txt": "9cfcd8570bda5cfa0d6d379613c97df1944be41d1a07041f9eee1cd087057112",
+    "README.md": "a0ee1ea82f03cd7866bc2a247b812777f0f1d63fd3317ae55b5cf30f696b48b3",
+    "daq.cpp": "3a5169cac2201db698a5baa291b79506cf72b44fa7af2e919213898bbdeb7e07",
+    "rpc.cpp": "0f0adae1d975bdc196227ed340c30470b01437fd3cf5d63ed7b6fe418743dc8d",
+    "run.py": "2612f5201119ab635d6a83845f27e5b2beee5c4dd909e0f002a55467f6c0dfc9"
+  },
+  "standalone_release_modified": false
+}
