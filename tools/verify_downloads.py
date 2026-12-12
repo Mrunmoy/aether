@@ -3,6 +3,7 @@
 """Verify actual downloaded release assets and run isolated installed consumers.
 
 Usage: python3 tools/verify_downloads.py DOWNLOAD_DIRECTORY EXACT_SHA OUTPUT_DIRECTORY
+Optional fourth argument is the expected release version (default v0.1.1).
 Requires Linux C/C++, Python/pytest, ARM GNU tools and qemu-system-arm.
 """
 import hashlib
@@ -51,7 +52,8 @@ for line in (assets / 'SHA256SUMS').read_text().splitlines():
     checksums[name] = expected
 assert {p.name for p in assets.iterdir()} == set(checksums) | {'SHA256SUMS'}
 provenance = json.loads((assets / 'provenance.json').read_text())
-assert provenance['commit'] == revision and provenance['version'] == 'v0.1.0'
+expected_version = sys.argv[4] if len(sys.argv) > 4 else 'v0.1.1'
+assert provenance['commit'] == revision and provenance['version'] == expected_version
 source_archive = next(assets.glob('aether-source-*.tar.gz'))
 assert digest(source_archive) == provenance['source_archive_sha256']
 source = out / 'source'

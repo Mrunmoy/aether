@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_hosted_c VERSION 0.1.0 LANGUAGES C CXX)
+project(aether_hosted_c VERSION 0.1.1 LANGUAGES C CXX)
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "The hosted C adapter currently qualifies Linux only")
 endif()

@@ -1,5 +1,10 @@
 # Published-package host integration
 
+> Historical reproduction fixture: original package versions and accommodations
+> remain intentionally unchanged. Use the current corrected-package fixture at
+> `qualification/integration/current/` for new integration verification.
+
+
 This finite Linux x86-64 qualification consumes **downloaded published assets**:
 Aether v0.1.0, Aeolus v0.1.0, and Ouroboros v1.0.0. It is independent of the older
 `../aeolus` development fixture and its unpublished dependency package.

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aether_hosted_ipc VERSION 0.1.0 LANGUAGES CXX)
+project(aether_hosted_ipc VERSION 0.1.1 LANGUAGES CXX)
 option(AETHER_HOSTED_IPC_UNQUALIFIED_PLATFORM "Permit Darwin/Windows development builds pending native qualification" OFF)
 option(AETHER_HOSTED_IPC_POSIX_TEST "Exercise the actual POSIX backend on Linux; not macOS qualification" OFF)
 if(WIN32 OR APPLE)

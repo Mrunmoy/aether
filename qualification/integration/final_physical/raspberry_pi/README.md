@@ -1,5 +1,10 @@
 # Physical Raspberry Pi integration
 
+> Historical reproduction fixture: original package versions and accommodations
+> remain intentionally unchanged. Use the current corrected-package fixture at
+> `qualification/integration/current/` for new integration verification.
+
+
 This fixture consumes the published Aether 0.1.0, Aeolus 0.1.1, and Ouroboros
 2.0.0 implementations. It adds no dependency to Aether itself and changes no
 dependency repository or published source. Aether and Aeolus are rebuilt natively

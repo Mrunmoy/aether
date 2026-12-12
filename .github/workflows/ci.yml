@@ -74,6 +74,12 @@ jobs:
           tools/build.sh tsan
           python3 -m pip install 'pytest>=7,<9'
           tools/build.sh python
+      - name: Corrected published-package integration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 qualification/integration/current/download.py --output "$RUNNER_TEMP/current-assets"
+          python3 qualification/integration/current/prepare.py --source . --assets "$RUNNER_TEMP/current-assets" --output "$RUNNER_TEMP/current-integration" --aeolus-binary
       - name: Independently configured C99 library
         run: |
           cmake -S protocol -B build/c99-only -DCMAKE_BUILD_TYPE=Release
