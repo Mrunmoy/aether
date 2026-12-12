@@ -38,6 +38,8 @@ def main():
  p.add_argument('--out',type=Path,required=True)
  g=p.add_mutually_exclusive_group(required=True);g.add_argument('--revision');g.add_argument('--development',action='store_true')
  p.add_argument('--cache',action='store_true')
+ p.add_argument('--cpu-profile',action='store_true',help='Separate finite TIM2/native CPU residency image')
+ p.add_argument('--jobs',type=int,default=2)
  p.add_argument('--seconds',type=int,default=10)
  p.add_argument('--toolchain',type=Path)
  p.add_argument('--cmake',default='/nix/store/7va01f1pa6bkxy2a869dx148ajxx16dd-cmake-3.31.6/bin/cmake')
@@ -47,8 +49,10 @@ def main():
  if a.toolchain is None:
   a.toolchain=Path('/nix/store/8im8fi1g72flhxjqarv43ykdcdjcl5sw-gcc-arm-embedded-15.3.rel1' if a.platform=='zephyr' else '/nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1')
  if a.out.exists() or a.seconds<1 or a.seconds>86400:p.error('Use a new output directory and duration1..86400s')
+ if a.cpu_profile and (a.platform not in ('baremetal','freertos','threadx','zephyr') or a.seconds>60):p.error('CPU profiling requires a mixed platform and <=60 seconds')
+ if not 1<=a.jobs<=2:p.error('jobs must be 1 or 2')
  out=a.out.resolve();out.mkdir(parents=True); env=os.environ.copy();env['PATH']=str(a.toolchain/'bin')+':'+env['PATH']
- manifest={'platform':a.platform,'cache_requested':a.cache,'duration_seconds':a.seconds,'development':a.development,'commands':[],'dependencies':{},'hardware_access':False}
+ manifest={'platform':a.platform,'cache_requested':a.cache,'duration_seconds':a.seconds,'development':a.development,'commands':[],'dependencies':{},'hardware_access':False,'cpu_profile':a.cpu_profile}
  def run(args,name,timeout=240):
   manifest['commands'].append([str(x) for x in args]);(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
   try:
@@ -75,20 +79,28 @@ def main():
  if a.cache or a.platform=='zephyr':needed.add('cmsis')
  if a.platform=='zephyr':needed.update(['cmsis_6','hal_stm32'])
  for name in sorted(needed):
-  repo,revision,paths=INPUTS[name];file=out/(name+'.tar');archive(repo,revision,file,paths);unpack(file,out/name)
+  repo,revision,paths=INPUTS[name];paths=list(paths)
+  if name=='threadx' and a.cpu_profile:paths.append('utility/execution_profile_kit')
+  file=out/(name+'.tar');archive(repo,revision,file,paths);unpack(file,out/name)
   manifest['dependencies'][name]={'repository':repo,'revision':revision,'archive_sha256':sha(file)}
  source=out/'source/qualification/physical/h743/platforms'; build=out/'firmware'
  args=[a.cmake,'-S',source,'-B',build,'-DAETHER_H743_DURATION_SECONDS='+str(a.seconds),'-DAETHER_H743_REVISION='+('development-' if a.development else '')+manifest['revision']]
+ if a.cpu_profile:args+=['-DAETHER_H743_CPU_PROFILE=ON']
  if a.platform=='zephyr':
   args[2]=source/'zephyr';env.update(ZEPHYR_BASE=str(out/'zephyr'),ZEPHYR_TOOLCHAIN_VARIANT='gnuarmemb',GNUARMEMB_TOOLCHAIN_PATH=str(a.toolchain))
   args+=['-DBOARD=aether_h743','-DBUILD_VERSION='+INPUTS['zephyr'][1],'-DPython3_EXECUTABLE='+a.python,'-DDTC='+a.dtc,'-DZEPHYR_MODULES='+';'.join(str(out/n) for n in ['cmsis','cmsis_6','hal_stm32'])]
-  if a.cache:args+=['-DEXTRA_CONF_FILE='+str(source/'zephyr/cache.conf')]
+  configs=[]
+  if a.cache:configs.append(str(source/'zephyr/cache.conf'))
+  if a.cpu_profile:
+   configs.append(str(source/'zephyr/profile.conf'))
+   args+=['-DDTC_OVERLAY_FILE='+str(source/'zephyr/profile.overlay')]
+  if configs:args+=['-DEXTRA_CONF_FILE='+';'.join(configs)]
  else:
   args+=['-DCMAKE_TOOLCHAIN_FILE='+str(source/'common/toolchain.cmake'),'-DCMAKE_BUILD_TYPE=MinSizeRel','-DAETHER_H743_PLATFORM='+a.platform]
   if a.platform=='freertos':args+=['-DFREERTOS_KERNEL_DIR='+str(out/'freertos')]
   if a.platform=='threadx':args+=['-DTHREADX_DIR='+str(out/'threadx')]
   if a.cache:args+=['-DH743_ENABLE_CACHE=ON','-DCMSIS_DIR='+str(out/'cmsis')]
- run(args,'configure.log');run([a.cmake,'--build',build,'--parallel','2'],'build.log',360)
+ run(args,'configure.log');run([a.cmake,'--build',build,'--parallel',str(a.jobs)],'build.log',360)
  binary=build/('zephyr/zephyr.elf' if a.platform=='zephyr' else 'aether_h743')
  run([a.toolchain/'bin/arm-none-eabi-size',binary],'size.log')
  run([a.toolchain/'bin/arm-none-eabi-nm','-S',binary],'symbols.log')

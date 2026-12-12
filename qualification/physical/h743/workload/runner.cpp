@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: MIT
 #include "platform.h"
+#ifdef AETHER_H743_CPU_PROFILE
+#include "profile.h"
+#endif
 #include "workload.hpp"
 
 #include <algorithm>
@@ -327,6 +330,9 @@ void run_client(bool baremetal)
     initialize();
     h743_unlock();
     boundary_marker(true);
+#ifdef AETHER_H743_CPU_PROFILE
+    h743_profile_start();
+#endif
     h743_lock();
     announced = true;
     h743_unlock();
@@ -344,7 +350,13 @@ void run_client(bool baremetal)
             stopped = true;
             const auto snapshot = workload->snapshot();
             h743_unlock();
+#ifdef AETHER_H743_CPU_PROFILE
+            h743_profile_stop();
+#endif
             boundary_marker(false, now - start_tick);
+#ifdef AETHER_H743_CPU_PROFILE
+            h743_profile_report();
+#endif
             h743_notify(1);
             report(snapshot, true, now - start_tick);
             h743_finish(passed ? 0 : 1);

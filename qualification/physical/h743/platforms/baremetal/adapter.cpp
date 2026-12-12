@@ -1,3 +1,6 @@
+#ifdef AETHER_H743_CPU_PROFILE
+#include "../profiling/profile.h"
+#endif
 #include "../common/cpu_sampling.hpp"
 // SPDX-License-Identifier: MIT
 #include <cstdint>
@@ -55,13 +58,24 @@ extern "C" void h743_wait(unsigned role, std::uint32_t delay)
     const auto start = ticks;
     in_wait = true;
     while (role < 2 && !pending[role] && static_cast<std::uint32_t>(ticks - start) < delay)
+    {
+#ifdef AETHER_H743_CPU_PROFILE
+        h743_profile_wait_enter();
+#endif
         asm volatile("wfi");
+#ifdef AETHER_H743_CPU_PROFILE
+        h743_profile_wait_exit();
+#endif
+    }
     in_wait = false;
     if (role < 2)
         pending[role] = 0;
 }
 int main()
 {
+#ifdef AETHER_H743_CPU_PROFILE
+    h743_profile_clock_init();
+#endif
     *reinterpret_cast<volatile std::uint32_t*>(0xE000E014) = 64000 - 1;
     *reinterpret_cast<volatile std::uint32_t*>(0xE000E018) = 0;
     *reinterpret_cast<volatile std::uint32_t*>(0xE000E010) = 7;
