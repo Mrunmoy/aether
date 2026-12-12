@@ -1,0 +1,155 @@
+>>> cmake -S /tmp/aether-h743-physical -B /tmp/aether-final-regression/native -DAETHER_CORE_ONLY=ON -DCMAKE_BUILD_TYPE=Release -DAETHER_CORE_BUILD_TESTS=ON -DAETHER_WIRE_BUILD_TESTS=ON -DAETHER_LITE_CORE_BUILD_TESTS=ON -DAETHER_CORE_BUILD_EXAMPLES=ON -DAETHER_BUILD_LITE_CORE=ON -DAETHER_BUILD_BYTE_STREAM=ON -DAETHER_BUILD_LINUX_IPC=ON -DAETHER_BUILD_LINUX_SERVICE=ON -DAETHER_BUILD_HOSTED_C=ON
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-regression/native
+>>> cmake --build /tmp/aether-final-regression/native --config Release --parallel 2
+Consolidate compiler generated dependencies of target aether_wire
+Consolidate compiler generated dependencies of target aether_shared_memory
+[  4%] Built target aether_shared_memory
+[  6%] Built target aether_wire
+Consolidate compiler generated dependencies of target aether_wire_c_tests
+Consolidate compiler generated dependencies of target aether_core
+[  9%] Built target aether_wire_c_tests
+[ 20%] Built target aether_core
+Consolidate compiler generated dependencies of target aether_negotiation_c_tests
+Consolidate compiler generated dependencies of target aether_lite_core
+[ 22%] Built target aether_negotiation_c_tests
+[ 25%] Built target aether_lite_core
+Consolidate compiler generated dependencies of target aether_shared_memory_tests
+Consolidate compiler generated dependencies of target aether_shared_thread_tests
+[ 27%] Built target aether_shared_memory_tests
+[ 29%] Built target aether_shared_thread_tests
+Consolidate compiler generated dependencies of target aether_terminated_borrower_tests
+Consolidate compiler generated dependencies of target aether_shared_publication_tests
+[ 32%] Built target aether_terminated_borrower_tests
+[ 34%] Built target aether_shared_publication_tests
+Consolidate compiler generated dependencies of target aether_shared_rpc_tests
+Consolidate compiler generated dependencies of target aether_process_rpc_tests
+[ 36%] Built target aether_shared_rpc_tests
+[ 39%] Built target aether_process_rpc_tests
+Consolidate compiler generated dependencies of target aether_linux_ipc
+Consolidate compiler generated dependencies of target aether_byte_stream
+[ 44%] Built target aether_linux_ipc
+[ 44%] Built target aether_byte_stream
+Consolidate compiler generated dependencies of target aether_core_tests
+Consolidate compiler generated dependencies of target aether_wire_tests
+[ 49%] Built target aether_wire_tests
+[ 49%] Built target aether_core_tests
+Consolidate compiler generated dependencies of target aether_rpc_tests
+Consolidate compiler generated dependencies of target aether_endpoint_tests
+[ 54%] Built target aether_endpoint_tests
+[ 54%] Built target aether_rpc_tests
+Consolidate compiler generated dependencies of target aether_blocking_tests
+Consolidate compiler generated dependencies of target aether_ownership_tests
+[ 58%] Built target aether_ownership_tests
+[ 58%] Built target aether_blocking_tests
+Consolidate compiler generated dependencies of target aether_stream_rpc_tests
+Consolidate compiler generated dependencies of target aether_stream_tests
+[ 60%] Built target aether_stream_rpc_tests
+[ 63%] Built target aether_stream_tests
+Consolidate compiler generated dependencies of target aether_pubsub_tests
+Consolidate compiler generated dependencies of target aether_model_tests
+[ 67%] Built target aether_model_tests
+[ 67%] Built target aether_pubsub_tests
+Consolidate compiler generated dependencies of target aether_daq_model
+Consolidate compiler generated dependencies of target aether_elysium_boundary
+[ 70%] Built target aether_elysium_boundary
+[ 72%] Built target aether_daq_model
+Consolidate compiler generated dependencies of target aether_lite_core_tests
+Consolidate compiler generated dependencies of target aether_lite_cpp_interop_tests
+[ 77%] Built target aether_lite_core_tests
+[ 77%] Built target aether_lite_cpp_interop_tests
+Consolidate compiler generated dependencies of target aether_hosted_c
+Consolidate compiler generated dependencies of target aether_linux_ipc_tests
+[ 81%] Built target aether_hosted_c
+[ 81%] Built target aether_linux_ipc_tests
+Consolidate compiler generated dependencies of target aether_hosted_c_tests
+Consolidate compiler generated dependencies of target aether_hosted_c_shared
+[ 86%] Built target aether_hosted_c_tests
+[ 86%] Built target aether_hosted_c_shared
+Consolidate compiler generated dependencies of target aether_linux_service
+Consolidate compiler generated dependencies of target aether_byte_pump_tests
+[ 90%] Built target aether_linux_service
+[ 90%] Built target aether_byte_pump_tests
+Consolidate compiler generated dependencies of target aether_serial_device_tests
+Consolidate compiler generated dependencies of target aether_pty_tests
+[ 93%] Built target aether_serial_device_tests
+[ 95%] Built target aether_pty_tests
+Consolidate compiler generated dependencies of target aether_hosted_c_shared_tests
+Consolidate compiler generated dependencies of target aether_linux_service_tests
+[100%] Built target aether_hosted_c_shared_tests
+[100%] Built target aether_linux_service_tests
+>>> ctest --test-dir /tmp/aether-final-regression/native -C Release --output-on-failure --no-tests=error --timeout 60
+Internal ctest changing into directory: /tmp/aether-final-regression/native
+Test project /tmp/aether-final-regression/native
+      Start  1: aether_core_tests
+ 1/30 Test  #1: aether_core_tests ..................   Passed    0.00 sec
+      Start  2: aether_wire_tests
+ 2/30 Test  #2: aether_wire_tests ..................   Passed    0.00 sec
+      Start  3: aether_endpoint_tests
+ 3/30 Test  #3: aether_endpoint_tests ..............   Passed    0.00 sec
+      Start  4: aether_rpc_tests
+ 4/30 Test  #4: aether_rpc_tests ...................   Passed    0.00 sec
+      Start  5: aether_blocking_tests
+ 5/30 Test  #5: aether_blocking_tests ..............   Passed    0.00 sec
+      Start  6: aether_ownership_tests
+ 6/30 Test  #6: aether_ownership_tests .............   Passed    0.00 sec
+      Start  7: aether_stream_tests
+ 7/30 Test  #7: aether_stream_tests ................   Passed    0.00 sec
+      Start  8: aether_stream_rpc_tests
+ 8/30 Test  #8: aether_stream_rpc_tests ............   Passed    0.00 sec
+      Start  9: aether_pubsub_tests
+ 9/30 Test  #9: aether_pubsub_tests ................   Passed    0.00 sec
+      Start 10: aether_model_tests
+10/30 Test #10: aether_model_tests .................   Passed    0.06 sec
+      Start 11: aether_daq_model
+11/30 Test #11: aether_daq_model ...................   Passed    0.04 sec
+      Start 12: aether_elysium_boundary
+12/30 Test #12: aether_elysium_boundary ............   Passed    0.00 sec
+      Start 13: aether_wire_c_tests
+13/30 Test #13: aether_wire_c_tests ................   Passed    0.00 sec
+      Start 14: aether_negotiation_c_tests
+14/30 Test #14: aether_negotiation_c_tests .........   Passed    0.00 sec
+      Start 15: aether_lite_core_tests
+15/30 Test #15: aether_lite_core_tests .............   Passed    0.00 sec
+      Start 16: aether_lite_cpp_interop_tests
+16/30 Test #16: aether_lite_cpp_interop_tests ......   Passed    0.00 sec
+      Start 17: aether_shared_thread_tests
+17/30 Test #17: aether_shared_thread_tests .........   Passed    0.09 sec
+      Start 18: aether_shared_memory_tests
+18/30 Test #18: aether_shared_memory_tests .........   Passed    0.01 sec
+      Start 19: aether_terminated_borrower_tests
+19/30 Test #19: aether_terminated_borrower_tests ...   Passed    0.00 sec
+      Start 20: aether_shared_publication_tests
+20/30 Test #20: aether_shared_publication_tests ....   Passed    0.00 sec
+      Start 21: aether_shared_rpc_tests
+21/30 Test #21: aether_shared_rpc_tests ............   Passed    0.00 sec
+      Start 22: aether_process_rpc_tests
+22/30 Test #22: aether_process_rpc_tests ...........   Passed    0.01 sec
+      Start 23: aether_linux_ipc_tests
+23/30 Test #23: aether_linux_ipc_tests .............   Passed    0.01 sec
+      Start 24: aether_hosted_c_tests
+24/30 Test #24: aether_hosted_c_tests ..............   Passed    0.01 sec
+      Start 25: aether_hosted_c_shared_tests
+25/30 Test #25: aether_hosted_c_shared_tests .......   Passed    0.01 sec
+      Start 26: aether_hosted_c_shared_symbols
+26/30 Test #26: aether_hosted_c_shared_symbols .....   Passed    0.03 sec
+      Start 27: aether_linux_service_tests
+27/30 Test #27: aether_linux_service_tests .........   Passed    0.05 sec
+      Start 28: aether_byte_pump_tests
+28/30 Test #28: aether_byte_pump_tests .............   Passed    0.00 sec
+      Start 29: aether_serial_device_tests
+29/30 Test #29: aether_serial_device_tests .........   Passed    0.00 sec
+      Start 30: aether_pty_tests
+30/30 Test #30: aether_pty_tests ...................   Passed   10.55 sec
+
+100% tests passed, 0 tests failed out of 30
+
+Total Test time (real) =  10.88 sec
+>>> /usr/bin/python3 -m pytest tools/ipcgen/test/ -q
+........................................................................ [ 51%]
+...................................................................      [100%]
+139 passed in 11.64s
+>>> /usr/bin/python3 -m pytest tools/aether_stream/tests/ -q
+................                                                         [100%]
+16 passed in 1.28s

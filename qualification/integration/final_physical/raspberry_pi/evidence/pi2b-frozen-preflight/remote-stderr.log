@@ -1,0 +1,4 @@
+REMOTE_METRICS {"published":4096,"reclaimed":4096,"monotonic_ns":449153910688869,"user_us":293935,"system_us":576983,"maxrss_kib":3820,"audited_allocations":0,"pipeline_bytes":832}
+REMOTE_METRICS {"published":6398,"reclaimed":6398,"monotonic_ns":449157240140690,"user_us":452440,"system_us":884316,"maxrss_kib":3820,"audited_allocations":0,"pipeline_bytes":832}
+pipeline_published=6398 reclaimed=6398 reservation_cancelled=6398 full=6398 dispatched=6398
+calls=6398 notifications=400

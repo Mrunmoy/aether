@@ -1,0 +1,5 @@
+REMOTE_METRICS {"published":4096,"reclaimed":4096,"monotonic_ns":463199246284761,"user_us":107735,"system_us":225732,"maxrss_kib":4464,"audited_allocations":0,"pipeline_bytes":960}
+REMOTE_METRICS {"published":8192,"reclaimed":8192,"monotonic_ns":463203201478405,"user_us":210973,"system_us":451385,"maxrss_kib":4464,"audited_allocations":0,"pipeline_bytes":960}
+REMOTE_METRICS {"published":10142,"reclaimed":10142,"monotonic_ns":463205113411738,"user_us":269129,"system_us":553211,"maxrss_kib":4464,"audited_allocations":0,"pipeline_bytes":960}
+pipeline_published=10142 reclaimed=10142 reservation_cancelled=10142 full=10142 dispatched=10142
+calls=10142 notifications=634

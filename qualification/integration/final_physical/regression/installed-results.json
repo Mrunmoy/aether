@@ -1,0 +1,789 @@
+[
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-core",
+      "-B",
+      "/tmp/aether-final-installed/build-core",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-core",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.6248446649406105
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-core",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.7723038229160011
+  },
+  {
+    "command": [
+      "/tmp/aether-final-installed/build-core/consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.003861734992824495
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-lite",
+      "-B",
+      "/tmp/aether-final-installed/build-lite",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-lite",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.5703101549297571
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-lite",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.4710265980102122
+  },
+  {
+    "command": [
+      "/tmp/aether-final-installed/build-lite/aether_lite_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0020994109800085425
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-shared",
+      "-B",
+      "/tmp/aether-final-installed/build-shared",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-shared",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.622683126013726
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-shared",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.9231051100650802
+  },
+  {
+    "command": [
+      "/tmp/aether-final-installed/build-shared/consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.002428676001727581
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-shared-sender",
+      "-B",
+      "/tmp/aether-final-installed/build-shared-sender",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF",
+      "-DWITH_SENDER=ON"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.5727125260746107
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-shared-sender",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.9184215720742941
+  },
+  {
+    "command": [
+      "/tmp/aether-final-installed/build-shared-sender/consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0037053070263937116
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-linux_ipc",
+      "-B",
+      "/tmp/aether-final-installed/build-linux_ipc",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.6784392209956422
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-linux_ipc",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.7416360550560057
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/aether-final-installed/build-linux_ipc",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--timeout",
+      "60"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.11874129995703697
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-linux_service",
+      "-B",
+      "/tmp/aether-final-installed/build-linux_service",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.673449176014401
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-linux_service",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.3800458760233596
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/aether-final-installed/build-linux_service",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--timeout",
+      "60"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.11466261500027031
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-hosted_c",
+      "-B",
+      "/tmp/aether-final-installed/build-hosted_c",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.1770290340064093
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-hosted_c",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.2793164929607883
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/aether-final-installed/build-hosted_c",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--timeout",
+      "60"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.06717277003917843
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-byte_stream",
+      "-B",
+      "/tmp/aether-final-installed/build-byte_stream",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-byte",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.5226837809896097
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-byte_stream",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.3261626519961283
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/aether-final-installed/build-byte_stream",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--timeout",
+      "60"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.04246061004232615
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-hosted_ipc",
+      "-B",
+      "/tmp/aether-final-installed/build-hosted_ipc",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-hosted-dev",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.726012259023264
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-hosted_ipc",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.324659800971858
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/aether-final-installed/build-hosted_ipc",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--timeout",
+      "60"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16771784098818898
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/consumer-generated-contracts",
+      "-B",
+      "/tmp/aether-final-installed/build-generated-contracts",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-idl;/tmp/aether-final-installed/sdk-core;/tmp/aether-final-installed/sdk-lite",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 3.8913210870232433
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/build-generated-contracts",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.036464739940129
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/tmp/aether-final-installed/build-generated-contracts",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--timeout",
+      "60"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.11456115695182234
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "/tmp/aether-final-installed/source/tools/aether_stream/tests",
+      "-q"
+    ],
+    "returncode": 2,
+    "elapsed_seconds": 0.5713252540444955
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "/tmp/aether-final-installed/source/tools/aether_stream/tests",
+      "-q"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 1.166392392013222
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m0-c",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=ON",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16437673207838088
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m0-c",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16452479199506342
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m0-c/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.003796590957790613
+  },
+  {
+    "command": [
+      "qemu-system-arm",
+      "-M",
+      "microbit",
+      "-nographic",
+      "-semihosting-config",
+      "enable=on,target=native",
+      "-kernel",
+      "/tmp/aether-final-installed/arm-m0-c/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.1649253920186311
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m0-cpp",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=OFF",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.31478963792324066
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m0-cpp",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.3148629020433873
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m0-cpp/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0036229819525033236
+  },
+  {
+    "command": [
+      "qemu-system-arm",
+      "-M",
+      "microbit",
+      "-nographic",
+      "-semihosting-config",
+      "enable=on,target=native",
+      "-kernel",
+      "/tmp/aether-final-installed/arm-m0-cpp/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.11401442193891853
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m0plus-c",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0plus",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0plus/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=ON",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16427032405044883
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m0plus-c",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16431539307814091
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m0plus-c/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0036689190892502666
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m0plus-cpp",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0plus",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0plus/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=OFF",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.314646287006326
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m0plus-cpp",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.31497190496884286
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m0plus-cpp/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0038246909389272332
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m4-c",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m4",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m4/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=ON",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16432271001394838
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m4-c",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16452738596126437
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m4-c/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0037068590754643083
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m4-cpp",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m4",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m4/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=OFF",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.3146199600305408
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m4-cpp",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.31479859503451735
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m4-cpp/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0036269481061026454
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m7-c",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m7",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m7/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=ON",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16427845903672278
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m7-c",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16436512605287135
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m7-c/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0036870610201731324
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-m7-cpp",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m7",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m7/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=OFF",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.3145756470039487
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-m7-cpp",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.31459848396480083
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-m7-cpp/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0037390849320217967
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-a9-c",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-a9",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-a9/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=ON",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16455216309987009
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-a9-c",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.16444578301161528
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-a9-c/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0039025999139994383
+  },
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "/tmp/aether-final-installed/source/tools/package_consumers/arm",
+      "-B",
+      "/tmp/aether-final-installed/arm-a9-cpp",
+      "-DCMAKE_BUILD_TYPE=MinSizeRel",
+      "-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-a9",
+      "-DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-a9/share/aether-arm/toolchain.cmake",
+      "-DAETHER_CONSUMER_C_ONLY=OFF",
+      "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+      "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.31468987092375755
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      "/tmp/aether-final-installed/arm-a9-cpp",
+      "--parallel",
+      "2"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.3148271910613403
+  },
+  {
+    "command": [
+      "arm-none-eabi-nm",
+      "-u",
+      "/tmp/aether-final-installed/arm-a9-cpp/sdk_consumer"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 0.0036470439517870545
+  }
+]

@@ -1,0 +1,480 @@
+$ cmake -S /tmp/aether-final-installed/consumer-core -B /tmp/aether-final-installed/build-core -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-core -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-core
+$ cmake --build /tmp/aether-final-installed/build-core --parallel 2
+[ 50%] Building CXX object CMakeFiles/consumer.dir/main.cpp.o
+[100%] Linking CXX executable consumer
+[100%] Built target consumer
+$ /tmp/aether-final-installed/build-core/consumer
+$ cmake -S /tmp/aether-final-installed/consumer-lite -B /tmp/aether-final-installed/build-lite -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-lite -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-lite
+$ cmake --build /tmp/aether-final-installed/build-lite --parallel 2
+[ 50%] Building C object CMakeFiles/aether_lite_consumer.dir/main.c.o
+[100%] Linking C executable aether_lite_consumer
+[100%] Built target aether_lite_consumer
+$ /tmp/aether-final-installed/build-lite/aether_lite_consumer
+$ cmake -S /tmp/aether-final-installed/consumer-shared -B /tmp/aether-final-installed/build-shared -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-shared -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-shared
+$ cmake --build /tmp/aether-final-installed/build-shared --parallel 2
+[ 50%] Building CXX object CMakeFiles/consumer.dir/main.cpp.o
+[100%] Linking CXX executable consumer
+[100%] Built target consumer
+$ /tmp/aether-final-installed/build-shared/consumer
+$ cmake -S /tmp/aether-final-installed/consumer-shared-sender -B /tmp/aether-final-installed/build-shared-sender -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DWITH_SENDER=ON
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-shared-sender
+$ cmake --build /tmp/aether-final-installed/build-shared-sender --parallel 2
+[ 50%] Building CXX object CMakeFiles/consumer.dir/main.cpp.o
+[100%] Linking CXX executable consumer
+[100%] Built target consumer
+$ /tmp/aether-final-installed/build-shared-sender/consumer
+$ cmake -S /tmp/aether-final-installed/consumer-linux_ipc -B /tmp/aether-final-installed/build-linux_ipc -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-linux_ipc
+$ cmake --build /tmp/aether-final-installed/build-linux_ipc --parallel 2
+[ 50%] Building CXX object CMakeFiles/aether_linux_ipc_installed_test.dir/linux_ipc_test.cpp.o
+[100%] Linking CXX executable aether_linux_ipc_installed_test
+[100%] Built target aether_linux_ipc_installed_test
+$ ctest --test-dir /tmp/aether-final-installed/build-linux_ipc --output-on-failure --no-tests=error --timeout 60
+Internal ctest changing into directory: /tmp/aether-final-installed/build-linux_ipc
+Test project /tmp/aether-final-installed/build-linux_ipc
+    Start 1: aether_linux_ipc_installed_test
+1/1 Test #1: aether_linux_ipc_installed_test ...   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.05 sec
+$ cmake -S /tmp/aether-final-installed/consumer-linux_service -B /tmp/aether-final-installed/build-linux_service -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-linux_service
+$ cmake --build /tmp/aether-final-installed/build-linux_service --parallel 2
+[ 50%] Building CXX object CMakeFiles/aether_linux_service_consumer.dir/service_test.cpp.o
+[100%] Linking CXX executable aether_linux_service_consumer
+[100%] Built target aether_linux_service_consumer
+$ ctest --test-dir /tmp/aether-final-installed/build-linux_service --output-on-failure --no-tests=error --timeout 60
+Internal ctest changing into directory: /tmp/aether-final-installed/build-linux_service
+Test project /tmp/aether-final-installed/build-linux_service
+    Start 1: aether_linux_service_consumer
+1/1 Test #1: aether_linux_service_consumer ....   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.07 sec
+$ cmake -S /tmp/aether-final-installed/consumer-hosted_c -B /tmp/aether-final-installed/build-hosted_c -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-linux -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-hosted_c
+$ cmake --build /tmp/aether-final-installed/build-hosted_c --parallel 2
+[ 25%] Building C object CMakeFiles/aether_hosted_c_shared_consumer.dir/process_test.c.o
+[ 50%] Building C object CMakeFiles/aether_hosted_c_consumer.dir/process_test.c.o
+[ 75%] Linking C executable aether_hosted_c_shared_consumer
+[ 75%] Built target aether_hosted_c_shared_consumer
+[100%] Linking CXX executable aether_hosted_c_consumer
+[100%] Built target aether_hosted_c_consumer
+$ ctest --test-dir /tmp/aether-final-installed/build-hosted_c --output-on-failure --no-tests=error --timeout 60
+Internal ctest changing into directory: /tmp/aether-final-installed/build-hosted_c
+Test project /tmp/aether-final-installed/build-hosted_c
+    Start 1: aether_hosted_c_consumer
+1/2 Test #1: aether_hosted_c_consumer ..........   Passed    0.02 sec
+    Start 2: aether_hosted_c_shared_consumer
+2/2 Test #2: aether_hosted_c_shared_consumer ...   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.03 sec
+$ cmake -S /tmp/aether-final-installed/consumer-byte_stream -B /tmp/aether-final-installed/build-byte_stream -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-byte -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-byte_stream
+$ cmake --build /tmp/aether-final-installed/build-byte_stream --parallel 2
+[ 50%] Building CXX object CMakeFiles/byte_stream_consumer.dir/pump_test.cpp.o
+[100%] Linking CXX executable byte_stream_consumer
+[100%] Built target byte_stream_consumer
+$ ctest --test-dir /tmp/aether-final-installed/build-byte_stream --output-on-failure --no-tests=error --timeout 60
+Internal ctest changing into directory: /tmp/aether-final-installed/build-byte_stream
+Test project /tmp/aether-final-installed/build-byte_stream
+    Start 1: byte_stream_consumer
+1/1 Test #1: byte_stream_consumer .............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+$ cmake -S /tmp/aether-final-installed/consumer-hosted_ipc -B /tmp/aether-final-installed/build-hosted_ipc -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-hosted-dev -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-hosted_ipc
+$ cmake --build /tmp/aether-final-installed/build-hosted_ipc --parallel 2
+[ 50%] Building CXX object CMakeFiles/aether_hosted_ipc_consumer.dir/hosted_ipc_test.cpp.o
+[100%] Linking CXX executable aether_hosted_ipc_consumer
+[100%] Built target aether_hosted_ipc_consumer
+$ ctest --test-dir /tmp/aether-final-installed/build-hosted_ipc --output-on-failure --no-tests=error --timeout 60
+Internal ctest changing into directory: /tmp/aether-final-installed/build-hosted_ipc
+Test project /tmp/aether-final-installed/build-hosted_ipc
+    Start 1: aether_hosted_ipc_consumer
+1/1 Test #1: aether_hosted_ipc_consumer .......   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.12 sec
+$ cmake -S /tmp/aether-final-installed/consumer-generated-contracts -B /tmp/aether-final-installed/build-generated-contracts -DCMAKE_BUILD_TYPE=Release '-DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/sdk-idl;/tmp/aether-final-installed/sdk-core;/tmp/aether-final-installed/sdk-lite' -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /usr/bin/python3.10 (found suitable version "3.10.12", minimum required is "3.9") found components: Interpreter 
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/telemetry_schema.json
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/telemetry_core.hpp
+
+Generated 2 files for service 'telemetry' (serviceId=0x0000002a, backend=core_cpp)
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/telemetry_schema.json
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/telemetry_core.h
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/telemetry_core.c
+
+Generated 3 files for service 'telemetry' (serviceId=0x0000002a, backend=core_c)
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/telemetry_schema.json
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/telemetry_core.py
+
+Generated 2 files for service 'telemetry' (serviceId=0x0000002a, backend=core_python)
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/sensor_schema.json
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/sensor_core.hpp
+
+Generated 2 files for service 'sensor' (serviceId=0x0000002a, backend=core_cpp)
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/sensor_schema.json
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/sensor_core.h
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/sensor_core.c
+
+Generated 3 files for service 'sensor' (serviceId=0x0000002a, backend=core_c)
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/sensor_schema.json
+  wrote /tmp/aether-final-installed/build-generated-contracts/generated/sensor_core.py
+
+Generated 2 files for service 'sensor' (serviceId=0x0000002a, backend=core_python)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/build-generated-contracts
+$ cmake --build /tmp/aether-final-installed/build-generated-contracts --parallel 2
+[ 25%] Building C object CMakeFiles/generated_c.dir/generated/sensor_core.c.o
+[ 12%] Building C object CMakeFiles/generated_c.dir/generated/telemetry_core.c.o
+[ 37%] Building C object CMakeFiles/generated_c.dir/cross_service.c.o
+[ 50%] Linking C static library libgenerated_c.a
+[ 50%] Built target generated_c
+[ 62%] Building CXX object CMakeFiles/cross_cpp.dir/cross_cpp.cpp.o
+[ 75%] Building C object CMakeFiles/service.dir/cross_main.c.o
+[ 87%] Linking C executable service
+[ 87%] Built target service
+[100%] Linking CXX executable cross_cpp
+[100%] Built target cross_cpp
+$ ctest --test-dir /tmp/aether-final-installed/build-generated-contracts --output-on-failure --no-tests=error --timeout 60
+Internal ctest changing into directory: /tmp/aether-final-installed/build-generated-contracts
+Test project /tmp/aether-final-installed/build-generated-contracts
+    Start 1: extracted_generated_cpp_c
+1/2 Test #1: extracted_generated_cpp_c ........   Passed    0.00 sec
+    Start 2: extracted_generated_python_c
+2/2 Test #2: extracted_generated_python_c .....   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.08 sec
+$ /usr/bin/python3 -m pytest /tmp/aether-final-installed/source/tools/aether_stream/tests -q
+
+==================================== ERRORS ====================================
+_______________________ ERROR collecting test_stream.py ________________________
+ImportError while importing test module '/tmp/aether-final-installed/source/tools/aether_stream/tests/test_stream.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+/tmp/aether-final-installed/source/tools/aether_stream/tests/test_stream.py:20: in <module>
+    from tools.aether_stream import Backpressure, FDIO, StreamClient, StreamError
+E   ModuleNotFoundError: No module named 'tools.aether_stream'
+=========================== short test summary info ============================
+ERROR ../../../../../tmp/aether-final-installed/source/tools/aether_stream/tests/test_stream.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.21s
+$ /usr/bin/python3 -m pytest /tmp/aether-final-installed/source/tools/aether_stream/tests -q
+................                                                         [100%]
+16 passed in 0.97s
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m0-c -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=ON -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m0-c
+$ cmake --build /tmp/aether-final-installed/arm-m0-c --parallel 2
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 75%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking C executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m0-c/sdk_consumer
+$ qemu-system-arm -M microbit -nographic -semihosting-config enable=on,target=native -kernel /tmp/aether-final-installed/arm-m0-c/sdk_consumer
+AETHER INSTALLED ARM C99 SDK PASS
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m0-cpp -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- The CXX compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m0-cpp
+$ cmake --build /tmp/aether-final-installed/arm-m0-cpp --parallel 2
+[ 40%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 40%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 60%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[ 80%] Building CXX object CMakeFiles/sdk_consumer.dir/consumer.cpp.obj
+[100%] Linking CXX executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m0-cpp/sdk_consumer
+$ qemu-system-arm -M microbit -nographic -semihosting-config enable=on,target=native -kernel /tmp/aether-final-installed/arm-m0-cpp/sdk_consumer
+AETHER INSTALLED ARM CPP SDK PASS
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m0plus-c -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0plus -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0plus/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=ON -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m0plus-c
+$ cmake --build /tmp/aether-final-installed/arm-m0plus-c --parallel 2
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 75%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking C executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m0plus-c/sdk_consumer
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m0plus-cpp -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m0plus -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m0plus/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- The CXX compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m0plus-cpp
+$ cmake --build /tmp/aether-final-installed/arm-m0plus-cpp --parallel 2
+[ 20%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 40%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 80%] Building CXX object CMakeFiles/sdk_consumer.dir/consumer.cpp.obj
+[ 80%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking CXX executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m0plus-cpp/sdk_consumer
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m4-c -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m4 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m4/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=ON -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m4-c
+$ cmake --build /tmp/aether-final-installed/arm-m4-c --parallel 2
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 75%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking C executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m4-c/sdk_consumer
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m4-cpp -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m4 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m4/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- The CXX compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m4-cpp
+$ cmake --build /tmp/aether-final-installed/arm-m4-cpp --parallel 2
+[ 40%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 40%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 80%] Building CXX object CMakeFiles/sdk_consumer.dir/consumer.cpp.obj
+[ 80%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking CXX executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m4-cpp/sdk_consumer
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m7-c -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m7 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m7/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=ON -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m7-c
+$ cmake --build /tmp/aether-final-installed/arm-m7-c --parallel 2
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 75%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking C executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m7-c/sdk_consumer
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-m7-cpp -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-m7 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-m7/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- The CXX compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-m7-cpp
+$ cmake --build /tmp/aether-final-installed/arm-m7-cpp --parallel 2
+[ 20%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 40%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 80%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[ 80%] Building CXX object CMakeFiles/sdk_consumer.dir/consumer.cpp.obj
+[100%] Linking CXX executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-m7-cpp/sdk_consumer
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-a9-c -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-a9 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-a9/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=ON -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-a9-c
+$ cmake --build /tmp/aether-final-installed/arm-a9-c --parallel 2
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 50%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 75%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking C executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-a9-c/sdk_consumer
+$ cmake -S /tmp/aether-final-installed/source/tools/package_consumers/arm -B /tmp/aether-final-installed/arm-a9-cpp -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/tmp/aether-final-installed/arm-a9 -DCMAKE_TOOLCHAIN_FILE=/tmp/aether-final-installed/arm-a9/share/aether-arm/toolchain.cmake -DAETHER_CONSUMER_C_ONLY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF
+-- The C compiler identification is GNU 12.3.1
+-- The CXX compiler identification is GNU 12.3.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/dz5r86ziyyqxasvqsf7fzd6ah0qmj095-gcc-arm-embedded-12.3.rel1/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-installed/arm-a9-cpp
+$ cmake --build /tmp/aether-final-installed/arm-a9-cpp --parallel 2
+[ 20%] Building C object CMakeFiles/sdk_consumer.dir/runtime.c.obj
+[ 40%] Building C object CMakeFiles/sdk_consumer.dir/startup.c.obj
+[ 60%] Building CXX object CMakeFiles/sdk_consumer.dir/consumer.cpp.obj
+[ 80%] Building C object CMakeFiles/sdk_consumer.dir/consumer.c.obj
+[100%] Linking CXX executable sdk_consumer
+[100%] Built target sdk_consumer
+$ arm-none-eabi-nm -u /tmp/aether-final-installed/arm-a9-cpp/sdk_consumer

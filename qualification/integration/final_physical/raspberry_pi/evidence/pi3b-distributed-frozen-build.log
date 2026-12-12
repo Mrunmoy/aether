@@ -1,0 +1,13 @@
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/aether-final-physical/build/distributed
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/aether-final-physical/build/distributed
+gmake[2]: Warning: File '/tmp/aether-final-physical/install/aeolus/include/aeolus/core/clock.hpp' has modification time 1556871 s in the future
+[ 50%] Building C object CMakeFiles/distributed_service.dir/service.c.o
+[ 50%] Building CXX object CMakeFiles/distributed_service.dir/bridge.cpp.o
+[ 75%] Building C object CMakeFiles/distributed_service.dir/tmp/aether-final-physical/generated/echo_core.c.o
+[100%] Linking CXX executable distributed_service
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target distributed_service

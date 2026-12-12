@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "uname",
+      "-a"
+    ],
+    "returncode": 0,
+    "output": "Linux linux-gfx-dt 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux\n"
+  },
+  {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "returncode": 0,
+    "output": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  {
+    "command": [
+      "cmake",
+      "--version"
+    ],
+    "returncode": 0,
+    "output": "cmake version 3.22.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+  },
+  {
+    "command": [
+      "clang++-20",
+      "--version"
+    ],
+    "returncode": 0,
+    "output": "Ubuntu clang version 20.1.8 (++20250708082409+6fb913d3e2ec-1~exp1~20250708202428.132)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-20/bin\n"
+  },
+  {
+    "command": [
+      "clang-format",
+      "--version"
+    ],
+    "returncode": 0,
+    "output": "clang-format version 23.1.0\n"
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "output": "5d088f0b209bfe5c07553dc39d5cf7496f691f5a\n"
+  }
+]

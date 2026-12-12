@@ -1,0 +1,169 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The C compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/aether-final-regression/source/build/core-native
+[  1%] Building C object core/protocol/CMakeFiles/aether_wire.dir/src/wire.c.o
+[  2%] Building CXX object transports/shared_memory/CMakeFiles/aether_shared_memory.dir/src/shared_memory.cpp.o
+[  4%] Building C object core/protocol/CMakeFiles/aether_wire.dir/src/stream.c.o
+[  5%] Building C object core/protocol/CMakeFiles/aether_wire.dir/src/negotiation.c.o
+[  7%] Linking C static library libaether_wire.a
+[  7%] Built target aether_wire
+[  8%] Building CXX object core/CMakeFiles/aether_core.dir/src/channel.cpp.o
+[ 10%] Linking CXX static library libaether_shared_memory.a
+[ 11%] Building CXX object core/CMakeFiles/aether_core.dir/src/sender.cpp.o
+[ 11%] Built target aether_shared_memory
+[ 13%] Building C object core/protocol/CMakeFiles/aether_wire_c_tests.dir/tests/protocol_test.c.o
+[ 14%] Building CXX object core/CMakeFiles/aether_core.dir/src/wire.cpp.o
+[ 16%] Linking C executable aether_wire_c_tests
+[ 16%] Built target aether_wire_c_tests
+[ 17%] Building C object core/protocol/CMakeFiles/aether_negotiation_c_tests.dir/tests/negotiation_test.c.o
+[ 19%] Building CXX object core/CMakeFiles/aether_core.dir/src/endpoints.cpp.o
+[ 20%] Linking C executable aether_negotiation_c_tests
+[ 20%] Built target aether_negotiation_c_tests
+[ 22%] Building CXX object transports/shared_memory/CMakeFiles/aether_shared_thread_tests.dir/tests/shared_thread_test.cpp.o
+[ 23%] Building CXX object core/CMakeFiles/aether_core.dir/src/rpc.cpp.o
+[ 25%] Building CXX object core/CMakeFiles/aether_core.dir/src/ownership.cpp.o
+[ 26%] Building CXX object core/CMakeFiles/aether_core.dir/src/stream.cpp.o
+[ 27%] Linking CXX executable aether_shared_thread_tests
+[ 29%] Building CXX object core/CMakeFiles/aether_core.dir/src/stream_rpc.cpp.o
+[ 29%] Built target aether_shared_thread_tests
+[ 30%] Building CXX object transports/shared_memory/CMakeFiles/aether_shared_memory_tests.dir/tests/shared_memory_test.cpp.o
+[ 32%] Building CXX object core/CMakeFiles/aether_core.dir/src/pubsub.cpp.o
+[ 33%] Linking CXX executable aether_shared_memory_tests
+[ 35%] Linking CXX static library libaether_core.a
+[ 35%] Built target aether_shared_memory_tests
+[ 35%] Built target aether_core
+[ 38%] Building CXX object core/CMakeFiles/aether_wire_tests.dir/tests/wire_test.cpp.o
+[ 38%] Building CXX object core/CMakeFiles/aether_core_tests.dir/tests/channel_test.cpp.o
+[ 39%] Linking CXX executable aether_core_tests
+[ 41%] Linking CXX executable aether_wire_tests
+[ 41%] Built target aether_core_tests
+[ 42%] Building CXX object core/CMakeFiles/aether_endpoint_tests.dir/tests/endpoints_test.cpp.o
+[ 42%] Built target aether_wire_tests
+[ 44%] Building CXX object core/CMakeFiles/aether_rpc_tests.dir/tests/rpc_test.cpp.o
+[ 45%] Linking CXX executable aether_endpoint_tests
+[ 45%] Built target aether_endpoint_tests
+[ 47%] Building CXX object core/CMakeFiles/aether_blocking_tests.dir/tests/blocking_test.cpp.o
+[ 48%] Linking CXX executable aether_rpc_tests
+[ 48%] Built target aether_rpc_tests
+[ 50%] Building CXX object core/CMakeFiles/aether_ownership_tests.dir/tests/ownership_test.cpp.o
+[ 51%] Linking CXX executable aether_blocking_tests
+[ 51%] Built target aether_blocking_tests
+[ 52%] Building CXX object core/CMakeFiles/aether_stream_tests.dir/tests/stream_test.cpp.o
+[ 54%] Linking CXX executable aether_ownership_tests
+[ 54%] Built target aether_ownership_tests
+[ 55%] Building CXX object core/CMakeFiles/aether_stream_rpc_tests.dir/tests/stream_rpc_test.cpp.o
+[ 57%] Linking CXX executable aether_stream_tests
+[ 57%] Built target aether_stream_tests
+[ 58%] Building CXX object core/CMakeFiles/aether_pubsub_tests.dir/tests/pubsub_test.cpp.o
+[ 60%] Linking CXX executable aether_stream_rpc_tests
+[ 60%] Built target aether_stream_rpc_tests
+[ 61%] Building CXX object core/CMakeFiles/aether_model_tests.dir/tests/model_test.cpp.o
+[ 63%] Linking CXX executable aether_pubsub_tests
+[ 63%] Built target aether_pubsub_tests
+[ 64%] Building CXX object transports/shared_memory/CMakeFiles/aether_terminated_borrower_tests.dir/tests/terminated_borrower_test.cpp.o
+[ 66%] Linking CXX executable aether_terminated_borrower_tests
+[ 66%] Built target aether_terminated_borrower_tests
+[ 67%] Building CXX object transports/shared_memory/CMakeFiles/aether_shared_publication_tests.dir/tests/shared_publication_test.cpp.o
+[ 69%] Linking CXX executable aether_model_tests
+[ 69%] Built target aether_model_tests
+[ 70%] Building CXX object transports/shared_memory/CMakeFiles/aether_shared_rpc_tests.dir/tests/shared_rpc_test.cpp.o
+[ 72%] Linking CXX executable aether_shared_rpc_tests
+[ 72%] Built target aether_shared_rpc_tests
+[ 73%] Building CXX object transports/shared_memory/CMakeFiles/aether_process_rpc_tests.dir/tests/process_rpc_test.cpp.o
+[ 75%] Linking CXX executable aether_shared_publication_tests
+[ 76%] Linking CXX executable aether_process_rpc_tests
+[ 76%] Built target aether_shared_publication_tests
+[ 77%] Building CXX object transports/linux_ipc/CMakeFiles/aether_linux_ipc.dir/src/linux_ipc.cpp.o
+[ 77%] Built target aether_process_rpc_tests
+[ 79%] Linking CXX static library libaether_linux_ipc.a
+[ 79%] Built target aether_linux_ipc
+[ 82%] Building CXX object transports/linux_ipc/CMakeFiles/aether_linux_ipc_tests.dir/tests/linux_ipc_test.cpp.o
+[ 82%] Building CXX object transports/hosted_c/CMakeFiles/aether_hosted_c.dir/src/hosted.cpp.o
+[ 83%] Linking CXX static library libaether_hosted_c.a
+[ 83%] Built target aether_hosted_c
+[ 85%] Building CXX object transports/hosted_c/CMakeFiles/aether_hosted_c_shared.dir/src/hosted.cpp.o
+[ 86%] Linking CXX executable aether_linux_ipc_tests
+[ 86%] Built target aether_linux_ipc_tests
+[ 88%] Building C object transports/hosted_c/CMakeFiles/aether_hosted_c_tests.dir/tests/process_test.c.o
+[ 89%] Linking CXX shared library libaether_hosted_c.so
+[ 89%] Built target aether_hosted_c_shared
+[ 91%] Building CXX object transports/linux_service/CMakeFiles/aether_linux_service.dir/src/linux_service.cpp.o
+[ 92%] Linking CXX executable aether_hosted_c_tests
+[ 92%] Built target aether_hosted_c_tests
+[ 94%] Building C object transports/hosted_c/CMakeFiles/aether_hosted_c_shared_tests.dir/tests/process_test.c.o
+[ 95%] Linking CXX static library libaether_linux_service.a
+[ 97%] Linking C executable aether_hosted_c_shared_tests
+[ 97%] Built target aether_hosted_c_shared_tests
+[ 97%] Built target aether_linux_service
+[ 98%] Building CXX object transports/linux_service/CMakeFiles/aether_linux_service_tests.dir/tests/service_test.cpp.o
+[100%] Linking CXX executable aether_linux_service_tests
+[100%] Built target aether_linux_service_tests
+Internal ctest changing into directory: /tmp/aether-final-regression/source/build/core-native
+Test project /tmp/aether-final-regression/source/build/core-native
+      Start  1: aether_core_tests
+ 1/23 Test  #1: aether_core_tests ..................   Passed    0.00 sec
+      Start  2: aether_wire_tests
+ 2/23 Test  #2: aether_wire_tests ..................   Passed    0.00 sec
+      Start  3: aether_endpoint_tests
+ 3/23 Test  #3: aether_endpoint_tests ..............   Passed    0.00 sec
+      Start  4: aether_rpc_tests
+ 4/23 Test  #4: aether_rpc_tests ...................   Passed    0.00 sec
+      Start  5: aether_blocking_tests
+ 5/23 Test  #5: aether_blocking_tests ..............   Passed    0.00 sec
+      Start  6: aether_ownership_tests
+ 6/23 Test  #6: aether_ownership_tests .............   Passed    0.00 sec
+      Start  7: aether_stream_tests
+ 7/23 Test  #7: aether_stream_tests ................   Passed    0.00 sec
+      Start  8: aether_stream_rpc_tests
+ 8/23 Test  #8: aether_stream_rpc_tests ............   Passed    0.00 sec
+      Start  9: aether_pubsub_tests
+ 9/23 Test  #9: aether_pubsub_tests ................   Passed    0.00 sec
+      Start 10: aether_model_tests
+10/23 Test #10: aether_model_tests .................   Passed    0.06 sec
+      Start 11: aether_wire_c_tests
+11/23 Test #11: aether_wire_c_tests ................   Passed    0.00 sec
+      Start 12: aether_negotiation_c_tests
+12/23 Test #12: aether_negotiation_c_tests .........   Passed    0.00 sec
+      Start 13: aether_shared_thread_tests
+13/23 Test #13: aether_shared_thread_tests .........   Passed    0.09 sec
+      Start 14: aether_shared_memory_tests
+14/23 Test #14: aether_shared_memory_tests .........   Passed    0.01 sec
+      Start 15: aether_terminated_borrower_tests
+15/23 Test #15: aether_terminated_borrower_tests ...   Passed    0.00 sec
+      Start 16: aether_shared_publication_tests
+16/23 Test #16: aether_shared_publication_tests ....   Passed    0.00 sec
+      Start 17: aether_shared_rpc_tests
+17/23 Test #17: aether_shared_rpc_tests ............   Passed    0.00 sec
+      Start 18: aether_process_rpc_tests
+18/23 Test #18: aether_process_rpc_tests ...........   Passed    0.01 sec
+      Start 19: aether_linux_ipc_tests
+19/23 Test #19: aether_linux_ipc_tests .............   Passed    0.01 sec
+      Start 20: aether_hosted_c_tests
+20/23 Test #20: aether_hosted_c_tests ..............   Passed    0.01 sec
+      Start 21: aether_hosted_c_shared_tests
+21/23 Test #21: aether_hosted_c_shared_tests .......   Passed    0.01 sec
+      Start 22: aether_hosted_c_shared_symbols
+22/23 Test #22: aether_hosted_c_shared_symbols .....   Passed    0.03 sec
+      Start 23: aether_linux_service_tests
+23/23 Test #23: aether_linux_service_tests .........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 23
+
+Total Test time (real) =   0.30 sec

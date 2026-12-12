@@ -1,0 +1,20 @@
+{
+  "remote_identity_and_hashes": "Linux pi-2b-01 6.18.34+rpt-rpi-v7 #1 SMP Raspbian 1:6.18.34-1+rpt1 (2026-06-09) armv7l GNU/Linux\n32\nRaspberry Pi 2 Model B Rev 1.1\u0000\nPRETTY_NAME=\"Raspbian GNU/Linux 13 (trixie)\"\nNAME=\"Raspbian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.4\nID=raspbian\nID_LIKE=debian\nHOME_URL=\"http://www.raspbian.org/\"\nSUPPORT_URL=\"http://www.raspbian.org/RaspbianForums\"\nBUG_REPORT_URL=\"http://www.raspbian.org/RaspbianBugs\"\n83797ff2c0df9597e5880e7f6508ccb73a26796ee7e1222340778f7d8b250d86  /tmp/aether-final-physical/build/distributed/distributed_service\ne83444cc87466b129838ffc3f8e72433de365602393ef7a977754118e254f77c  /tmp/aether-final-physical/assets/aeolus-0.1.1-src.tar.gz\nb6d2b83c5a4f14c1c9a3440d8e3dc8d21cec643e69b399076ccb909547ddfad2  /tmp/aether-final-physical/assets/aether-source-v0.1.0-9f37b5f2a7fd.tar.gz\ndf0c81b78cd745be392dbafff29031ad9bddd8b1c11be8a4f3290d6c7b304073  /tmp/aether-final-physical/assets/ouroboros-v2.0.0.tar.gz\n",
+  "versions": {
+    "aether": "0.1.0",
+    "aeolus": "0.1.1",
+    "ouroboros": "2.0.0"
+  },
+  "aether_revision": "9f37b5f2a7fd3259cec2881eaed15ce9d5be3a16",
+  "aeolus_revision": "4c814b9c87195cea27483d6d28d1f1d6dbcb6892",
+  "ouroboros_release_target": "a5898f9649e13f479b29794aad7531c5f0e270c9",
+  "requested_seconds": 10.0,
+  "scope": "Ubuntu to physical Pi via SSH stdio; synchronous generated service dispatches one bounded Aeolus source using Ouroboros capacity-one reservations; not native networking, DMA, or ISR qualification",
+  "hashes": {
+    "/tmp/aether-h743-physical/qualification/integration/final_physical/raspberry_pi/distributed.py": "abf4aaf06b971f4d789dafa2dddcb1279e4d708b6cdc36c4ab8a3a310d95723d",
+    "/tmp/aether-final-pi/generated/echo_core.py": "327ae8faa70a2f37042b6881a69c2c3ce35eb513213574d907cba7b3054fe358",
+    "/tmp/aether-final-pi/fixture/CMakeLists.txt": "2d7d1e6ba1c3feb2edf4ef3320763690d5810cf2017882ab40cc22cf7ea58f7b",
+    "/tmp/aether-final-pi/fixture/bridge.cpp": "a6d0867e356f1d24f25fec4c5266601d40af89966fd84386589dcccfe424711c",
+    "/tmp/aether-final-pi/fixture/service.c": "1d4d7a6bb3e2c8cf13ebb3c85a2de47c81141f940cf275a632be516efc802971"
+  }
+}
