@@ -1,0 +1,6 @@
+board:
+  name: aether_h743
+  full_name: Aether STM32H743IIT6 qualification fixture
+  vendor: others
+  socs:
+    - name: stm32h743xx

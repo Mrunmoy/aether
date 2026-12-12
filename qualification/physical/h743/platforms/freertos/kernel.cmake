@@ -1,0 +1,7 @@
+if(NOT EXISTS "${FREERTOS_KERNEL_DIR}/tasks.c")
+  message(FATAL_ERROR "FREERTOS_KERNEL_DIR must be committed kernel archive")
+endif()
+set(port ${FREERTOS_KERNEL_DIR}/portable/GCC/ARM_CM7/r0p1)
+add_library(h743_kernel STATIC ${FREERTOS_KERNEL_DIR}/tasks.c ${FREERTOS_KERNEL_DIR}/queue.c ${FREERTOS_KERNEL_DIR}/list.c ${FREERTOS_KERNEL_DIR}/timers.c ${port}/port.c)
+target_include_directories(h743_kernel PUBLIC ${CMAKE_CURRENT_LIST_DIR} ${FREERTOS_KERNEL_DIR}/include ${port})
+target_link_libraries(aether_h743 PRIVATE h743_kernel)
