@@ -16,8 +16,8 @@ python3 qualification/integration/current/prepare.py --source . \
 On Linux x86-64, add `--aeolus-binary` to consume its actual published native SDK.
 The default rebuilds its exact published source for the host ABI. Aether is built
 and installed from the selected candidate source; Ouroboros is the actual published
-header-only package. No sibling checkout is used or modified. Set `CMAKE` to a
-private CMake binary if the machine's installed tool is too old. No system install
+header-only package. No sibling checkout is used or modified. Place existing private CMake/CTest binaries on the command-local `PATH` if the
+machine's installed tools are too old; `CMAKE` can also select the CMake executable. No system install
 or configuration change is required.
 
 The native IPC fixture executes real two-process shared-memory/native IPC in
@@ -34,3 +34,13 @@ original packages/workarounds. Their source hashes, accepted physical results an
 replay commands are unchanged. Those versions are not the current integration
 entry point, and old physical endurance is not attributed to these corrected
 packages. No new endurance or STM32 hardware access is part of this verification.
+
+## Embedded compile/link verification
+
+`cross.py --arm-packages QUALIFIED_ARM_OUTPUT --aeolus-source EXACT_EXTRACTED_SOURCE
+--ouroboros-prefix EXACT_EXTRACTED_PACKAGE --output NEW_OUTPUT` builds/installs
+Aeolus for the five matching Aether SDK toolchains, then discovers all three
+packages by exported targets and links a freestanding consumer. The fixture uses
+Ouroboros's supported single-context policy because it dispatches one serialized
+callback; M0/M0+ do not promise lock-free 32-bit atomic policy support. M0 executes
+under QEMU; other profiles are link checks only. No STM32/debug-probe code is run.

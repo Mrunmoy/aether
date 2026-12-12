@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)
 ![C99](https://img.shields.io/badge/Firmware-C99-blue)
-![Status](https://img.shields.io/badge/0.1.0-portable_framework-blue)
+![Status](https://img.shields.io/badge/0.1.1-qualified_integration-blue)
 
 Aether provides bounded messages, native readiness, asynchronous RPC and
 shared-buffer subscriptions across components, tasks, processes and injected
@@ -13,13 +13,17 @@ byte streams. Callers own storage and drive progress. The communication core
 creates no threads, queues outside its supplied storage, allocator, executor
 or operating-system dependency.
 
-Aether v0.1.0 is the independently qualified replacement Portable IPC Framework,
-based on the [frozen local candidate](qualification/FREEZE.md). This is an
-owner-authorized version reset; historical v1.1.0 and v1.2.0 tags remain intact.
-All [five continuous eight-hour campaigns](qualification/evidence/4837ebb-endurance/README.md)
-passed. [Release scope and limitations](docs/RELEASE_v0.1.0.md) distinguish
-standalone qualification from preliminary Aeolus integration and the ecosystem
-and hardware work deferred to the [next milestone](docs/NEXT_MILESTONE.md).
+Aether v0.1.1 is a qualified integration maintenance release of the independently
+consumable Portable IPC Framework. It adds no runtime feature or wire-protocol
+change. [Release scope](docs/RELEASE_v0.1.1.md) separates corrected-package finite
+verification from the preserved [physical endurance evidence](qualification/integration/final_physical/REPORT.md).
+The [current integration fixture](qualification/integration/current/README.md)
+uses standard CMake packages for Aeolus 0.1.2 and Ouroboros 2.0.1, without ARM32
+consumer workarounds. Aether itself requires neither dependency.
+
+Historical v1.1.0/v1.2.0 tags and the v0.1.0 version reset remain intact.
+After final verified publication, standalone development is feature-frozen for
+[Elysium integration](docs/NEXT_MILESTONE.md).
 
 ## Quick start
 

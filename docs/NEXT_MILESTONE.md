@@ -1,18 +1,25 @@
-# Next integration and platform milestone
+# Elysium integration boundary and feature freeze
 
-The owner deferred the ecosystem acceptance gate from standalone v0.1.0.
-The following remain open and require new evidence:
+Aether's final standalone maintenance release is v0.1.1. Its current finite
+integration consumes corrected published Aeolus 0.1.2 and Ouroboros 2.0.1 using
+standard CMake exported targets. Both original Aeolus runtime findings and the
+two ARM32 packaging obstacles are resolved in those published dependencies.
+No sibling library repository was changed.
 
-- Consume qualified published Aeolus and Ouroboros packages through public APIs.
-- Demonstrate Aether alone, each dependency separately, and all three together.
-- Qualify realistic multiprocess DAQ with asynchronous RPC, subscriptions,
-  timers, shared-buffer ownership, backpressure and response-output-full retry.
-- Account for queues, copies, threads and context switches; investigate every
-  unnecessary additional mechanism rather than infer efficiency from throughput.
-- Resolve the Aeolus findings in AEOLUS_OWNER_REVIEW.md with its owner.
-- Expand native platform coverage beyond hosted CI and add physical-board,
-  UART/USB, timing, DMA and hardware floating-point qualification.
+The accepted standalone and four-board physical campaigns remain preserved with
+their original package versions, sources, firmware hashes and raw evidence. The
+new package corrections do not inherit those historical execution identities.
+See [physical scope](../qualification/integration/final_physical/REPORT.md) and
+[current finite fixture](../qualification/integration/current/README.md).
 
-Do not change dependency repositories. Report missing public capabilities or
-integration defects to their owners. Reference adapters remain development aids,
-not substitutes for final independently installed published-package evidence.
+Upon successful independently verified v0.1.1 publication, Aether enters feature
+freeze alongside the other libraries. Further work belongs to Elysium integration;
+it does not authorize new Aether features or protocol expansion. A genuine
+production defect must be reported with evidence and impact before changing scope.
+
+Remaining boundaries include privileged Elysium operation and DMA revocation,
+physical cable/power removal, arbitrary RTOS/thread/ISR stack high-water coverage,
+and platform-specific capabilities not established by the recorded tests. Native
+finite CI, host models, emulator execution and physical endurance remain distinct.
+Host-mediated SSH/USB/UART communication is not a direct MCU-to-MCU connection or
+an Aether-native TCP transport. No new hardware/endurance campaign is implied.

@@ -65,6 +65,7 @@ for sdk in provenance['sdks']:
     extract(assets / sdk['archive'], prefix)
     manifest = json.loads((prefix / 'AETHER_SDK.json').read_text())
     assert manifest == sdk['manifest'] and manifest['commit'] == revision
+    assert manifest['version'] == expected_version
     prefixes[sdk['sdk']] = prefix
 assert set(prefixes) == {'core', 'lite', 'shared', 'linux', 'byte', 'hosted-dev', 'idl', 'python'}
 
@@ -113,6 +114,8 @@ run([sys.executable, '-m', 'pytest', str(source / 'tools/aether_stream/tests'), 
 records.append({'consumer': 'python-stream', 'result': 'passed'})
 arm = json.loads((assets / 'arm-qualification.json').read_text())
 assert arm['source_revision'] == revision
+if expected_version != 'v0.1.0':
+    assert arm['version'] == expected_version
 for profile, data in arm['targets'].items():
     archive = assets / data['archive']
     assert digest(archive) == data['archive_sha256']
@@ -120,6 +123,10 @@ for profile, data in arm['targets'].items():
     extract(archive, prefix)
     manifest = json.loads((prefix / 'share/aether-arm/manifest.json').read_text())
     assert manifest['source_revision'] == revision
+    if expected_version != 'v0.1.0':
+        assert manifest['version'] == expected_version
+    for config in prefix.rglob('*ConfigVersion.cmake'):
+        assert f'set(PACKAGE_VERSION "{expected_version[1:]}")' in config.read_text(), str(config)
     for line in (prefix / 'SHA256SUMS').read_text().splitlines():
         expected, name = line.split('  ', 1)
         path = (prefix / name).resolve()
