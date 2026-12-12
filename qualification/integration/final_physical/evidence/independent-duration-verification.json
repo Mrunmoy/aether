@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "confirmed_process_overlap_seconds": 29671.121893508,
+  "checkpoint_observation_span_seconds": 29496.602212089,
+  "conservative_progress_span_seconds": 29316.602212089,
+  "staleness_margin_seconds": 180,
+  "first_progress": {
+    "active": [
+      "h743_a",
+      "h743_b",
+      "pi2b",
+      "pi3b"
+    ],
+    "checked_monotonic_ns": 568239874688773,
+    "elapsed_seconds": 180.222126172,
+    "h743_a": {
+      "elapsed_seconds": 180.0039621379692,
+      "recoveries": 0,
+      "requests": 39717
+    },
+    "h743_b": {
+      "elapsed_ticks": 180000,
+      "requests": 237732,
+      "rounds": 59432,
+      "terminal": false
+    },
+    "pi2b": {
+      "elapsed_seconds": 190.01231222,
+      "requests": 125881,
+      "terminal": false
+    },
+    "pi3b": {
+      "elapsed_seconds": 190.009750361,
+      "requests": 191075,
+      "terminal": false
+    },
+    "status": "CHECKPOINTS_ONLY"
+  },
+  "last_concurrent_progress": {
+    "active": [
+      "h743_a",
+      "h743_b",
+      "pi2b",
+      "pi3b"
+    ],
+    "checked_monotonic_ns": 597736476900862,
+    "elapsed_seconds": 29671.15310977,
+    "h743_a": {
+      "elapsed_seconds": 29640.004779811017,
+      "recoveries": 8,
+      "requests": 6076293
+    },
+    "h743_b": {
+      "elapsed_ticks": 29700109,
+      "requests": 39177332,
+      "rounds": 9794333,
+      "terminal": true
+    },
+    "pi2b": {
+      "elapsed_seconds": 29682.431224426,
+      "requests": 19355824,
+      "terminal": false
+    },
+    "pi3b": {
+      "elapsed_seconds": 29681.652459493,
+      "requests": 29245248,
+      "terminal": false
+    },
+    "status": "CHECKPOINTS_ONLY"
+  },
+  "supervisor_checkpoints": 992,
+  "independent_observations": 491,
+  "scope": "Process overlap and repeated workload-progress observations; terminal workload verifications remain separate."
+}

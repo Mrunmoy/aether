@@ -1,5 +1,12 @@
 # Installed Aeolus-driven Aether native IPC
 
+This document retains the historical candidate-package experiment. The pinned
+runner replays fixture `7cd0d42e6d49ec799fabc8cc226cd66cb72ffef6`; it archives the
+requested revision and does not build live working-tree sources. Do not substitute
+current HEAD with the old SDK pins. Current CMake supports published Aether 0.1.0;
+its native-poll and Aeolus 0.1.1 package checks are recorded in
+[final physical qualification](../final_physical/REPORT.md).
+
 This finite Linux fixture consumes **actual independently extracted packages**:
 
 - Aether Linux IPC SDK from `0e9a80afe4c8bd6a0f5b1b98b4d37c372096d551`, SHA-256
@@ -74,7 +81,7 @@ host runtime allocations are not an allocation-free claim.
 ## Run and evidence
 
 ```sh
-python3 qualification/integration/aeolus/run.py --revision FULL_FIXTURE_COMMIT \
+python3 qualification/integration/aeolus/run.py --revision 7cd0d42e6d49ec799fabc8cc226cd66cb72ffef6 \
   --aether-sdk /path/to/aether-linux-ipc-sdk-v2.0.0-0e9a80afe4c8-linux-x86_64.tar.gz \
   --aeolus-sdk /path/to/aeolus-0.1.0-linux-x86_64.tar.gz \
   --output /tmp/aether-aeolus-exact
@@ -96,12 +103,16 @@ runner manifest with a committed fixture revision establishes the retained run.
 No dependency sources, runtime/core/protocol/transport/package inputs, ongoing
 campaigns or publication state are changed by this fixture.
 
-## Limits that remain open
+## Historical scope and limits
 
 This is actual Aeolus package integration, not the final Aether/Aeolus/Ouroboros
 acceptance workload. Ouroboros remains outside it. There is no new endurance or
 physical/RTOS qualification. Parent/child startup, modeled computation and Linux
 scheduler activity are included in resource observations.
+
+Both original owner findings were subsequently resolved and independently checked
+in published Aeolus 0.1.1; see [owner review](../../../docs/AEOLUS_OWNER_REVIEW.md).
+The following describes this older experiment only.
 
 Owner review identified Aeolus's relative-timeout retry after EINTR and ignored
 wake-write errors as concerns. This fixture does not inject either failure path

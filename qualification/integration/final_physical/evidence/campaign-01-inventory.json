@@ -1,0 +1,261 @@
+{
+  "archive": "campaign-01.tar.gz",
+  "sha256": "3fb1d6db0f243000b03ff73389150492a7eca3a0081d80d9f475da724963da61",
+  "entries": [
+    {
+      "path": "check_live.py",
+      "bytes": 3218,
+      "sha256": "3084ccf41e0a4467b33c416dcb532e7c76d9ba7be497daf06499a3d8c9ac5e2b"
+    },
+    {
+      "path": "h743_a/COMPLETE.json",
+      "bytes": 61,
+      "sha256": "349e00dcd73620bb6f09c4ce837f6ae5c925cd8e78dd3e08916d6409bf53ead2"
+    },
+    {
+      "path": "h743_a/capture/build-manifest.json",
+      "bytes": 3964,
+      "sha256": "a5e82c7a98dd6afe0f2a5ea36d0a6640f3297e8a7499b38f5b12cc4ef129c80b"
+    },
+    {
+      "path": "h743_a/capture/capture-result.json",
+      "bytes": 158,
+      "sha256": "9780ae1f443a0797b489b3d0b8308784126783f420b51ebe8c487991f103f7c0"
+    },
+    {
+      "path": "h743_a/capture/firmware.elf",
+      "bytes": 1098896,
+      "sha256": "20e9a1a39716341dbb7b3ce365c38f67143cf24060cd322333ac5ff5f429f7cd"
+    },
+    {
+      "path": "h743_a/capture/flash.log",
+      "bytes": 1905,
+      "sha256": "3dbe8c42c5ab4182244ed6402156bb1de817842e1eeebfb1814b65c130f3a8c4"
+    },
+    {
+      "path": "h743_a/capture/manifest.json",
+      "bytes": 1291,
+      "sha256": "afd7d20fd7848a5d6e31c95e8d434c2e2bef582a17ffad3dda30bea6884b0346"
+    },
+    {
+      "path": "h743_a/capture/uart.bin",
+      "bytes": 122432,
+      "sha256": "931630f4c9d3257608fbee8a730f1faab5c28e6ea19015a3a7d4c2ca1df9511b"
+    },
+    {
+      "path": "h743_a/capture/uart.jsonl",
+      "bytes": 186244,
+      "sha256": "29258d32d5430b920d5628a22140f357b9a090f45b61fb279145f3b36f552bea"
+    },
+    {
+      "path": "h743_a/capture-process.log",
+      "bytes": 165727,
+      "sha256": "f417f9f8fe85f7a30054904d94b49adb89b26ceae5c7190ef2e3fd90c7d1d202"
+    },
+    {
+      "path": "h743_a/driver-process.log",
+      "bytes": 141065,
+      "sha256": "41422902e321f33a2adddbe41ea59818c7f5d560e4147ab9d4d339e588c19b12"
+    },
+    {
+      "path": "h743_a/host/checkpoints.jsonl",
+      "bytes": 138011,
+      "sha256": "729c5b0d0988a24dfd64f2f35b74f3e5c5f5ecd7d4d8ce42c66f24c5487c2a49"
+    },
+    {
+      "path": "h743_a/host/latency-u64le-ns.bin",
+      "bytes": 48712720,
+      "sha256": "518224dc58fb2ddc6b5c5098f19cba58d6428cb24377e89b8bacecfbb7de1efe"
+    },
+    {
+      "path": "h743_a/host/manifest.json",
+      "bytes": 833,
+      "sha256": "03b6a4a7346ae151685b4a76b586e5cc889f071378d39643ba0291ca6f666529"
+    },
+    {
+      "path": "h743_a/host/result.json",
+      "bytes": 5868,
+      "sha256": "cba26bd68a26b14d291622ac9b59dd8757b0941dfe8afde4a50ba0281bab9258"
+    },
+    {
+      "path": "h743_a/lane-manifest.json",
+      "bytes": 1908,
+      "sha256": "bb127130d5dd1450fe499c767db6088445474d57d7ad9da3a7489270fd695bf5"
+    },
+    {
+      "path": "h743_a/verification-process.log",
+      "bytes": 7479,
+      "sha256": "6f82257ab676bfff08be4df3a8c93600adc162a08613d3720a51ca52ae4ccc30"
+    },
+    {
+      "path": "h743_a/verification.json",
+      "bytes": 7479,
+      "sha256": "6f82257ab676bfff08be4df3a8c93600adc162a08613d3720a51ca52ae4ccc30"
+    },
+    {
+      "path": "h743_b/CMakeCache.txt",
+      "bytes": 23857,
+      "sha256": "fc68c4d55175155d4a7604e6e06dfbdf3aa054c67d06a0d153c7e1d8a171892e"
+    },
+    {
+      "path": "h743_b/aether_h743.map",
+      "bytes": 98684,
+      "sha256": "eb0054590b8a3ed7c4cb4c2b4f487a8ac96461eafa21c500b32a809b196486aa"
+    },
+    {
+      "path": "h743_b/build-manifest.json",
+      "bytes": 3503,
+      "sha256": "6d9ca7c56f1065dd01de812eff521c758f001df05ae4ac385419a15bff078875"
+    },
+    {
+      "path": "h743_b/firmware.elf",
+      "bytes": 59568,
+      "sha256": "2b94921d9557532438a20e5c9f1b9cc671622b676c8d329f3b732e472ca10d4c"
+    },
+    {
+      "path": "h743_b/flash.log",
+      "bytes": 1615,
+      "sha256": "f09769dde4a010640d7a687aeface857568e73fde80e410c694d8bea47018d35"
+    },
+    {
+      "path": "h743_b/manifest.json",
+      "bytes": 1801,
+      "sha256": "78c201b3e87b9b108310ec7142c712c1d26da32aae45de46bb713fd3e9587cd8"
+    },
+    {
+      "path": "h743_b/qualification-source.tar.gz",
+      "bytes": 88243,
+      "sha256": "d76ff47fc46f5cfa08ed7293e81ab913a90f6ac0d56cedff89179a35463b6555"
+    },
+    {
+      "path": "h743_b/result.json",
+      "bytes": 5462,
+      "sha256": "9a4ae87040f0742289d1d05dd314a4cf936cd6092c5ff0cb6d7ab5c18520e9c6"
+    },
+    {
+      "path": "h743_b/source-diff.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "h743_b/source-status.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "h743_b/uart.bin",
+      "bytes": 3675009,
+      "sha256": "310b581900661693068d002d329cf0770953c366c5571f04a812779bfcb6bbc4"
+    },
+    {
+      "path": "h743_b/uart.jsonl",
+      "bytes": 3861854,
+      "sha256": "65fb0825c2fc7f66dfc20fd232ee7fb289a4c62dadc47189e321d91410f9bcbe"
+    },
+    {
+      "path": "h743_b/verify-snapshot.py",
+      "bytes": 10196,
+      "sha256": "ee183d6f89f3589443fc8e3613c86cc99b8ef0369e8b3acdbba347ac5f22dd8f"
+    },
+    {
+      "path": "independent-duration-verification.json",
+      "bytes": 1821,
+      "sha256": "8dc62243d8d1c458f34e55b62c91f5ce785378478fe0e533dd005a3c08d51277"
+    },
+    {
+      "path": "live-verification.jsonl",
+      "bytes": 252449,
+      "sha256": "5cd43a54d29ebd56178e4d81da4006545e17e3c14c61b73e797e4257f4620064"
+    },
+    {
+      "path": "pi2b/checkpoints.jsonl",
+      "bytes": 1774890,
+      "sha256": "cbaa490649f2753b80f9b3cfa344dfd12b552bacef4b5424992d9409b62db967"
+    },
+    {
+      "path": "pi2b/manifest.json",
+      "bytes": 2249,
+      "sha256": "ea4d821bf6cf2beb0247080400eafc71ca8a4dd4136c550fb203cf7b678e555d"
+    },
+    {
+      "path": "pi2b/remote-stderr.log",
+      "bytes": 920658,
+      "sha256": "c3724e5dc682dbcc8b3a0cb49225a1a336371f2dc4d6b97c026d2fe057843d22"
+    },
+    {
+      "path": "pi2b/verification.json",
+      "bytes": 488,
+      "sha256": "e5d924e04df53bf8818c9d79afd14dd02852fe18a97e7a4e90e582881431b25c"
+    },
+    {
+      "path": "pi3b/checkpoints.jsonl",
+      "bytes": 1801025,
+      "sha256": "a14203ad0a6d9ec56fb91e11f699fb67ffbb2127ee3b280533bb1f5b68e705ed"
+    },
+    {
+      "path": "pi3b/manifest.json",
+      "bytes": 2222,
+      "sha256": "cc06ee3535eed2986bb0526c4a6c8311d48c922f61b2b693d5aa1ecaefbe201f"
+    },
+    {
+      "path": "pi3b/remote-stderr.log",
+      "bytes": 1389198,
+      "sha256": "c282023befa2950672373acc097b86252cd9107e4857f31d833d6b561bdc5756"
+    },
+    {
+      "path": "pi3b/verification.json",
+      "bytes": 487,
+      "sha256": "5a2fa13bf33db1ab29d2f81bac71d2681a9a66dfd0d3cf9ed7154b6cdef1a383"
+    },
+    {
+      "path": "post-campaign-input-verification.json",
+      "bytes": 8839,
+      "sha256": "1199c8684d1bc193fa4825af9d5b67669593f008f010977e996a86f58630a980"
+    },
+    {
+      "path": "spec.json",
+      "bytes": 8008,
+      "sha256": "b368843c717e5f46f875d07acc3c413571c9e8c9f9339afc186e8ee353b9177e"
+    },
+    {
+      "path": "supervisor/checkpoints.jsonl",
+      "bytes": 161985,
+      "sha256": "2bfe51d03a9e4bc1d12f831fec6b04f13f782d4918bad433c283c15b32eaaf3d"
+    },
+    {
+      "path": "supervisor/h743_a.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "supervisor/h743_b.log",
+      "bytes": 3702583,
+      "sha256": "5ed3689c05fb59b5c8cd59c5882b880f3c1df543533bea439379e0d3a6fbaabf"
+    },
+    {
+      "path": "supervisor/pi2b.log",
+      "bytes": 1774890,
+      "sha256": "cbaa490649f2753b80f9b3cfa344dfd12b552bacef4b5424992d9409b62db967"
+    },
+    {
+      "path": "supervisor/pi3b.log",
+      "bytes": 1801025,
+      "sha256": "a14203ad0a6d9ec56fb91e11f699fb67ffbb2127ee3b280533bb1f5b68e705ed"
+    },
+    {
+      "path": "supervisor/result.json",
+      "bytes": 1748,
+      "sha256": "8a14e5c28b3e436587697f95e35cae0cb968c049e993ade853ea7b450c18a9c3"
+    },
+    {
+      "path": "supervisor/spec.json",
+      "bytes": 8008,
+      "sha256": "b368843c717e5f46f875d07acc3c413571c9e8c9f9339afc186e8ee353b9177e"
+    },
+    {
+      "path": "supervisor-console.log",
+      "bytes": 161985,
+      "sha256": "2bfe51d03a9e4bc1d12f831fec6b04f13f782d4918bad433c283c15b32eaaf3d"
+    }
+  ]
+}
