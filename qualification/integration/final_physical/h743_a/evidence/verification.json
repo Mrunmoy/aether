@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "fixture_revision": "9c159d6ed51e5e154d125df912225d64f28d858c",
+  "firmware_sha256": "20e9a1a39716341dbb7b3ce365c38f67143cf24060cd322333ac5ff5f429f7cd",
+  "dma_terminal": {
+    "requests": 11980,
+    "transfers": 23960,
+    "cancellations": 11980,
+    "reclaims": 11980,
+    "blocked": 23960,
+    "sentinels": 1,
+    "free": 2
+  },
+  "firmware_checkpoints": 1,
+  "elapsed_seconds": 65.00623247795738,
+  "minimum_stack_free": 7276,
+  "cpu_permille_observations": [
+    906
+  ],
+  "discarded_preboot_lines": 28,
+  "recovery": [
+    {
+      "mechanism": "USB controller soft disconnect/re-enable and native re-enumeration; no cable removal",
+      "disconnect_s": 1.2887001120252535,
+      "reopen_s": 1.6114197939168662,
+      "partial_envelope_bytes": 20
+    },
+    {
+      "mechanism": "USB controller soft disconnect/re-enable and native re-enumeration; no cable removal",
+      "disconnect_s": 1.2583593109156936,
+      "reopen_s": 1.5810485529946163,
+      "partial_envelope_bytes": 20
+    },
+    {
+      "mechanism": "USB controller soft disconnect/re-enable and native re-enumeration; no cable removal",
+      "disconnect_s": 1.2512888400815427,
+      "reopen_s": 1.573911462095566,
+      "partial_envelope_bytes": 20
+    },
+    {
+      "mechanism": "USB controller soft disconnect/re-enable and native re-enumeration; no cable removal",
+      "disconnect_s": 1.2382367920363322,
+      "reopen_s": 1.5609366840217263,
+      "partial_envelope_bytes": 20
+    },
+    {
+      "mechanism": "USB controller soft disconnect/re-enable and native re-enumeration; no cable removal",
+      "disconnect_s": 1.208684178069234,
+      "reopen_s": 1.5315940490690991,
+      "partial_envelope_bytes": 20
+    },
+    {
+      "mechanism": "USB controller soft disconnect/re-enable and native re-enumeration; no cable removal",
+      "disconnect_s": 1.1872834040550515,
+      "reopen_s": 1.5102906660176814,
+      "partial_envelope_bytes": 20
+    }
+  ],
+  "scope": "real native USB and DMA; soft-disconnect recovery; firmware serialized polling workload"
+}

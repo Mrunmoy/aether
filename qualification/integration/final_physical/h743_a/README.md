@@ -58,7 +58,9 @@ high-water RSS, which can include the tool launcher's earlier memory usage.
 `build.py` exports this fixture from a committed revision, checks published
 package hashes, and verifies every existing kernel input against its retained
 archive before building. Aether is rebuilt from the exact published source
-because the Zephyr GCC15.3 softfp ABI differs from the precompiled SDK profile.
+to match the Zephyr GCC15.3 softfp build configuration. The published M7 SDK
+records GCC13.2.1, soft float and Generic system configuration; this fixture
+does not claim to have demonstrated a link failure with that archive.
 The manifest retains exact versions, input hashes, commands, compiler, map,
 configuration and final ELF hash. Dependency repositories are not modified.
 
@@ -97,3 +99,20 @@ and DMA arithmetic, observed cache profile, stack/CPU checkpoints and raw latenc
 inventory. Preserve all unsuccessful attempt directories. Exact terminal RPC
 cancellation/expiry belongs to the separate combined three-library H743-B workload;
 this transport workload reports zero such terminal outcomes explicitly.
+
+For automated concurrent launch, `run_lane.py` performs that entire sequence,
+waits for readiness and native enumeration, and stops its children on failure:
+
+```sh
+python3 run_lane.py --build-dir /tmp/aether-a-frozen --out /tmp/aether-a-campaign \
+  --seconds 29700 --recover-every 3600 --minimum-seconds 28800
+```
+
+It retains a separate manifest of the host supervision scripts, because their
+revision may be later than the frozen firmware revision without changing the
+built image. `--seconds 65 --recover-every 10 --minimum-seconds 60` is the short
+endurance-driver preflight, not an eight-hour campaign.
+
+The frozen finite preflight and compact source/evidence hashes are recorded in
+[evidence/RESULT.md](evidence/RESULT.md). Its raw logs remain under the explicitly
+recorded `/tmp/aether-final-a/final-preflight/` directory.

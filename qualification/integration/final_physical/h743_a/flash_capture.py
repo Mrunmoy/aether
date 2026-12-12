@@ -9,13 +9,19 @@ from pathlib import Path
 import serial
 import shutil
 import subprocess
+import signal
 import time
 
 PROBE = '1029'
 UART = '/dev/serial/by-id/usb-Raspberry_Pi_Debugprobe_Zero__CMSIS-DAP__1029-if01'
 OPENOCD = '/nix/store/5ckgr2n99vblxvy8sprpgrb5wgbalzrn-openocd-0.12.0/bin/openocd'
 
+def interrupted(signum, frame):
+    raise KeyboardInterrupt('supervisor termination')
+
+
 def main():
+    signal.signal(signal.SIGTERM, interrupted)
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--firmware', type=Path, required=True)
     p.add_argument('--build-manifest', type=Path, required=True)
@@ -54,6 +60,7 @@ def main():
             checkpoint = start + 60
             pending = b''
             terminal = False
+            boot_observed = False
             with (a.out / 'uart.bin').open('wb') as raw, (a.out / 'uart.jsonl').open('w') as log:
                 while time.monotonic() - start < a.seconds:
                     data = port.read(4096)
@@ -65,7 +72,8 @@ def main():
                             record = {'elapsed': time.monotonic() - start, 'text': text}
                             log.write(json.dumps(record) + '\n'); log.flush()
                             print(json.dumps(record), flush=True)
-                            terminal |= text == 'AETHER_NATIVE_USB_TERMINAL result=1'
+                            boot_observed |= text.endswith('AETHER_NATIVE_USB_BOOT cache=3')
+                            terminal |= boot_observed and text == 'AETHER_NATIVE_USB_TERMINAL result=1'
                     else:
                         os.fsync(raw.fileno()); os.fsync(log.fileno())
                     if time.monotonic() >= checkpoint:

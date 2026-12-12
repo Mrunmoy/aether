@@ -28,3 +28,8 @@ is preserved, not counted as a package defect. All 63 distinct commands passed.
 
 These regression results are distinct from physical USB/DMA, actual Raspberry Pi
 execution, combined RTOS integration and eight-hour campaign acceptance.
+
+The historical Aeolus integration fixture incorrectly required Aether version 2.
+Its local CMake requirement now matches published 0.1; both native-poll and Aeolus
+modes passed against extracted Aether 0.1.0 and Aeolus 0.1.1 packages. Published
+archives remain unchanged. Exact configure/build/run output is in `aether-version-*`.

@@ -1,0 +1,54 @@
+{
+  "commands": {
+    "capture": [
+      "/usr/bin/python3",
+      "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/flash_capture.py",
+      "--firmware",
+      "/tmp/aether-final-a/frozen-9c159d6/build/zephyr/zephyr.elf",
+      "--build-manifest",
+      "/tmp/aether-final-a/frozen-9c159d6/manifest.json",
+      "--out",
+      "/tmp/aether-final-a/final-preflight/capture",
+      "--seconds",
+      "245",
+      "--stop-on-terminal"
+    ],
+    "driver": [
+      "/usr/bin/python3",
+      "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/driver.py",
+      "--firmware",
+      "/tmp/aether-final-a/frozen-9c159d6/build/zephyr/zephyr.elf",
+      "--generated",
+      "/tmp/aether-final-a/frozen-9c159d6/build/service/generated/echo_core.py",
+      "--out",
+      "/tmp/aether-final-a/final-preflight/host",
+      "--recovery",
+      "--seconds",
+      "65.0",
+      "--samples",
+      "128",
+      "--recover-every",
+      "10.0"
+    ],
+    "verify": [
+      "/usr/bin/python3",
+      "/tmp/aether-h743-physical/qualification/integration/final_physical/h743_a/verify.py",
+      "--capture",
+      "/tmp/aether-final-a/final-preflight/capture",
+      "--host",
+      "/tmp/aether-final-a/final-preflight/host",
+      "--minimum-seconds",
+      "60.0",
+      "--output",
+      "/tmp/aether-final-a/final-preflight/verification.json"
+    ]
+  },
+  "start_monotonic": 566993.76010531,
+  "source_hashes": {
+    "run_lane.py": "69125744d7f634cac0b293564fa71a98a7c2a7f558e9d00a488b64593335ef01",
+    "flash_capture.py": "9bee8a4b70a47c7c22fe462e98f5b608a61f433295bfd45954e7f20782061b72",
+    "driver.py": "39330a693ce8de9458e14b533bfcdce4d49888232cd3c21ef9fd05afd316d867",
+    "protocol.py": "c37ead928ea8a3d33a0bfbdb647340ca666452e9af5eb54b0491e139ac0e1f2b",
+    "verify.py": "4bfc20aefc8b7d1cc4ea81b25ea42dba60dfb260f852070ecd46f5ace4ce1035"
+  }
+}

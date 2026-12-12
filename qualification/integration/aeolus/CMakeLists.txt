@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(aether_aeolus_integration LANGUAGES CXX)
-find_package(aether_linux_ipc 2 CONFIG REQUIRED)
+find_package(aether_linux_ipc 0.1 CONFIG REQUIRED)
 find_package(aeolus 0.1 CONFIG REQUIRED)
 add_executable(integration main.cpp)
 target_link_libraries(integration PRIVATE aether::linux_ipc aeolus::core aeolus::hosted aeolus::linux)
